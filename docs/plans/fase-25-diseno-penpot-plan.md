@@ -19,8 +19,10 @@ Personas con saldo compartido, estado de cuenta, alta y eliminación. Bloque 6:
 Resumen con 4 tabs, modos, plan y desgloses. Bloque 7: Créditos con resumen,
 Visa y MasterCard. Bloque 8: Ahorros con meta, progreso y movimientos. APK
 instalado y los ocho bloques comparados contra el emulador. Pausa documentada en
-[`fase-25-continuacion.md`](fase-25-continuacion.md); falta conectar las filas
-del drawer y los “Ver todo” a las secciones.
+[`fase-25-continuacion.md`](fase-25-continuacion.md). **Limitación conocida:** las
+interacciones están asignadas a cada botón, pero no conectadas a destinos ni
+flujos, así que en visualización no ejecutan ninguna acción. Falta conectar el
+drawer, las tabs y los “Ver todo”.
 
 ## Decisión
 
@@ -258,6 +260,9 @@ Gradle tome ese JDK.
   exportar PNG tras cada bloque.
 - **Deriva de esquema:** si un dato no existe, se propone en otra fase; no se
   dibuja como si existiera.
+- **Interacciones no funcionales:** aunque cada botón tiene una interacción
+  asignada, no está conectada a destinos ni flujos; en visualización no se puede
+  navegar ni abrir modales. Hay que conectarlas y probarlas antes de cerrar.
 
 ## No objetivos
 

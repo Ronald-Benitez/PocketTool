@@ -10,6 +10,9 @@ Datos · Hallazgos · Reanudar.
 
 - **8 de 14 bloques** construidos en las páginas `Bright` y `Dark`.
 - **55 tableros por página** (110 en total).
+- **Limitación conocida:** las interacciones están asignadas a cada botón, pero
+  no están conectadas a destinos ni flujos funcionales; al probar en modo
+  visualización no se ejecuta ninguna acción.
 - Plan vigente: [`fase-25-diseno-penpot-plan.md`](fase-25-diseno-penpot-plan.md).
 - Hallazgos de la app: [`future-fixes.md`](future-fixes.md) (FF-01 a FF-16).
 - La app no se modificó; solo se cargaron datos de ejemplo mediante un respaldo.
@@ -45,6 +48,9 @@ internos, y registrar hallazgos en `future-fixes.md`.
 
 ## Interacciones pendientes
 
+- **Conectar y probar todas las interacciones:** hoy están asignadas a los
+  botones, pero no están enlazadas a destinos funcionales; en modo visualización
+  ninguna acción se ejecuta.
 - Conectar cada fila del drawer con su tablero de sección.
 - Conectar los “Ver todo” de Inicio con su sección.
 - Conectar acciones de secciones ya diseñadas que apuntan a bloques futuros
