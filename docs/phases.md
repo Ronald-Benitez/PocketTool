@@ -7,7 +7,7 @@ a las decisiones canónicas. Las reglas no viven aquí.
 **Secciones:** Estado · Fase activa · Arquitectura actual · Fases 0–23 ·
 Decisiones.
 
-**Última actualización:** 2026-11-28
+**Última actualización:** 2026-11-29
 
 ## Estado
 
@@ -38,16 +38,19 @@ Decisiones.
 | Fase 22 — Coherencia visual restante | ✅ Finalizada | 2026-11-22 |
 | Fase 23 — Lista de compras | ✅ Finalizada | 2026-11-22 |
 | Fase 24 — Escaneo de facturas para lista de compras | ⏸️ En espera | — |
-| Fase 25 — Diseño en Penpot desde cero | 📝 Planificado | — |
+| Fase 25 — Diseño en Penpot desde cero | ⏸️ En pausa | — |
 
 ## Fase activa
 
-**Fase 25 — Diseño en Penpot desde cero** (📝 planificado)
+**Fase 25 — Diseño en Penpot desde cero**
 
 Plan: [`plans/fase-25-diseno-penpot-plan.md`](plans/fase-25-diseno-penpot-plan.md).
-Linux + Podman, Penpot limpio y Android Studio. Sin diseño creado todavía; se
-elimina el glass y se conservan funciones, botones y colores. La Fase 24 sigue
-en espera.
+Diseño por bloques en orden del drawer: cada bloque es una sección con tabs,
+botones y modales; el Bloque 1 es el drawer con tokens y kit de componentes.
+Code-to-design en dos páginas (`Bright` y `Dark`), con interacciones
+equivalentes, sin glass. Entorno verificado: Docker, Penpot 2.18, MCP, Node 22,
+tokens, emulador y pruebas; 8/14 bloques y APK comparados. Sigue Compras; la
+Fase 24 en espera.
 
 ## Arquitectura actual (resumen)
 

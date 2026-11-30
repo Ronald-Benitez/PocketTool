@@ -28,7 +28,11 @@ vive en una sola capa. El procedimiento y los límites están en la skill
 - [`plans/fase-24-escaneo-facturas-plan.md`](plans/fase-24-escaneo-facturas-plan.md):
   escaneo de facturas para Compras (en espera).
 - [`plans/fase-25-diseno-penpot-plan.md`](plans/fase-25-diseno-penpot-plan.md):
-  diseño en Penpot desde cero en Linux (planificado).
+  diseño en Penpot por bloques, en pausa (8/14).
+- [`plans/fase-25-continuacion.md`](plans/fase-25-continuacion.md): estado,
+  pendientes y pasos para retomar la Fase 25.
+- [`plans/future-fixes.md`](plans/future-fixes.md): correcciones detectadas al
+  recorrer la app para el rediseño (i18n, compras, respaldo y UI).
 
 ### Notas de versión
 

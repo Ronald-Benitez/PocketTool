@@ -1,144 +1,261 @@
 # Fase 25 — Diseño en Penpot desde cero
 
-**Cuándo leer:** al preparar el entorno Linux, levantar Penpot con Podman o
-construir el nuevo diseño navegable de PocketTool.
-**Resumen:** plan para crear un archivo Penpot limpio desde cero, con una
-estética sólida sin glass, todas las funciones y colores conservados, y
-navegación real de drawer/tabs en el modo de visualización.
-**Secciones:** Estado · Decisión · Alcance · Prerrequisitos · Lecciones ·
-Pipeline · Hitos · Datos · Navegación · Criterios · Verificación · Riesgos.
+**Cuándo leer:** al preparar el emulador, capturar la app o construir un bloque
+del nuevo diseño navegable de PocketTool en Penpot.
+**Resumen:** rediseño bloque a bloque desde la app real (code-to-design), con dos
+páginas Penpot (Bright y Dark), estética sólida sin glass, todas las funciones y
+colores conservados, e interacciones equivalentes a la app.
+**Secciones:** Estado · Decisión · Bloques · Flujo de trabajo · Hallazgos ·
+Alcance · Prerrequisitos · Interacciones · Datos · Criterios · Verificación ·
+Riesgos · No objetivos.
 
-**Estado:** 📝 Planificado · **Inicio:** 2026-11-28
-**Fase:** 25 · **Plataforma:** Linux + Podman + Android Studio; Penpot limpio
-**Avance:** sin archivo de diseño creado. Nada de Penpot se da por hecho.
+**Estado:** ⏸️ En pausa · **Inicio:** 2026-11-28 · **Actualizado:** 2026-11-29
+**Fase:** 25 · **Plataforma:** Linux + Docker + Android Studio + emulador
+**Avance:** Bloques 1 a 8 construidos en `Bright` y `Dark`. Bloque 1: tokens,
+fundamentos, kit, overlays y drawer. Bloque 2: Inicio, editor, grupo, registro y
+tooltips. Bloque 3: Registros con 5 tabs, filtros, edición, swipe y catálogos.
+Bloque 4: Compromisos con 6 tabs, financiamientos y sus modales. Bloque 5:
+Personas con saldo compartido, estado de cuenta, alta y eliminación. Bloque 6:
+Resumen con 4 tabs, modos, plan y desgloses. Bloque 7: Créditos con resumen,
+Visa y MasterCard. Bloque 8: Ahorros con meta, progreso y movimientos. APK
+instalado y los ocho bloques comparados contra el emulador. Pausa documentada en
+[`fase-25-continuacion.md`](fase-25-continuacion.md); falta conectar las filas
+del drawer y los “Ver todo” a las secciones.
 
 ## Decisión
 
-- Se parte de un **archivo Penpot nuevo**, sin páginas, tableros ni tokens.
-- El código sigue siendo la fuente de verdad; Penpot es un espejo navegable y
-  editable para revisar botones, modales, catálogos y pantallas.
-- La dirección visual es más limpia: **se elimina el glassmorphism**, se usan
-  superficies sólidas, fondo `surfaceMuted` y borde de 1 px.
-- **No se elimina ninguna función, botón, modal ni color representativo.** El
-  rediseño cambia la superficie, no el producto.
-- Los catálogos usan solo columnas que ya existen. No se agregan campos ni
-  migraciones para que el diseño “quepa”.
-- La navegación se construye en **una página por modo** porque las interacciones
-  de Penpot no cruzan páginas en el modo de visualización.
-- Entorno objetivo: Linux con **Podman**, **Android Studio** para emulador y
-  builds, y teléfono Android por `adb` cuando aporte.
+- **Un bloque = una sección del drawer** con sus tabs, botones y modales
+  internos. No se diseña por componentes sueltos ni por pantallas aisladas.
+- Los bloques se construyen **en el orden del drawer**, de arriba abajo.
+- El **Bloque 1** es el propio drawer más los fundamentos: tokens de color,
+  tipografía, espaciado, radios, superficies y el kit de componentes de
+  `src/ui`.
+- **Dos páginas:** `Bright` (tema claro) y `Dark` (tema oscuro). Cada bloque
+  agrega sus tableros a ambas páginas. No se usan dos archivos ni una página por
+  bloque.
+- **Code-to-design:** la app real es la referencia. Por cada bloque se prueba la
+  app en el emulador, se toman capturas, se lee el código de la pantalla y sus
+  componentes, y recién entonces se dibuja en Penpot.
+- **Interacciones equivalentes:** si un botón abre una modal, el prototipo abre
+  un overlay; si un componente es swipe, el prototipo muestra los estados de
+  editar y eliminar. El drawer y las tabs navegan de verdad en el modo de
+  visualización.
+- **Se elimina el glassmorphism:** superficies sólidas, fondo `surfaceMuted` y
+  borde de 1 px. Se conservan funciones, botones, modales y colores
+  representativos.
+- El **código sigue siendo la fuente de verdad**; Penpot es un espejo navegable y
+  editable. Esta fase no cambia la app.
+- **Todo hallazgo se registra:** cualquier defecto, deuda técnica o mejora de la
+  app que aparezca al recorrerla se anota en
+  [`future-fixes.md`](future-fixes.md) con su ID, evidencia y prioridad. No se
+  corrige en esta fase.
+- **Datos de ejemplo:** si una sección no tiene datos para mostrar su estado
+  completo, se crean datos de ejemplo (por UI o respaldo) antes de diseñarla.
+- Los datos de los catálogos usan solo columnas existentes. No se agregan campos
+  ni migraciones para que el diseño “quepa”.
+
+## Bloques
+
+| # | Bloque | Contenido del bloque | Estado |
+| --- | --- | --- | --- |
+| 1 | Drawer + fundamentos | Tokens de color, tipografía, espaciado, radios, superficies, kit de `src/ui`, drawer abierto y estados de ítem activo/inactivo | ✅ Construido |
+| 2 | Inicio | Pantalla principal, hero, secciones, acciones rápidas y modales alcanzables | ✅ Construido |
+| 3 | Registros | Registros, Métodos, Categorías, Tipos de pago y Tipos de registro; alta, edición, filtros y swipe | ✅ Construido |
+| 4 | Compromisos | Compromisos, Financiamientos, Por tipo de registro, Por método, Por categoría y Por tipo de pago | ✅ Construido |
+| 5 | Personas | Listado, detalle/estado de cuenta, alta y edición | ✅ Construido |
+| 6 | Resumen | Resumen, Por método, Por categoría y Por tipo de pago | ✅ Construido |
+| 7 | Créditos | Resumen de tarjetas, consumo, límites y cortes | ✅ Construido |
+| 8 | Ahorros | Metas, aportes, retiros, detalle y progreso | ✅ Construido |
+| 9 | Lista de compras | Lista, ítems, totales y acciones de la lista | ⏳ Pendiente |
+| 10 | Presupuestos | Presupuestos y Plantillas | ⏳ Pendiente |
+| 11 | Vehículo | Vehículo, Combustible, Mantenimiento y Recordatorios | ⏳ Pendiente |
+| 12 | Cierre | Cierre de periodo y sus acciones | ⏳ Pendiente |
+| 13 | Ayuda | Centro de ayuda, temas y búsqueda | ⏳ Pendiente |
+| 14 | Ajustes | Apariencia, idioma, respaldo y preferencias | ⏳ Pendiente |
+
+Cada tab de una sección es un tablero propio dentro de su bloque. Cada modal es
+un tablero overlay enlazado desde el botón que lo abre; no se cuenta como
+pantalla.
+
+## Flujo de trabajo
+
+1. **Preparar datos:** abrir la sección en el emulador con datos
+   representativos; si falta un caso para ver la vista completa, crearlo antes
+   de capturar. Si hace falta, usar la galería `app/gallery.tsx`.
+2. **Capturar:** snapshot del emulador en claro y oscuro, guardado fuera del
+   repositorio.
+3. **Leer código:** pantalla, tabs, botones, modales, `SwipeAction`, estados
+   vacíos y textos reales.
+4. **Construir:** tableros en `Bright` y `Dark` con nombres semánticos; un
+   tablero por tab y overlays para las modales.
+5. **Conectar:** drawer → sección, tab → tab, botón → overlay, swipe → estados
+   de editar/eliminar, cerrar → volver a la pantalla de origen.
+6. **Comparar:** exportar PNG de cada tablero y contrastarlo con la captura;
+   corregir diferencias de jerarquía, espaciado y color.
+7. **Registrar:** anotar desviaciones, datos faltantes y decisiones del bloque;
+   todo hallazgo de la app va a [`future-fixes.md`](future-fixes.md).
+8. **Cerrar el bloque:** dejar el bloque navegable en ambas páginas y continuar
+   con el siguiente sin tocar la app.
+
+## Hallazgos del Bloque 1
+
+- **Drawer real:** 343 dp de ancho, ítem de 54 dp, pill activa de 12 a 343 con
+  radio 27 y `primary` al 12 %, icono de 24 a 28 y etiqueta de 16 a 64.
+- **Textos reales en español:** Inicio, Finanzas, Compromisos, Personas,
+  Resumen, Créditos, Ahorros, Compras, Presupuestos, Vehículo, Cierre, Ayuda y
+  Configuraciones. Salen de `t()`; el diseño usa español como ejemplo.
+- **Formularios:** etiqueta 14/600 en `textMuted`, entrada 16, ayuda 12, alto 48,
+  multilínea 112 y deshabilitado con opacidad 0.6.
+- **Datos:** botones 16 (small 14), badges 12, títulos de lista 16, subtítulos 12,
+  resumen 14/20 y tarjeta con título 20.
+- La app todavía conserva `Surface variant='glass'`; el diseño lo reemplaza por
+  superficie sólida y borde de 1 px.
+- **Inicio:** 5 bloques visibles por defecto (Saldo, Pendientes, Presupuesto,
+  Ahorros y Últimos movimientos); Personas, Créditos, Vehículo y Cierre empiezan
+  ocultos y se administran en “Tu panel”.
+- **Editor:** es un estado de Inicio, no un modal; lleva “Restablecer”, “Listo”,
+  bloques visibles con ojo y arrastre, bloques ocultos y acciones rápidas.
+- **Grupo:** el selector es un `SelectField` con año y opción seleccionada; el
+  `SwipeAction` permite editar o eliminar el grupo.
+- **Nuevo registro:** el FAB abre “Crear item”. La app muestra “Select an option”
+  sin traducir; el diseño usa “Selecciona una categoría”.
+- **Registros:** 5 tabs con iconos en la barra inferior; el listado solo abre la
+  edición por swipe, no por toque. El filtro es un modal con filtros, columnas
+  avanzadas y orden.
+- **Catálogos:** Métodos muestra la tarjeta visual y los datos de crédito;
+  Categorías solo el nombre; Tipos de pago y de registro usan la barra de color.
+- **Formularios de catálogo:** Método (nombre, tipo, tarjeta, representación y
+  color), Categoría (nombre), Tipo de pago (nombre y color) y Tipo de registro
+  (nombre, efecto y color).
+- Los defectos de la app detectados al recorrerla quedan registrados en
+  [`future-fixes.md`](future-fixes.md), no se corrigen en esta fase.
+- **Compromisos:** en realidad tiene 6 tabs, no 5; la sexta es “Por tipo de
+  pago”. Los resúmenes comparten los chips Tu parte/Compartido/Total/Propio
+  bruto y el card de financiamientos título y enlace se solapan en la app; el
+  diseño usa 18/14 para evitar el salto de línea.
+- **Modales de Compromisos:** alta de transacción fija con gasto compartido y
+  alta de financiamiento con tipo, montos, tasa y plazo.
+- **Personas:** una sola tab; la tarjeta muestra pagado por ti, pagado por ella,
+  saldo y acciones. “Movimientos” abre el estado de cuenta con pagos y compras
+  compartidas; sin movimientos no hay detalle.
+- **Datos de Personas:** se creó una cena compartida del 50 % y un pago parcial
+  para que el saldo y el estado de cuenta se vean completos.
+- **Resumen:** 4 tabs; dos filas de chips (Consumo/Caja y desglose) y tarjetas
+  de Balance, Plan del periodo y Resumen por tipo. Las tabs por método,
+  categoría y tipo de pago expanden subfilas por tipo de registro.
+- **Resumen y crédito:** “Credit expenses” aparece en $0 aunque exista una
+  compra a crédito de $450; queda como hallazgo FF-14 para confirmar si el
+  efecto `=` debe excluirse del resumen.
+- **Créditos:** vista única sin tabs ni acciones; muestra resumen de tarjetas y
+  una tarjeta visual por método de crédito. Alta, edición y pagos viven en
+  Métodos y Registros. Con límite 0 la utilización queda en 0 % (FF-15).
+- **Ahorros:** vista única con selector, tarjeta de saldo, aporte mensual, meta y
+  gráfico de progreso. Los movimientos muestran aporte, fecha, parte y nota.
+- **Datos de Ahorros:** se crearon dos movimientos válidos (`initial` y
+  `deposit`) para que el gráfico y el historial se vean completos.
 
 ## Alcance
 
-- Fundamentos: color, tipografía, espaciado, radios y superficies.
-- Kit de componentes de `src/ui`.
-- 13 secciones del drawer en bright/dark.
-- Catálogos internos de **Registros**: métodos, categorías, tipos de pago y
-  tipos de registro.
-- Drawer, tabs y flujos clave.
-- Objetivo orientativo: 18 tableros por modo (13 secciones + 4 catálogos +
-  drawer), 36 en total, más los 4 flujos.
+- Fundamentos: color, tipografía, espaciado, radios, alturas de control y
+  superficies.
+- Kit de componentes de `src/ui`: primitivas, acciones, formularios, overlays,
+  feedback, datos, listas y filtros.
+- Las 14 entradas del drawer, en su orden real, con sus tabs.
+- Los modales, diálogos y confirmaciones que abre cada sección.
+- Los estados de swipe con sus acciones de editar y eliminar.
+- Drawer y tabs navegables en el modo de visualización de Penpot.
 
-Fuera de alcance: pantallas de resumen de Resumen/Compromisos, Plantillas de
-Presupuesto, sub-tabs de Vehículo y cualquier campo que requiera migración.
+Fuera de alcance: cambiar código de la app, agregar migraciones o campos,
+replicar estados transitorios (teclado abierto, spinners, toasts) y duplicar
+cada variante secundaria de un modal.
 
 ## Prerrequisitos
 
-- Linux con Podman y `podman compose`; Docker no es requisito.
-- Penpot limpio: self-hosted con Podman o Penpot SaaS con MCP remoto.
-- MCP local (`npx @penpot/mcp@stable`) o remoto; plugin abierto durante la sesión.
-- Node 22, JDK 17/21, Android Studio, SDK, KVM y `adb`.
-- 16 GB de RAM como mínimo; 32 GB dan margen para emulador + Penpot + navegador.
-- Capturas locales de la app, fuera del repositorio; no se versionan.
+Verificados el 2026-11-29:
 
-## Lecciones de la prueba anterior
+| Requisito | Estado |
+| --- | --- |
+| Docker Engine + Compose | ✅ 29.10.1; Penpot 2.18 con 8 contenedores activos |
+| Penpot | ✅ `http://localhost:9001` responde 200 |
+| MCP de Penpot | ✅ contenedor `penpot-mcp`; MCP remoto configurado global y conectado |
+| Archivo de diseño | ✅ `Pockettool` con `Page 1` vacía; se usa tal cual |
+| Node 22 | ✅ v22.23.5 vía `nvm`; `node_modules` instalado |
+| Manifiesto de tokens | ✅ `npm run penpot:tokens` genera 126 colores (63 bright + 63 dark) y 7 tipografías |
+| Android Studio | ✅ en ejecución; JBR en `/opt/android-studio/jbr` |
+| Emulador + `adb` | ✅ AVD `Medium_Phone_API_37.0`; `emulator-5554`, 1080×2400, modo claro |
+| App instalada | ✅ APK `4.0.7` instalado con `JAVA_HOME=/opt/android-studio/jbr` |
+| KVM | ✅ `/dev/kvm`; usuario en grupo `docker` |
+| RAM | ⚠️ 14 GiB; 9 GiB disponibles con el emulador abierto |
+| Capturas locales | ✅ en `/tmp/opencode/shots`, fuera del repositorio |
 
-Se conservan como restricciones, no como trabajo hecho:
+`podman` está instalado pero no se usa: el stack de Penpot vive en Docker.
+`ANDROID_HOME` ya está exportado; Node se carga con `nvm`. Para compilar, fijar
+`JAVA_HOME=/opt/android-studio/jbr` antes de `npm run apk-local` y verificar que
+Gradle tome ese JDK.
 
-- Las interacciones de Penpot son por página; el drawer y las tabs deben vivir
-  en la misma página que sus destinos.
-- Scripts grandes congelan la pestaña; construir por lotes y exportar PNG tras
-  cada tablero.
-- Aplicar cientos de tokens a cada forma es lento; usar valores resueltos y
-  reservar la aplicación de tokens para la librería.
-- El glass en modo claro se veía gris y con sombras duras; se elimina.
-- Categorías solo tiene `category_name`; tipos de pago, nombre y color; tipos de
-  registro, nombre, `effect` y color; métodos, nombre, tipo y datos de crédito.
-- Las tabs de Resumen/Compromisos son vistas de resumen, no catálogos; no se
-  enlazan a las pantallas de Registros.
+## Interacciones
 
-## Pipeline
-
-1. **Entorno:** Linux, Podman, Penpot, MCP, Android Studio, emulador y `adb`.
-2. **Tokens:** `npm run penpot:tokens` genera `dist/penpot/tokens.json` desde
-   `src/ui` (sin tocar la app).
-3. **Referencias:** capturas locales de la app, fuera del repositorio; se usan
-   solo para comparar y no se versionan.
-4. **Construcción por lotes:** `execute_code` con `storage` para reutilizar
-   helpers; `penpotUtils` para estructura; `export_shape` para revisar.
-5. **Navegación:** una página bright y una dark; drawer, tabs y flows dentro de
-   cada página.
-6. **QA:** capturas del emulador/teléfono contra los tableros; registrar
-   desviaciones.
-
-## Hitos
-
-| Hito | Entrega | Verificación |
-| --- | --- | --- |
-| M1 | Linux + Podman + Penpot + MCP + Android Studio + adb | Smoke test y build |
-| M2 | Fundamentos y tokens bright/dark | Cambio de modo y export |
-| M3 | Kit de componentes | Catálogo vs `app/gallery.tsx` |
-| M4 | 13 pantallas bright/dark en una página por modo | Navegación y PNG |
-| M5 | Catálogos de Registros con campos reales | Datos vs app |
-| M6 | Drawer, tabs, flows y 4 modales | Interacciones en visualización |
-| M7 | QA con emulador/teléfono y documentación | Capturas + `docs:audit` |
+- **Drawer:** el ítem activo usa `primary`; el inactivo, `textMuted`; fondo
+  `surface`. Cada fila navega a su sección.
+- **Tabs:** la tab activa se marca con el color primario y navega a su tablero;
+  las tabs ocultas por `advancedCatalogs` se dibujan igual, con nota de que la
+  app puede ocultarlas.
+- **Modales:** overlay con fondo `overlay`, superficie sólida y borde; cierre por
+  botón, confirmación y cancelación como en la app.
+- **Swipe:** estado normal, revelado a la izquierda con editar (`warning`) y
+  revelado a la derecha con eliminar (`danger`); el eliminar abre el diálogo de
+  confirmación.
+- **Estados de lista:** vacío, carga y error solo cuando la pantalla real los
+  muestre de forma estable.
+- Las interacciones viven dentro de cada página; no cruzan entre `Bright` y
+  `Dark`.
 
 ## Datos
 
-- **Métodos:** `method_name`, `payment_type_name`, `closing_date`,
-  `payment_date`, `credit_limit`. Sin cuentas ni bancos inventados.
+- **Métodos:** `method_name`, `payment_type_id`, `closing_date`, `payment_date`,
+  `credit_limit`, `is_credit_card`, `visual_kind`, `card_brand`, `card_style`,
+  `card_color`, `card_last4`, `card_holder`, `card_issuer`.
 - **Categorías:** solo `category_name`; sin color, uso ni monto.
 - **Tipos de pago:** `payment_type_name` y `payment_color`.
 - **Tipos de registro:** `type_name`, `effect` (`+`, `−`, `=`) y
   `record_color`.
 - Los catálogos avanzados dependen de `advancedCatalogs`; el diseño los cubre,
   pero la app puede ocultarlos.
-
-## Navegación
-
-- Penpot no navega entre páginas en visualización; cada modo concentra sus
-  destinos.
-- Flows `PocketTool · Bright` y `PocketTool · Dark`, desde Inicio.
-- Menú → drawer; filas del drawer → sección; tabs de Registros → catálogos.
-- Resumen/Compromisos: tabs sin enlace hasta diseñar sus vistas de resumen.
+- Los importes se muestran como centavos formateados; el diseño no inventa
+  cuentas, bancos ni campos.
 
 ## Criterios
 
-1. Existe un archivo Penpot nuevo con fundamentos, kit y las 13 secciones en
-   bright/dark.
+1. Existe el archivo `Pockettool` con las páginas `Bright` y `Dark`, los
+   fundamentos, el kit y los 14 bloques del drawer.
 2. No hay glass ni sombras duras; se conservan funciones, botones, modales y
    colores representativos.
-3. Los catálogos usan solo campos existentes; no hay migraciones.
-4. Drawer y tabs navegan dentro de cada página y hay flows funcionales.
-5. Los cuatro catálogos de Registros coinciden con los datos reales.
+3. Cada bloque incluye sus tabs, botones y modales internos; los catálogos usan
+   solo campos existentes.
+4. Drawer y tabs navegan dentro de cada página y los flows son funcionales.
+5. Los modales se abren y cierran como en la app; el swipe muestra editar y
+   eliminar y el borrado pide confirmación.
 6. La documentación queda actualizada y `docs:audit` pasa; no se tocó la app.
 
 ## Verificación
 
-- `podman compose ps` / `podman ps` y smoke test del MCP.
-- `npm run doctor`, `npm run typecheck`, `npm run test:db`, `npm test`.
-- `npm run apk-local` con Android Studio/SDK en Linux.
-- `adb devices`, instalación del APK y capturas del emulador/teléfono.
-- `npm run penpot:tokens` y `npm run docs:audit`.
+- `docker compose ps` / `docker ps` y smoke test del MCP.
+- `npm run typecheck`, `npm run test:db`, `npm test`, `npm run lint`.
+- `npm run apk-local` con `JAVA_HOME=/opt/android-studio/jbr`; instalación por
+  `adb` y capturas en claro y oscuro.
+- `npm run penpot:tokens` y export PNG de cada tablero para comparar.
+- `npm run docs:audit` al cerrar cada bloque relevante.
 
 ## Riesgos
 
-- **Podman + Penpot:** compatibilidad de compose, puertos y volúmenes; validar
-  antes de construir.
-- **RAM:** 16 GB alcanzan con Linux y Podman, pero el emulador sigue siendo el
-  mayor consumidor; usar teléfono cuando sea posible.
-- **Pestaña de Penpot:** el navegador puede suspenderla; mantenerla activa y
-  construir por lotes.
+- **Build Android:** el JDK del sistema no compila; usar el JBR de Android
+  Studio y no el `java` del `PATH`.
+- **Docker + Penpot:** puertos y volúmenes del stack; el plugin debe reabrirse
+  en el navegador cuando se pierde la sesión del MCP.
+- **RAM:** 14 GiB reales; el emulador es el mayor consumidor. Cerrar tableros o
+  usar el teléfono por `adb` cuando se compile.
+- **Pestaña de Penpot:** el navegador puede suspenderla; construir por lotes y
+  exportar PNG tras cada bloque.
 - **Deriva de esquema:** si un dato no existe, se propone en otra fase; no se
   dibuja como si existiera.
 
@@ -147,4 +264,4 @@ Se conservan como restricciones, no como trabajo hecho:
 - Cambiar código de la app en esta fase.
 - Agregar migraciones, campos o funcionalidades.
 - Rediseñar la identidad visual o quitar acciones existentes.
-- Replicar cada estado o modal secundario.
+- Replicar cada estado transitorio o modal secundario.
