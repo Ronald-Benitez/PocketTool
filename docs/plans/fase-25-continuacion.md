@@ -108,6 +108,11 @@ un respaldo previo antes de cada importación en su caché.
 Comandos útiles:
 
 ```bash
+# Emulador (si no está abierto)
+emulator -avd Medium_Phone_API_37.0 -no-boot-anim &
+adb wait-for-device
+adb devices
+
 npm run typecheck
 npm run test:db
 npm test
