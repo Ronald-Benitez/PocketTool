@@ -58,7 +58,7 @@ página, más los flujos `PocketTool · Bright` y `PocketTool · Dark` desde
   editable. Esta fase no cambia la app.
 - **Todo hallazgo se registra:** cualquier defecto, deuda técnica o mejora de la
   app que apareciera al recorrerla se anotó con su ID, evidencia y prioridad en
-  el [plan de la Fase 26](../plans/fase-26-estetica-limpia-y-correcciones-plan.md#hallazgos).
+  el [plan de la Fase 26](fase-26-estetica-limpia-y-correcciones-plan.md#hallazgos).
   No se corrigió en esta fase.
 - **Datos de ejemplo:** si una sección no tiene datos para mostrar su estado
   completo, se crean datos de ejemplo (por UI o respaldo) antes de diseñarla.
@@ -105,7 +105,7 @@ pantalla.
    corregir diferencias de jerarquía, espaciado y color.
 7. **Registrar:** anotar desviaciones, datos faltantes y decisiones del bloque;
    todo hallazgo de la app quedó como FF en el
-   [plan de la Fase 26](../plans/fase-26-estetica-limpia-y-correcciones-plan.md#hallazgos).
+   [plan de la Fase 26](fase-26-estetica-limpia-y-correcciones-plan.md#hallazgos).
 8. **Cerrar el bloque:** dejar el bloque navegable en ambas páginas y continuar
    con el siguiente sin tocar la app.
 
@@ -141,7 +141,7 @@ pantalla.
   (nombre, efecto y color).
 - Los defectos de la app detectados al recorrerla quedaron registrados como
   FF-01 a FF-19 en el
-  [plan de la Fase 26](../plans/fase-26-estetica-limpia-y-correcciones-plan.md#hallazgos);
+  [plan de la Fase 26](fase-26-estetica-limpia-y-correcciones-plan.md#hallazgos);
   no se corrigieron en esta fase.
 - **Compromisos:** en realidad tiene 6 tabs, no 5; la sexta es “Por tipo de
   pago”. Los resúmenes comparten los chips Tu parte/Compartido/Total/Propio

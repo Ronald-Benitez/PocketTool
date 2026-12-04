@@ -237,7 +237,7 @@ presupuesto; no se crea un `Record`.
 - `src/lang/messages/help.ts`
 - `docs/architecture/domains.md`
 - `docs/architecture/dependencies.md`
-- `docs/plans/fase-26-estetica-limpia-y-correcciones-plan.md` (absorbió el
+- `docs/legacy/fase-26-estetica-limpia-y-correcciones-plan.md` (absorbió el
   antiguo `futuro-borrador.md`)
 - `docs/phases.md`
 

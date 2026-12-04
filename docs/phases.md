@@ -4,10 +4,10 @@
 histórico de PocketTool.
 **Resumen:** estado de las fases, fase activa, resumen de arquitectura y enlaces
 a las decisiones canónicas. Las reglas no viven aquí.
-**Secciones:** Estado · Fase activa · Arquitectura actual · Fases 0–25 ·
+**Secciones:** Estado · Fase activa · Arquitectura actual · Fases 0–26 ·
 Decisiones.
 
-**Última actualización:** 2026-12-03
+**Última actualización:** 2026-12-04
 
 ## Estado
 
@@ -40,17 +40,11 @@ Decisiones.
 | Fase 24 — Escaneo de facturas para lista de compras | ⏸️ En espera | — |
 | Fase 25 — Diseño en Penpot desde cero | ✅ Finalizada | 2026-12-03 |
 | Fase 25.1 — Fixes de grupo global y registros | ✅ Finalizada | 2026-12-02 |
-| Fase 26 — Estética limpia y correcciones | 🚧 En progreso | — |
+| Fase 26 — Estética limpia y correcciones | ✅ Finalizada | 2026-12-04 |
 
 ## Fase activa
 
-**Fase 26 — Estética limpia y correcciones**
-
-Plan:
-[`plans/fase-26-estetica-limpia-y-correcciones-plan.md`](plans/fase-26-estetica-limpia-y-correcciones-plan.md)
-y [`continuación`](plans/fase-26-continuacion.md). Elimina el glass y aplica la
-estética sólida del espejo Penpot; resuelve los 19 hallazgos (FF-01 a FF-19) y
-los pendientes heredados del borrador, con pruebas, ayuda y APK.
+No hay fase activa.
 
 ## Arquitectura actual (resumen)
 
@@ -243,6 +237,22 @@ Plan y continuación en
 - Hallazgos FF-01 a FF-19 y pendientes del borrador absorbidos por la Fase 26.
 - Verificado: Penpot/MCP, tokens, emulador, typecheck, `test:db`, Jest, lint,
   `docs:audit` y APK 4.0.7.
+
+## Fase 26 — Estética limpia y correcciones (✅ 2026-12-04)
+
+Plan y continuación en
+[`legacy/fase-26-estetica-limpia-y-correcciones-plan.md`](legacy/fase-26-estetica-limpia-y-correcciones-plan.md)
+y [`legacy/fase-26-continuacion.md`](legacy/fase-26-continuacion.md).
+
+- Glass fuera de `Surface`, `SectionCard`, Registros, tabla y galería.
+- FF-01 a FF-20 resueltos; FF-14 aclarado por diseño y migración `0030`
+  normaliza unidades.
+- Personas reconcilia compras/pagos; respaldos guardan/restauran/reinician;
+  Ahorros repara su saldo inicial al importar.
+- Commits `4e0426d`, `4eca98b`, `a04ce30`, `f7e2e41`, `6572c4f`, `cc286b8`,
+  `86619a1`.
+- Verificado: typecheck, `test:db`, 410 pruebas, lint, `docs:audit`, export
+  Android, APK 4.0.7 y emulador FF-18/FF-20.
 
 ## Decisiones
 

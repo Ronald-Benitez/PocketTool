@@ -71,6 +71,11 @@ detalle, usa `**Secciones:**` y busca el encabezado con
 - [`fixes-grupo-global-plan.md`](fixes-grupo-global-plan.md): fixes de grupo
   global, registros sin validación de fecha, Compras y orden del ahorro inicial
   (Fase 25.1), implementado, verificado y archivado.
+- [`fase-26-estetica-limpia-y-correcciones-plan.md`](fase-26-estetica-limpia-y-correcciones-plan.md):
+  eliminación del glass, superficies sólidas y correcciones FF-01 a FF-20 más
+  pendientes heredados (Fase 26), implementado, verificado y archivado.
+- [`fase-26-continuacion.md`](fase-26-continuacion.md): estado, emulador y
+  verificaciones de la Fase 26, archivado con ella.
 - [`db-summary.md`](db-summary.md): resumen anterior de la base de datos,
   reemplazado por [`../database.md`](../database.md).
 - [`migration-history.md`](migration-history.md): tabla histórica de las

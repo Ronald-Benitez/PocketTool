@@ -1,17 +1,21 @@
 # Fase 26 — Continuación
 
-**Cuándo leer:** al retomar la Fase 26 en una sesión nueva.
-**Resumen:** estado mínimo, decisiones, archivos y orden de trabajo para implementar
-la estética limpia y las correcciones pendientes sin releer toda la Fase 25.
+**Resumen:** estado mínimo, decisiones, archivos y orden de trabajo con los que se
+implementó la estética limpia y las correcciones pendientes sin releer toda la
+Fase 25.
+**Estado:** ✅ Finalizada · **Fecha:** 2026-12-04 · **Fase:** 26
+**Leer solo si:** necesitas reconstruir cómo se retomó la Fase 26 o qué se validó
+en el emulador antes del cierre.
 **Secciones:** Estado · Decisiones · Ya hecho · Orden · Archivos · Comandos ·
 Verificación · Límites.
 
 ## Estado
 
-- **Fase 26 en progreso desde 2026-12-03.** La Fase 25 quedó cerrada y archivada.
+- **Fase 26 finalizada el 2026-12-04.** La Fase 25 quedó cerrada y archivada.
 - Plan: [`fase-26-estetica-limpia-y-correcciones-plan.md`](fase-26-estetica-limpia-y-correcciones-plan.md).
 - Rama de trabajo: `docs/penpot-linux-plan`. `dev` queda para el merge manual.
-- El emulador está apagado; `npm run design:env` lo levanta si hace falta.
+- El emulador se levantó para validar FF-18 y FF-20; `npm run design:env` lo
+  levanta si hace falta.
 
 ## Decisiones
 
@@ -78,7 +82,7 @@ Verificación · Límites.
 - `src/db/errors.ts`
 - `src/components/people/SettlementForm.tsx`
 - `src/domain/shared/statement.ts`
-- `docs/plans/fase-26-estetica-limpia-y-correcciones-plan.md`
+- `docs/legacy/fase-26-estetica-limpia-y-correcciones-plan.md`
 - `docs/architecture/visual-identity.md`
 
 ## Comandos

@@ -145,4 +145,4 @@ solo cambia una pantalla, actualiza su bloque.
 - [`parity-checklist.md`](parity-checklist.md)
 - [`../legacy/fase-25-diseno-penpot-plan.md`](../legacy/fase-25-diseno-penpot-plan.md)
 - [`../legacy/fase-25-continuacion.md`](../legacy/fase-25-continuacion.md)
-- [`../plans/fase-26-estetica-limpia-y-correcciones-plan.md`](../plans/fase-26-estetica-limpia-y-correcciones-plan.md)
+- [`../legacy/fase-26-estetica-limpia-y-correcciones-plan.md`](../legacy/fase-26-estetica-limpia-y-correcciones-plan.md)

@@ -1,10 +1,10 @@
 # Historial de migraciones
 
-**Resumen:** tabla histórica de las migraciones `0001`–`0026`; la fuente vigente
+**Resumen:** tabla histórica de las migraciones `0001`–`0030`; la fuente vigente
 es `src/db/migrations/` y el resumen operativo está en
 [`../database.md`](../database.md).
 **Estado:** histórico; no es documentación vigente.
-**Fecha:** 2026-11-20.
+**Fecha:** 2026-12-04.
 **Secciones:** Migraciones.
 
 | Versión | Nombre | Qué hace |
@@ -36,3 +36,6 @@ es `src/db/migrations/` y el resumen operativo está en
 | 25 | `0025_group_periods` | Agrega `period_start`, `period_end` y `period_mode` a `groups`; normaliza el mes del grupo de ejemplo y `month = 12`; crea `idx_groups_period`. |
 | 26 | `0026_chart_preferences` | Crea `chart_preferences` con índice único parcial por `chart_key`. |
 | 27 | `0027_shopping_lists` | Crea `shopping_lists` y `shopping_list_items` con índices por estado, vínculo único a `Records` y orden de artículos. |
+| 28 | `0028_shopping_item_quantities` | Agrega cantidad y unidad a los artículos de la lista de compras. |
+| 29 | `0029_savings_initial_order` | Reordena el saldo inicial de Ahorros para que quede antes de los movimientos. |
+| 30 | `0030_normalize_shopping_units` | Normaliza unidades conocidas de Compras (`u` → `unit`) y conserva las desconocidas para mostrarlas tal cual. |

@@ -22,7 +22,7 @@ Datos · Hallazgos · Reanudar.
   Penpot `Propuestas` contiene el diseño de esos cambios.
 - Plan archivado: [`fase-25-diseno-penpot-plan.md`](fase-25-diseno-penpot-plan.md).
 - Hallazgos de la app: FF-01 a FF-19 en el
-  [plan de la Fase 26](../plans/fase-26-estetica-limpia-y-correcciones-plan.md#hallazgos).
+  [plan de la Fase 26](fase-26-estetica-limpia-y-correcciones-plan.md#hallazgos).
 - La app no se modificó; solo se cargaron datos de ejemplo mediante un respaldo.
 
 ## Penpot
@@ -142,7 +142,7 @@ un respaldo previo antes de cada importación en su caché.
 
 - Los hallazgos FF-01 a FF-19 (i18n, fechas, unidades, respaldo,
   financiamientos, registros, personas, créditos y ahorros) quedaron absorbidos
-  por el [plan de la Fase 26](../plans/fase-26-estetica-limpia-y-correcciones-plan.md#hallazgos).
+  por el [plan de la Fase 26](fase-26-estetica-limpia-y-correcciones-plan.md#hallazgos).
 - Regla: todo hallazgo nuevo se registra con ID y evidencia antes de cerrar un
   bloque.
 - Regla: si faltan datos para ver una vista completa, se crean antes de diseñar.

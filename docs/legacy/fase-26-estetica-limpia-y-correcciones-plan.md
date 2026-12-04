@@ -1,19 +1,18 @@
 # Fase 26 — Estética limpia y correcciones pendientes
 
-**Cuándo leer:** al implementar la limpieza visual posterior al espejo de Penpot
-o al tomar cualquiera de los hallazgos absorbidos en este plan.
-**Resumen:** fase de cierre entre el diseño y la app: elimina el glass, adopta
-superficies sólidas y resuelve los hallazgos de uso, i18n, fechas, respaldos y
+**Resumen:** fase de cierre entre el diseño y la app: eliminó el glass, adoptó
+superficies sólidas y resolvió los hallazgos de uso, i18n, fechas, respaldos y
 errores de base de datos detectados durante la Fase 25, más los pendientes del
 borrador futuro.
+**Estado:** ✅ Finalizada · **Inicio:** 2026-12-03 · **Fecha:** 2026-12-04 ·
+**Fase:** 26
+**Leer solo si:** necesitas el detalle de la limpieza visual o de los hallazgos
+FF-01 a FF-20 y sus decisiones de implementación.
 **Secciones:** Estado · Decisión · Alcance · Correcciones · Hallazgos ·
 Pendientes heredados · Orden · Datos · Diseño · Pruebas · Criterios · Riesgos ·
-No objetivos.
+No objetivos · Resultado.
 
-**Estado:** 🚧 En progreso · **Inicio:** 2026-12-03 · **Fase:** 26
-**Avance:** Hitos 1–4 completos (glass, i18n, fechas, unidades, plurales,
-respaldos y pulido). FF-18 y FF-20 validados en el emulador; queda el cierre.
-**Base:** FF-01 a FF-19 y el borrador de pendientes futuros, absorbidos aquí.
+**Base:** FF-01 a FF-20 y el borrador de pendientes futuros, absorbidos aquí.
 **Continuación:** [`fase-26-continuacion.md`](fase-26-continuacion.md).
 
 ## Estado
@@ -150,8 +149,7 @@ Del borrador de pendientes futuros, absorbido al iniciar la Fase 26:
   `SavingsHistory` tras restaurar, sin confiar solo en las migraciones que ya
   corrió esa base.
 - **Presupuestos:** cerrado en la Fase 20
-  ([`../legacy/fase-20-budget-plan.md`](../legacy/fase-20-budget-plan.md)); sin
-  pendientes.
+  ([`fase-20-budget-plan.md`](fase-20-budget-plan.md)); sin pendientes.
 
 ## Orden
 
@@ -213,3 +211,22 @@ Del borrador de pendientes futuros, absorbido al iniciar la Fase 26:
 - Nuevas funciones, módulos o cambios de navegación.
 - Rediseñar la identidad visual más allá de eliminar glass y unificar superficies.
 - Cambiar la lógica de negocio de presupuestos, créditos o compras.
+
+## Resultado
+
+- **Glass fuera:** `Surface`, `SectionCard`, Registros, tabla y galería usan
+  superficies sólidas; `visual-identity.md`, `ui.md` y `src/ui/AGENTS.md`
+  actualizados con prueba de `Surface`.
+- **i18n, fechas y unidades:** FF-01, FF-02, FF-03, FF-04, FF-10 y FF-17
+  resueltos; migración `0030` normaliza unidades de Compras.
+- **Respaldos y ahorros:** FF-05 y FF-06 con guardar/restaurar/reiniciar; la
+  importación reconcilia `user_version`, reconstruye FKs `__legacy_*` y ordena el
+  saldo inicial de Ahorros.
+- **Pulido y Personas:** FF-07 a FF-09, FF-11, FF-13, FF-15, FF-16 y FF-19
+  resueltos; FF-14 documentado como comportamiento por diseño; FF-18 y FF-20
+  validados en el emulador.
+- **Commits principales:** `4e0426d`, `4eca98b`, `a04ce30`, `f7e2e41`,
+  `6572c4f`, `cc286b8`, `86619a1`.
+- **Verificación:** typecheck, `test:db`, 63 suites / 410 pruebas, lint 0
+  errores, `docs:audit`, export Android y APK local `4.0.7`. Doctor 19/20 por
+  desalineación de parches de Expo publicados después de la validación.
