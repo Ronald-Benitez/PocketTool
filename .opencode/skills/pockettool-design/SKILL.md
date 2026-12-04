@@ -1,6 +1,6 @@
 ---
 name: pockettool-design
-description: Mantiene el espejo de diseño en Penpot, audita paridad con la app y prepara propuestas visuales antes de que el builder implemente. Úsala para bloques de Fase 25, cambios visibles, tokens/componentes, flows o mantenimiento de docs/design.
+description: Mantiene el espejo de diseño en Penpot, audita paridad con la app y prepara propuestas visuales antes de que el builder implemente. Úsala para bloques de diseño, cambios visibles, tokens/componentes, flows o mantenimiento de docs/design.
 ---
 
 # PocketTool Design
@@ -26,10 +26,10 @@ description: Mantiene el espejo de diseño en Penpot, audita paridad con la app 
 4. Conecta drawer, tabs, botones, overlays y cierres; deja un flow por página.
 5. Exporta PNG y compara con la captura; corrige jerarquía, espaciado, color y
    truncamientos.
-6. Actualiza `docs/design/board-inventory.md`, el plan de Fase 25 y la ayuda si
-   cambió algo visible.
-7. Registra defectos de app en `docs/plans/future-fixes.md`; no los corrijas
-   desde el diseño.
+6. Actualiza `docs/design/board-inventory.md`, el plan de la fase vigente y la
+   ayuda si cambió algo visible.
+7. Registra defectos de app en la sección Hallazgos del plan de la fase vigente;
+   no los corrijas desde el diseño.
 8. Ejecuta `npm run docs:audit` y recorre el flow en visualización.
 9. Al cerrar fase o antes de un cambio grande, exporta el `.penpot` a
    `docs/design/penpot/` y valídalo con `unzip -t`; ver `penpot-backup.md`.
@@ -60,4 +60,4 @@ description: Mantiene el espejo de diseño en Penpot, audita paridad con la app 
 - `docs/design/board-inventory.md`
 - `docs/design/parity-checklist.md`
 - `docs/design/penpot-backup.md`
-- `docs/plans/fase-25-diseno-penpot-plan.md`
+- `docs/legacy/fase-25-diseno-penpot-plan.md`

@@ -19,7 +19,7 @@ archivo.
 | Situación | Acción |
 | --- | --- |
 | Nueva funcionalidad o cambio grande | `/nueva-funcionalidad` (planner + diseño + builder) |
-| Diseño, Penpot, paridad visual o bloque de Fase 25 | `docs/design/AGENTS.md` y skill `pockettool-design` |
+| Diseño, Penpot, paridad visual o mantenimiento del espejo | `docs/design/AGENTS.md` y skill `pockettool-design` |
 | Pantallas, componentes, formularios, modales, tema | Skill `pockettool-ui` |
 | Esquema, migraciones, repositorios, ORM | Skill `pockettool-db` |
 | Cálculos, dinero, reglas de negocio | Skill `pockettool-domain` |

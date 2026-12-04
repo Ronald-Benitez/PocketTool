@@ -57,7 +57,8 @@ Interacciones · Datos · Cierre.
 
 - [ ] Captura de app y export PNG comparados.
 - [ ] `docs/design/board-inventory.md` actualizado.
-- [ ] `docs/plans/fase-25-diseno-penpot-plan.md` y continuación actualizados.
-- [ ] Hallazgos de app en `docs/plans/future-fixes.md`.
+- [ ] `docs/design/board-inventory.md` y el plan de la fase vigente actualizados.
+- [ ] Hallazgos de app en la sección Hallazgos del
+  [plan de la fase vigente](../plans/fase-26-estetica-limpia-y-correcciones-plan.md#hallazgos).
 - [ ] `npm run docs:audit` en verde.
 - [ ] El builder implementó el diseño aprobado y las pruebas pasan.

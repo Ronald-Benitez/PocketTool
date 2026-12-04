@@ -32,9 +32,9 @@ Penpot es navegable, editable y verificable, pero no cambia la app por sí solo.
   deben navegar. Un botón sin destino es deuda, no un adorno.
 - **Datos:** solo columnas existentes; si falta un estado, crear datos de ejemplo
   por UI o respaldo, nunca inventar campos.
-- **Hallazgos:** todo defecto de la app se registra en
-  [`../plans/future-fixes.md`](../plans/future-fixes.md); no se corrige desde el
-  diseño.
+- **Hallazgos:** todo defecto de la app se registra en la sección Hallazgos del
+  [plan de la fase vigente](../plans/fase-26-estetica-limpia-y-correcciones-plan.md#hallazgos);
+  no se corrige desde el diseño.
 - **Builder:** el diseño aprobado se implementa en una fase con plan; el builder
   actualiza código, pruebas y ayuda, y luego verifica paridad.
 - **Cierre:** actualizar inventario, checklist, ayuda si aplica y `docs:audit`;

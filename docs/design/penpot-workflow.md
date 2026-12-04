@@ -74,10 +74,10 @@ Cerrar bloque · API · Comandos · Riesgos.
 
 1. Actualiza `docs/design/board-inventory.md` con tableros y estado.
 2. Pasa [`parity-checklist.md`](parity-checklist.md).
-3. Actualiza el plan de Fase 25 y `fase-25-continuacion.md` (bloques, tableros,
+3. Actualiza el plan de la fase vigente y su continuación (bloques, tableros,
    interacciones, pendientes).
 4. Actualiza ayuda si cambió un texto o flujo visible.
-5. Registra hallazgos en `docs/plans/future-fixes.md`.
+5. Registra hallazgos en la sección Hallazgos del plan de la fase vigente.
 6. Ejecuta `npm run docs:audit` y exporta los PNG finales.
 7. Solo entonces marca el bloque como construido.
 

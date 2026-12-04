@@ -126,8 +126,8 @@ solo cambia una pantalla, actualiza su bloque.
 3. Actualiza `Bright` y `Dark`; conecta o corrige interacciones.
 4. Exporta PNG y compara contra la captura.
 5. Actualiza inventario, checklist y ayuda si el texto visible cambió.
-6. Registra defectos de app en `plans/future-fixes.md`.
-7. Ejecuta `docs:audit`; si es un bloque, actualiza el plan de Fase 25.
+6. Registra defectos de app en la sección Hallazgos del plan de la fase vigente.
+7. Ejecuta `docs:audit`; si es un bloque, actualiza el inventario y ese plan.
 
 ## Deuda conocida
 
@@ -143,6 +143,6 @@ solo cambia una pantalla, actualiza su bloque.
 - [`board-inventory.md`](board-inventory.md)
 - [`penpot-workflow.md`](penpot-workflow.md)
 - [`parity-checklist.md`](parity-checklist.md)
-- [`../plans/fase-25-diseno-penpot-plan.md`](../plans/fase-25-diseno-penpot-plan.md)
-- [`../plans/fase-25-continuacion.md`](../plans/fase-25-continuacion.md)
-- [`../plans/future-fixes.md`](../plans/future-fixes.md)
+- [`../legacy/fase-25-diseno-penpot-plan.md`](../legacy/fase-25-diseno-penpot-plan.md)
+- [`../legacy/fase-25-continuacion.md`](../legacy/fase-25-continuacion.md)
+- [`../plans/fase-26-estetica-limpia-y-correcciones-plan.md`](../plans/fase-26-estetica-limpia-y-correcciones-plan.md)
