@@ -277,7 +277,7 @@ Actualizar ayuda de Grupos, Registros, Créditos y Ahorros.
 
 - `docs/database.md`: nuevas tablas, índices y reglas.
 - `docs/schema.md`: generado.
-- `docs/architecture/domains.md`: sección “Cierre de periodo”.
+- `docs/architecture/domains/closing.md`: reglas de cierre de periodo.
 - `docs/phases.md` y `docs/README.md`: fase activa y cierre.
 - `docs/legacy/`: archivar el plan al cerrar.
 - `src/domain/AGENTS.md`: agregar el área `closing`.

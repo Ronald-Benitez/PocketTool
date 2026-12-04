@@ -19,9 +19,10 @@ description: Implementa o revisa lógica pura de PocketTool en src/domain para p
 
 ## En modo build
 
-1. Crea o ajusta tipos y funciones puras en `src/domain/<área>/`. Las áreas y
-   sus invariantes están en `src/domain/AGENTS.md` y en
-   `docs/architecture/domains.md`; no las dupliques aquí.
+1. Crea o ajusta tipos y funciones puras en `src/domain/<área>/`. Lee
+   `src/domain/AGENTS.md`, el índice `docs/architecture/domains.md` y solo el
+   archivo del área en `docs/architecture/domains/<área>.md`; no dupliques sus
+   reglas aquí.
 2. Respeta las reglas de dominio puro, centavos, reglas compartidas de summary,
    reparto reconciliado y builders sin colores.
 3. Agrega pruebas en `<área>/__tests__/` cubriendo bordes y casos reales.
@@ -32,5 +33,5 @@ description: Implementa o revisa lógica pura de PocketTool en src/domain para p
 ## Referencias
 
 - `src/domain/AGENTS.md`
-- `docs/architecture/domains.md`
+- `docs/architecture/domains.md` y `docs/architecture/domains/<área>.md`
 - `docs/legacy/*-plan.md` solo si necesitas el detalle histórico de una decisión.

@@ -35,7 +35,7 @@ const budgets = [
   { match: (file) => file === 'docs/phases.md', limit: 6 * KB, label: 'phases' },
   {
     match: (file) => file.startsWith('docs/architecture/') && file.endsWith('.md'),
-    limit: 12 * KB,
+    limit: 10 * KB,
     label: 'arquitectura',
   },
   {

@@ -19,11 +19,20 @@ vive en una sola capa. El procedimiento y los límites están en la skill
   contrato visual, superficies, agrupadores, tooltips y checklist.
 - [`architecture/dashboard.md`](architecture/dashboard.md): modelo, bloques,
   layout, persistencia y navegación del Home.
-- [`architecture/domains.md`](architecture/domains.md): reglas de dominio.
+- [`architecture/domains.md`](architecture/domains.md): índice de reglas de
+  dominio. Detalle en [presupuestos](architecture/domains/budgets.md),
+  [créditos](architecture/domains/credits.md), [ahorros](architecture/domains/savings.md),
+  [vehículo](architecture/domains/vehicle.md), [personas](architecture/domains/people.md),
+  [compromisos](architecture/domains/fixeds.md), [periodos](architecture/domains/periods.md),
+  [cierre](architecture/domains/closing.md) y [gráficos](architecture/domains/charts.md).
 - [`architecture/features.md`](architecture/features.md): experiencia, flags,
   presets, captura rápida y ayuda por módulo.
-- [`architecture/dependencies.md`](architecture/dependencies.md): mapa de qué
-  módulos, pantallas, componentes, hooks y dominios dependen de cada feature.
+- [`architecture/dependencies.md`](architecture/dependencies.md): índice de
+  dependencias y reglas de decisión. Detalle en
+  [datos](architecture/dependencies/data.md), [pantallas](architecture/dependencies/screens.md),
+  [componentes](architecture/dependencies/components.md), [hooks y stores](architecture/dependencies/hooks-stores.md),
+  [dominio](architecture/dependencies/domain.md), [registros](architecture/dependencies/records.md)
+  y [ayuda](architecture/dependencies/help.md).
 - [`design/AGENTS.md`](design/AGENTS.md): reglas para mantener el espejo de
   Penpot y la paridad con la app.
 - [`design/overview.md`](design/overview.md): contrato, páginas, tokens,
