@@ -26,13 +26,13 @@ const WARN_ONLY = process.argv.includes('--warn-only');
 const KB = 1024;
 
 const budgets = [
-  { match: (file) => file === 'AGENTS.md', limit: 8 * KB, label: 'AGENTS.md' },
+  { match: (file) => file === 'AGENTS.md', limit: 6 * KB, label: 'AGENTS.md' },
   {
     match: (file) => file.endsWith('AGENTS.md') && file !== 'AGENTS.md',
     limit: 4 * KB,
     label: 'AGENTS de área',
   },
-  { match: (file) => file === 'docs/phases.md', limit: 12 * KB, label: 'phases' },
+  { match: (file) => file === 'docs/phases.md', limit: 6 * KB, label: 'phases' },
   {
     match: (file) => file.startsWith('docs/architecture/') && file.endsWith('.md'),
     limit: 12 * KB,

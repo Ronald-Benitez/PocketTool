@@ -20,8 +20,9 @@ referencia en [`../../docs/database.md`](../../docs/database.md).
 - La UI y los stores usan repositorios de `src/db/repositories/`; nunca SQL
   directo ni `useORM` fuera de la capa de datos.
 - Las entradas se validan con zod en `src/validation/entities.ts`.
-- Errores: `mapDatabaseError` + `DatabaseMappedError` con código explícito. No
-  silencies errores de SQLite.
+- Errores: `mapDatabaseError` + `DatabaseMappedError` con código explícito
+  (`DB_MIGRATION_REQUIRED`, `DB_DUPLICATE`, `DB_REQUIRED`, `DB_FOREIGN_KEY`,
+  `DB_UNKNOWN`). No silencies errores de SQLite.
 - Los repositorios que mueven dinero deben crear, vincular o omitir `Records`
   dentro de la misma transacción. Ver skill `pockettool-records`.
 - Backups: dump SQL con metadatos versionados; import con validación, backup

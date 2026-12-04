@@ -9,9 +9,9 @@ description: Mantiene y audita la documentación de PocketTool sin duplicar regl
 
 | Archivo | Límite |
 | --- | ---: |
-| `AGENTS.md` raíz | 8 KB |
+| `AGENTS.md` raíz | 6 KB |
 | `AGENTS.md` de área | 4 KB |
-| `docs/phases.md` | 12 KB |
+| `docs/phases.md` | 6 KB |
 | `docs/architecture/*.md` | 12 KB |
 | Skills (`.opencode/skills/*/SKILL.md`) | 4 KB |
 | Comandos (`.opencode/commands/*.md`) | 2 KB |
