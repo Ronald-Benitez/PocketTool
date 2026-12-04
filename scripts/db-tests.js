@@ -458,6 +458,18 @@ async function testEmptyDatabase() {
   assert.strictEqual(q(raw, 'SELECT goal FROM groups')[0].goal, 500000);
   assert.strictEqual(q(raw, 'SELECT amount FROM records ORDER BY id')[0].amount, 100000);
   assert.strictEqual(q(raw, 'SELECT migration_name FROM migrations')[0].migration_name, '0001_baseline');
+  const visa = q(
+    raw,
+    "SELECT credit_limit, is_credit_card FROM payment_methods WHERE method_name = 'Visa'"
+  )[0];
+  assert.strictEqual(visa.credit_limit, 500000, 'Visa seed credit limit');
+  assert.strictEqual(visa.is_credit_card, 1, 'Visa seed credit card flag');
+  const mastercard = q(
+    raw,
+    "SELECT credit_limit, is_credit_card FROM payment_methods WHERE method_name = 'MasterCard'"
+  )[0];
+  assert.strictEqual(mastercard.credit_limit, 300000, 'MasterCard seed credit limit');
+  assert.strictEqual(mastercard.is_credit_card, 1, 'MasterCard seed credit card flag');
   assert.strictEqual(
     q(raw, 'PRAGMA user_version')[0].user_version,
     SCHEMA_VERSION

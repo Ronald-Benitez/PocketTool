@@ -44,23 +44,38 @@ export const seedReferenceData = async (db: SQLiteDatabase) => {
     );
   }
 
-  const paymentMethods: [string, number, string][] = [
-    ['Visa', 15, 'Credit'],
-    ['MasterCard', 20, 'Credit'],
-    ['Cash', 0, 'Debit'],
-    ['Bank Transfer', 0, 'Debit'],
+  const paymentMethods: [
+    string,
+    number,
+    string,
+    boolean,
+    number | null,
+  ][] = [
+    ['Visa', 15, 'Credit', true, 500000],
+    ['MasterCard', 20, 'Credit', true, 300000],
+    ['Cash', 0, 'Debit', false, null],
+    ['Bank Transfer', 0, 'Debit', false, null],
   ];
-  for (const [name, closingDate, typeName] of paymentMethods) {
+  for (const [
+    name,
+    closingDate,
+    typeName,
+    isCreditCard,
+    creditLimit,
+  ] of paymentMethods) {
     const typeRow = await db.getFirstAsync<{ id: number }>(
       `SELECT id FROM ${quoteIdent(APP_SCHEMA.PaymentTypes.sqlName)} WHERE lower(payment_type_name) = lower(?)`,
       [typeName]
     );
     await db.runAsync(
-      `INSERT OR IGNORE INTO ${quoteIdent(APP_SCHEMA.PaymentMethods.sqlName)} (method_name, closing_date, payment_type_id)
-       VALUES (?, ?, ?)`,
+      `INSERT OR IGNORE INTO ${quoteIdent(APP_SCHEMA.PaymentMethods.sqlName)}
+         (method_name, closing_date, payment_type_id, is_credit_card, credit_limit)
+       VALUES (?, ?, ?, ?, ?)`,
       name,
       closingDate,
-      typeRow?.id ?? null
+      typeRow?.id ?? null,
+      isCreditCard ? 1 : 0,
+      creditLimit
     );
   }
 };

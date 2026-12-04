@@ -50,7 +50,9 @@ export const summariesEn = {
         "installmentsPending": "0% installment plans",
         "totalUsed": "Credit in use",
         "totalLimit": "Total credit limit",
-        "totalAvailable": "Total available credit"
+        "totalAvailable": "Total available credit",
+        "noLimit": "No limit",
+        "notAvailable": "N/A"
     },
     "savings": {
         "title": "Savings",
@@ -140,7 +142,9 @@ export const summariesEn = {
                 "deposit": "Deposit",
                 "withdrawal": "Withdrawal",
                 "interest": "Interest",
-                "adjustment": "Adjustment"
+                "adjustment": "Adjustment",
+                "payment": "Paid with savings",
+                "other": "Other movement"
             }
         },
         "history": {
@@ -270,7 +274,9 @@ export const summariesEs: MessageShape<typeof summariesEn> = {
         "installmentsPending": "Compras a plazo 0%",
         "totalUsed": "Crédito en uso",
         "totalLimit": "Límite total",
-        "totalAvailable": "Crédito disponible total"
+        "totalAvailable": "Crédito disponible total",
+        "noLimit": "Sin límite",
+        "notAvailable": "N/A"
     },
     "savings": {
         "title": "Ahorros",
@@ -360,7 +366,9 @@ export const summariesEs: MessageShape<typeof summariesEn> = {
                 "deposit": "Aporte",
                 "withdrawal": "Retiro",
                 "interest": "Interés",
-                "adjustment": "Ajuste"
+                "adjustment": "Ajuste",
+                "payment": "Pagado con ahorro",
+                "other": "Otro movimiento"
             }
         },
         "history": {

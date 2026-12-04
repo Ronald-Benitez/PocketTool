@@ -24,7 +24,6 @@ import { formatMoneyWithSymbol } from '@/src/utils';
 import { SwipeAction } from '@/src/ui/actions/SwipeAction';
 import { Button } from '@/src/ui/actions/Button';
 import { LinkButton } from '@/src/ui/actions/LinkButton';
-import { Badge } from '@/src/ui/data-display/Badge';
 import { SectionCard } from '@/src/ui/data-display/SectionCard';
 import { SummaryBlock } from '@/src/ui/data-display/SummaryBlock';
 import { EmptyState } from '@/src/ui/feedback/EmptyState';
@@ -319,13 +318,6 @@ const FinancingsScreen = () => {
                   subtitle={`${t(
                     `financings.kinds.${financing.kind}` as never
                   )}${financing.lender ? ` · ${financing.lender}` : ''}`}
-                  action={
-                    <Badge
-                      label={t(`financings.kinds.${financing.kind}` as never)}
-                      tone='info'
-                      size='sm'
-                    />
-                  }
                   tooltip={financingTooltip(financing, summary)}
                   variant='outlined'
                 >

@@ -359,7 +359,11 @@ const ItemsTable = () => {
             </Row>
           </Row>
 
-          <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator
+            contentContainerStyle={{ paddingRight: 16 }}
+          >
             <Row gap='sm' align='center'>
               {[
                 { value: SHOW_OPTIONS.ALL, label: t("records.all") },

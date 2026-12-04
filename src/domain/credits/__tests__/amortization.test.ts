@@ -86,6 +86,12 @@ describe('credit amortization', () => {
       availableCents: 75000,
       utilizationPercent: 25,
     });
+    expect(cardUtilization({ limitCents: 0, usedCents: 145000 })).toEqual({
+      limitCents: 0,
+      usedCents: 145000,
+      availableCents: 0,
+      utilizationPercent: 0,
+    });
     expect(sharedAmount({ amountCents: 10000, sharedPercent: 50 })).toBe(5000);
     expect(paymentDifferenceToFees({ expectedCents: 10000, paidCents: 11500 })).toBe(1500);
   });

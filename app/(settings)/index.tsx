@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { View } from 'react-native';
 
 import { useLanguage } from '@/src/lang/LanguageContext';
 import ColorSettings from "@/src/components/settings/colors-settings"
@@ -27,7 +26,6 @@ import { TextField } from '@/src/ui/forms/TextField';
 import { AppText } from '@/src/ui/primitives/AppText';
 import { Row, Stack } from '@/src/ui/primitives/Stack';
 import { Screen } from '@/src/ui/primitives/Screen';
-import { useTheme } from '@/src/ui/theme/ThemeProvider';
 import type { RecordType } from '@/src/interfaces/schema';
 
 const SettingsScreen = () => {
@@ -36,7 +34,6 @@ const SettingsScreen = () => {
     const { createCurrentGroup } = useCreateCurrentGroup();
     const exportHook = useDBExport()
     const { RecordTypes } = useDataStore()
-    const { colors } = useTheme()
     const enabled = useFeatures((state) => state.enabled)
     const [search, setSearch] = useState('')
 

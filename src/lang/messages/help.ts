@@ -480,7 +480,7 @@ export const helpEn = {
             },
             "how": {
                 "title": "How it works",
-                "body": "Payment methods can have a closing date, a payment date and a credit limit. Credit movements are organized by month and method, while active 0% installment purchases reduce available credit by their pending balance."
+                "body": "Payment methods can have a closing date, a payment date and a credit limit. Credit movements are organized by month and method, while active 0% installment purchases reduce available credit by their pending balance. If a card has no limit, available credit and utilization show No limit or N/A instead of 0."
             },
             "steps": {
                 "title": "Step by step",
@@ -540,7 +540,7 @@ export const helpEn = {
             },
             "how": {
                 "title": "How it works",
-                "body": "When you assign a person to a fixed expense, financing, savings goal or a shared purchase, you also set their share percentage. Each shared payment creates an allocation or statement entry for every participant, and savings movements record who contributed or withdrew. The statement shows the total paid by you, the total paid by the person, the purchases and payments, and the net balance with its direction. Financing shares are informational and do not affect the new balance; savings stay separate."
+                "body": "When you assign a person to a fixed expense, financing, savings goal or a shared purchase, you also set their share percentage. Each shared payment creates an allocation or statement entry for every participant, and savings movements record who contributed or withdrew. The card and statement separate purchases from payments, and the balance includes both, so you can reconcile it. Financing shares are informational and do not affect the new balance; savings stay separate."
             },
             "steps": {
                 "title": "Step by step",
@@ -1314,7 +1314,7 @@ export const helpEs: MessageShape<typeof helpEn> = {
             },
             "how": {
                 "title": "Cómo funciona",
-                "body": "Los métodos de pago pueden tener fecha de corte, fecha de pago y límite de crédito. Los movimientos de crédito se organizan por mes y método, y las compras a plazo al 0% activas reducen el crédito disponible por su saldo pendiente."
+                "body": "Los métodos de pago pueden tener fecha de corte, fecha de pago y límite de crédito. Los movimientos de crédito se organizan por mes y método, y las compras a plazo al 0% activas reducen el crédito disponible por su saldo pendiente. Si una tarjeta no tiene límite, el crédito disponible y la utilización muestran Sin límite o N/A en lugar de 0."
             },
             "steps": {
                 "title": "Paso a paso",
@@ -1374,7 +1374,7 @@ export const helpEs: MessageShape<typeof helpEn> = {
             },
             "how": {
                 "title": "Cómo funciona",
-                "body": "Cuando asignas una persona a un gasto fijo, financiamiento, meta de ahorro o compra compartida también defines su porcentaje. Cada pago compartido genera una asignación o un movimiento en su estado de cuenta, y los movimientos del ahorro registran quién aportó o retiró. El estado de cuenta muestra el total pagado por ti, el total pagado por la persona, las compras y los pagos, y el saldo neto con su dirección. Los financiamientos son informativos y no afectan el nuevo saldo; los ahorros se mantienen aparte."
+                "body": "Cuando asignas una persona a un gasto fijo, financiamiento, meta de ahorro o compra compartida también defines su porcentaje. Cada pago compartido genera una asignación o un movimiento en su estado de cuenta, y los movimientos del ahorro registran quién aportó o retiró. La tarjeta y el estado de cuenta separan compras de pagos, y el saldo incluye ambos para que puedas reconciliarlo. Los financiamientos son informativos y no afectan el nuevo saldo; los ahorros se mantienen aparte."
             },
             "steps": {
                 "title": "Paso a paso",

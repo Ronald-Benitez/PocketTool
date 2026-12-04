@@ -122,7 +122,7 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   dateColumn: {
-    width: 48,
+    width: 64,
   },
   content: {
     flex: 1,

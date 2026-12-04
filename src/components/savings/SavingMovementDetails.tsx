@@ -21,6 +21,20 @@ type Props = {
   onClose: () => void;
 };
 
+const KNOWN_MOVEMENT_KINDS = [
+  'initial',
+  'deposit',
+  'withdrawal',
+  'interest',
+  'adjustment',
+  'payment',
+] as const;
+
+const movementKindKey = (kind: string) =>
+  KNOWN_MOVEMENT_KINDS.includes(kind as (typeof KNOWN_MOVEMENT_KINDS)[number])
+    ? `savings.movement.kinds.${kind}`
+    : 'savings.movement.kinds.other';
+
 const kindIcon = (kind: string) => {
   if (kind === 'withdrawal') return 'arrow-downward';
   if (kind === 'interest') return 'percent';
@@ -80,7 +94,7 @@ export const SavingMovementDetails = ({
                 }
               />
               <AppText weight='600' style={{ flex: 1 }}>
-                {t(`savings.movement.kinds.${movement.kind}` as never)}
+                {t(movementKindKey(movement.kind) as never)}
               </AppText>
             </Row>
             <AppText weight='600'>

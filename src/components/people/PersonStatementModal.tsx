@@ -5,6 +5,7 @@ import type { PersonStatement } from '@/src/db';
 import type { Person } from '@/src/interfaces/schema';
 import type { TranslationKey } from '@/src/lang/messages';
 import { useLanguage } from '@/src/lang/LanguageContext';
+import { PersonBalanceSummary } from '@/src/components/people/PersonBalanceSummary';
 import { useFormatDate } from '@/src/hooks/useFormatDate';
 import { formatMoneyWithSymbol } from '@/src/utils';
 import { Button } from '@/src/ui/actions/Button';
@@ -76,43 +77,7 @@ export const PersonStatementModal = ({
     >
       <Stack gap='md'>
         {showSummary && summary ? (
-          <Surface variant='muted' padding='md'>
-            <Stack gap='xs'>
-              <Row justify='space-between'>
-                <AppText color='muted'>{t('shared.paidByYou')}</AppText>
-                <AppText weight='600'>
-                  {formatMoneyWithSymbol(summary.paidByMeCents)}
-                </AppText>
-              </Row>
-              <Row justify='space-between'>
-                <AppText color='muted'>{t('shared.paidByThem')}</AppText>
-                <AppText weight='600'>
-                  {formatMoneyWithSymbol(summary.paidByPersonCents)}
-                </AppText>
-              </Row>
-              <Row justify='space-between' align='center'>
-                <AppText weight='600'>{t('shared.balance')}</AppText>
-                <FinanceValue
-                  cents={summary.balanceCents}
-                  size='md'
-                  tone={
-                    summary.balanceCents > 0
-                      ? 'income'
-                      : summary.balanceCents < 0
-                        ? 'expense'
-                        : 'neutral'
-                  }
-                />
-              </Row>
-              <AppText variant='caption' color='muted'>
-                {summary.balanceCents > 0
-                  ? t('shared.balanceInYourFavor')
-                  : summary.balanceCents < 0
-                    ? t('shared.balanceInTheirFavor')
-                    : t('shared.settled')}
-              </AppText>
-            </Stack>
-          </Surface>
+          <PersonBalanceSummary summary={summary} />
         ) : null}
 
         {entries.length === 0 ? (

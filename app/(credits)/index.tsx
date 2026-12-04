@@ -91,17 +91,25 @@ const Index = () => {
         [credits, mode]
     );
 
-    const totalLimit = cardMetrics.reduce(
+    const limitedMetrics = cardMetrics.filter(
+        (item) => (item.credit.credit_limit ?? 0) > 0
+    );
+    const hasTotalLimit = limitedMetrics.length > 0;
+    const totalLimit = limitedMetrics.reduce(
         (total, item) => total + (item.credit.credit_limit ?? 0),
         0
     );
-    const totalUsed = cardMetrics.reduce(
+    const totalUsed = limitedMetrics.reduce(
         (total, item) => total + item.usedCents,
         0
     );
-    const totalAvailable = Math.max(0, totalLimit - totalUsed);
+    const totalAvailable = hasTotalLimit
+        ? Math.max(0, totalLimit - totalUsed)
+        : 0;
     const totalUtilization =
-        totalLimit > 0 ? Math.min(100, (totalUsed / totalLimit) * 100) : 0;
+        hasTotalLimit && totalLimit > 0
+            ? Math.min(100, (totalUsed / totalLimit) * 100)
+            : 0;
 
     useEffect(() => {
         let active = true;
@@ -205,14 +213,19 @@ const Index = () => {
                         <Row gap='md'>
                             <StatTile
                                 label={t('credits.totalAvailable')}
-                                cents={totalAvailable}
+                                cents={hasTotalLimit ? totalAvailable : null}
+                                value={hasTotalLimit ? undefined : t('credits.noLimit')}
                                 size='sm'
                                 valueColor={colors.text}
                                 style={{ flex: 1 }}
                             />
                             <StatTile
                                 label={t('credits.utilization')}
-                                value={`${totalUtilization.toFixed(0)}%`}
+                                value={
+                                    hasTotalLimit
+                                        ? `${totalUtilization.toFixed(0)}%`
+                                        : t('credits.notAvailable')
+                                }
                                 size='sm'
                                 valueColor={colors.text}
                                 style={{ flex: 1 }}
@@ -234,15 +247,16 @@ const Index = () => {
                             usedCents,
                             utilization,
                         }) => {
+                            const hasLimit = (credit.credit_limit ?? 0) > 0;
                             const details = [
                                 `${t('credits.previous')}: ${formatMoneyWithSymbol(previousBalance)}`,
                                 `${t('credits.paid')}: ${formatMoneyWithSymbol(amountPaid)}`,
                                 `${t('credits.installmentsPending')}: ${formatMoneyWithSymbol(installmentsPendingCents)}`,
                                 `${t('credits.totalUsed')}: ${formatMoneyWithSymbol(usedCents)}`,
                                 `${t('credits.limit')}: ${
-                                    credit.credit_limit != null
+                                    hasLimit
                                         ? formatMoneyWithSymbol(credit.credit_limit)
-                                        : '—'
+                                        : t('credits.noLimit')
                                 }`,
                                 `${t('credits.closingDate')}: ${
                                     credit.closing_date
@@ -279,7 +293,11 @@ const Index = () => {
                                             last4={credit.card_last4}
                                             holder={credit.card_holder}
                                             issuer={credit.card_issuer}
-                                            limitCents={credit.credit_limit}
+                                            limitCents={
+                                                hasLimit
+                                                    ? credit.credit_limit
+                                                    : null
+                                            }
                                             usedCents={usedCents}
                                             closingDate={credit.closing_date}
                                             paymentDate={credit.payment_date}
@@ -303,7 +321,16 @@ const Index = () => {
                                         />
                                         <StatTile
                                             label={t('credits.available')}
-                                            cents={utilization.availableCents}
+                                            cents={
+                                                hasLimit
+                                                    ? utilization.availableCents
+                                                    : null
+                                            }
+                                            value={
+                                                hasLimit
+                                                    ? undefined
+                                                    : t('credits.noLimit')
+                                            }
                                             size='sm'
                                             valueColor={colors.text}
                                             style={{ flex: 1 }}

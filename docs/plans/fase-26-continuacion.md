@@ -34,11 +34,18 @@ Límites.
 - **Hito 3:** FF-05 (guardar en el dispositivo y restaurar respaldo previo),
   FF-06 (botón Reiniciar app) y reparación de `SavingsHistory` al importar;
   ayuda `backup` bilingüe y acciones con etiqueta visible (FF-10).
+- **Hito 4:** FF-07 (cabecera de financiamientos), FF-08 (columna de fecha),
+  FF-09 (scroll con indicador), FF-11 (límites del seed), FF-13 (acciones de
+  Personas), FF-15 (sin límite en Créditos) y FF-16 (tipo de movimiento).
+- **FF-19:** la tarjeta y el estado de cuenta separan compras de pagos y el
+  saldo se reconcilia; la prueba de dos compras con pagadores distintos ya
+  existe en `statement.test.ts`.
+- **FF-14:** pendiente de decisión. En Consumo/Total la compra a crédito suma;
+  en Caja/Pagado el efecto `=` vale 0 por diseño. Falta confirmar en qué modo se
+  observó el $0 antes de cambiar la regla.
 - **FF-18:** `mapDatabaseError` lee el `cause` del ORM; `SettlementForm`
   traduce `dbErrors.*`, limita notas a 240 y tiene prueba. Falta validarlo con
-  un pago real en el emulador.
-- **FF-19:** caso de dos compras con pagadores distintos documentado; falta
-  separar compras/pagos en la tarjeta y mostrar reconciliación.
+  un pago real en el emulador; no hay dispositivo conectado.
 - Snapshot `.penpot`, checksum y comando `npm run design:env`.
 
 ## Orden
