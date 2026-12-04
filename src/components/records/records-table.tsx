@@ -317,7 +317,7 @@ const ItemsTable = () => {
   return (
     <>
       <Surface
-        variant='glass'
+        variant='outlined'
         padding='md'
         style={{ marginHorizontal: 16, marginBottom: 12 }}
       >

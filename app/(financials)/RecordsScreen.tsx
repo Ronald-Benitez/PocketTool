@@ -58,7 +58,7 @@ const Index = () => {
     return (
         <View style={{ flex: 1 }}>
             <Surface
-                variant='glass'
+                variant='outlined'
                 padding='sm'
                 style={{ marginHorizontal: 16, marginTop: 8 }}
             >

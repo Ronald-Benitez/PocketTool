@@ -17,8 +17,8 @@ Hotfixes · Componentes · Flujo · Deuda · Enlaces.
 - **Design-to-code:** el builder implementa el diseño aprobado y demuestra
   paridad con capturas/exportes y pruebas.
 - **Un bloque = una sección del drawer**, con sus tabs, botones y modales.
-- **Sin glass:** el espejo usa superficies sólidas; la app puede conservar
-  `Surface variant='glass'` hasta que una fase visual lo cambie.
+- **Sin glass:** la app y el espejo usan superficies sólidas; `Surface` solo
+  ofrece `flat`, `outlined`, `muted` y `raised`.
 
 ## Archivo
 

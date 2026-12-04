@@ -7,8 +7,8 @@ Reglas locales del sistema de UI. El procedimiento completo está en la skill
   `Stack`, `Row`, `Column`.
 - Identidad: sigue `docs/architecture/visual-identity.md`. Máximo un hero, 2–5
   secciones y dos niveles de superficie por pantalla.
-- Glass: `Surface variant='glass'` + `shadows.glass`; deriva colores con
-  `withAlpha`. El efecto es simulado, no blur real.
+- Superficies: `flat`, `outlined`, `muted` y `raised`; sin glass ni
+  translúcidos. Máximo dos niveles de superficie por pantalla.
 - Texto opcional educativo: `InfoHint`; errores, advertencias y validaciones
   siguen inline.
 - Acciones: `Button`, `IconButton`, `LinkButton`, `SwipeAction`,
