@@ -18,4 +18,7 @@ Reglas locales de navegación y pantallas.
 - Todo texto visible usa `t()`; toda pantalla o flujo nuevo se refleja en la
   ayuda con `pockettool-help`.
 - Si la pantalla mueve dinero, revisa `pockettool-records` antes de implementar.
+- Si cambia una pantalla visible, actualiza el diseño en Penpot y verifica
+  paridad con `pockettool-design`; registra el tablero en
+  `docs/design/board-inventory.md`.
 - La galería de desarrollo `app/gallery.tsx` está oculta del drawer.

@@ -33,6 +33,7 @@ de ejemplo se cargaron con un respaldo SQL generado desde el esquema real.
 | FF-14 | Resumen | “Credit expenses” aparece en $0 aunque existe una compra a crédito de $450; el resto de tipos sí suma. | Confirmar si el efecto `=` debe excluirse del resumen o si falta incluir el saldo pendiente de crédito. | P2 |
 | FF-15 | Créditos | Con límite 0 y consumo de $1450, “Crédito disponible” y “Utilización” muestran $0 y 0 %. | Mostrar “Sin límite” o “N/A” cuando no hay límite, y evitar la división por cero. | P2 |
 | FF-16 | Ahorros | Un `kind` de movimiento desconocido (`contribution`) muestra la clave cruda `savings.movement.kinds.c…`. | Validar el `kind` al leer/importar y mostrar un fallback legible. | P2 |
+| FF-17 | Compras | Con un solo artículo, la lista muestra “1 artículos” y “0 de 1 marcados”; el plural es fijo. | Pluralizar `shopping.list.items` y `shopping.list.checked` por cantidad y agregar pruebas de idioma. | P3 |
 
 ## Prioridad
 

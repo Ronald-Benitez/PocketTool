@@ -18,12 +18,14 @@ archivo.
 
 | Situación | Acción |
 | --- | --- |
-| Nueva funcionalidad o cambio grande | `/nueva-funcionalidad` (modo plan) |
+| Nueva funcionalidad o cambio grande | `/nueva-funcionalidad` (planner + diseño + builder) |
+| Diseño, Penpot, paridad visual o bloque de Fase 25 | `docs/design/AGENTS.md` y skill `pockettool-design` |
 | Pantallas, componentes, formularios, modales, tema | Skill `pockettool-ui` |
 | Esquema, migraciones, repositorios, ORM | Skill `pockettool-db` |
 | Cálculos, dinero, reglas de negocio | Skill `pockettool-domain` |
 | Cualquier flujo que mueva dinero | Skill `pockettool-records` (autodetecta) |
 | Cualquier cambio visible al usuario | Skill `pockettool-help` (obligatorio) |
+| Entorno de diseño, emulador, build y APK | `npm run design:env` (ver `docs/design/penpot-backup.md`) |
 | Cerrar la fase activa | `/cerrar-fase` |
 | Notas de Play, novedades in-app y versión | `/notas-version <versión>` |
 | Auditar documentación | `/docs-audit` |
@@ -71,6 +73,10 @@ dupliques arquitectura ni checklists aquí.
   se generan en tiempo de ejecución.
 - **Plataformas:** Android e iOS. Web no es objetivo de soporte; no agregues
   ramas, polyfills ni fallbacks para web.
+- **Diseño:** Penpot es un espejo navegable; el código es la fuente de verdad.
+  Todo cambio visible actualiza `docs/design/board-inventory.md` y la paridad en
+  `Bright`/`Dark`. El builder implementa el diseño aprobado; el diseño no cambia
+  reglas ni campos por sí solo.
 - **Documentación:** lee por secciones. No leas `docs/legacy/*` completos ni
   `docs/schema.md` completo; usa resúmenes, índices y rangos.
 
@@ -113,6 +119,7 @@ npm run ci
 
 | Necesitas | Lee | Skill |
 | --- | --- | --- |
+| Diseño, Penpot, paridad, inventario de tableros | `docs/design/AGENTS.md`, `docs/design/overview.md` | `pockettool-design` |
 | UI, tema, formularios, modales, filtros | `src/ui/AGENTS.md`, `docs/architecture/ui.md` | `pockettool-ui` |
 | Esquema, migraciones, ORM, repositorios | `src/db/AGENTS.md`, `docs/database.md` | `pockettool-db` |
 | Dominio, dinero, presupuestos, créditos, ahorros, vehículo | `src/domain/AGENTS.md`, `docs/architecture/domains.md` | `pockettool-domain` |
@@ -126,7 +133,8 @@ npm run ci
 ## Documentación
 
 El índice completo vive en [`docs/README.md`](docs/README.md). Lee por secciones;
-no leas `docs/legacy/*` completos ni `docs/schema.md` completo. Skills:
+no leas `docs/legacy/*` completos ni `docs/schema.md` completo. El diseño vive en
+[`docs/design/`](docs/design/overview.md). Skills:
 `.opencode/skills/<id>/SKILL.md`; el campo `name` debe ser exactamente el ID de la
 carpeta. Los comandos viven en `.opencode/commands/`.
 

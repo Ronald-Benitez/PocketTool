@@ -24,15 +24,30 @@ vive en una sola capa. El procedimiento y los límites están en la skill
   presets, captura rápida y ayuda por módulo.
 - [`architecture/dependencies.md`](architecture/dependencies.md): mapa de qué
   módulos, pantallas, componentes, hooks y dominios dependen de cada feature.
+- [`design/AGENTS.md`](design/AGENTS.md): reglas para mantener el espejo de
+  Penpot y la paridad con la app.
+- [`design/overview.md`](design/overview.md): contrato, páginas, tokens,
+  convenciones, hotfixes y estado del diseño.
+- [`design/penpot-workflow.md`](design/penpot-workflow.md): procedimiento para
+  construir, conectar interacciones y comparar tableros.
+- [`design/board-inventory.md`](design/board-inventory.md): inventario de
+  tableros por bloque, propuestas y pendientes.
+- [`design/parity-checklist.md`](design/parity-checklist.md): criterios de
+  aceptación app ↔ Penpot.
+- [`design/penpot-backup.md`](design/penpot-backup.md): snapshot `.penpot`,
+  restauración, validación y comando `design:env`.
 - [`plans/futuro-borrador.md`](plans/futuro-borrador.md): pendientes futuros.
 - [`plans/fase-24-escaneo-facturas-plan.md`](plans/fase-24-escaneo-facturas-plan.md):
   escaneo de facturas para Compras (en espera).
 - [`plans/fase-25-diseno-penpot-plan.md`](plans/fase-25-diseno-penpot-plan.md):
-  diseño en Penpot por bloques, en pausa (8/14).
+  diseño en Penpot por bloques, completa (14/14), pendiente validar flows.
 - [`plans/fase-25-continuacion.md`](plans/fase-25-continuacion.md): estado,
   pendientes y pasos para retomar la Fase 25.
 - [`plans/future-fixes.md`](plans/future-fixes.md): correcciones detectadas al
   recorrer la app para el rediseño (i18n, compras, respaldo y UI).
+- [`legacy/fixes-grupo-global-plan.md`](legacy/fixes-grupo-global-plan.md):
+  fixes de grupo global, registros, Compras y orden del ahorro inicial
+  (Fase 25.1), implementados y archivados.
 
 ### Notas de versión
 

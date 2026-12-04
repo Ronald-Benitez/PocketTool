@@ -1,0 +1,148 @@
+# Diseño en Penpot — Contrato y estado
+
+**Cuándo leer:** al mantener el espejo de Penpot, preparar un bloque nuevo,
+auditar paridad o explicar cómo se relacionan app, diseño y fases.
+**Resumen:** Penpot replica la app en dos páginas (`Bright` y `Dark`), bloque a
+bloque, con tokens, componentes, overlays e interacciones. El código es la
+fuente de verdad; el diseño aprobado guía al builder.
+**Secciones:** Contrato · Archivo · Tokens · Estructura · Convenciones ·
+Hotfixes · Componentes · Flujo · Deuda · Enlaces.
+
+## Contrato
+
+- **Fuente de verdad:** `app/` y `src/`; el diseño no crea campos ni reglas.
+- **Doble página:** `Bright` y `Dark` contienen los mismos tableros.
+- **Code-to-design:** primero se recorre la app, se lee el código y se captura;
+  después se dibuja.
+- **Design-to-code:** el builder implementa el diseño aprobado y demuestra
+  paridad con capturas/exportes y pruebas.
+- **Un bloque = una sección del drawer**, con sus tabs, botones y modales.
+- **Sin glass:** el espejo usa superficies sólidas; la app puede conservar
+  `Surface variant='glass'` hasta que una fase visual lo cambie.
+
+## Archivo
+
+- Archivo Penpot: `Pockettool`, id `36bdccea-6225-81d0-8009-05a5cba3683d`.
+- Páginas:
+  - `Bright`: id `36bdccea-6225-81d0-8009-05a5cba3683e`.
+  - `Dark`: id `2b439be4-e05a-8049-8009-05c16e17fda6`.
+  - `Propuestas`: id `fa27d0e4-6526-803e-8009-099f4da1564d`; propuestas
+    puntuales y comparaciones antes/después.
+- MCP: contenedor `penpot-mcp`, plugin abierto sobre el archivo; si la sesión se
+  pierde, reabrir el plugin en el navegador.
+- Entorno: Docker + Penpot 2.18, Android Studio/AVD, Node 22. APK local con
+  `JAVA_HOME=/opt/android-studio/jbr`.
+- Respaldo: snapshot `.penpot` en `docs/design/penpot/`; exportar, restaurar y
+  validar según [`penpot-backup.md`](penpot-backup.md). `npm run design:env`
+  comprueba y levanta el entorno.
+
+## Tokens
+
+- Sets: `Color · Bright` (63), `Color · Dark` (63), `Scale` (17) y
+  `Typography` (11).
+- Temas: `Bright` y `Dark`; ambos incluyen escala y tipografía.
+- Colores semánticos principales: `background`, `surface`, `surfaceMuted`,
+  `text`, `textMuted`, `border`, `primary`, `onPrimary`, `danger`, `success`,
+  `warning`, `info`, `chipBg`, `inputBackground`.
+- Tipografía: Roboto para texto y `Material Symbols Outlined` para iconos; el
+  carácter del icono es el nombre (`folder`, `photo_camera`, `expand_more`).
+- Radios: tarjetas 16–20, campos 10–12, pills 20, botones 12.
+
+## Estructura
+
+| Bloque | Sección | Tableros |
+| --- | --- | --- |
+| 1 | Fundamentos y kit | 01–11, drawer y overlays del kit |
+| 2 | Inicio | 12–12j |
+| 3 | Registros | 13–13l |
+| 4 | Compromisos | 14–14h |
+| 5 | Personas | 15–15e |
+| 6 | Resumen | 16–16d |
+| 7 | Créditos | 17 |
+| 8 | Ahorros | 18–18c |
+| 9 | Compras | 19–19k |
+| 10 | Presupuestos | 20–20e |
+| 11 | Vehículo | 21–21h |
+| 12 | Cierre | 22–22f |
+| 13 | Ayuda | 23–23d |
+| 14 | Ajustes | 24–24d |
+| 13 | Ayuda | pendiente; usar 23–23x |
+| 14 | Ajustes | pendiente; usar 24–24x |
+
+- Estado actual: **14/14 bloques**, **94 tableros por página**, **725
+  interacciones por página** (273 navegaciones, 296 overlays, 156 cierres).
+- Cada página conserva un flujo: `PocketTool · Bright` y `PocketTool · Dark`,
+  desde `12 · Inicio`.
+- `Propuestas` contiene P01–P07 de los fixes de grupo global, registros,
+  compras y ahorros.
+
+## Convenciones
+
+- **Tableros:** `NN · Sección` para la pantalla principal; `NNb`, `NNc`… para
+  tabs y estados; `NNm · Modal` para overlays.
+- **Cabecera:** menú, título y pill de grupo global. No hay selector de grupo
+  dentro del contenido.
+- **Tabs:** barra inferior con icono y etiqueta corta; el tab activo usa
+  `primary`.
+- **Botones:** primario sólido; secundario outline; enlaces en `primary`.
+- **Tarjetas:** `surface` + borde `border` + radio 16–20; nunca glass.
+- **Estados:** vacío, carga, error y sin grupo solo cuando existan de forma
+  estable en la app.
+- **Datos:** ejemplos breves y realistas; no inventar cuentas, bancos ni campos.
+
+## Hotfixes reflejados
+
+- **Grupo global:** pill en la cabecera de todos los tableros; se retiraron los
+  selectores locales de Inicio, Registros, Resumen, Presupuestos y Cierre.
+- **Registros:** el alta usa el grupo activo; la edición muestra el campo
+  `Grupo` y permite mover sin cambiar fecha/monto.
+- **Compras:** sin selector local; `19d` muestra `Grupo activo` de solo lectura.
+- **Ahorros:** el movimiento `initial` abre la serie y el gráfico.
+- **Liquidaciones:** usan el grupo activo, sin selector propio.
+
+## Componentes
+
+| App | Penpot |
+| --- | --- |
+| Botones, icon buttons, links | `05 · Acciones` y usos por bloque |
+| Campos, selects, fechas, dinero | `06–07 · Formularios` |
+| Badges, listas, tablas, resumen | `08 · Datos` y `10 · Listas` |
+| Overlays, diálogos, tooltips | `09–10b` y overlays de cada bloque |
+| Drawer, cabecera, tabs | `11 · Drawer` y cabeceras por sección |
+| Gráficos | `18` (ahorros), `21b` (combustible) y tarjetas de resumen |
+
+Si un componente cambia en `src/ui`, actualiza el kit y los usos afectados; si
+solo cambia una pantalla, actualiza su bloque.
+
+## Flujo de mantenimiento
+
+- `/nueva-funcionalidad` orquesta planner, diseñador Penpot y builder con
+  aprobaciones entre roles.
+- `/paridad-diseno` audita una pantalla o bloque sin tocar la app.
+- Skill `pockettool-design` contiene el procedimiento de diseño.
+
+1. Lee `docs/design/AGENTS.md` y el bloque en `board-inventory.md`.
+2. Captura la app en claro/oscuro y lee la pantalla/componentes.
+3. Actualiza `Bright` y `Dark`; conecta o corrige interacciones.
+4. Exporta PNG y compara contra la captura.
+5. Actualiza inventario, checklist y ayuda si el texto visible cambió.
+6. Registra defectos de app en `plans/future-fixes.md`.
+7. Ejecuta `docs:audit`; si es un bloque, actualiza el plan de Fase 25.
+
+## Deuda conocida
+
+- Todos los bloques están construidos; revisión de flows en curso. La pill de
+  grupo abre `12c` y el cierre final usa `22f` de solo lectura.
+- Prueba manual de todos los flows en modo visualización pendiente.
+- La paridad se verifica por bloque; no hay captura automática app↔Penpot.
+- El diseño de `Propuestas` no forma parte de los flows de producto.
+
+## Enlaces
+
+- [`AGENTS.md`](AGENTS.md)
+- [`board-inventory.md`](board-inventory.md)
+- [`penpot-workflow.md`](penpot-workflow.md)
+- [`parity-checklist.md`](parity-checklist.md)
+- [`../plans/fase-25-diseno-penpot-plan.md`](../plans/fase-25-diseno-penpot-plan.md)
+- [`../plans/fase-25-continuacion.md`](../plans/fase-25-continuacion.md)
+- [`../plans/future-fixes.md`](../plans/future-fixes.md)

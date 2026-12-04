@@ -8,18 +8,26 @@ Datos · Hallazgos · Reanudar.
 
 ## Estado
 
-- **8 de 14 bloques** construidos en las páginas `Bright` y `Dark`.
-- **55 tableros por página** (110 en total).
-- **Limitación conocida:** las interacciones están asignadas a cada botón, pero
-  no están conectadas a destinos ni flujos funcionales; al probar en modo
-  visualización no se ejecuta ninguna acción.
+- **14 de 14 bloques** construidos en las páginas `Bright` y `Dark`.
+- **94 tableros por página** (188 en total).
+- **Interacciones conectadas:** 725 por página (273 navegaciones, 296 overlays y
+  156 cierres). Incluyen drawer, menú, tabs, acciones, formularios, diálogos,
+  filas de Registros, Compras, Presupuestos, Vehículo, Cierre, Ayuda y Ajustes.
+- **Flujos:** `PocketTool · Bright` y `PocketTool · Dark`, desde `12 · Inicio`.
+- **Pendiente:** recorrer los flujos en el modo de visualización.
+- **Pausa temporal:** fixes de grupo global, registros y ahorros implementados;
+  ver [`fixes-grupo-global-plan.md`](../legacy/fixes-grupo-global-plan.md). La página
+  Penpot `Propuestas` contiene el diseño de esos cambios.
 - Plan vigente: [`fase-25-diseno-penpot-plan.md`](fase-25-diseno-penpot-plan.md).
-- Hallazgos de la app: [`future-fixes.md`](future-fixes.md) (FF-01 a FF-16).
+- Hallazgos de la app: [`future-fixes.md`](future-fixes.md) (FF-01 a FF-17).
 - La app no se modificó; solo se cargaron datos de ejemplo mediante un respaldo.
 
 ## Penpot
 
 - Archivo `Pockettool`, páginas `Bright` y `Dark`.
+- Mantenimiento: [`docs/design/`](../design/overview.md) y skill
+  `pockettool-design`; inventario en
+  [`board-inventory.md`](../design/board-inventory.md).
 - Sets de tokens: `Color · Bright` (63), `Color · Dark` (63), `Scale` (17) y
   `Typography` (11). Temas `Bright` y `Dark`; ambos incluyen escala y tipografía.
 - Bloques terminados:
@@ -27,37 +35,71 @@ Datos · Hallazgos · Reanudar.
   - 12–12j: Inicio y sus estados/modales.
   - 13–13l: Registros, catálogos, filtros, swipe y formularios.
   - 14–14h: Compromisos, resúmenes, fijo y financiamiento.
-  - 15–15d: Personas, formulario, eliminación y estado de cuenta.
+  - 15–15e: Personas, formulario, eliminación, estado de cuenta y pago.
   - 16–16d: Resumen y sus 3 desgloses.
   - 17: Créditos.
   - 18–18c: Ahorros, movimiento y formulario.
+  - 19–19k: Compras abierta, cerrada con y sin registro, nueva lista, artículo,
+    compra, escaneo, revisión y confirmaciones.
+  - 20–20e: Presupuestos, plantillas, agregar categoría, editor de plantilla y
+    aplicar plantilla.
+  - 21–21h: Vehículo, combustible, mantenimiento, recordatorios y formularios.
+  - 22–22f: Cierre, editor, línea, finalizar, vacío y final de solo lectura.
+  - 23–23d: Ayuda, tema, búsqueda sin resultados y novedades. El resto del
+    catálogo se genera solo; el diseño muestra ejemplos.
+  - 24–24d: Ajustes, grupos, respaldo y confirmación de restaurar.
+- Hotfix reflejado en el diseño: pill de grupo en las cabeceras de los tableros
+  existentes, Compra con “Grupo activo” de solo lectura y Editar registro con
+  campo Grupo.
 
 ## Bloques restantes
 
-| # | Bloque | Alcance |
-| --- | --- | --- |
-| 9 | Compras | Lista abierta, artículos, totales, cierre y nueva lista |
-| 10 | Presupuestos | Plan, líneas, plantillas y editor |
-| 11 | Vehículo | Vehículo, combustible, mantenimiento y recordatorios |
-| 12 | Cierre | Cierre del periodo, líneas y cobertura |
-| 13 | Ayuda | Centro de ayuda, temas y búsqueda |
-| 14 | Ajustes | Experiencia, idioma, respaldo, ahorros, vehículo y color |
+No quedan bloques. Falta recorrer los flows en modo visualización, corregir
+enlaces y cerrar la fase.
 
-Cada bloque debe añadirse a `Bright` y `Dark`, con sus tabs, botones y modales
-internos, y registrar hallazgos en `future-fixes.md`.
+## Interacciones
 
-## Interacciones pendientes
+Conectadas y verificadas por datos en ambas páginas:
 
-- **Conectar y probar todas las interacciones:** hoy están asignadas a los
-  botones, pero no están enlazadas a destinos funcionales; en modo visualización
-  ninguna acción se ejecuta.
-- Conectar cada fila del drawer con su tablero de sección.
-- Conectar los “Ver todo” de Inicio con su sección.
-- Conectar acciones de secciones ya diseñadas que apuntan a bloques futuros
-  (por ejemplo, “Editar plan” de Resumen → Presupuestos).
-- Crear los flows `PocketTool · Bright` y `PocketTool · Dark` desde Inicio
-  cuando existan las 14 secciones.
-- Revisar que las tabs de cada sección naveguen dentro de su propia página.
+- Drawer completo a las secciones existentes y cierre por `overlay`.
+- Menú de cada sección al drawer; tabs de Registros, Compromisos y Resumen a su
+  tablero.
+- Inicio: personalizar, grupo, tooltips, alta rápida y “Ver todo” de Saldo,
+  Pendientes, Ahorros y Últimos movimientos.
+- Formularios y diálogos: apertura como overlay y cierre por botón, cancelar o
+  confirmar.
+- Registros: filtros, grupo, alta, filas y estados de swipe.
+- Personas: alta, edición, eliminación, estado de cuenta y pago.
+- Compras: nueva lista, artículo, compra, escaneo, revisión, cierre,
+  confirmaciones y estados cerrados con/sin registro vinculado.
+- Presupuestos: plan, plantillas, agregar categoría, editor de plantilla,
+  aplicar plantilla y accesos desde Inicio/Resumen.
+- Vehículo: tabs, vehículo, combustible, mantenimiento, recordatorios y sus
+  formularios.
+- Cierre: historial, editor, línea, finalizar, vacío y final de solo lectura.
+- Ayuda: hub, tema, búsqueda sin resultados y modal de novedades; solo ejemplos
+  del catálogo.
+- Ajustes: secciones colapsables, grupos, respaldo y confirmación.
+- Flujos `PocketTool · Bright` y `PocketTool · Dark` desde `12 · Inicio`.
+
+## Revisión de flows
+
+- **Cierre final:** `22f` de solo lectura con Cerrar y Reabrir; la fila Final del
+  historial ya no abre el editor en borrador.
+- **Pill de grupo:** abre `12c` desde las 38 cabeceras que la muestran.
+- **Plantilla:** `20d` corrigió menú y pill heredados que abrían registro.
+- **Revisión de compra:** `19f` abre `19d` como overlay, no como pantalla.
+- **Personas:** “Registrar pago” abre `15e` con dirección, monto, fecha, grupo y
+  notas; confirmar cierra el modal.
+- **Estados sin entrada:** `13l` swipe, `22e` vacío y `23c` sin resultados son
+  documentación de estado, no pantallas navegables.
+
+Pendiente por depender de pantallas no diseñadas:
+
+- Ninguno bloqueante.
+- El selector y los filtros de Compras son visuales; no hay tableros de lista
+  filtrada ni de selector.
+- El swipe se documenta con `13l`; Penpot no reproduce el gesto.
 
 ## Entorno
 
@@ -66,6 +108,9 @@ internos, y registrar hallazgos en `future-fixes.md`.
 - APK instalado: `com.empanada.PoketTool` versión `4.0.7`.
 - Capturas de referencia en `/tmp/opencode/shots` (fuera del repositorio).
 - Si el navegador suspende Penpot, enfocar la pestaña y reintentar el MCP.
+- `removeInteraction` de Penpot solo actúa sobre la página abierta, aunque
+  `addInteraction` funciona en segundo plano. Abrir la página antes de limpiar
+  interacciones y verificar el resultado en una llamada aparte.
 
 ## Datos
 
@@ -76,10 +121,14 @@ La app tiene un dataset de ejemplo cargado por importación:
 - Financiamiento: `Laptop`, $1000 financiados, cuota $90.26, 15 %, 12 meses.
 - Ahorros: `Viaje`, $500, meta $1500, movimientos inicial $400 y aporte $100.
 - Personas: `Maria`, cena compartida del 50 % y pago parcial; saldo $30.
-- Presupuesto: 4 líneas; planificado $1600, real $1700.
-- Vehículo: `Mi carro` con 2 cargas de combustible.
-- Compras: `Super semanal` con Leche, Pan y Café.
-- Cierre: `Cierre de noviembre` en borrador.
+- Presupuesto: 4 categorías de ejemplo (Vivienda, Comida, Transporte y Ocio);
+  planificado $1,600, real $1,650. Plantillas Casa, Vacaciones y Mensual.
+- Vehículo: `Mi carro` con cargas de combustible, mantenimientos y
+  recordatorios de ejemplo.
+- Compras: `Super semanal` con Leche en la app; el diseño usa Leche, Pan y Café
+  con precios de ejemplo para mostrar total, marcado y desmarcado.
+- Cierre: `Cierre de noviembre` en borrador con disponible $2,300,
+  obligaciones $1,500 y restante $800.
 - Créditos: Visa con consumo de $1450; MasterCard sin consumo.
 
 El respaldo usado está en `/sdcard/Download/pockettool-sample.sql`. La app crea
@@ -98,12 +147,11 @@ un respaldo previo antes de cada importación en su caché.
 1. Abrir Docker/Penpot y el AVD; comprobar `docker ps` y `adb devices`.
 2. Confirmar que el MCP de Penpot responde y que el archivo `Pockettool` está
    abierto en el plugin.
-3. Leer el plan y este documento; revisar el estado de los Bloques 1–8.
-4. Capturar el bloque 9 (Compras) en la app y crear datos si falta algún estado.
-5. Diseñar en `Bright` y `Dark`, conectar interacciones y exportar para
-   comparar contra la app.
-6. Actualizar plan, `docs/phases.md`, este documento y `docs:audit` al cerrar
-   cada bloque.
+3. Leer el plan y este documento; revisar los Bloques 1–14.
+4. Probar los flujos `PocketTool · Bright` y `PocketTool · Dark` en el modo de
+   visualización.
+5. Corregir enlaces muertos y exportar los tableros afectados.
+6. Actualizar plan, `docs/phases.md`, este documento y `docs:audit`.
 
 Comandos útiles:
 

@@ -41,3 +41,6 @@ Reglas locales del sistema de UI. El procedimiento completo está en la skill
 - El barrel público es `src/ui/index.ts`: exporta ahí todo componente nuevo.
 - Todo texto visible pasa por `t()`; la ayuda se actualiza con
   `pockettool-help`.
+- El kit de `src/ui` se refleja en `docs/design/overview.md` y en los tableros
+  `01`–`11` de Penpot. Un componente o token nuevo actualiza el diseño y su
+  checklist de paridad con `pockettool-design`.

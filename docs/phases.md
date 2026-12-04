@@ -7,7 +7,7 @@ a las decisiones canónicas. Las reglas no viven aquí.
 **Secciones:** Estado · Fase activa · Arquitectura actual · Fases 0–23 ·
 Decisiones.
 
-**Última actualización:** 2026-11-29
+**Última actualización:** 2026-12-03
 
 ## Estado
 
@@ -39,18 +39,17 @@ Decisiones.
 | Fase 23 — Lista de compras | ✅ Finalizada | 2026-11-22 |
 | Fase 24 — Escaneo de facturas para lista de compras | ⏸️ En espera | — |
 | Fase 25 — Diseño en Penpot desde cero | ⏸️ En pausa | — |
+| Fase 25.1 — Fixes de grupo global y registros | ✅ Finalizada | 2026-12-02 |
 
 ## Fase activa
 
 **Fase 25 — Diseño en Penpot desde cero**
 
 Plan: [`plans/fase-25-diseno-penpot-plan.md`](plans/fase-25-diseno-penpot-plan.md).
-Diseño por bloques en orden del drawer: cada bloque es una sección con tabs,
-botones y modales; el Bloque 1 es el drawer con tokens y kit de componentes.
-Code-to-design en dos páginas (`Bright` y `Dark`), con interacciones
-equivalentes, sin glass. Entorno verificado: Docker, Penpot 2.18, MCP, Node 22,
-tokens, emulador y pruebas; 8/14 bloques y APK comparados. Sigue Compras; la
-Fase 24 en espera.
+Bloque a bloque en orden del drawer, con tabs y modales. Code-to-design en
+`Bright` y `Dark`, sin glass. Verificado: Penpot 2.18, MCP, tokens, emulador y
+pruebas; 14/14 bloques y APK. Interacciones conectadas (725 por página) y flujos
+`Bright`/`Dark`; revisión en curso. 24 en espera.
 
 ## Arquitectura actual (resumen)
 

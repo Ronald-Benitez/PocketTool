@@ -9,20 +9,27 @@ colores conservados, e interacciones equivalentes a la app.
 Alcance · Prerrequisitos · Interacciones · Datos · Criterios · Verificación ·
 Riesgos · No objetivos.
 
-**Estado:** ⏸️ En pausa · **Inicio:** 2026-11-28 · **Actualizado:** 2026-11-29
+**Estado:** ⏸️ En pausa · **Inicio:** 2026-11-28 · **Actualizado:** 2026-12-03
 **Fase:** 25 · **Plataforma:** Linux + Docker + Android Studio + emulador
-**Avance:** Bloques 1 a 8 construidos en `Bright` y `Dark`. Bloque 1: tokens,
+**Avance:** Bloques 1 a 14 construidos en `Bright` y `Dark`. Bloque 1: tokens,
 fundamentos, kit, overlays y drawer. Bloque 2: Inicio, editor, grupo, registro y
 tooltips. Bloque 3: Registros con 5 tabs, filtros, edición, swipe y catálogos.
 Bloque 4: Compromisos con 6 tabs, financiamientos y sus modales. Bloque 5:
-Personas con saldo compartido, estado de cuenta, alta y eliminación. Bloque 6:
+Personas con saldo compartido, estado de cuenta, alta, eliminación y pago. Bloque 6:
 Resumen con 4 tabs, modos, plan y desgloses. Bloque 7: Créditos con resumen,
-Visa y MasterCard. Bloque 8: Ahorros con meta, progreso y movimientos. APK
-instalado y los ocho bloques comparados contra el emulador. Pausa documentada en
-[`fase-25-continuacion.md`](fase-25-continuacion.md). **Limitación conocida:** las
-interacciones están asignadas a cada botón, pero no conectadas a destinos ni
-flujos, así que en visualización no ejecutan ninguna acción. Falta conectar el
-drawer, las tabs y los “Ver todo”.
+Visa y MasterCard. Bloque 8: Ahorros con meta, progreso y movimientos. Bloque 9:
+Compras con lista abierta, artículos, cierre, compra, escaneo y estados
+cerrados. Bloque 10: Presupuestos con plan, saldo esperado, comparación,
+categorías, plantillas, editor y aplicar plantilla. Bloque 11: Vehículo con
+resumen, combustible, mantenimiento, recordatorios y sus formularios. Bloque
+12: Cierre con historial, editor, línea, confirmación y estado vacío. Bloque 13:
+Ayuda con hub, tema, búsqueda y novedades; el resto del catálogo se genera.
+APK instalado y catorce bloques comparados en el emulador. El hotfix de
+grupo global se refleja en las cabeceras, en Compra (grupo activo de solo lectura)
+y en la edición de registros (campo Grupo). **Interacciones conectadas:** 725 por
+página, más los flujos `PocketTool · Bright` y `PocketTool · Dark` desde
+`12 · Inicio`. Ver [`continuación`](fase-25-continuacion.md).
+**Pendiente:** revisar flows.
 
 ## Decisión
 
@@ -64,16 +71,16 @@ drawer, las tabs y los “Ver todo”.
 | 2 | Inicio | Pantalla principal, hero, secciones, acciones rápidas y modales alcanzables | ✅ Construido |
 | 3 | Registros | Registros, Métodos, Categorías, Tipos de pago y Tipos de registro; alta, edición, filtros y swipe | ✅ Construido |
 | 4 | Compromisos | Compromisos, Financiamientos, Por tipo de registro, Por método, Por categoría y Por tipo de pago | ✅ Construido |
-| 5 | Personas | Listado, detalle/estado de cuenta, alta y edición | ✅ Construido |
+| 5 | Personas | Listado, estado de cuenta, alta, edición y pago | ✅ Construido |
 | 6 | Resumen | Resumen, Por método, Por categoría y Por tipo de pago | ✅ Construido |
 | 7 | Créditos | Resumen de tarjetas, consumo, límites y cortes | ✅ Construido |
 | 8 | Ahorros | Metas, aportes, retiros, detalle y progreso | ✅ Construido |
-| 9 | Lista de compras | Lista, ítems, totales y acciones de la lista | ⏳ Pendiente |
-| 10 | Presupuestos | Presupuestos y Plantillas | ⏳ Pendiente |
-| 11 | Vehículo | Vehículo, Combustible, Mantenimiento y Recordatorios | ⏳ Pendiente |
-| 12 | Cierre | Cierre de periodo y sus acciones | ⏳ Pendiente |
-| 13 | Ayuda | Centro de ayuda, temas y búsqueda | ⏳ Pendiente |
-| 14 | Ajustes | Apariencia, idioma, respaldo y preferencias | ⏳ Pendiente |
+| 9 | Lista de compras | Lista abierta y cerrada, ítems, totales, nueva lista, artículo, compra, escaneo, revisión y confirmaciones | ✅ Construido |
+| 10 | Presupuestos | Plan, saldo esperado, comparación, categorías, plantillas, editor y aplicar plantilla | ✅ Construido |
+| 11 | Vehículo | Vehículo, Combustible, Mantenimiento, Recordatorios y formularios | ✅ Construido |
+| 12 | Cierre | Historial, editor, línea, confirmación y cierre final | ✅ Construido |
+| 13 | Ayuda | Hub, tema, búsqueda sin resultados y novedades | ✅ Construido |
+| 14 | Ajustes | Experiencia, idioma, grupos, respaldo y confirmación | ✅ Construido |
 
 Cada tab de una sección es un tablero propio dentro de su bloque. Cada modal es
 un tablero overlay enlazado desde el botón que lo abre; no se cuenta como
@@ -155,7 +162,42 @@ pantalla.
   gráfico de progreso. Los movimientos muestran aporte, fecha, parte y nota.
 - **Datos de Ahorros:** se crearon dos movimientos válidos (`initial` y
   `deposit`) para que el gráfico y el historial se vean completos.
-
+- **Compras:** la pantalla abre con cabecera “Listas de compras”, selector,
+  filtros Abiertas/Cerradas/Todas, tarjeta de lista, total, artículos con check,
+  editar/eliminar y las acciones Agregar artículo/Cerrar lista. El escaneo se
+  ofrece como botón “Escanear” en la cabecera.
+- **Estados de Compras:** `19j` muestra la lista cerrada con registro vinculado;
+  `19k` la lista cerrada sin registro y el botón “Registrar compra”. El flujo
+  cierre → compra → registro vinculado queda navegable.
+- **Modales de Compras:** nueva lista, artículo, compra, escaneo, revisión de
+  factura, cerrar lista, eliminar lista y eliminar artículo.
+- **Datos de Compras:** el emulador solo tenía una lista con un artículo; el
+  diseño usa tres artículos de ejemplo (Leche, Pan, Café) y precios
+  representativos para mostrar total, marcado y desmarcado. El selector y los
+  filtros son visuales; no hay tableros de selector ni de lista filtrada.
+- **Plural en Compras:** con un solo artículo la app muestra “1 artículos” y
+  “0 de 1 marcados”; queda como FF-17, sin corregir en esta fase.
+- **Presupuestos:** sin plan muestra las seis formas de crearlo; con plan
+  muestra modos Tu parte/Compartido/Total/Propio bruto, resumen planificado vs
+  real, saldo esperado, comparación, categorías y acciones de plantilla.
+- **Plantillas:** listado con predeterminada, duplicar, editar y eliminar;
+  editor con nombre, descripción, notas, predeterminada, total y categorías.
+- **Diseño del hotfix:** la pill de grupo se añadió a las cabeceras de los
+  tableros existentes; Compra usa “Grupo activo” y Editar registro incorpora el
+  campo Grupo con la ayuda de mover sin cambiar fecha.
+- **Vehículo:** 4 tabs (Vehículo, Combustible, Mantenimiento y Recordatorios),
+  selector y edición de vehículo, visual, resumen de odómetro/consumo/gasto,
+  próximo aceite y accesos rápidos.
+- **Combustible:** unidades de consumo y volumen, resumen de gasto/consumo,
+  gráfico de cargas y listado con fecha, estación, volumen, total y odómetro.
+- **Mantenimiento y recordatorios:** historial con costos y próximos avisos;
+  recordatorios con fecha, odómetro y estado.
+- **Formularios de Vehículo:** carga de combustible, mantenimiento,
+  recordatorio y alta/edición de vehículo. Los formularios de gasto muestran el
+  grupo activo y no duplican el selector global.
+- **Cierre:** historial con borrador/finalizado, aviso de que es solo cálculo,
+  editor con nombre, fecha, periodo, balance, secciones, resultado, notas y
+  acciones; línea y confirmación de finalización; estado vacío.
 ## Alcance
 
 - Fundamentos: color, tipografía, espaciado, radios, alturas de control y
@@ -211,6 +253,28 @@ Gradle tome ese JDK.
   muestre de forma estable.
 - Las interacciones viven dentro de cada página; no cruzan entre `Bright` y
   `Dark`.
+- **Estado:** 725 por página: 273 navegaciones, 296 overlays y 156 cierres.
+  Incluyen drawer, menú, tabs, acciones, formularios, diálogos, filas, Compras,
+  Presupuestos, Vehículo, Cierre, Ayuda y Ajustes.
+- **Flujos:** `PocketTool · Bright` y `PocketTool · Dark`, ambos desde
+  `12 · Inicio`.
+- **Compras:** el cierre abre el estado cerrado sin registro; “Registrar compra”
+  abre el modal de compra y su confirmación lleva al estado cerrado con registro.
+  El escaneo abre la revisión y esta continúa al modal de compra.
+- **Presupuestos:** “Gestionar plantillas” y “Guardar como plantilla” abren
+  Plantillas; “Agregar categoría” y “Agregar” abren el formulario de línea;
+  “Aplicar plantilla” abre su modal; “Nueva plantilla” y editar abren el editor.
+  “Ver todo” del bloque Presupuesto de Inicio y “Editar plan” de Resumen abren el
+  plan.
+- **Vehículo:** tabs, alta/edición de vehículo, carga de combustible,
+  mantenimiento, recordatorio y accesos rápidos del resumen.
+- **Cierre:** historial, editor, línea, finalizar, vacío y final de solo lectura.
+- **Ayuda:** temas del catálogo → tema; novedades → modal; el tema enlaza a
+  relacionados. Solo se dibujan ejemplos, no cada tema del catálogo.
+- **Ajustes:** secciones colapsables, grupos, respaldo y confirmación de
+  restaurar; el resto reutiliza el patrón.
+- **Personas:** estado de cuenta y pago parcial en `15e`.
+  El swipe se representa con `13l`, no como gesto real.
 
 ## Datos
 
@@ -260,9 +324,9 @@ Gradle tome ese JDK.
   exportar PNG tras cada bloque.
 - **Deriva de esquema:** si un dato no existe, se propone en otra fase; no se
   dibuja como si existiera.
-- **Interacciones no funcionales:** aunque cada botón tiene una interacción
-  asignada, no está conectada a destinos ni flujos; en visualización no se puede
-  navegar ni abrir modales. Hay que conectarlas y probarlas antes de cerrar.
+- **Interacciones sin probar:** ya están conectadas y los flujos existen, pero
+  falta recorrerlas en el modo de visualización de Penpot; los enlaces a bloques
+  futuros quedan pendientes por diseño.
 
 ## No objetivos
 

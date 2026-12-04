@@ -1,51 +1,49 @@
 ---
-description: Planifica una funcionalidad con decisión breve y anexo técnico
-agent: plan
+description: Planifica, diseña en Penpot y construye con paridad de diseño
 ---
 
-Analiza la funcionalidad: $ARGUMENTS
+Funcionalidad: $ARGUMENTS
 
-Trabaja SOLO en modo plan: investiga, propone y pregunta; no edites archivos.
+Actúa como orquestador. Trabaja en este orden y no mezcles roles.
 
-## Objetivo de la respuesta
+## 1. Planner
 
-Ayudar a **decidir**, no demostrar análisis. La primera parte debe leerse en
-menos de un minuto; el detalle técnico va después y solo si cambia la decisión.
+- Carga las skills que apliquen; empieza por `pockettool-docs`.
+- Crea o actualiza `docs/plans/fase-XX-...` con decisión, alcance, datos,
+  interacciones, ayuda, pruebas y criterios.
+- Actualiza `docs/phases.md` solo al iniciar o cerrar la fase.
+- No escribas código. Pide aprobación del plan.
 
-## Formato obligatorio
+## 2. Designer
 
-### Decisión
+- Carga `pockettool-design` y lee `docs/design/`.
+- Crea/actualiza el bloque en `Bright` y `Dark`: tableros, tabs, estados,
+  overlays, tokens, datos de ejemplo e interacciones.
+- Conecta drawer, tabs, “Ver todo”, modales y flows; aplica el hotfix de grupo
+  global si la pantalla crea o edita registros.
+- Actualiza `docs/design/board-inventory.md` y el plan. No toques la app.
+- Pide aprobación del diseño.
 
-- Resultado esperado en 1–2 frases.
-- 3–5 bullets de alcance y beneficio para el usuario.
-- **Decisiones pendientes:** máximo 3, cada una con opción recomendada primero.
-- **Impacto:** tabla de máximo 6 filas (`UI`, `DB`, `Dominio`, `Registros`,
-  `i18n/ayuda`, `Pruebas/docs`) con `Sí/No` y una frase. Si no aplica, escribe
-  “No aplica” y no lo desarrolles.
+## 3. Builder
 
-### Plan
+- Solo con plan y diseño aprobados.
+- Implementa la app para que quede igual al diseño; usa `pockettool-ui`,
+  `pockettool-db`, `pockettool-domain`, `pockettool-records` y
+  `pockettool-help` según corresponda.
+- Mantén el plan y la fase; agrega pruebas, ayuda y documentación.
+- Si el diseño exige un campo o regla nueva, detente y abre una decisión.
 
-- 3–7 pasos con resultado verificable y archivos principales; no inventarios
-  completos.
-- Criterios de aceptación: máximo 6, medibles.
-- Riesgos: máximo 3, con mitigación.
-- Verificación: solo comandos y QA relevantes.
+## 4. Verifier
 
-### Anexo técnico (opcional)
-
-Inclúyelo solo si la decisión depende de él: modelo/migración, contratos,
-pruebas, ayuda o documentación. Si no aporta, omítelo.
+- Ejecuta typecheck, `test:db`, Jest, lint, doctor y `docs:audit`.
+- Compila/instala el APK y compara pantallas con Penpot.
+- Actualiza `board-inventory`, checklist de paridad, ayuda y plan.
+- Al cerrar, archiva el plan y actualiza `docs/phases.md`.
 
 ## Reglas
 
-- Carga solo las skills que apliquen. Resume su impacto; no copies su checklist.
-- `pockettool-records` aplica si se mueve dinero; indica crear, vincular u
-  omitir o explica por qué no aplica.
-- No repitas hallazgos del código, arquitectura existente ni reglas de AGENTS.
-- Elimina información que no cambie una decisión, un riesgo o un paso.
-- Evita repetir el objetivo, listar todos los archivos, escribir criterios
-  exhaustivos o explicar lo que ya funciona.
-- Si la funcionalidad es grande, propone fases y pide elegir alcance.
-- Pregunta solo lo bloqueante; si puedes decidir con el código, decide y
-  registra el supuesto.
-- No implementes. Espera aprobación y cambio a agente de ejecución.
+- Usa subagentes `general` para Designer y Builder si están disponibles; si no,
+  ejecuta los roles secuencialmente en esta sesión.
+- No avances de rol sin aprobación.
+- Penpot es espejo; el código es la fuente de verdad.
+- Todo cambio visible actualiza la ayuda en el mismo cambio.
