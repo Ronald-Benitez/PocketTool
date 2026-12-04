@@ -8,8 +8,7 @@ Límites.
 
 ## Estado
 
-- **Fase 26 planificada, en espera.** No iniciar hasta autorización o cierre de
-  Fase 25.
+- **Fase 26 en progreso desde 2026-12-03.** La Fase 25 quedó cerrada y archivada.
 - Plan: [`fase-26-estetica-limpia-y-correcciones-plan.md`](fase-26-estetica-limpia-y-correcciones-plan.md).
 - Rama de trabajo: `docs/penpot-linux-plan`. `dev` queda para el merge manual.
 - El emulador está apagado; `npm run design:env` lo levanta si hace falta.
@@ -24,7 +23,8 @@ Límites.
 
 ## Ya hecho
 
-- Plan de Fase 26 con FF-01 a FF-19 y pendientes de `futuro-borrador.md`.
+- Plan de Fase 26 con FF-01 a FF-19 (sección Hallazgos) y los pendientes del
+  borrador futuro (sección Pendientes heredados).
 - **FF-18:** `mapDatabaseError` lee el `cause` del ORM; `SettlementForm`
   traduce `dbErrors.*`, limita notas a 240 y tiene prueba.
 - **FF-19:** caso de dos compras con pagadores distintos documentado; falta
@@ -52,7 +52,7 @@ Límites.
 - `src/db/errors.ts`
 - `src/components/people/SettlementForm.tsx`
 - `src/domain/shared/statement.ts`
-- `docs/plans/future-fixes.md`
+- `docs/plans/fase-26-estetica-limpia-y-correcciones-plan.md`
 - `docs/architecture/visual-identity.md`
 
 ## Comandos
@@ -71,5 +71,5 @@ npm run design:env -- --build   # solo si toca APK
 - No tocar reglas de negocio ni presupuestos, créditos o compras salvo el
   hallazgo explícito.
 - No reintroducir glass en Penpot.
-- No cerrar Fase 25 ni Fase 26 sin confirmación.
+- No cerrar Fase 26 sin confirmación.
 - Si un hallazgo pide un campo nuevo, detenerse y abrir decisión.
