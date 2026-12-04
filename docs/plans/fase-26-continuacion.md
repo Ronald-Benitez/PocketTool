@@ -50,8 +50,8 @@ Verificación · Límites.
   participantes no muestra resumen compartido, selector de alcance ni serie
   compartida en el gráfico.
 - **FF-18:** `mapDatabaseError` lee el `cause` del ORM; `SettlementForm`
-  traduce `dbErrors.*`, limita notas a 240 y tiene prueba. Falta validarlo con
-  un pago real en el emulador; no hay dispositivo conectado.
+  traduce `dbErrors.*`, limita notas a 240 y tiene prueba. Validado en el
+  emulador con `extras/backup.sql`: el pago se registra sin error.
 - Snapshot `.penpot`, checksum y comando `npm run design:env`.
 
 ## Orden
@@ -89,11 +89,12 @@ npm run design:env -- --check
 npm run design:env -- --build   # solo si toca APK
 ```
 
-## Verificación (2026-12-03)
+## Verificación (2026-12-04)
 
 - `npm run typecheck` OK.
-- `npm run test:db` ALL TESTS PASSED, incluida la migración `0030`.
-- `npm test`: 61 suites y 402 pruebas.
+- `npm run test:db` ALL TESTS PASSED, incluidas `0030`, la reconciliación de
+  versión y la reparación de FKs `__legacy_*`.
+- `npm test`: 62 suites y 406 pruebas.
 - `npm run lint`: 0 errores.
 - `npm run docs:audit`: presupuesto en verde.
 - `npx expo export --platform android`: bundle generado.
