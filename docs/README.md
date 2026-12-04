@@ -45,6 +45,8 @@ vive en una sola capa. El procedimiento y los límites están en la skill
   pendientes y pasos para retomar la Fase 25.
 - [`plans/fase-26-estetica-limpia-y-correcciones-plan.md`](plans/fase-26-estetica-limpia-y-correcciones-plan.md):
   eliminación del glass, estética limpia y correcciones pendientes.
+- [`plans/fase-26-continuacion.md`](plans/fase-26-continuacion.md): brief de
+  traspaso para retomar la Fase 26 en una sesión nueva.
 - [`plans/future-fixes.md`](plans/future-fixes.md): correcciones detectadas al
   recorrer la app para el rediseño (i18n, compras, respaldo y UI).
 - [`legacy/fixes-grupo-global-plan.md`](legacy/fixes-grupo-global-plan.md):

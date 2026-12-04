@@ -9,7 +9,8 @@ errores de base de datos detectados durante la Fase 25.
 Diseño · Pruebas · Criterios · Riesgos · No objetivos.
 
 **Estado:** ⏸️ En espera · **Inicio:** — · **Fase:** 26
-**Base:** `future-fixes.md` (FF-01 a FF-18) y `futuro-borrador.md`.
+**Base:** `future-fixes.md` (FF-01 a FF-19) y `futuro-borrador.md`.
+**Continuación:** [`fase-26-continuacion.md`](fase-26-continuacion.md).
 
 ## Estado
 

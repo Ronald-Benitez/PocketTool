@@ -1,0 +1,75 @@
+# Fase 26 — Continuación
+
+**Cuándo leer:** al retomar la Fase 26 en una sesión nueva.
+**Resumen:** estado mínimo, decisiones, archivos y orden de trabajo para implementar
+la estética limpia y las correcciones pendientes sin releer toda la Fase 25.
+**Secciones:** Estado · Decisiones · Ya hecho · Orden · Archivos · Comandos ·
+Límites.
+
+## Estado
+
+- **Fase 26 planificada, en espera.** No iniciar hasta autorización o cierre de
+  Fase 25.
+- Plan: [`fase-26-estetica-limpia-y-correcciones-plan.md`](fase-26-estetica-limpia-y-correcciones-plan.md).
+- Rama de trabajo: `docs/penpot-linux-plan`. `dev` queda para el merge manual.
+- El emulador está apagado; `npm run design:env` lo levanta si hace falta.
+
+## Decisiones
+
+- **Eliminar el glass de la app.** El espejo Penpot ya es sólido.
+- `SectionCard` deja de usar `glass` por defecto; sustituir usos explícitos en
+  Registros, tabla de registros y galería.
+- No se agregan campos, cuentas ni flujos de producto.
+- La comprobación visual con emulador es **opcional** en el cierre de fase.
+
+## Ya hecho
+
+- Plan de Fase 26 con FF-01 a FF-19 y pendientes de `futuro-borrador.md`.
+- **FF-18:** `mapDatabaseError` lee el `cause` del ORM; `SettlementForm`
+  traduce `dbErrors.*`, limita notas a 240 y tiene prueba.
+- **FF-19:** caso de dos compras con pagadores distintos documentado; falta
+  separar compras/pagos en la tarjeta y mostrar reconciliación.
+- Snapshot `.penpot`, checksum y comando `npm run design:env`.
+
+## Orden
+
+1. **Glass fuera:** `SectionCard`, Registros, tabla y galería; actualizar
+   `visual-identity.md`, `ui.md`, `src/ui/AGENTS.md` y prueba de `Surface`.
+2. **Personas:** FF-19 (compras vs pagos), FF-13 (acciones) y validar FF-18.
+3. **i18n y formatos:** FF-01, FF-02, FF-03, FF-04 y FF-17.
+4. **Respaldos:** FF-05, FF-06 y reparación de `SavingsHistory` al importar.
+5. **Pulido:** FF-07 a FF-11 y FF-14 a FF-16.
+6. **Cierre:** APK, documentación, ayuda y verificación de cierre.
+
+## Archivos clave
+
+- `src/ui/primitives/Surface.tsx`
+- `src/ui/data-display/SectionCard.tsx`
+- `src/ui/theme/tokens.ts`
+- `app/(financials)/RecordsScreen.tsx`
+- `src/components/records/records-table.tsx`
+- `app/gallery.tsx`
+- `src/db/errors.ts`
+- `src/components/people/SettlementForm.tsx`
+- `src/domain/shared/statement.ts`
+- `docs/plans/future-fixes.md`
+- `docs/architecture/visual-identity.md`
+
+## Comandos
+
+```bash
+npm run typecheck
+npm test -- --runInBand
+npm run test:db
+npm run docs:audit
+npm run design:env -- --check
+npm run design:env -- --build   # solo si toca APK
+```
+
+## Límites
+
+- No tocar reglas de negocio ni presupuestos, créditos o compras salvo el
+  hallazgo explícito.
+- No reintroducir glass en Penpot.
+- No cerrar Fase 25 ni Fase 26 sin confirmación.
+- Si un hallazgo pide un campo nuevo, detenerse y abrir decisión.

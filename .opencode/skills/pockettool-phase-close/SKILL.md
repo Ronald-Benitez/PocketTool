@@ -38,6 +38,22 @@ npm run docs:audit
 Ejecuta `npx expo export --platform android` cuando la fase toque código de
 producto o Expo. No bloquees por web.
 
+## Comprobación visual
+
+El code-to-design ya terminó. La comprobación con emulador es **opcional** y se
+hace aquí, no como requisito de otras skills.
+
+- Si la fase toca UI y hay emulador disponible: instala el APK, captura las
+  pantallas afectadas en claro y oscuro, y compáralas con Penpot o con la
+  referencia aprobada.
+- Revisa navegación, textos, truncamientos, estados vacíos y errores visibles.
+- Guarda las capturas fuera del repositorio y anota en el cierre qué se revisó.
+- Si no hay emulador, apóyate en typecheck, pruebas y revisión de código; deja
+  constancia de que la comprobación visual se omitió. No bloquees el cierre por
+  ello.
+- Un defecto visual encontrado se registra como pendiente o se corrige antes de
+  cerrar; no se oculta.
+
 ## Actualizar documentación
 
 1. `docs/phases.md`:
