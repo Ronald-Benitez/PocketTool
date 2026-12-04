@@ -4,7 +4,7 @@
 **Resumen:** estado mínimo, decisiones, archivos y orden de trabajo para implementar
 la estética limpia y las correcciones pendientes sin releer toda la Fase 25.
 **Secciones:** Estado · Decisiones · Ya hecho · Orden · Archivos · Comandos ·
-Límites.
+Verificación · Límites.
 
 ## Estado
 
@@ -82,6 +82,17 @@ npm run docs:audit
 npm run design:env -- --check
 npm run design:env -- --build   # solo si toca APK
 ```
+
+## Verificación (2026-12-03)
+
+- `npm run typecheck` OK.
+- `npm run test:db` ALL TESTS PASSED, incluida la migración `0030`.
+- `npm test`: 61 suites y 402 pruebas.
+- `npm run lint`: 0 errores.
+- `npm run docs:audit`: presupuesto en verde.
+- `npx expo export --platform android`: bundle generado.
+- `npm run design:env -- --check`: entorno listo; no había emulador conectado,
+  así que FF-18 y la revisión visual siguen pendientes.
 
 ## Límites
 
