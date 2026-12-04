@@ -32,7 +32,9 @@ export const summariesEn = {
         "today": "Today",
         "transfers": "Tranfers",
         "recordsDetail": "Records Detail",
-        "noData": "No data"
+        "noData": "No data",
+        "cashCreditHint":
+            "In cash view, credit expenses show 0 because no cash left your accounts yet. They still count in consumption."
     },
     "credits": {
         "previous": "Previous",
@@ -256,7 +258,9 @@ export const summariesEs: MessageShape<typeof summariesEn> = {
         "today": "Hoy",
         "transfers": "Tranferencias",
         "recordsDetail": "Detalle de registros",
-        "noData": "Sin datos"
+        "noData": "Sin datos",
+        "cashCreditHint":
+            "En la vista Caja, las compras a crédito muestran 0 porque todavía no salió dinero de tus cuentas. En Consumo sí suman."
     },
     "credits": {
         "previous": "Previo",

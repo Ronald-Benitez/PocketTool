@@ -40,9 +40,9 @@ Límites.
 - **FF-19:** la tarjeta y el estado de cuenta separan compras de pagos y el
   saldo se reconcilia; la prueba de dos compras con pagadores distintos ya
   existe en `statement.test.ts`.
-- **FF-14:** pendiente de decisión. En Consumo/Total la compra a crédito suma;
-  en Caja/Pagado el efecto `=` vale 0 por diseño. Falta confirmar en qué modo se
-  observó el $0 antes de cambiar la regla.
+- **FF-14:** resuelto como aclaración de comportamiento. En Consumo/Total la
+  compra a crédito suma; en Caja/Pagado el efecto `=` vale 0 por diseño y la
+  tarjeta de Resumen lo explica con un tooltip.
 - **FF-18:** `mapDatabaseError` lee el `cause` del ORM; `SettlementForm`
   traduce `dbErrors.*`, limita notas a 240 y tiene prueba. Falta validarlo con
   un pago real en el emulador; no hay dispositivo conectado.

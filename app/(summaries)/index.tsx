@@ -208,7 +208,18 @@ const Index = () => {
 
                 {showBudget ? <BudgetSummaryBlock /> : null}
 
-                <SectionCard title={t('resume.summaryByRecordType')} padded={false}>
+                <SectionCard
+                    title={t('resume.summaryByRecordType')}
+                    padded={false}
+                    tooltip={
+                        effectiveBalanceMode === 'cash'
+                            ? {
+                                  title: t('resume.summaryByRecordType'),
+                                  body: t('resume.cashCreditHint'),
+                              }
+                            : undefined
+                    }
+                >
                     {balanceByRecordType && balanceByRecordType.length > 0 ? (
                         balanceByRecordType.map((item, index) => (
                             <ListItem
