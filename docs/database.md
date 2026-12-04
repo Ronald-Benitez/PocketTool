@@ -112,6 +112,8 @@ El export es un dump SQL con cabecera opcional:
   caché) y queda disponible con “Restaurar respaldo previo”.
 - Tras importar se ejecuta la reparación de `SavingsHistory` aunque el dump ya
   declare una versión de esquema reciente.
+- Al importar, la versión se reconcilia con la tabla `migrations` del dump y se
+  reconstruyen las FKs que apuntan a tablas temporales `__legacy_*`.
 - Exportar permite compartir o guardar el `.sql` en una carpeta elegida por el
   usuario.
 

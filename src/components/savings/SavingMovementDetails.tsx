@@ -3,6 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 
 import type { SavingMovementView } from '@/src/db/repositories/savings';
+import { movementKindKey } from '@/src/components/savings/movementKind';
 import { useFormatDate } from '@/src/hooks/useFormatDate';
 import { useLanguage } from '@/src/lang/LanguageContext';
 import { formatMoneyWithSymbol } from '@/src/utils';
@@ -20,20 +21,6 @@ type Props = {
   personName?: string | null;
   onClose: () => void;
 };
-
-const KNOWN_MOVEMENT_KINDS = [
-  'initial',
-  'deposit',
-  'withdrawal',
-  'interest',
-  'adjustment',
-  'payment',
-] as const;
-
-const movementKindKey = (kind: string) =>
-  KNOWN_MOVEMENT_KINDS.includes(kind as (typeof KNOWN_MOVEMENT_KINDS)[number])
-    ? `savings.movement.kinds.${kind}`
-    : 'savings.movement.kinds.other';
 
 const kindIcon = (kind: string) => {
   if (kind === 'withdrawal') return 'arrow-downward';

@@ -93,6 +93,25 @@ const toCentsExpr = (column: string, oldType: string) => {
 const typeMatches = (oldType: string, desired: string) =>
   oldType.trim().toUpperCase() === desired.trim().toUpperCase();
 
+const hasStaleForeignKeys = async (
+  db: SQLiteDatabase,
+  actualTable: string
+): Promise<boolean> => {
+  const foreignKeys = await db.getAllAsync<{ table: string }>(
+    `PRAGMA foreign_key_list(${quoteIdent(actualTable)})`
+  );
+  if (foreignKeys.length === 0) return false;
+
+  const tables = await db.getAllAsync<{ name: string }>(
+    "SELECT name FROM sqlite_master WHERE type = 'table'"
+  );
+  const existing = new Set(tables.map((table) => table.name.toLowerCase()));
+  return foreignKeys.some((foreignKey) => {
+    const target = foreignKey.table.toLowerCase();
+    return target.startsWith('__legacy_') || !existing.has(target);
+  });
+};
+
 const isConvertedColumn = (table: TableName, columnName: string) => {
   const kind = columnKind(table, columnName);
   return kind === 'money' || kind === 'timestamp';
@@ -113,6 +132,10 @@ const needsRebuild = async (db: SQLiteDatabase, table: TableDefinition): Promise
       return true;
     }
   }
+
+  // Dumps created during an interrupted rebuild can keep FKs pointing to
+  // `__legacy_*` tables. Rebuild so the canonical FK targets are restored.
+  if (await hasStaleForeignKeys(db, actual)) return true;
 
   return false;
 };
@@ -225,8 +248,15 @@ export const prepareReferenceTables = async (db: SQLiteDatabase) => {
 };
 
 export const ensureSchema = async (db: SQLiteDatabase) => {
-  await prepareReferenceTables(db);
-  await normalizeSchema(db);
+  // Renaming a table while rebuilding must not rewrite FKs in other tables to
+  // the temporary `__legacy_*` name.
+  await db.execAsync('PRAGMA legacy_alter_table = ON;');
+  try {
+    await prepareReferenceTables(db);
+    await normalizeSchema(db);
+  } finally {
+    await db.execAsync('PRAGMA legacy_alter_table = OFF;');
+  }
 };
 
 export const ensureIndexes = async (db: SQLiteDatabase) => {

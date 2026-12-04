@@ -2026,6 +2026,45 @@ async function testInterruptedRebuild() {
   console.log('interrupted rebuild recovery: OK');
 }
 
+async function testImportWithLegacyForeignKeys() {
+  const raw = new DatabaseSync(':memory:');
+  const db = shim(raw);
+  await migrateDb(db);
+
+  const groupId = q(raw, 'SELECT id FROM groups ORDER BY id LIMIT 1')[0].id;
+  raw.exec('PRAGMA foreign_keys = OFF;');
+  raw.exec('ALTER TABLE groups RENAME TO __legacy_groups;');
+  raw.exec('CREATE TABLE groups (id INTEGER PRIMARY KEY, group_name TEXT);');
+  raw.exec(
+    `INSERT INTO groups (id, group_name)
+     SELECT id, group_name FROM __legacy_groups;`
+  );
+
+  const { ensureSchema } = require(
+    path.join(ROOT, 'src/db/schema/apply.ts')
+  );
+  await ensureSchema(shim(raw));
+
+  const recordsFks = q(raw, 'PRAGMA foreign_key_list(records)');
+  assert.ok(
+    recordsFks.some((foreignKey) => foreignKey.table === 'groups'),
+    'records FK should point to groups after import repair'
+  );
+  assert.ok(
+    !recordsFks.some((foreignKey) => foreignKey.table === '__legacy_groups'),
+    'records FK should not keep the legacy target'
+  );
+
+  raw.exec('PRAGMA foreign_keys = ON;');
+  raw.exec(
+    `INSERT INTO records (amount, record_name, date, group_id)
+     VALUES (1000, 'Repair check', ${Date.now()}, ${groupId});`
+  );
+
+  raw.close();
+  console.log('import with legacy foreign keys: OK');
+}
+
 async function testGroupClosings() {
   const raw = new DatabaseSync(':memory:');
   const db = shim(raw);
@@ -2483,6 +2522,7 @@ async function testRecordSources() {
   await testGroupClosings();
   await testShoppingLists();
   await testShoppingUnitNormalizationMigration();
+  await testImportWithLegacyForeignKeys();
   await testRecordSources();
   await testVehicleSettingsRecordTypeMigration();
   await testVehicleInsert();

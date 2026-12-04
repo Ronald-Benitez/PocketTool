@@ -3,7 +3,7 @@ import {
   computeContributionSummary,
   suggestedContributionCents,
 } from '../contributions';
-import { buildSavingChart } from '../charts';
+import { buildSavingChart, buildSavingChartSpec } from '../charts';
 import { averageMonthlyContributions, computeGoalProgress } from '../goals';
 import { validateSavingRecordMatch } from '../movements';
 import type { SavingLike, SavingMovementLike } from '../types';
@@ -166,6 +166,20 @@ describe('savings domain', () => {
     expect(points[1].totalCents).toBe(1500);
     expect(points[1].ownCents).toBe(1000);
     expect(points[1].sharedCents).toBe(500);
+  });
+
+  it('omits shared series when the saving is not shared', () => {
+    const points = buildSavingChart([
+      movement({ kind: 'initial', amount_cents: 1000, change_date: 1 }),
+    ]);
+    const labels = { total: 'Total', own: 'Own', shared: 'Shared' };
+
+    expect(
+      buildSavingChartSpec(points, labels, false)?.series.map((series) => series.key)
+    ).toEqual(['total']);
+    expect(
+      buildSavingChartSpec(points, labels, true)?.series.map((series) => series.key)
+    ).toEqual(['total', 'own', 'shared']);
   });
 
   it('keeps the initial movement first when dates tie', () => {

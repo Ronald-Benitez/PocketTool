@@ -43,6 +43,12 @@ Verificación · Límites.
 - **FF-14:** resuelto como aclaración de comportamiento. En Consumo/Total la
   compra a crédito suma; en Caja/Pagado el efecto `=` vale 0 por diseño y la
   tarjeta de Resumen lo explica con un tooltip.
+- **Importación de respaldos:** `user_version` se reconcilia con la tabla
+  `migrations`, se reconstruyen las FKs que apuntan a `__legacy_*` y se aplican
+  las migraciones 0029/0030 aunque el destino ya estuviera en la versión actual.
+- **Ahorros:** el saldo inicial queda primero en el historial; un ahorro sin
+  participantes no muestra resumen compartido, selector de alcance ni serie
+  compartida en el gráfico.
 - **FF-18:** `mapDatabaseError` lee el `cause` del ORM; `SettlementForm`
   traduce `dbErrors.*`, limita notas a 240 y tiene prueba. Falta validarlo con
   un pago real en el emulador; no hay dispositivo conectado.
@@ -93,8 +99,10 @@ npm run design:env -- --build   # solo si toca APK
 - `npx expo export --platform android`: bundle generado.
 - APK local `4.0.7` generado en `dist/apk-local/PocketTool-4.0.7.apk`
   (release con firma debug, solo para probar).
-- `npm run design:env -- --check`: entorno listo; no había emulador conectado,
-  así que FF-18 y la revisión visual siguen pendientes.
+- `npm run design:env -- --check`: entorno listo.
+- Emulador `Medium_Phone_API_37.0`: backup `extras/backup.sql` importado; el
+  pago de Personas se registra, el saldo inicial de Multimoney queda primero y
+  el ahorro no compartido no muestra elementos compartidos.
 
 ## Límites
 

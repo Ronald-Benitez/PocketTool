@@ -12,8 +12,36 @@ const getUserVersion = async (db: SQLiteDatabase) => {
   return row?.user_version ?? 0;
 };
 
+/**
+ * Imported dumps keep the destination `user_version`, which can be newer than
+ * the schema they actually contain. The migrations table is the reliable
+ * source of truth, so never trust a user_version above the last recorded one.
+ */
+export const resolveMigrationVersion = (
+  userVersion: number,
+  recordedVersion: number
+) => (recordedVersion > 0 ? Math.min(userVersion, recordedVersion) : userVersion);
+
+const getRecordedVersion = async (db: SQLiteDatabase): Promise<number> => {
+  try {
+    const rows = await db.getAllAsync<{ migration_name: string }>(
+      `SELECT migration_name FROM ${quoteIdent(APP_SCHEMA.Migrations.sqlName)}`
+    );
+    const applied = new Set(rows.map((row) => row.migration_name));
+    return migrations.reduce(
+      (max, migration) =>
+        applied.has(migration.name) ? Math.max(max, migration.version) : max,
+      0
+    );
+  } catch {
+    return 0;
+  }
+};
+
 export const runMigrations = async (db: SQLiteDatabase) => {
-  let version = await getUserVersion(db);
+  const userVersion = await getUserVersion(db);
+  const recordedVersion = await getRecordedVersion(db);
+  let version = resolveMigrationVersion(userVersion, recordedVersion);
 
   for (const migration of migrations) {
     if (migration.version <= version) continue;

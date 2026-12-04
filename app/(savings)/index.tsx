@@ -14,6 +14,7 @@ import { buildSavingChartSpec } from '@/src/domain/savings/charts';
 import type { SavingMovementView, SavingView } from '@/src/db/repositories/savings';
 import { FeatureGate } from '@/src/features';
 import { useLanguage } from '@/src/lang/LanguageContext';
+import { movementKindKey } from '@/src/components/savings/movementKind';
 import { useFormatDate } from '@/src/hooks/useFormatDate';
 import useRecordsStore from '@/src/stores/RecordsStore';
 import { useGroupRefresh } from '@/src/hooks/useGroupRefresh';
@@ -214,18 +215,27 @@ const Index = () => {
   const chart = useMemo(
     () =>
       view
-        ? buildSavingChartSpec(view.chart, {
-            total: t('savings.chart.total'),
-            own: t('savings.chart.own'),
-            shared: t('savings.chart.shared'),
-          })
+        ? buildSavingChartSpec(
+            view.chart,
+            {
+              total: t('savings.chart.total'),
+              own: t('savings.chart.own'),
+              shared: t('savings.chart.shared'),
+            },
+            view.participants.length > 0
+          )
         : null,
     [view, t]
   );
 
   const orderedMovements = useMemo(() => {
     const rows = view?.movements ?? [];
-    return movementOrder === 'asc' ? rows : [...rows].reverse();
+    const initials = rows.filter((movement) => movement.kind === 'initial');
+    const rest = rows.filter((movement) => movement.kind !== 'initial');
+    return [
+      ...initials,
+      ...(movementOrder === 'asc' ? rest : [...rest].reverse()),
+    ];
   }, [view?.movements, movementOrder]);
 
   const detailPersonName =
@@ -444,29 +454,38 @@ const Index = () => {
                     </Row>
                   ) : null}
 
-                  <Row gap='md'>
+                  {view.participants.length > 0 ? (
+                    <Row gap='md'>
+                      <SummaryBlock
+                        label={t('savings.summary.total')}
+                        cents={view.snapshot.totalCents}
+                        size='md'
+                        accentColor={colors.chartPlanned}
+                        style={{ flex: 1 }}
+                      />
+                      <SummaryBlock
+                        label={t('savings.summary.own')}
+                        cents={view.snapshot.ownCents}
+                        size='md'
+                        accentColor={colors.primary}
+                        style={{ flex: 1 }}
+                      />
+                      <SummaryBlock
+                        label={t('savings.summary.shared')}
+                        cents={view.snapshot.sharedCents}
+                        size='md'
+                        accentColor={colors.textMuted}
+                        style={{ flex: 1 }}
+                      />
+                    </Row>
+                  ) : (
                     <SummaryBlock
                       label={t('savings.summary.total')}
                       cents={view.snapshot.totalCents}
                       size='md'
                       accentColor={colors.chartPlanned}
-                      style={{ flex: 1 }}
                     />
-                    <SummaryBlock
-                      label={t('savings.summary.own')}
-                      cents={view.snapshot.ownCents}
-                      size='md'
-                      accentColor={colors.primary}
-                      style={{ flex: 1 }}
-                    />
-                    <SummaryBlock
-                      label={t('savings.summary.shared')}
-                      cents={view.snapshot.sharedCents}
-                      size='md'
-                      accentColor={colors.textMuted}
-                      style={{ flex: 1 }}
-                    />
-                  </Row>
+                  )}
                 </Stack>
               </SectionCard>
 
@@ -477,20 +496,22 @@ const Index = () => {
                   body: t('savings.contribution.noRuleHint'),
                 }}
                 action={
-                  <Row gap='xs'>
-                    <Button
-                      label={t('savings.scope.own')}
-                      size='sm'
-                      variant={scope === 'own' ? 'primary' : 'outline'}
-                      onPress={() => setScope('own')}
-                    />
-                    <Button
-                      label={t('savings.scope.global')}
-                      size='sm'
-                      variant={scope === 'global' ? 'primary' : 'outline'}
-                      onPress={() => setScope('global')}
-                    />
-                  </Row>
+                  view.participants.length > 0 ? (
+                    <Row gap='xs'>
+                      <Button
+                        label={t('savings.scope.own')}
+                        size='sm'
+                        variant={scope === 'own' ? 'primary' : 'outline'}
+                        onPress={() => setScope('own')}
+                      />
+                      <Button
+                        label={t('savings.scope.global')}
+                        size='sm'
+                        variant={scope === 'global' ? 'primary' : 'outline'}
+                        onPress={() => setScope('global')}
+                      />
+                    </Row>
+                  ) : undefined
                 }
               >
                 <Stack gap='md'>
@@ -605,7 +626,7 @@ const Index = () => {
                     return (
                       <ListItem
                         key={movement.id}
-                        title={t(`savings.movement.kinds.${movement.kind}` as never)}
+                        title={t(movementKindKey(movement.kind) as never)}
                         subtitle={`${formatDate(movement.change_date)} · ${personName}${
                           movement.note ? ` · ${movement.note}` : ''
                         }`}

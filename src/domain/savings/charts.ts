@@ -35,42 +35,47 @@ export const buildSavingChart = (
 
 export const buildSavingChartSpec = (
   points: SavingChartPoint[],
-  labels: { total: string; own: string; shared: string }
+  labels: { total: string; own: string; shared: string },
+  showShared = true
 ): ChartSpec | null => {
   if (points.length === 0) return null;
+
+  const totalSeries = {
+    key: 'total',
+    label: labels.total,
+    tone: 'planned' as const,
+    points: points.map((point) => ({
+      x: point.date,
+      y: point.totalCents,
+    })),
+  };
 
   return {
     kind: 'line',
     xAxis: { type: 'time', format: 'date' },
     yAxis: { format: 'money' },
-    series: [
-      {
-        key: 'total',
-        label: labels.total,
-        tone: 'planned',
-        points: points.map((point) => ({
-          x: point.date,
-          y: point.totalCents,
-        })),
-      },
-      {
-        key: 'own',
-        label: labels.own,
-        tone: 'primary',
-        points: points.map((point) => ({
-          x: point.date,
-          y: point.ownCents,
-        })),
-      },
-      {
-        key: 'shared',
-        label: labels.shared,
-        tone: 'muted',
-        points: points.map((point) => ({
-          x: point.date,
-          y: point.sharedCents,
-        })),
-      },
-    ],
+    series: showShared
+      ? [
+          totalSeries,
+          {
+            key: 'own',
+            label: labels.own,
+            tone: 'primary',
+            points: points.map((point) => ({
+              x: point.date,
+              y: point.ownCents,
+            })),
+          },
+          {
+            key: 'shared',
+            label: labels.shared,
+            tone: 'muted',
+            points: points.map((point) => ({
+              x: point.date,
+              y: point.sharedCents,
+            })),
+          },
+        ]
+      : [totalSeries],
   };
 };
