@@ -40,6 +40,7 @@ Decisiones.
 | Fase 24 — Escaneo de facturas para lista de compras | ⏸️ En espera | — |
 | Fase 25 — Diseño en Penpot desde cero | ⏸️ En pausa | — |
 | Fase 25.1 — Fixes de grupo global y registros | ✅ Finalizada | 2026-12-02 |
+| Fase 26 — Estética limpia y correcciones | ⏸️ En espera | — |
 
 ## Fase activa
 
@@ -47,9 +48,9 @@ Decisiones.
 
 Plan: [`plans/fase-25-diseno-penpot-plan.md`](plans/fase-25-diseno-penpot-plan.md).
 Bloque a bloque en orden del drawer, con tabs y modales. Code-to-design en
-`Bright` y `Dark`, sin glass. Verificado: Penpot 2.18, MCP, tokens, emulador y
-pruebas; 14/14 bloques y APK. Interacciones conectadas (725 por página) y flujos
-`Bright`/`Dark`; revisión en curso. 24 en espera.
+`Bright` y `Dark`, sin glass. Verificado: Penpot, MCP, tokens, emulador y
+pruebas; 14/14 bloques y APK. Interacciones (725 por página) y flujos; revisión
+en curso. 24 en espera.
 
 ## Arquitectura actual (resumen)
 

@@ -34,6 +34,8 @@ de ejemplo se cargaron con un respaldo SQL generado desde el esquema real.
 | FF-15 | Créditos | Con límite 0 y consumo de $1450, “Crédito disponible” y “Utilización” muestran $0 y 0 %. | Mostrar “Sin límite” o “N/A” cuando no hay límite, y evitar la división por cero. | P2 |
 | FF-16 | Ahorros | Un `kind` de movimiento desconocido (`contribution`) muestra la clave cruda `savings.movement.kinds.c…`. | Validar el `kind` al leer/importar y mostrar un fallback legible. | P2 |
 | FF-17 | Compras | Con un solo artículo, la lista muestra “1 artículos” y “0 de 1 marcados”; el plural es fijo. | Pluralizar `shopping.list.items` y `shopping.list.checked` por cantidad y agregar pruebas de idioma. | P3 |
+| FF-18 | Personas | Al registrar un pago aparece “No se pudo completar la acción”, incluso cuando el error real es de base de datos o de validación. | Hacer que `mapDatabaseError` lea el `cause` del ORM y que `SettlementForm` traduzca `dbErrors.*`; limitar notas a 240 y cubrir con prueba. Corregido al preparar la Fase 26. | P1 |
+| FF-19 | Personas | Con dos compras de pagadores distintos, la tarjeta suma compras y pagos bajo “Pagado por…” y el saldo puede parecer incorrecto; hace falta distinguir ambos conceptos y reconciliar el detalle. | Separar compras y pagos en la tarjeta, mostrar el cálculo del saldo y verificar el caso $100 del usuario + $50 de la otra persona con y sin pagos. | P1 |
 
 ## Prioridad
 

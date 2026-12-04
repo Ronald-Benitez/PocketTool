@@ -43,6 +43,8 @@ vive en una sola capa. El procedimiento y los límites están en la skill
   diseño en Penpot por bloques, completa (14/14), pendiente validar flows.
 - [`plans/fase-25-continuacion.md`](plans/fase-25-continuacion.md): estado,
   pendientes y pasos para retomar la Fase 25.
+- [`plans/fase-26-estetica-limpia-y-correcciones-plan.md`](plans/fase-26-estetica-limpia-y-correcciones-plan.md):
+  eliminación del glass, estética limpia y correcciones pendientes.
 - [`plans/future-fixes.md`](plans/future-fixes.md): correcciones detectadas al
   recorrer la app para el rediseño (i18n, compras, respaldo y UI).
 - [`legacy/fixes-grupo-global-plan.md`](legacy/fixes-grupo-global-plan.md):
