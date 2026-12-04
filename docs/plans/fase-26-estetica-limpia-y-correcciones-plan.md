@@ -12,7 +12,7 @@ No objetivos.
 
 **Estado:** 🚧 En progreso · **Inicio:** 2026-12-03 · **Fase:** 26
 **Avance:** Hitos 1–4 completos (glass, i18n, fechas, unidades, plurales,
-respaldos y pulido). Quedan la validación de FF-18 en el emulador y el cierre.
+respaldos y pulido). FF-18 y FF-20 validados en el emulador; queda el cierre.
 **Base:** FF-01 a FF-19 y el borrador de pendientes futuros, absorbidos aquí.
 **Continuación:** [`fase-26-continuacion.md`](fase-26-continuacion.md).
 
@@ -74,6 +74,12 @@ el `cause` del ORM y `SettlementForm` muestra el código real.
    - Botón manual de refresco solo si el foco no cubre un flujo real.
    - Revisar `GroupSelector` al borrar el último grupo.
    - Reparación de `SavingsHistory` al restaurar respaldos previos.
+7. **Campos de dinero y foco en modales (FF-20).**
+   - Mostrar vacío con placeholder `0.00` cuando el monto es cero.
+   - Seleccionar todo al enfocar un monto existente para reemplazarlo.
+   - Formatear a dos decimales al salir; si queda vacío, mantener el placeholder.
+   - Reajustar el scroll del `Modal` cuando `keyboardDidShow` para que el input
+     no quede detrás del teclado.
 
 ## Correcciones
 
@@ -91,6 +97,7 @@ el `cause` del ORM y `SettlementForm` muestra el código real.
 | FF-05/06 | P2 | Respaldo guardable y reinicio tras importar. |
 | FF-07/08/09/10/11 | P2/P3 | Ajustes de títulos, fechas, chips, etiquetas y seed. |
 | FF-14/15/16 | P2 | Resumen de crédito, límite cero y `kind` desconocido. |
+| FF-20 | P2 | Montos sin ceros obligatorios y modales que mantienen el input visible con el teclado. |
 
 ## Hallazgos
 
@@ -121,6 +128,7 @@ generado desde el esquema real.
 | FF-17 | Compras | Con un solo artículo, la lista muestra “1 artículos” y “0 de 1 marcados”; el plural es fijo. | Pluralizar `shopping.list.itemsOne`/`itemsOther` y `checkedOne`/`checkedOther` por cantidad y agregar pruebas de idioma. | P3 |
 | FF-18 | Personas | Al registrar un pago aparece “No se pudo completar la acción”, incluso cuando el error real es de base de datos o de validación. | `mapDatabaseError` lee el `cause` del ORM y `SettlementForm` traduce `dbErrors.*`; notas limitadas a 240 y cubierto con prueba. Corregido al preparar la Fase 26. | P1 |
 | FF-19 | Personas | Con dos compras de pagadores distintos, la tarjeta suma compras y pagos bajo “Pagado por…” y el saldo puede parecer incorrecto; hace falta distinguir ambos conceptos y reconciliar el detalle. | Separar compras y pagos en la tarjeta, mostrar el cálculo del saldo y verificar el caso $100 del usuario + $50 de la otra persona con y sin pagos. | P1 |
+| FF-20 | UI/inputs | Los campos de dinero muestran `0.00` y el foco no selecciona; escribir antes del primer cero produce `10.00`. En modales el input queda detrás del teclado hasta que el usuario escribe. | Cero como vacío con placeholder `0.00`, seleccionar todo al enfocar un monto existente, formatear al salir y reajustar el scroll al aparecer el teclado. | P2 |
 
 Prioridad: **P1** textos incorrectos o claves sin traducir visibles; **P2**
 fricción de uso, pérdida de legibilidad o tareas incompletas; **P3** pulido
@@ -186,7 +194,9 @@ Del borrador de pendientes futuros, absorbido al iniciar la Fase 26:
 3. No quedan “Select an option”, “Crear item” ni fechas con locale incorrecto.
 4. Respaldos se pueden guardar y la app ofrece reiniciar tras importar.
 5. Los FF P1 y P2 están resueltos o diferidos con justificación escrita.
-6. `docs:audit` en verde y la ayuda actualizada si cambió un flujo visible.
+6. Los montos no obligan a borrar `0.00` y el input enfocado queda visible con
+   el teclado abierto.
+7. `docs:audit` en verde y la ayuda actualizada si cambió un flujo visible.
 
 ## Riesgos
 

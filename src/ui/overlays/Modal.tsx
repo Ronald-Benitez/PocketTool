@@ -1,11 +1,14 @@
-import React, { useCallback, useContext, useRef } from 'react';
+import React, { useCallback, useContext, useEffect, useRef } from 'react';
 import {
+  findNodeHandle,
+  Keyboard,
   KeyboardAvoidingView,
   Modal as RNModal,
   Platform,
   Pressable,
   ScrollView,
   StyleSheet,
+  UIManager,
   View,
   useWindowDimensions,
   type StyleProp,
@@ -66,11 +69,52 @@ export const Modal = ({
     windowHeight - insets.top - insets.bottom - spacing.xxl
   );
 
-  const scrollToInput = useCallback((nodeHandle: number) => {
-    setTimeout(() => {
-      scrollRef.current?.scrollResponderScrollNativeHandleToKeyboard(nodeHandle, 96, true);
-    }, 250);
+  const pendingFocusRef = useRef<number | null>(null);
+  const scrollOffsetRef = useRef(0);
+
+  const scrollToFocusedInput = useCallback(() => {
+    const nodeHandle = pendingFocusRef.current;
+    const scroll = scrollRef.current;
+    if (nodeHandle == null || !scroll) return;
+
+    UIManager.measureInWindow(nodeHandle, (_x, y, _width, height) => {
+      const scrollHandle = findNodeHandle(scroll);
+      if (scrollHandle == null) return;
+
+      UIManager.measureInWindow(scrollHandle, (_sx, sy, _sw, sh) => {
+        const visibleBottom = sy + sh - 96;
+        const overflow = y + height - visibleBottom;
+        if (overflow <= 0) return;
+        scroll.scrollTo({
+          y: Math.max(0, scrollOffsetRef.current + overflow),
+          animated: true,
+        });
+      });
+    });
   }, []);
+
+  const scrollToInput = useCallback(
+    (nodeHandle: number) => {
+      pendingFocusRef.current = nodeHandle;
+      // Layout and keyboard animation settle at different times on Android.
+      setTimeout(scrollToFocusedInput, 50);
+      setTimeout(scrollToFocusedInput, 300);
+    },
+    [scrollToFocusedInput]
+  );
+
+  useEffect(() => {
+    if (!visible) {
+      pendingFocusRef.current = null;
+      return;
+    }
+
+    const subscription = Keyboard.addListener('keyboardDidShow', () => {
+      setTimeout(scrollToFocusedInput, 0);
+    });
+
+    return () => subscription.remove();
+  }, [visible, scrollToFocusedInput]);
 
   const bodyContent = scrollable ? (
     <ScrollView
@@ -79,6 +123,10 @@ export const Modal = ({
       keyboardDismissMode={Platform.OS === 'ios' ? 'interactive' : 'on-drag'}
       nestedScrollEnabled
       directionalLockEnabled
+      onScroll={(event) => {
+        scrollOffsetRef.current = event.nativeEvent.contentOffset.y;
+      }}
+      scrollEventThrottle={16}
       style={styles.body}
       contentContainerStyle={[styles.bodyContent, styles.bodyContentGrow, contentStyle]}
     >

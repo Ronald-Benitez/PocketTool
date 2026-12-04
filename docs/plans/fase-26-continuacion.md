@@ -49,6 +49,9 @@ Verificación · Límites.
 - **Ahorros:** el saldo inicial queda primero en el historial; un ahorro sin
   participantes no muestra resumen compartido, selector de alcance ni serie
   compartida en el gráfico.
+- **FF-20:** `MoneyField` muestra vacío con placeholder `0.00` para cero,
+  selecciona el monto completo al enfocar un valor existente y formatea al
+  salir. El `Modal` mide el input y el viewport para subirlo sobre el teclado.
 - **FF-18:** `mapDatabaseError` lee el `cause` del ORM; `SettlementForm`
   traduce `dbErrors.*`, limita notas a 240 y tiene prueba. Validado en el
   emulador con `extras/backup.sql`: el pago se registra sin error.
@@ -104,6 +107,8 @@ npm run design:env -- --build   # solo si toca APK
 - Emulador `Medium_Phone_API_37.0`: backup `extras/backup.sql` importado; el
   pago de Personas se registra, el saldo inicial de Multimoney queda primero y
   el ahorro no compartido no muestra elementos compartidos.
+- Emulador: el monto cero se ve vacío con `0.00` de placeholder, el foco
+  reemplaza `149.41` al escribir `1` y el input queda visible sobre el teclado.
 
 ## Límites
 

@@ -17,6 +17,10 @@ Reglas locales del sistema de UI. El procedimiento completo está en la skill
 - Formularios: `FormField`, `TextField`, `MoneyField`, `SelectField`,
   `MultiSelectField`, `DateField`, `MonthField`, `SwitchField`, `ColorField`,
   `ColorPicker`. `SelectField` y `MultiSelectField` aceptan `searchable`.
+- `MoneyField`: cero se muestra vacío con placeholder `0.00`; al enfocar un
+  monto existente se selecciona completo; al salir se formatea a dos decimales.
+- Modales: el input enfocado debe quedar sobre el teclado; el `Modal` mide el
+  input y el viewport, no confíes solo en el scroll del teclado.
 - Overlays: `Modal` (center/bottom), `BottomSheet`, `Dialog`, `ConfirmDialog`,
   `InfoHint`. No uses `Modal` de React Native fuera de `src/ui`.
 - Feedback: un único `ToastProvider`; usa `InlineMessage`, `EmptyState` y
