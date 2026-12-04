@@ -15,7 +15,6 @@ import { useLanguage } from '@/src/lang/LanguageContext';
 import { pickSummaryAmount, useSummaryMode } from '@/src/hooks/useSummaryMode';
 import { useBalanceMode } from '@/src/hooks/useBalanceMode';
 import { useGroupRefresh } from '@/src/hooks/useGroupRefresh';
-import GroupSelector from '@/src/components/groups/group-selector';
 import useResumesStore from '@/src/stores/ResumesStore';
 import { AppText } from '@/src/ui/primitives/AppText';
 import { Divider } from '@/src/ui/primitives/Divider';
@@ -86,10 +85,6 @@ const Index = () => {
     return (
         <Screen scroll edges={['left', 'right']}>
             <Stack gap='xl'>
-                <Row justify='center'>
-                    <GroupSelector />
-                </Row>
-
                 <BalanceModeToggle />
                 {effectiveBalanceMode === 'consumption' ? <SummaryModeToggle /> : null}
 

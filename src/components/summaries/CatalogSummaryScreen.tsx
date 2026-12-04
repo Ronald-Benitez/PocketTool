@@ -1,6 +1,5 @@
 import React, { useRef } from 'react';
 
-import GroupSelector from '@/src/components/groups/group-selector';
 import FinanceTableBlock from '@/src/components/summaries/FinanceTableBlock';
 import RecordsModal, {
   type RecordsModalRef,
@@ -10,7 +9,7 @@ import type { TranslationKey } from '@/src/lang/messages';
 import { useLanguage } from '@/src/lang/LanguageContext';
 import useRecordsStore from '@/src/stores/RecordsStore';
 import { SectionCard } from '@/src/ui/data-display/SectionCard';
-import { Row, Stack } from '@/src/ui/primitives/Stack';
+import { Stack } from '@/src/ui/primitives/Stack';
 import { Screen } from '@/src/ui/primitives/Screen';
 
 export type CatalogSummaryKind = 'categories' | 'payments' | 'types';
@@ -21,7 +20,6 @@ export type CatalogSummaryScreenProps = {
   /** Column used for the main filter, for example `Records.category_id`. */
   column: string;
   fixed?: boolean;
-  showGroupSelector?: boolean;
   /** Adds `Records.record_type_id` when the summary provides a nested type. */
   filterByRecordType?: boolean;
 };
@@ -37,7 +35,6 @@ export const CatalogSummaryScreen = ({
   titleKey,
   column,
   fixed = false,
-  showGroupSelector = true,
   filterByRecordType = true,
 }: CatalogSummaryScreenProps) => {
   const { t } = useLanguage();
@@ -74,11 +71,6 @@ export const CatalogSummaryScreen = ({
     <>
       <Screen scroll edges={['left', 'right']}>
         <Stack gap='xl'>
-          {showGroupSelector ? (
-            <Row justify='center'>
-              <GroupSelector />
-            </Row>
-          ) : null}
           <SectionCard title={title}>
             <FinanceTableBlock
               render={kind}

@@ -19,7 +19,9 @@ export const recordsEn = {
         "records": "Records",
         "pinGroup": "Pin group",
         "unpinGroup": "Unpin group",
-        "periodSuggestion": "This date belongs to {group} ({period}). You can switch groups in the selector.",
+        "group": "Group",
+        "groupHint": "You can move the record to another group. The date and amount are kept.",
+        "groupRequired": "Select a group.",
         "error": {
             "emptyFields": "Please enter all fields and select the necessary options."
         }
@@ -129,7 +131,9 @@ export const recordsEs: MessageShape<typeof recordsEn> = {
         "records": "Registros",
         "pinGroup": "Fijar grupo",
         "unpinGroup": "Quitar grupo fijado",
-        "periodSuggestion": "Esta fecha pertenece al grupo {group} ({period}). Puedes cambiar de grupo en el selector.",
+        "group": "Grupo",
+        "groupHint": "Puedes mover el registro a otro grupo. La fecha y el monto se conservan.",
+        "groupRequired": "Selecciona un grupo.",
         "error": {
             "emptyFields": "Por favor, ingresa todos los campos y selecciona las opciones necesarias."
         }

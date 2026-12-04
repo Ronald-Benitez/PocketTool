@@ -3,12 +3,8 @@ import { z } from 'zod';
 
 import { ORM, useORM } from '@/src/orm';
 import { withExclusiveTransaction } from '@/src/db/transaction';
-import { groupPeriodContains } from '@/src/domain/groups/period';
 import type {
-  Category,
-  Group,
   Insertable,
-  PaymentMethod,
   RecordEntry,
   Vehicle,
   VehicleExpenseLink,
@@ -835,13 +831,6 @@ export const useVehicleExpenseLinksRepository = () => {
   const db = useSQLiteContext();
   const recordsOrm = useORM('Records');
   const linksOrm = useORM('VehicleExpenseLinks');
-  const groupsOrm = useORM('Groups');
-
-  const listGroupsForDate = async (date: number): Promise<Group[]> => {
-    const groups = (await groupsOrm.getAll()) as Group[];
-    return groups.filter((group) => groupPeriodContains(group, date));
-  };
-
   const searchRecords = async ({
     from,
     to,
@@ -918,7 +907,6 @@ export const useVehicleExpenseLinksRepository = () => {
     );
 
   return {
-    listGroupsForDate,
     searchRecords,
     linkRecord,
     unlinkFuel,

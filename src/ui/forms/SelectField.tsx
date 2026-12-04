@@ -46,6 +46,7 @@ export type SelectFieldProps<T extends string | number = string> = {
   extra?: React.ReactNode;
   searchable?: boolean;
   searchPlaceholder?: string;
+  accessibilityLabel?: string;
 };
 
 export const SelectField = <T extends string | number,>({
@@ -69,6 +70,7 @@ export const SelectField = <T extends string | number,>({
   extra,
   searchable = false,
   searchPlaceholder = 'Search',
+  accessibilityLabel,
 }: SelectFieldProps<T>) => {
   const { colors } = useTheme();
   const [visible, setVisible] = useState(false);
@@ -104,7 +106,7 @@ export const SelectField = <T extends string | number,>({
         onPress={disabled ? undefined : open}
         disabled={disabled}
         accessibilityRole='button'
-        accessibilityLabel={label}
+        accessibilityLabel={accessibilityLabel ?? label}
         accessibilityHint={hint}
         accessibilityState={{ disabled, expanded: visible }}
         style={

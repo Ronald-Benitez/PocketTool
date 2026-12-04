@@ -167,4 +167,15 @@ describe('savings domain', () => {
     expect(points[1].ownCents).toBe(1000);
     expect(points[1].sharedCents).toBe(500);
   });
+
+  it('keeps the initial movement first when dates tie', () => {
+    const points = buildSavingChart([
+      movement({ kind: 'deposit', amount_cents: 500, change_date: 10 }),
+      movement({ kind: 'initial', amount_cents: 1000, change_date: 10 }),
+    ]);
+
+    expect(points).toHaveLength(2);
+    expect(points[0].totalCents).toBe(1000);
+    expect(points[1].totalCents).toBe(1500);
+  });
 });

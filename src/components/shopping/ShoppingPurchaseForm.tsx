@@ -13,7 +13,7 @@ import type {
   ShoppingPurchaseMode,
   ShoppingRecordOption,
 } from '@/src/db/repositories/shoppingLists';
-import type { Group, RecordType } from '@/src/interfaces/schema';
+import type { RecordType } from '@/src/interfaces/schema';
 import { useLanguage } from '@/src/lang/LanguageContext';
 import useRecordsStore from '@/src/stores/RecordsStore';
 import type { RecordPickerOption } from '@/src/components/records/RecordPicker';
@@ -37,18 +37,6 @@ type Props = {
   initialDate?: number | null;
   onClose: () => void;
   onSaved: () => void;
-};
-
-const startOfDay = (date: number) => {
-  const next = new Date(date);
-  next.setHours(0, 0, 0, 0);
-  return next.getTime();
-};
-
-const endOfDay = (date: number) => {
-  const next = new Date(date);
-  next.setHours(23, 59, 59, 999);
-  return next.getTime();
 };
 
 const shoppingErrorKey = (message: string) => {
@@ -78,8 +66,6 @@ export const ShoppingPurchaseForm = ({
   const [mode, setMode] = useState<ShoppingPurchaseMode>('create');
   const [amount, setAmount] = useState(0);
   const [date, setDate] = useState(() => Date.now());
-  const [groups, setGroups] = useState<Group[]>([]);
-  const [groupId, setGroupId] = useState<number | null>(null);
   const [recordTypeId, setRecordTypeId] = useState<number | null>(null);
   const [categoryId, setCategoryId] = useState<number | null>(null);
   const [paymentMethodId, setPaymentMethodId] = useState<number | null>(null);
@@ -109,15 +95,11 @@ export const ShoppingPurchaseForm = ({
       categoriesRepository.fetchCategories(),
       paymentsRepository.fetchPaymentMethods(),
       recordTypesRepository.fetchAll(),
-      repository.listGroupsForDate(startDate),
-    ]).then(([nextCategories, nextPayments, nextTypes, nextGroups]) => {
+    ]).then(([nextCategories, nextPayments, nextTypes]) => {
       if (!active) return;
       setCategories(nextCategories ?? []);
       setPayments(nextPayments ?? []);
       setRecordTypes((nextTypes ?? []) as RecordType[]);
-      setGroups(nextGroups);
-      const current = nextGroups.find((item) => item.id === group?.id);
-      setGroupId(current?.id ?? nextGroups[0]?.id ?? null);
       setCategoryId(nextCategories?.[0]?.id ?? null);
       setPaymentMethodId(nextPayments?.[0]?.id ?? null);
       const expenseType =
@@ -129,28 +111,6 @@ export const ShoppingPurchaseForm = ({
     };
   }, [visible, list?.id, initialAmountCents, initialDate]);
 
-  useEffect(() => {
-    if (!visible) return;
-    let active = true;
-    repository.listGroupsForDate(date).then((nextGroups) => {
-      if (!active) return;
-      setGroups(nextGroups);
-      setGroupId((current) => {
-        if (current != null && nextGroups.some((item) => item.id === current)) {
-          return current;
-        }
-        const fallback = nextGroups.find((item) => item.id === group?.id);
-        return fallback?.id ?? nextGroups[0]?.id ?? null;
-      });
-    });
-    return () => {
-      active = false;
-    };
-  }, [visible, date]);
-
-  const groupOptions = groups.flatMap((item) =>
-    item.id == null ? [] : [{ label: item.group_name, value: item.id }]
-  );
   const recordTypeOptions = recordTypes.flatMap((type) =>
     type.id == null ? [] : [{ label: type.type_name, value: type.id }]
   );
@@ -178,14 +138,11 @@ export const ShoppingPurchaseForm = ({
     setCategoryId(next.categoryId);
     setPaymentMethodId(next.paymentMethodId);
     setRecordTypeId(next.recordTypeId);
-    setGroupId(next.groupId ?? groupId);
   };
 
   const fetchRecords = (search: string) =>
     repository.searchRecords({
-      groupId,
-      from: startOfDay(date),
-      to: endOfDay(date),
+      groupId: group?.id ?? null,
       amount,
       search,
     });
@@ -201,7 +158,7 @@ export const ShoppingPurchaseForm = ({
       return;
     }
     if (mode === 'create') {
-      if (!groupId) {
+      if (!group?.id) {
         setError(t('shopping.errors.groupRequired'));
         return;
       }
@@ -230,7 +187,7 @@ export const ShoppingPurchaseForm = ({
         mode,
         amountCents: amount,
         date,
-        groupId,
+        groupId: group?.id ?? null,
         recordTypeId,
         categoryId,
         paymentMethodId,
@@ -348,18 +305,14 @@ export const ShoppingPurchaseForm = ({
                   setLinkedRecord(null);
                 }}
               />
-              <SelectField<number>
-                label={t('shopping.record.group')}
-                value={groupId}
-                options={groupOptions}
-                onChange={setGroupId}
-              />
-              {groupOptions.length === 0 ? (
-                <InlineMessage
-                  variant='warning'
-                  message={t('shopping.record.groupRequired')}
-                />
-              ) : null}
+              <Surface variant='muted' padding='md'>
+                <AppText variant='caption' color='muted'>
+                  {t('shopping.record.groupActive')}
+                </AppText>
+                <AppText variant='body'>
+                  {group?.group_name ?? t('shopping.record.groupRequired')}
+                </AppText>
+              </Surface>
             </>
           ) : null}
 

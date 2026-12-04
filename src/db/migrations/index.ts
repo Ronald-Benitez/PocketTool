@@ -28,6 +28,7 @@ import groupPeriods from './0025_group_periods';
 import chartPreferences from './0026_chart_preferences';
 import shoppingLists from './0027_shopping_lists';
 import shoppingItemQuantities from './0028_shopping_item_quantities';
+import savingsInitialOrder from './0029_savings_initial_order';
 
 export interface Migration {
   version: number;
@@ -68,4 +69,5 @@ export const migrations: Migration[] = [
   chartPreferences,
   shoppingLists,
   shoppingItemQuantities,
+  savingsInitialOrder,
 ];

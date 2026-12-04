@@ -3,7 +3,6 @@ import { View } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { useFocusEffect, useRouter } from 'expo-router';
 
-import GroupSelector from '@/src/components/groups/group-selector';
 import { BudgetBalanceCard } from '@/src/components/budgets/BudgetBalanceCard';
 import { BudgetCashCard } from '@/src/components/budgets/BudgetCashCard';
 import { BudgetDraggableLines } from '@/src/components/budgets/BudgetDraggableLines';
@@ -483,9 +482,6 @@ const Index = () => {
     return (
       <Screen scroll>
         <Stack gap='lg'>
-          <Row justify='center'>
-            <GroupSelector />
-          </Row>
           <EmptyState
             title={t('budget.noPlanTitle')}
             description={t('budget.noPlanBody')}
@@ -507,10 +503,6 @@ const Index = () => {
   return (
     <Screen scroll edges={['left', 'right']}>
       <Stack gap='xl'>
-        <Row justify='center'>
-          <GroupSelector />
-        </Row>
-
         {!plan ? (
           <SectionCard title={t('budget.noPlanTitle')}>
             <Stack gap='md'>

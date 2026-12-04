@@ -120,13 +120,13 @@ export const helpEn = {
             },
             "how": {
                 "title": "How it works",
-                "body": "The selected group drives the whole app. Switching groups changes the visible records and totals. In Settings → Groups you can enable automatic creation: when the app opens it creates the group for the current period, but only if no group already covers today. Groups and closings share the same period. Pending fixed and card dates use the group period, not a fixed calendar month."
+                "body": "The selected group drives the whole app. Its selector lives in the header, so it is available on every screen; switching groups changes the visible records and totals. In Settings → Groups you can enable automatic creation: when the app opens it creates the group for the current period, but only if no group already covers today. Groups and closings share the same period. Pending fixed and card dates use the group period, not a fixed calendar month. When you create a record, the active group is used even if the record date falls outside its period."
             },
             "steps": {
                 "title": "Step by step",
                 "step1": "Open Settings → Groups and choose the period.",
-                "step2": "Turn on automatic creation or create a group from Records.",
-                "step3": "Select or pin the group you want to use."
+                "step2": "Turn on automatic creation or create a group from the header selector.",
+                "step3": "Select or pin the group you want to use; every screen follows that group."
             },
             "example": {
                 "title": "Example",
@@ -150,13 +150,13 @@ export const helpEn = {
             },
             "how": {
                 "title": "How it works",
-                "body": "Income adds to the balance, expense subtracts, and transfer moves money between payment methods. Amounts are stored as integer cents. A shared record keeps your own amount in the record and the shared portion separately, so personal balances only use what you really pay. Pending card payments can use today's date, the card payment day inside the group month, or the next card payment day calculated from today; choose it in Settings. When you open an existing record, its source is shown with a preview (saving, fuel, maintenance, financing, shopping list or credit) and a shortcut to open that module."
+                "body": "Income adds to the balance, expense subtracts, and transfer moves money between payment methods. Amounts are stored as integer cents. A shared record keeps your own amount in the record and the shared portion separately, so personal balances only use what you really pay. The active group in the header is used for new records, even when the date is outside its period; the app does not force another group. When you edit a record you can move it to another group without changing its amount or date. Pending card payments can use today's date, the card payment day inside the group month, or the next card payment day calculated from today; choose it in Settings. When you open an existing record, its source is shown with a preview (saving, fuel, maintenance, financing, shopping list or credit) and a shortcut to open that module."
             },
             "steps": {
                 "title": "Step by step",
-                "step1": "Select the group where you want to record the movement.",
+                "step1": "Select the group in the header; every screen follows it.",
                 "step2": "Choose the type, category, payment method, amount, and date.",
-                "step3": "Save and review the updated balance."
+                "step3": "Save and review the updated balance; edit the record if you need to move it to another group."
             },
             "example": {
                 "title": "Example",
@@ -660,7 +660,7 @@ export const helpEn = {
             },
             "how": {
                 "title": "How it works",
-                "body": "Every movement is typed: initial balance, deposit, withdrawal, interest or adjustment. You can assign a movement to a person or to your own share. Interest is distributed by participant percentage and the remainder stays in your share. When the saving has a goal, the app shows progress and projects the date with your actual contributions or with the expected contribution. The goal-reached alert appears inside the saving; the general list uses a metallic trophy. Archiving is manual and keeps the history. Tap a movement to open a read-only detail with its date, person, note, previous and new balance, and the linked record; movements cannot be edited."
+                "body": "Every movement is typed: initial balance, deposit, withdrawal, interest or adjustment. The initial balance always opens the series so the chart starts with the opening amount, even for savings created before movements existed; a repair migration fixes older histories where the initial movement appeared after other movements. You can assign a movement to a person or to your own share. Interest is distributed by participant percentage and the remainder stays in your share. When the saving has a goal, the app shows progress and projects the date with your actual contributions or with the expected contribution. The goal-reached alert appears inside the saving; the general list uses a metallic trophy. Archiving is manual and keeps the history. Tap a movement to open a read-only detail with its date, person, note, previous and new balance, and the linked record; movements cannot be edited."
             },
             "steps": {
                 "title": "Step by step",
@@ -686,25 +686,25 @@ export const helpEn = {
             "summary": "Plan purchases, check items and record the purchase.",
             "what": {
                 "title": "What it is",
-                "body": "A shopping list is a global to-do list with items that may have a price. A price of zero means the item has no price. Lists are not tied to a group; the group is chosen only when you create or link the purchase record. Checking an item marks progress and adds its price to the total."
+                "body": "A shopping list is a global to-do list with items that may have a price. A price of zero means the item has no price. Lists are not tied to a group; the active group in the header is used when you create or link the purchase record. Checking an item marks progress and adds its price to the total."
             },
             "how": {
                 "title": "How it works",
-                "body": "Open lists can be renamed and their items added, edited, checked, reordered or deleted. Use the list selector to switch lists without growing the page or losing the item view. The total only sums checked items that have a price; if a checked item has no price, the total is marked as partial. Closing a list makes it read-only. From a closed list you can create a record with the calculated or manual amount, link an existing compatible record, or skip registration. The record link is unique per list and cannot be created twice. On Android you can scan a receipt: take a photo, review and correct the detected items, then create a closed list that opens the purchase form with the receipt total and date."
+                "body": "Open lists can be renamed and their items added, edited, checked, reordered or deleted. Use the list selector to switch lists without growing the page or losing the item view. The total only sums checked items that have a price; if a checked item has no price, the total is marked as partial. Closing a list makes it read-only. From a closed list you can create a record with the calculated or manual amount, link an existing compatible record, or skip registration. The purchase form shows the active group as read-only and does not validate the date against the group period. The record link is unique per list and cannot be created twice. On Android you can scan a receipt: take a photo, review and correct the detected items, then create a closed list that opens the purchase form with the receipt total and date."
             },
             "steps": {
                 "title": "Step by step",
                 "step1": "Create a list and add items with an optional price, or scan a receipt on Android and review the detected items.",
                 "step2": "Check the items you plan to buy and review the calculated or partial total.",
-                "step3": "Close the list and choose create, link or skip to finish."
+                "step3": "Close the list and choose create, link or skip; new records use the active group."
             },
             "example": {
                 "title": "Example",
-                "body": "A list with milk at 3.50, bread at 2.00 and a checked item without price shows 5.50 as a partial total. When you close it, you can create a 5.50 expense, type a different amount, link an existing expense on the same date, or close without a record."
+                "body": "A list with milk at 3.50, bread at 2.00 and a checked item without price shows 5.50 as a partial total. When you close it, you can create a 5.50 expense in the active group, type a different amount, link an existing expense with the same amount, or close without a record."
             },
             "tips": {
                 "title": "Tips",
-                "body": "Use the calculated total as a starting point and adjust the amount for discounts or extra items. Linking requires the same amount and day and excludes records already used by vehicle, financings, savings, credits or another shopping list. When scanning, the receipt total is used for the record; the app only warns if the item sum differs."
+                "body": "Use the calculated total as a starting point and adjust the amount for discounts or extra items. Linking requires the same amount and excludes records already used by vehicle, financings, savings, credits or another shopping list. When scanning, the receipt total is used for the record; the app only warns if the item sum differs."
             },
             "warning": {
                 "title": "Common mistake",
@@ -924,13 +924,13 @@ export const helpEs: MessageShape<typeof helpEn> = {
             },
             "how": {
                 "title": "Cómo funciona",
-                "body": "El grupo seleccionado controla toda la app. Cambiar de grupo cambia los registros y totales visibles. En Ajustes → Grupos puedes activar la creación automática: al abrir la app se crea el grupo del periodo actual, pero solo si ningún grupo cubre hoy. Los grupos y los cierres comparten el mismo periodo. Las fechas de fijos y tarjetas pendientes usan el periodo del grupo, no un mes calendario fijo."
+                "body": "El grupo seleccionado controla toda la app. Su selector vive en la cabecera, así que está disponible en todas las pantallas; cambiar de grupo cambia los registros y totales visibles. En Ajustes → Grupos puedes activar la creación automática: al abrir la app se crea el grupo del periodo actual, pero solo si ningún grupo cubre hoy. Los grupos y los cierres comparten el mismo periodo. Las fechas de fijos y tarjetas pendientes usan el periodo del grupo, no un mes calendario fijo. Al crear un registro se usa el grupo activo aunque la fecha quede fuera de su periodo."
             },
             "steps": {
                 "title": "Paso a paso",
                 "step1": "Abre Ajustes → Grupos y elige el periodo.",
-                "step2": "Activa la creación automática o crea un grupo desde Registros.",
-                "step3": "Selecciona o fija el grupo que quieres usar."
+                "step2": "Activa la creación automática o crea un grupo desde el selector de la cabecera.",
+                "step3": "Selecciona o fija el grupo que quieres usar; todas las pantallas siguen ese grupo."
             },
             "example": {
                 "title": "Ejemplo",
@@ -954,13 +954,13 @@ export const helpEs: MessageShape<typeof helpEn> = {
             },
             "how": {
                 "title": "Cómo funciona",
-                "body": "El ingreso suma al balance, el gasto resta y la transferencia mueve dinero entre métodos de pago. Los montos se guardan en centavos enteros. Un registro compartido guarda tu monto propio y separa la parte compartida, para que los balances personales solo usen lo que realmente pagas. Los pagos pendientes de tarjeta pueden usar la fecha de hoy, el día de pago dentro del mes del grupo o el próximo día de pago calculado desde hoy; se elige en Configuraciones. Al abrir un registro existente se muestra su origen con una previsualización (ahorro, combustible, mantenimiento, financiamiento, lista de compras o crédito) y un acceso para abrir ese módulo."
+                "body": "El ingreso suma al balance, el gasto resta y la transferencia mueve dinero entre métodos de pago. Los montos se guardan en centavos enteros. Un registro compartido guarda tu monto propio y separa la parte compartida, para que los balances personales solo usen lo que realmente pagas. El grupo activo de la cabecera se usa para los registros nuevos aunque la fecha quede fuera de su periodo; la app no obliga a cambiar de grupo. Al editar un registro puedes moverlo a otro grupo sin cambiar su monto ni su fecha. Los pagos pendientes de tarjeta pueden usar la fecha de hoy, el día de pago dentro del mes del grupo o el próximo día de pago calculado desde hoy; se elige en Configuraciones. Al abrir un registro existente se muestra su origen con una previsualización (ahorro, combustible, mantenimiento, financiamiento, lista de compras o crédito) y un acceso para abrir ese módulo."
             },
             "steps": {
                 "title": "Paso a paso",
-                "step1": "Selecciona el grupo donde quieres registrar el movimiento.",
+                "step1": "Selecciona el grupo en la cabecera; todas las pantallas lo siguen.",
                 "step2": "Elige tipo, categoría, método de pago, monto y fecha.",
-                "step3": "Guarda y revisa el balance actualizado."
+                "step3": "Guarda y revisa el balance; edita el registro si necesitas moverlo a otro grupo."
             },
             "example": {
                 "title": "Ejemplo",
@@ -1464,7 +1464,7 @@ export const helpEs: MessageShape<typeof helpEn> = {
             },
             "how": {
                 "title": "Cómo funciona",
-                "body": "Cada movimiento tiene tipo: saldo inicial, aporte, retiro, interés o ajuste. Puedes asignar un movimiento a una persona o a tu propia parte. Los intereses se reparten por porcentaje de participantes y el remanente queda en tu parte. Cuando el ahorro tiene meta, la app muestra el progreso y proyecta la fecha con tus aportes reales o con el aporte esperado. La alerta de meta alcanzada aparece dentro del ahorro; la lista general usa un trofeo metálico. El archivo es manual y conserva el historial. Toca un movimiento para abrir un detalle de solo lectura con fecha, persona, nota, saldo anterior y nuevo, y el registro vinculado; los movimientos no se pueden editar."
+                "body": "Cada movimiento tiene tipo: saldo inicial, aporte, retiro, interés o ajuste. El saldo inicial siempre abre la serie para que el gráfico arranque con el monto de apertura, incluso en ahorros creados antes de que existieran los movimientos; una migración de reparación corrige los historiales antiguos donde el inicial aparecía después de otros movimientos. Puedes asignar un movimiento a una persona o a tu propia parte. Los intereses se reparten por porcentaje de participantes y el remanente queda en tu parte. Cuando el ahorro tiene meta, la app muestra el progreso y proyecta la fecha con tus aportes reales o con el aporte esperado. La alerta de meta alcanzada aparece dentro del ahorro; la lista general usa un trofeo metálico. El archivo es manual y conserva el historial. Toca un movimiento para abrir un detalle de solo lectura con fecha, persona, nota, saldo anterior y nuevo, y el registro vinculado; los movimientos no se pueden editar."
             },
             "steps": {
                 "title": "Paso a paso",
@@ -1490,25 +1490,25 @@ export const helpEs: MessageShape<typeof helpEn> = {
             "summary": "Planifica compras, marca artículos y registra la compra.",
             "what": {
                 "title": "Qué es",
-                "body": "Una lista de compras es una lista global tipo to-do con artículos que pueden tener precio. Un precio de cero significa que el artículo no tiene precio. Las listas no pertenecen a un grupo; el grupo se elige solo al crear o vincular el registro de compra. Marcar un artículo indica progreso y suma su precio al total."
+                "body": "Una lista de compras es una lista global tipo to-do con artículos que pueden tener precio. Un precio de cero significa que el artículo no tiene precio. Las listas no pertenecen a un grupo; el grupo activo de la cabecera se usa al crear o vincular el registro de compra. Marcar un artículo indica progreso y suma su precio al total."
             },
             "how": {
                 "title": "Cómo funciona",
-                "body": "Las listas abiertas se pueden renombrar y sus artículos se pueden agregar, editar, marcar, reordenar o eliminar. Usa el selector de listas para cambiar sin que la página crezca ni perder la vista de los artículos. El total suma solo los artículos marcados que tienen precio; si un artículo marcado no tiene precio, el total se muestra como parcial. Cerrar la lista la deja de solo lectura. Desde una lista cerrada puedes crear un registro con el monto calculado o manual, vincular un registro compatible existente u omitir el registro. El vínculo es único por lista y no se puede registrar dos veces. En Android puedes escanear una factura: toma una foto, revisa y corrige los artículos detectados, y crea una lista cerrada que abre el formulario de compra con el total y la fecha de la factura."
+                "body": "Las listas abiertas se pueden renombrar y sus artículos se pueden agregar, editar, marcar, reordenar o eliminar. Usa el selector de listas para cambiar sin que la página crezca ni perder la vista de los artículos. El total suma solo los artículos marcados que tienen precio; si un artículo marcado no tiene precio, el total se muestra como parcial. Cerrar la lista la deja de solo lectura. Desde una lista cerrada puedes crear un registro con el monto calculado o manual, vincular un registro compatible existente u omitir el registro. El formulario de compra muestra el grupo activo como solo lectura y no valida la fecha contra el periodo del grupo. El vínculo es único por lista y no se puede registrar dos veces. En Android puedes escanear una factura: toma una foto, revisa y corrige los artículos detectados, y crea una lista cerrada que abre el formulario de compra con el total y la fecha de la factura."
             },
             "steps": {
                 "title": "Paso a paso",
                 "step1": "Crea una lista y agrega artículos con precio opcional, o escanea una factura en Android y revisa los artículos detectados.",
                 "step2": "Marca los artículos que vas a comprar y revisa el total calculado o parcial.",
-                "step3": "Cierra la lista y elige crear, vincular u omitir para terminar."
+                "step3": "Cierra la lista y elige crear, vincular u omitir; los registros nuevos usan el grupo activo."
             },
             "example": {
                 "title": "Ejemplo",
-                "body": "Una lista con leche a 3.50, pan a 2.00 y un artículo marcado sin precio muestra 5.50 como total parcial. Al cerrarla puedes crear un gasto de 5.50, escribir otro monto, vincular un gasto existente del mismo día o cerrar sin registro."
+                "body": "Una lista con leche a 3.50, pan a 2.00 y un artículo marcado sin precio muestra 5.50 como total parcial. Al cerrarla puedes crear un gasto de 5.50 en el grupo activo, escribir otro monto, vincular un gasto existente con el mismo monto o cerrar sin registro."
             },
             "tips": {
                 "title": "Consejos",
-                "body": "Usa el total calculado como punto de partida y ajusta el monto por descuentos o artículos extra. Vincular exige el mismo monto y día, y excluye registros ya usados por vehículo, financiamientos, ahorros, créditos u otra lista de compras. Al escanear, el total de la factura se usa para el registro; la app solo avisa si la suma de artículos no coincide."
+                "body": "Usa el total calculado como punto de partida y ajusta el monto por descuentos o artículos extra. Vincular exige el mismo monto y excluye registros ya usados por vehículo, financiamientos, ahorros, créditos u otra lista de compras. Al escanear, el total de la factura se usa para el registro; la app solo avisa si la suma de artículos no coincide."
             },
             "warning": {
                 "title": "Error común",

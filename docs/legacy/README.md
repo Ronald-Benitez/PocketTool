@@ -63,10 +63,13 @@ detalle, usa `**Secciones:**` y busca el encabezado con
   listas de compras globales, cierre inmutable, registro crear/vincular/omitir,
   selector modal y origen de registros (Fase 23), implementado, validado y
   archivado.
+- [`fixes-grupo-global-plan.md`](fixes-grupo-global-plan.md): fixes de grupo
+  global, registros sin validación de fecha, Compras y orden del ahorro inicial
+  (Fase 25.1), implementado, verificado y archivado.
 - [`db-summary.md`](db-summary.md): resumen anterior de la base de datos,
   reemplazado por [`../database.md`](../database.md).
 - [`migration-history.md`](migration-history.md): tabla histórica de las
-  migraciones `0001`–`0027`; la fuente vigente es `src/db/migrations/`.
+  migraciones `0001`–`0029`; la fuente vigente es `src/db/migrations/`.
 
 Estos documentos son referencia histórica. La documentación vigente vive en
 `docs/` (fuera de `legacy/`).

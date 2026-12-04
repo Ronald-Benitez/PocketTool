@@ -6,7 +6,6 @@ import { useFocusEffect } from 'expo-router';
 
 import AddGroup from '@/src/components/groups/add-group'
 import Table from '@/src/components/records/records-table'
-import GroupSelector from '@/src/components/groups/group-selector'
 import { useLanguage } from '@/src/lang/LanguageContext';
 
 import { useTheme } from '@/src/ui/theme/ThemeProvider'
@@ -63,10 +62,7 @@ const Index = () => {
                 padding='sm'
                 style={{ marginHorizontal: 16, marginTop: 8 }}
             >
-                <Row justify='space-between' align='center' gap='sm'>
-                    <View style={{ flex: 1 }}>
-                        <GroupSelector />
-                    </View>
+                <Row justify='flex-end' align='center' gap='sm'>
                     <Row gap='sm' align='center'>
                         <AddGroup mode='create'>
                             <View

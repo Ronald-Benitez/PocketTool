@@ -3,6 +3,7 @@ import { Tabs, useNavigation } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { View } from 'react-native';
 
+import GroupSelector from '@/src/components/groups/group-selector';
 import { useTheme } from '@/src/ui/theme/ThemeProvider';
 
 export interface StackBaseProps {
@@ -33,6 +34,7 @@ const StackBase = ({ children }: StackBaseProps) => {
                         />
                     </View>
                 ),
+                headerRight: () => <GroupSelector compact />,
                 tabBarStyle: {
                     backgroundColor: colors.surface,
                     borderTopColor: colors.border,

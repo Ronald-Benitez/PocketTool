@@ -2,7 +2,6 @@ import { useSQLiteContext } from 'expo-sqlite';
 
 import { mapDatabaseError } from '@/src/db/errors';
 import { withExclusiveTransaction } from '@/src/db/transaction';
-import { groupPeriodContains } from '@/src/domain/groups/period';
 import { calculateShoppingTotal } from '@/src/domain/shopping/totals';
 import { ORM, useORM } from '@/src/orm';
 import type {
@@ -98,16 +97,6 @@ const rethrowShoppingError = (error: unknown, fallback: string): never => {
     throw error;
   }
   throw mapDatabaseError(error, fallback);
-};
-
-const sameDay = (left: number, right: number) => {
-  const a = new Date(left);
-  const b = new Date(right);
-  return (
-    a.getFullYear() === b.getFullYear() &&
-    a.getMonth() === b.getMonth() &&
-    a.getDate() === b.getDate()
-  );
 };
 
 const loadItems = async (
@@ -473,25 +462,12 @@ export const useShoppingListsRepository = () => {
     }
   };
 
-  const listGroupsForDate = async (date: number): Promise<Group[]> => {
-    try {
-      const groups = (await new ORM(db, 'Groups').getAll()) as Group[];
-      return groups.filter((group) => groupPeriodContains(group, date));
-    } catch (error) {
-      throw mapDatabaseError(error, 'Could not load groups for the date');
-    }
-  };
-
   const searchRecords = async ({
     groupId,
-    from,
-    to,
     amount,
     search,
   }: {
     groupId?: number | null;
-    from?: number | null;
-    to?: number | null;
     amount?: number | null;
     search?: string;
   }): Promise<ShoppingRecordOption[]> => {
@@ -528,8 +504,6 @@ export const useShoppingListsRepository = () => {
         .joinMany(['Categories', 'PaymentMethods', 'RecordTypes', 'Groups'])
         .where('RecordTypes.effect', '-');
       if (groupId) query = query.where('group_id', groupId);
-      if (from != null) query = query.where('date', from, '>=');
-      if (to != null) query = query.where('date', to, '<=');
       if (amount != null) query = query.where('amount', amount);
       if (search?.trim()) {
         query = query.where('record_name', `%${search.trim()}%`, 'LIKE');
@@ -621,18 +595,14 @@ export const useShoppingListsRepository = () => {
     };
   };
 
-  const assertGroupForDate = async (
+  const assertGroupExists = async (
     txn: Parameters<typeof withExclusiveTransaction>[0],
-    groupId: number,
-    date: number
+    groupId: number
   ) => {
     const group = (await new ORM(txn, 'Groups').getById(groupId)) as
       | Group
       | null;
     if (!group) throw shoppingError('GROUP_NOT_FOUND');
-    if (!groupPeriodContains(group, date)) {
-      throw shoppingError('GROUP_DATE_MISMATCH');
-    }
   };
 
   const registerPurchase = async (
@@ -650,11 +620,15 @@ export const useShoppingListsRepository = () => {
           throw shoppingError('ALREADY_RECORDED');
         }
 
-        const fields = requirePurchaseFields(input);
-        await assertGroupForDate(txn, fields.groupId, fields.date);
+        if (!input.amountCents || input.amountCents <= 0) {
+          throw shoppingError('AMOUNT_REQUIRED');
+        }
+        if (!input.date) throw shoppingError('DATE_REQUIRED');
 
         let recordId: number | null = null;
         if (input.mode === 'create') {
+          const fields = requirePurchaseFields(input);
+          await assertGroupExists(txn, fields.groupId);
           const payload = recordInputSchema.parse({
             amount: fields.amountCents,
             own_amount_cents: fields.amountCents,
@@ -683,13 +657,7 @@ export const useShoppingListsRepository = () => {
           if (recordType?.effect !== '-') {
             throw shoppingError('RECORD_NOT_EXPENSE');
           }
-          if (record.amount !== fields.amountCents) {
-            throw shoppingError('RECORD_MISMATCH');
-          }
-          if (!sameDay(record.date, fields.date)) {
-            throw shoppingError('RECORD_MISMATCH');
-          }
-          if (record.group_id && record.group_id !== fields.groupId) {
+          if (record.amount !== input.amountCents) {
             throw shoppingError('RECORD_MISMATCH');
           }
           if (record.paid_credit_id != null || record.saving_id != null) {
@@ -701,8 +669,8 @@ export const useShoppingListsRepository = () => {
 
         await lists.update(listId, {
           record_id: recordId,
-          record_total_cents: fields.amountCents,
-          purchase_date: fields.date,
+          record_total_cents: input.amountCents,
+          purchase_date: input.date,
         });
         return recordId;
       });
@@ -748,7 +716,6 @@ export const useShoppingListsRepository = () => {
     deleteItem,
     reorderItems,
     closeList,
-    listGroupsForDate,
     searchRecords,
     registerPurchase,
     unlinkRecord,

@@ -419,7 +419,6 @@ const PeopleScreen = () => {
             ? statements.get(settlementPerson.id)?.summary.balanceCents ?? 0
             : 0
         }
-        defaultGroupId={group?.id ?? null}
         onClose={() => setSettlementPerson(null)}
         onSaved={() => {
           setRefreshKey((value) => value + 1);

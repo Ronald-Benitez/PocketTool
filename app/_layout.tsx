@@ -11,6 +11,7 @@ import { Ionicons, MaterialCommunityIcons, MaterialIcons } from '@expo/vector-ic
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { Drawer } from 'expo-router/drawer';
 import CustomDrawer from '@/src/components/navigation/custom-drawer';
+import GroupSelector from '@/src/components/groups/group-selector';
 import { ExperienceOnboardingGate } from '@/src/components/features/ExperienceOnboardingGate';
 import { WhatsNewGate } from '@/src/components/whats-new/WhatsNewGate';
 import migrateDb from '@/src/db/migration';
@@ -114,6 +115,7 @@ const AppDrawer = () => {
       screenOptions={{
         headerStyle: { backgroundColor: colors.surface },
         headerTintColor: colors.text,
+        headerRight: () => <GroupSelector compact />,
         drawerStyle: { backgroundColor: colors.surface },
         drawerActiveTintColor: colors.primary,
         drawerInactiveTintColor: colors.textMuted,

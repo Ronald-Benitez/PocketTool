@@ -17,3 +17,8 @@ No implementar aquí sin convertirlos en una fase con plan aprobado.
   Registros, Resúmenes y Personas.
 - Revisar el comportamiento de `GroupSelector` al borrar el último grupo si
   aparece otro flujo que no pase por la limpieza actual.
+- **Ahorros y backups anteriores:** si se importa un respaldo creado antes de
+  las migraciones de movimientos, el `initial` puede volver a quedar después de
+  los movimientos y deformar el gráfico. La importación debe reparar o reordenar
+  `SavingsHistory` después de restaurar, no confiar solo en las migraciones que
+  ya corrió esa base.

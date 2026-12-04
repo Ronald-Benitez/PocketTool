@@ -36,8 +36,6 @@ import { useFeature } from "@/src/features";
 import { computeRecordShares } from "@/src/domain/shared/split";
 import { hasCreditCardSavingConflict } from "@/src/domain/credits/cards";
 import { groupPeriodFromRow } from "@/src/domain/groups/period";
-import { periodContains } from "@/src/domain/periods/period";
-import type { Period } from "@/src/domain/periods/types";
 import { useConfigs } from "@/src/hooks/useConfigs";
 import {
     useRecordDefaults,
@@ -92,6 +90,7 @@ const AddItem = ({ item, children, open, onClose, onSaved }: AddItemProps) => {
     const [sharingLoaded, setSharingLoaded] = useState(false)
     const [people, setPeople] = useState<Person[]>([])
     const [group_id, setGroupId] = useState<number>(group?.id || 0)
+    const [groups, setGroups] = useState<Group[]>([])
     const { showToast } = useToast()
     const [recordTypes, setRecordTypes] = useState<RecordType[]>([])
     const [paymentMethods, setPaymentMethods] = useState<PaymentMethodWithRelations[]>([])
@@ -122,54 +121,6 @@ const AddItem = ({ item, children, open, onClose, onSaved }: AddItemProps) => {
     const compact = quickAdd && !item && !showMore
     const rememberDefaults = useRecordDefaults((state) => state.remember)
     const defaultsApplied = useRef(false)
-    const [periodSuggestion, setPeriodSuggestion] = useState<{
-        group: Group
-        period: Period
-    } | null>(null)
-    const groupsRef = useRef(groupsRepository)
-    groupsRef.current = groupsRepository
-
-    useEffect(() => {
-        let active = true
-
-        const resolveSuggestion = async () => {
-            if (!group?.id || !group_id) {
-                setPeriodSuggestion(null)
-                return
-            }
-
-            try {
-                const groups = await groupsRef.current.fetchGroups()
-                if (!active) return
-
-                const selected = groups.find((candidate) => candidate.id === group_id) ?? group
-                if (periodContains(groupPeriodFromRow(selected), date)) {
-                    setPeriodSuggestion(null)
-                    return
-                }
-
-                const match = groups
-                    .filter((candidate) => candidate.id !== selected.id)
-                    .map((candidate) => ({
-                        group: candidate,
-                        period: groupPeriodFromRow(candidate),
-                    }))
-                    .filter(({ period }) => periodContains(period, date))
-                    .sort((left, right) => right.period.start - left.period.start)[0]
-
-                setPeriodSuggestion(match ?? null)
-            } catch (cause) {
-                if (__DEV__) console.warn('[records] period suggestion failed', cause)
-                if (active) setPeriodSuggestion(null)
-            }
-        }
-
-        void resolveSuggestion()
-        return () => {
-            active = false
-        }
-    }, [date, group, group_id])
-
     useEffect(() => {
         if (open) setVisible(true)
     }, [open])
@@ -196,18 +147,20 @@ const AddItem = ({ item, children, open, onClose, onSaved }: AddItemProps) => {
 
     useEffect(() => {
         const loadOptions = async () => {
-            const [loadedRecordTypes, loadedPaymentMethods, loadedCategories, loadedSavings, loadedPeople] = await Promise.all([
+            const [loadedRecordTypes, loadedPaymentMethods, loadedCategories, loadedSavings, loadedPeople, loadedGroups] = await Promise.all([
                 recordTypesRepository.fetchAll(),
                 fetchPaymentMethods(),
                 categoriesRepository.fetchAll(),
                 savingsRepository.fetchSavings({ status: 'active' }),
-                peopleRepository.fetchPeople()
+                peopleRepository.fetchPeople(),
+                groupsRepository.fetchGroups()
             ])
             setRecordTypes(loadedRecordTypes)
             setPaymentMethods(loadedPaymentMethods)
             setCategories(loadedCategories)
             setSavings(loadedSavings)
             setPeople(loadedPeople)
+            setGroups(loadedGroups)
         }
 
         loadOptions().catch((error) => {
@@ -266,9 +219,9 @@ const AddItem = ({ item, children, open, onClose, onSaved }: AddItemProps) => {
     }, [categories, item, paymentMethods, recordTypes, smartDefaults, visible])
 
     useEffect(() => {
-        if (!group?.id) return
+        if (item || !group?.id) return
         setGroupId(group.id)
-    }, [group])
+    }, [group?.id, item])
 
     useEffect(() => {
         if (!item || (item.id == null && item.fixed_id == null)) {
@@ -345,7 +298,11 @@ const AddItem = ({ item, children, open, onClose, onSaved }: AddItemProps) => {
         )
         if (item.date !== undefined) setDate(dateH.verify(item.date).getTime())
         setType(recordTypes.find(val => val.id === item.record_type_id))
-        if (item.group_id !== undefined && item.group_id !== null) setGroupId(item.group_id)
+        if (item.group_id !== undefined && item.group_id !== null) {
+            setGroupId(item.group_id)
+        } else if (group?.id) {
+            setGroupId(group.id)
+        }
         setCategory(categories.find(cat => cat.id === item.category_id))
         setPaymentMethod(paymentMethods.find(pay => pay.id === item.payment_method_id))
         setFixedId(item.fixed_id ?? undefined)
@@ -362,7 +319,7 @@ const AddItem = ({ item, children, open, onClose, onSaved }: AddItemProps) => {
             console.error("Error al cargar el método de pago del crédito:", error)
             showToast({ message: t('toast.error'), type: 'error' })
         })
-    }, [item, recordTypes, paymentMethods, categories])
+    }, [item, recordTypes, paymentMethods, categories, group?.id])
 
     useEffect(() => {
         if (type?.effect !== '-') setSavingId(null)
@@ -407,6 +364,16 @@ const AddItem = ({ item, children, open, onClose, onSaved }: AddItemProps) => {
     const paymentOptions = paymentMethods.flatMap(pay =>
         typeof pay.id === 'number' ? [{ label: pay.method_name, value: pay.id }] : []
     )
+    const groupOptions = groups.flatMap(candidate => {
+        if (typeof candidate.id !== 'number') return []
+        return [{
+            label: `${candidate.group_name} (${formatPeriodRange(
+                groupPeriodFromRow(candidate),
+                language
+            )})`,
+            value: candidate.id,
+        }]
+    })
     const savingOptions = savings.flatMap(saving =>
         typeof saving.id === 'number'
             ? [{ label: saving.saving_name, value: saving.id }]
@@ -517,6 +484,9 @@ const AddItem = ({ item, children, open, onClose, onSaved }: AddItemProps) => {
         const requiresPayment = paidByMeCents > 0;
         const nextMissing: { field: string; label: string }[] = []
         if (!type?.id) nextMissing.push({ field: 'type', label: t('item.type') })
+        if (!group_id) {
+            nextMissing.push({ field: 'group', label: t('records.group') })
+        }
         if (!category?.id) {
             nextMissing.push({ field: 'category', label: t('item.category') })
         }
@@ -623,8 +593,9 @@ const AddItem = ({ item, children, open, onClose, onSaved }: AddItemProps) => {
                 setSavingId(null)
             }
 
-            const records = await fetchRecords(group_id)
-            const credits = await fetchPaidCreditsByGroup(group_id)
+            const activeGroupId = group?.id ?? group_id
+            const records = await fetchRecords(activeGroupId)
+            const credits = await fetchPaidCreditsByGroup(activeGroupId)
             setRecords(records ?? [])
             setPaidCredits(credits)
             onSaved?.()
@@ -947,16 +918,18 @@ const AddItem = ({ item, children, open, onClose, onSaved }: AddItemProps) => {
                             clearMissing('date')
                         }}
                     />
-                    {!compact && periodSuggestion ? (
-                        <InlineMessage
-                            variant='info'
-                            message={t('records.periodSuggestion', {
-                                group: periodSuggestion.group.group_name,
-                                period: formatPeriodRange(
-                                    periodSuggestion.period,
-                                    language
-                                ),
-                            })}
+                    {item?.id != null ? (
+                        <SelectField<number>
+                            label={t('records.group')}
+                            hint={t('records.groupHint')}
+                            value={group_id || null}
+                            options={groupOptions}
+                            onChange={(value) => {
+                                setGroupId(value)
+                                clearMissing('group')
+                            }}
+                            error={errorFor('group')}
+                            searchable
                         />
                     ) : null}
                     {item?.fixed_id != null && item?.id == null ? (

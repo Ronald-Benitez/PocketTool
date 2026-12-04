@@ -9,7 +9,6 @@ import {
 import { groupPeriodFromRow } from '@/src/domain/groups/period';
 import type { ClosingStatus } from '@/src/domain/closing/types';
 import { ClosingEditor } from '@/src/components/closing/ClosingEditor';
-import GroupSelector from '@/src/components/groups/group-selector';
 import { useClosings } from '@/src/hooks/useClosings';
 import { useConfigs } from '@/src/hooks/useConfigs';
 import { useGroupRefresh } from '@/src/hooks/useGroupRefresh';
@@ -113,9 +112,6 @@ export const ClosingScreen = () => {
   if (!group?.id) {
     return (
       <Stack gap='lg'>
-        <Row justify='center'>
-          <GroupSelector />
-        </Row>
         <EmptyState title={t('closing.noGroup')} />
       </Stack>
     );
@@ -138,10 +134,6 @@ export const ClosingScreen = () => {
 
   return (
     <Stack gap='xl'>
-      <Row justify='center'>
-        <GroupSelector />
-      </Row>
-
       <InlineMessage variant='info' message={t('closing.notice')} />
 
       <SectionCard
