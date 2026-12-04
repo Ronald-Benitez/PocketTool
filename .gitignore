@@ -14,6 +14,12 @@ npm-debug.*
 *.orig.*
 web-build/
 
+# Penpot: solo el snapshot vigente.
+docs/design/penpot/*.penpot
+docs/design/penpot/*.sha256
+!docs/design/penpot/pockettool.penpot
+!docs/design/penpot/pockettool.penpot.sha256
+
 # macOS
 .DS_Store
 
