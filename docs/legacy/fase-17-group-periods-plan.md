@@ -24,7 +24,7 @@ futura.
 | Registros fuera de periodo | Mantener asignación manual y mostrar sugerencia |
 | Nombre y meta automáticos | Generar y permitir editar; la meta se hereda del último grupo |
 | Entrada de creación | La existente en Finanzas → Registros (`folder-add`) |
-| Presupuesto | Fuera de esta fase; registrado en `plans/futuro-borrador.md` |
+| Presupuesto | Fuera de esta fase; resuelto en la Fase 20 (`fase-20-budget-plan.md`) |
 
 ## Modelo
 
@@ -131,7 +131,8 @@ defecto.
 
 - Notas de Google Play y novedades in-app: se generarán después con
   `/notas-version <versión>`.
-- Presupuesto con días del periodo: ver `plans/futuro-borrador.md`.
+- Presupuesto con días del periodo: resuelto en la Fase 20
+  (`fase-20-budget-plan.md`).
 - QA manual en Android/iOS de los flujos de creación automática, borrado,
   cambio de modo, cierre y sugerencia de fecha.
 

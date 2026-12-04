@@ -237,7 +237,8 @@ presupuesto; no se crea un `Record`.
 - `src/lang/messages/help.ts`
 - `docs/architecture/domains.md`
 - `docs/architecture/dependencies.md`
-- `docs/plans/futuro-borrador.md`
+- `docs/plans/fase-26-estetica-limpia-y-correcciones-plan.md` (absorbió el
+  antiguo `futuro-borrador.md`)
 - `docs/phases.md`
 
 ## Modelo y migración
@@ -292,8 +293,8 @@ Sin migración.
 - `docs/architecture/domains.md`: periodo, fórmulas, obligaciones y modos.
 - `docs/architecture/dependencies.md`: Presupuestos depende de `shared`,
   `savings`, `credits`, `financings`, `fixeds`, `vehicle` y `charts`.
-- `docs/plans/futuro-borrador.md`: marcar resueltos los pendientes de
-  Presupuestos.
+- Pendientes de Presupuestos del antiguo borrador: marcados como resueltos; el
+  borrador se absorbió luego en el plan de la Fase 26.
 - `docs/phases.md`: Fase 20 al planificar/cerrar.
 - `docs/database.md`: sin cambios.
 

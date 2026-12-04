@@ -1,10 +1,12 @@
 # Fase 25 — Continuación
 
-**Cuándo leer:** al retomar el diseño en Penpot después de una pausa.
+**Leer solo si:** necesitas reconstruir el estado exacto, el entorno, los datos
+de ejemplo y los pasos con los que se retomó la Fase 25.
 **Resumen:** estado exacto, pendientes y pasos para continuar la Fase 25 sin
 repetir trabajo.
 **Secciones:** Estado · Penpot · Bloques restantes · Interacciones · Entorno ·
 Datos · Hallazgos · Reanudar.
+**Estado:** Finalizada y archivada (2026-12-03). **Fecha:** 2026-12-03.
 
 ## Estado
 
@@ -14,12 +16,13 @@ Datos · Hallazgos · Reanudar.
   156 cierres). Incluyen drawer, menú, tabs, acciones, formularios, diálogos,
   filas de Registros, Compras, Presupuestos, Vehículo, Cierre, Ayuda y Ajustes.
 - **Flujos:** `PocketTool · Bright` y `PocketTool · Dark`, desde `12 · Inicio`.
-- **Pendiente:** recorrer los flujos en el modo de visualización.
+- **Pendiente al pausar:** recorrer los flujos en el modo de visualización.
 - **Pausa temporal:** fixes de grupo global, registros y ahorros implementados;
-  ver [`fixes-grupo-global-plan.md`](../legacy/fixes-grupo-global-plan.md). La página
+  ver [`fixes-grupo-global-plan.md`](fixes-grupo-global-plan.md). La página
   Penpot `Propuestas` contiene el diseño de esos cambios.
-- Plan vigente: [`fase-25-diseno-penpot-plan.md`](fase-25-diseno-penpot-plan.md).
-- Hallazgos de la app: [`future-fixes.md`](future-fixes.md) (FF-01 a FF-17).
+- Plan archivado: [`fase-25-diseno-penpot-plan.md`](fase-25-diseno-penpot-plan.md).
+- Hallazgos de la app: FF-01 a FF-19 en el
+  [plan de la Fase 26](../plans/fase-26-estetica-limpia-y-correcciones-plan.md#hallazgos).
 - La app no se modificó; solo se cargaron datos de ejemplo mediante un respaldo.
 
 ## Penpot
@@ -54,8 +57,9 @@ Datos · Hallazgos · Reanudar.
 
 ## Bloques restantes
 
-No quedan bloques. Falta recorrer los flows en modo visualización, corregir
-enlaces y cerrar la fase.
+No quedaban bloques. Al pausar faltaba recorrer los flows en modo
+visualización y corregir enlaces; el usuario declaró la fase cerrada el
+2026-12-03.
 
 ## Interacciones
 
@@ -136,11 +140,12 @@ un respaldo previo antes de cada importación en su caché.
 
 ## Hallazgos
 
-- `future-fixes.md` contiene FF-01 a FF-16 (i18n, fechas, unidades, respaldo,
-  financiamientos, registros, personas, créditos y ahorros).
-- Regla vigente: todo hallazgo nuevo se registra allí antes de cerrar un bloque.
-- Regla vigente: si faltan datos para ver una vista completa, se crean antes de
-  diseñar.
+- Los hallazgos FF-01 a FF-19 (i18n, fechas, unidades, respaldo,
+  financiamientos, registros, personas, créditos y ahorros) quedaron absorbidos
+  por el [plan de la Fase 26](../plans/fase-26-estetica-limpia-y-correcciones-plan.md#hallazgos).
+- Regla: todo hallazgo nuevo se registra con ID y evidencia antes de cerrar un
+  bloque.
+- Regla: si faltan datos para ver una vista completa, se crean antes de diseñar.
 
 ## Reanudar
 

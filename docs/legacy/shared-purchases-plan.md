@@ -167,7 +167,7 @@ Lo que realmente pagué:
   porcentaje (`SharedExpenseParticipants.share_percent`); habilitar montos afecta
   `SharedParticipantsField`, `computeRecordShares`, `splitSharedAmount`, fijos,
   financiamientos, ahorros, registros, estado de cuenta y ayuda. Ver
-  `docs/plans/futuro-borrador.md`.
+  `pending-adjustments-plan.md` (Fase 13) y el plan de la fase vigente.
 
 ## Verificación
 

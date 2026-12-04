@@ -4,7 +4,7 @@
 histórico de PocketTool.
 **Resumen:** estado de las fases, fase activa, resumen de arquitectura y enlaces
 a las decisiones canónicas. Las reglas no viven aquí.
-**Secciones:** Estado · Fase activa · Arquitectura actual · Fases 0–23 ·
+**Secciones:** Estado · Fase activa · Arquitectura actual · Fases 0–25 ·
 Decisiones.
 
 **Última actualización:** 2026-12-03
@@ -38,19 +38,19 @@ Decisiones.
 | Fase 22 — Coherencia visual restante | ✅ Finalizada | 2026-11-22 |
 | Fase 23 — Lista de compras | ✅ Finalizada | 2026-11-22 |
 | Fase 24 — Escaneo de facturas para lista de compras | ⏸️ En espera | — |
-| Fase 25 — Diseño en Penpot desde cero | ⏸️ En pausa | — |
+| Fase 25 — Diseño en Penpot desde cero | ✅ Finalizada | 2026-12-03 |
 | Fase 25.1 — Fixes de grupo global y registros | ✅ Finalizada | 2026-12-02 |
-| Fase 26 — Estética limpia y correcciones | ⏸️ En espera | — |
+| Fase 26 — Estética limpia y correcciones | 🚧 En progreso | — |
 
 ## Fase activa
 
-**Fase 25 — Diseño en Penpot desde cero**
+**Fase 26 — Estética limpia y correcciones**
 
-Plan: [`plans/fase-25-diseno-penpot-plan.md`](plans/fase-25-diseno-penpot-plan.md).
-Bloque a bloque en orden del drawer, con tabs y modales. Code-to-design en
-`Bright` y `Dark`, sin glass. Verificado: Penpot, MCP, tokens, emulador y
-pruebas; 14/14 bloques y APK. Interacciones (725 por página) y flujos; revisión
-en curso. 24 en espera.
+Plan:
+[`plans/fase-26-estetica-limpia-y-correcciones-plan.md`](plans/fase-26-estetica-limpia-y-correcciones-plan.md)
+y [`continuación`](plans/fase-26-continuacion.md). Elimina el glass y aplica la
+estética sólida del espejo Penpot; resuelve los 19 hallazgos (FF-01 a FF-19) y
+los pendientes heredados del borrador, con pruebas, ayuda y APK.
 
 ## Arquitectura actual (resumen)
 
@@ -116,16 +116,10 @@ Plan completo en [`legacy/vehicle-plan.md`](legacy/vehicle-plan.md).
 
 ## Fase 9 — Gastos fijos y Créditos (✅ 2026-11-03)
 
-Plan completo en [`legacy/credits-fixed-plan.md`](legacy/credits-fixed-plan.md).
-
-- Tarjetas de crédito con límite, corte, pago, visual y modelos no crediticios.
-- `Financings`, `FinancingPayments` y `FinancingAdjustments`; cuota francesa,
-  tasa cero, pagos, abonos a capital, refinanciamientos y simulaciones.
-- Resumen de deuda, cuota, tasa media y tiempo restante; próximos pagos y
-  gráficos de saldo/composición.
-- Compras a plazo al 0% reducen el crédito disponible de la tarjeta.
-- Cada pago puede crear, vincular o no vincular un `Record`; ayuda bilingüe de
-  financiamientos y QA Android/iOS completados.
+Plan en [`legacy/credits-fixed-plan.md`](legacy/credits-fixed-plan.md).
+Tarjetas con límite, corte y pago; financiamientos con cuota francesa, tasa
+cero, abonos, refinanciamientos y simulaciones; resumen de deuda y próximos
+pagos; cada pago puede crear, vincular u omitir un `Record`.
 
 ## Fase 10 — Errores y ajustes de siguiente versión (✅ 2026-11-03)
 
@@ -141,33 +135,17 @@ Plan completo en [`legacy/next-version-plan.md`](legacy/next-version-plan.md).
 
 ## Fase 11 — Ahorros compartidos y metas (✅ 2026-11-04)
 
-Plan completo en [`legacy/savings-plan.md`](legacy/savings-plan.md).
-
-- Migraciones `0017`–`0020`; `Savings` con meta, estado, archivo, regla de
-  aporte, interés y cachés; `SavingsSettings`.
-- Movimientos tipados con persona, periodo, notas y vínculo a `Records`;
-  dominio de balances, metas, aportes, proyección y gráficos.
-- UI de Ahorros con resumen global/propio/compartido, trofeo, historial y
-  detalle de movimiento de solo lectura.
-- Selector de origen del dinero en `Records`; los gastos pagados con ahorro se
-  excluyen del gasto del mes.
-- Personas con aportes y saldo en ahorros; pruebas de migración, movimientos,
-  saldo insuficiente y vínculo/desvínculo.
+Plan en [`legacy/savings-plan.md`](legacy/savings-plan.md). Migraciones
+`0017`–`0020`; metas, aportes, interés y movimientos tipados con persona y
+vínculo a `Records`; resumen global/propio/compartido e historial; origen desde
+ahorro y pruebas de saldo y vínculo.
 
 ## Fase 12 — Compras compartidas, saldo por persona y doble balance (✅ 2026-11-11)
 
-Plan completo en [`legacy/shared-purchases-plan.md`](legacy/shared-purchases-plan.md).
-
-- Migraciones `0021` y `0022`: pagador y alcance en `Records`, y
-  `PersonSettlements` para liquidaciones por persona y grupo.
-- Compras compartidas con participantes y pagador; fijos con total, solo mi
-  parte o pagó otra persona.
-- Estado de cuenta por persona con saldo, movimientos y liquidaciones totales o
-  parciales; aviso de saldos al crear un grupo.
-- Doble balance consumo/caja y modos `Tu parte`, `Compartido`, `Total` y
-  `Propio bruto`.
-- Ayuda bilingüe `sharedPurchases` y `settlements`. Commits: `5622d5c`,
-  `d61072b`.
+Plan en [`legacy/shared-purchases-plan.md`](legacy/shared-purchases-plan.md).
+Migraciones `0021` y `0022`; compras con participantes y pagador, estado de
+cuenta con liquidaciones por persona/grupo, doble balance consumo/caja y modos
+de importe. Commits `5622d5c`, `d61072b`.
 
 ## Fase 13 — Pendientes de Fase 12 y ajustes de Registros/Vehículo (✅ 2026-11-17)
 
@@ -251,6 +229,20 @@ Plan en [`legacy/fase-23-shopping-list-plan.md`](legacy/fase-23-shopping-list-pl
 Migración `0027`, totales, CRUD, cierre inmutable, registro crear/vincular,
 flag `shopping` y `RecordPicker`. Verif.: `ci`, 379 tests, `test:db`, lint,
 doctor 20/20, `docs:audit`. Commits `5602701`, `49e40fd`.
+
+## Fase 25 — Diseño en Penpot desde cero (✅ 2026-12-03)
+
+Plan y continuación en
+[`legacy/fase-25-diseno-penpot-plan.md`](legacy/fase-25-diseno-penpot-plan.md) y
+[`legacy/fase-25-continuacion.md`](legacy/fase-25-continuacion.md).
+
+- Espejo navegable en `Bright`/`Dark`: 14/14 bloques, 94 tableros por página y
+  flows desde `12 · Inicio`; 725 interacciones por página.
+- Estética sólida sin glass, con la app como fuente de verdad y sin cambios de
+  código ni esquema.
+- Hallazgos FF-01 a FF-19 y pendientes del borrador absorbidos por la Fase 26.
+- Verificado: Penpot/MCP, tokens, emulador, typecheck, `test:db`, Jest, lint,
+  `docs:audit` y APK 4.0.7.
 
 ## Decisiones
 

@@ -63,6 +63,11 @@ detalle, usa `**Secciones:**` y busca el encabezado con
   listas de compras globales, cierre inmutable, registro crear/vincular/omitir,
   selector modal y origen de registros (Fase 23), implementado, validado y
   archivado.
+- [`fase-25-diseno-penpot-plan.md`](fase-25-diseno-penpot-plan.md): diseño en
+  Penpot por bloques con Bright/Dark, interacciones y flows (Fase 25),
+  finalizado, verificado y archivado.
+- [`fase-25-continuacion.md`](fase-25-continuacion.md): estado, entorno, datos de
+  ejemplo y pasos para retomar la Fase 25, archivado con ella.
 - [`fixes-grupo-global-plan.md`](fixes-grupo-global-plan.md): fixes de grupo
   global, registros sin validación de fecha, Compras y orden del ahorro inicial
   (Fase 25.1), implementado, verificado y archivado.

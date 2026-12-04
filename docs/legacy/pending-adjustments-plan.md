@@ -7,7 +7,8 @@ implementados y validados en dispositivo.
 por monto, refresco global, ahorros con monto 0, selector de tipo de registro en
 pantallas altas, fecha configurable de pagos pendientes de tarjeta, distancia total
 en segmentos de gasolina y memoria de “Use odometer”. El criterio del plan mensual
-de Presupuestos queda fuera y sigue en `docs/plans/futuro-borrador.md`.
+de Presupuestos queda fuera y se resolvió en la Fase 20
+(`fase-20-budget-plan.md`).
 **Secciones:** [Alcance](#alcance) · [Sub-fases](#sub-fases) · [Modelo](#modelo) ·
 [Reglas](#reglas) · [UI](#ui) · [Registros](#registros) · [Pruebas](#pruebas) ·
 [Riesgos](#riesgos) · [Verificación](#verificación) · [Pendiente de definir](#pendiente-de-definir)

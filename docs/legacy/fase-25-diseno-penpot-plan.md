@@ -1,7 +1,7 @@
 # Fase 25 — Diseño en Penpot desde cero
 
-**Cuándo leer:** al preparar el emulador, capturar la app o construir un bloque
-del nuevo diseño navegable de PocketTool en Penpot.
+**Leer solo si:** necesitas el detalle del espejo de Penpot, los bloques, las
+interacciones, los datos de ejemplo o las verificaciones de la Fase 25.
 **Resumen:** rediseño bloque a bloque desde la app real (code-to-design), con dos
 páginas Penpot (Bright y Dark), estética sólida sin glass, todas las funciones y
 colores conservados, e interacciones equivalentes a la app.
@@ -9,8 +9,9 @@ colores conservados, e interacciones equivalentes a la app.
 Alcance · Prerrequisitos · Interacciones · Datos · Criterios · Verificación ·
 Riesgos · No objetivos.
 
-**Estado:** ⏸️ En pausa · **Inicio:** 2026-11-28 · **Actualizado:** 2026-12-03
-**Fase:** 25 · **Plataforma:** Linux + Docker + Android Studio + emulador
+**Estado:** Finalizada y archivada (2026-12-03).
+**Fecha:** 2026-12-03 · **Inicio:** 2026-11-28 · **Fase:** 25
+**Plataforma:** Linux + Docker + Android Studio + emulador
 **Avance:** Bloques 1 a 14 construidos en `Bright` y `Dark`. Bloque 1: tokens,
 fundamentos, kit, overlays y drawer. Bloque 2: Inicio, editor, grupo, registro y
 tooltips. Bloque 3: Registros con 5 tabs, filtros, edición, swipe y catálogos.
@@ -29,7 +30,8 @@ grupo global se refleja en las cabeceras, en Compra (grupo activo de solo lectur
 y en la edición de registros (campo Grupo). **Interacciones conectadas:** 725 por
 página, más los flujos `PocketTool · Bright` y `PocketTool · Dark` desde
 `12 · Inicio`. Ver [`continuación`](fase-25-continuacion.md).
-**Pendiente:** revisar flows.
+**Cierre:** 2026-12-03, declarado por el usuario; verificación en
+[`../phases.md`](../phases.md).
 
 ## Decisión
 
@@ -55,9 +57,9 @@ página, más los flujos `PocketTool · Bright` y `PocketTool · Dark` desde
 - El **código sigue siendo la fuente de verdad**; Penpot es un espejo navegable y
   editable. Esta fase no cambia la app.
 - **Todo hallazgo se registra:** cualquier defecto, deuda técnica o mejora de la
-  app que aparezca al recorrerla se anota en
-  [`future-fixes.md`](future-fixes.md) con su ID, evidencia y prioridad. No se
-  corrige en esta fase.
+  app que apareciera al recorrerla se anotó con su ID, evidencia y prioridad en
+  el [plan de la Fase 26](../plans/fase-26-estetica-limpia-y-correcciones-plan.md#hallazgos).
+  No se corrigió en esta fase.
 - **Datos de ejemplo:** si una sección no tiene datos para mostrar su estado
   completo, se crean datos de ejemplo (por UI o respaldo) antes de diseñarla.
 - Los datos de los catálogos usan solo columnas existentes. No se agregan campos
@@ -102,7 +104,8 @@ pantalla.
 6. **Comparar:** exportar PNG de cada tablero y contrastarlo con la captura;
    corregir diferencias de jerarquía, espaciado y color.
 7. **Registrar:** anotar desviaciones, datos faltantes y decisiones del bloque;
-   todo hallazgo de la app va a [`future-fixes.md`](future-fixes.md).
+   todo hallazgo de la app quedó como FF en el
+   [plan de la Fase 26](../plans/fase-26-estetica-limpia-y-correcciones-plan.md#hallazgos).
 8. **Cerrar el bloque:** dejar el bloque navegable en ambas páginas y continuar
    con el siguiente sin tocar la app.
 
@@ -136,8 +139,10 @@ pantalla.
 - **Formularios de catálogo:** Método (nombre, tipo, tarjeta, representación y
   color), Categoría (nombre), Tipo de pago (nombre y color) y Tipo de registro
   (nombre, efecto y color).
-- Los defectos de la app detectados al recorrerla quedan registrados en
-  [`future-fixes.md`](future-fixes.md), no se corrigen en esta fase.
+- Los defectos de la app detectados al recorrerla quedaron registrados como
+  FF-01 a FF-19 en el
+  [plan de la Fase 26](../plans/fase-26-estetica-limpia-y-correcciones-plan.md#hallazgos);
+  no se corrigieron en esta fase.
 - **Compromisos:** en realidad tiene 6 tabs, no 5; la sexta es “Por tipo de
   pago”. Los resúmenes comparten los chips Tu parte/Compartido/Total/Propio
   bruto y el card de financiamientos título y enlace se solapan en la app; el
