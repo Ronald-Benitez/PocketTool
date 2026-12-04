@@ -27,7 +27,7 @@ type MovementRow = {
   deleted_at: number | null;
 };
 
-const up = async (db: SQLiteDatabase) => {
+export const repairSavingsInitialOrder = async (db: SQLiteDatabase) => {
   const savingsTable = quoteIdent(APP_SCHEMA.Savings.sqlName);
   const historyTable = quoteIdent(APP_SCHEMA.SavingsHistory.sqlName);
   const participantsTable = quoteIdent(
@@ -136,6 +136,8 @@ const up = async (db: SQLiteDatabase) => {
     );
   }
 };
+
+const up = (db: SQLiteDatabase) => repairSavingsInitialOrder(db);
 
 export default {
   version: 29,

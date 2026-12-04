@@ -202,6 +202,12 @@ const seeds: HelpTopicSeed[] = [
     category: 'tools',
     related: ['gettingStarted', 'records', 'theme'],
   },
+  {
+    id: 'backup',
+    icon: 'backup',
+    category: 'tools',
+    related: ['experience', 'theme', 'gettingStarted'],
+  },
 ];
 
 export const HELP_TOPICS: HelpTopic[] = seeds.map((seed) => ({

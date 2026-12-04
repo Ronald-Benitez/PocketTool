@@ -800,6 +800,36 @@ export const helpEn = {
                 "title": "Common mistake",
                 "body": "Hiding a module does not delete data. If you import a backup, the saved experience is applied automatically."
             }
+        },
+        "backup": {
+            "title": "Backups",
+            "summary": "Export, save and restore your data without depending only on the share menu.",
+            "what": {
+                "title": "What it is",
+                "body": "A backup is a complete SQL copy of your groups, records, settings and preferences. You can share it, save it to a folder on the device, import it later, or undo the last import."
+            },
+            "how": {
+                "title": "How it works",
+                "body": "Export database opens the share menu. Save to device writes the .sql file in the folder you choose. Import database reads the selected file, keeps a copy of the current state and applies the data; Restore previous backup returns to that copy. After importing, use Restart app if the language or theme did not update."
+            },
+            "steps": {
+                "title": "Step by step",
+                "step1": "Open Settings → Backup and choose Export database or Save to device.",
+                "step2": "To restore, choose Import database and select a .sql file, or use Restore previous backup.",
+                "step3": "If the interface does not update, tap Restart app."
+            },
+            "example": {
+                "title": "Example",
+                "body": "You save a backup before changing phones. On the new phone you install PocketTool, open Settings → Backup, import the file and restart the app to apply the saved language and theme."
+            },
+            "tips": {
+                "title": "Tips",
+                "body": "Keep the file outside app storage. Before importing, the app always creates a restorable copy automatically."
+            },
+            "warning": {
+                "title": "Common mistake",
+                "body": "Importing replaces the current database. The pre-import copy remains available with Restore previous backup."
+            }
         }
     }
 } as const;
@@ -1603,6 +1633,36 @@ export const helpEs: MessageShape<typeof helpEn> = {
             "warning": {
                 "title": "Error común",
                 "body": "Ocultar un módulo no borra datos. Si importas un backup, la experiencia guardada se aplica automáticamente."
+            }
+        },
+        "backup": {
+            "title": "Respaldos",
+            "summary": "Exporta, guarda y restaura tus datos sin depender solo del menú de compartir.",
+            "what": {
+                "title": "Qué es",
+                "body": "Un respaldo es una copia SQL completa de tus grupos, registros, configuraciones y preferencias. Puedes compartirla, guardarla en una carpeta del dispositivo, importarla después o deshacer la última importación."
+            },
+            "how": {
+                "title": "Cómo funciona",
+                "body": "Exportar base de datos abre el menú de compartir. Guardar en el dispositivo escribe el archivo .sql en la carpeta que elijas. Importar base de datos lee el archivo seleccionado, conserva una copia del estado actual y aplica los datos; Restaurar respaldo previo vuelve a esa copia. Después de importar, usa Reiniciar app si el idioma o el tema no cambiaron."
+            },
+            "steps": {
+                "title": "Paso a paso",
+                "step1": "Abre Ajustes → Respaldo y elige Exportar base de datos o Guardar en el dispositivo.",
+                "step2": "Para restaurar, elige Importar base de datos y selecciona un archivo .sql, o usa Restaurar respaldo previo.",
+                "step3": "Si la interfaz no se actualiza, toca Reiniciar app."
+            },
+            "example": {
+                "title": "Ejemplo",
+                "body": "Guardas un respaldo antes de cambiar de teléfono. En el nuevo instalas PocketTool, abres Ajustes → Respaldo, importas el archivo y reinicias la app para aplicar el idioma y el tema guardados."
+            },
+            "tips": {
+                "title": "Consejos",
+                "body": "Conserva el archivo fuera del almacenamiento de la app. Antes de importar, la app siempre crea una copia restaurable automáticamente."
+            },
+            "warning": {
+                "title": "Error común",
+                "body": "Importar reemplaza la base de datos actual. La copia previa queda disponible con Restaurar respaldo previo."
             }
         }
     }

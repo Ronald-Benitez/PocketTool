@@ -104,11 +104,16 @@ El export es un dump SQL con cabecera opcional:
   registro del resumen, modos de balance, idioma, tema, grupo fijado, experiencia
   y demás preferencias. Los backups antiguos sin `settings` se importan sin
   cambios.
-- Al importar se restauran datos y configuraciones; el idioma y el tema pueden
-  requerir reiniciar la app.
+- Al importar se restauran datos y configuraciones; la UI ofrece “Reiniciar app”
+  si el idioma o el tema no cambiaron.
 - El import valida metadatos/tablas, crea backup previo con las configuraciones
   actuales, usa transacción exclusiva y restaura FKs.
-- El backup previo se guarda en caché antes de importar.
+- El backup previo se guarda en el almacenamiento de documentos de la app (no en
+  caché) y queda disponible con “Restaurar respaldo previo”.
+- Tras importar se ejecuta la reparación de `SavingsHistory` aunque el dump ya
+  declare una versión de esquema reciente.
+- Exportar permite compartir o guardar el `.sql` en una carpeta elegida por el
+  usuario.
 
 ## Acceso a datos
 

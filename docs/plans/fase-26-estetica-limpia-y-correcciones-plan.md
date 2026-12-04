@@ -11,8 +11,8 @@ Pendientes heredados · Orden · Datos · Diseño · Pruebas · Criterios · Rie
 No objetivos.
 
 **Estado:** 🚧 En progreso · **Inicio:** 2026-12-03 · **Fase:** 26
-**Avance:** Hitos 1 y 2 completos (glass, i18n, fechas, unidades y plurales);
-sigue el Hito 3 (respaldos) y la validación de FF-18 en el emulador.
+**Avance:** Hitos 1, 2 y 3 completos (glass, i18n, fechas, unidades, plurales y
+respaldos); siguen el Hito 4, FF-18 en el emulador y FF-19.
 **Base:** FF-01 a FF-19 y el borrador de pendientes futuros, absorbidos aquí.
 **Continuación:** [`fase-26-continuacion.md`](fase-26-continuacion.md).
 

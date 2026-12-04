@@ -1,12 +1,14 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as SQLite from 'expo-sqlite';
 import Constants from 'expo-constants';
-import { File, Paths } from 'expo-file-system';
+import { Directory, File, Paths } from 'expo-file-system';
 import * as DocumentPicker from 'expo-document-picker';
 import * as Sharing from 'expo-sharing';
+import { reloadAppAsync } from 'expo';
 import { Platform } from 'react-native';
 
 import migrateDb from '@/src/db/migration';
+import { repairSavingsInitialOrder } from '@/src/db/migrations/0029_savings_initial_order';
 import { withExclusiveTransaction } from '@/src/db/transaction';
 import { useDashboardLayout } from '@/src/dashboard/store';
 import { useFeatures } from '@/src/features';
@@ -14,6 +16,7 @@ import { useBalanceMode } from '@/src/hooks/useBalanceMode';
 import { useRecordDefaults } from '@/src/hooks/useRecordDefaults';
 import { useConfigs } from '@/src/hooks/useConfigs';
 import { useSummaryMode } from '@/src/hooks/useSummaryMode';
+import { useLanguage } from '@/src/lang/LanguageContext';
 import { useToast } from '@/src/ui/feedback/ToastProvider';
 import {
   createBackupSql,
@@ -22,15 +25,23 @@ import {
 } from './backup';
 import { validateSqlDump } from './sql-dump';
 
+const LAST_BACKUP_KEY = 'lastImportBackupUri';
+
 const appVersion = () => Constants.expoConfig?.version ?? 'unknown';
 
-const writeDumpFile = (fileName: string, sqlDump: string): File => {
-  const cacheDir = Paths.cache.uri;
-  const separator = cacheDir.endsWith('/') ? '' : '/';
-  const file = new File(`${cacheDir}${separator}${fileName}`);
-
+const writeDumpFile = (
+  fileName: string,
+  sqlDump: string,
+  directory: Directory = Paths.cache
+): File => {
+  const file = new File(directory, fileName);
   file.write(sqlDump);
   return file;
+};
+
+const timestampName = (prefix: string) => {
+  const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
+  return `${prefix}-${timestamp}.sql`;
 };
 
 const pickSqlFile = async (): Promise<string | null> => {
@@ -55,10 +66,22 @@ const pickSqlFile = async (): Promise<string | null> => {
   return result.result.text();
 };
 
+const pickSaveDirectory = async (): Promise<Directory | null> => {
+  try {
+    return await Directory.pickDirectoryAsync();
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    if (/cancel/i.test(message)) return null;
+    throw error;
+  }
+};
+
 const collectSettings = async (): Promise<BackupSettings> => {
   const keys = await AsyncStorage.getAllKeys();
   if (keys.length === 0) return {};
-  const pairs = await AsyncStorage.multiGet(keys);
+  const pairs = await AsyncStorage.multiGet(
+    keys.filter((key) => key !== LAST_BACKUP_KEY)
+  );
   return Object.fromEntries(
     pairs.filter((entry): entry is [string, string] => entry[1] != null)
   );
@@ -75,20 +98,65 @@ const applySettings = async (settings?: BackupSettings) => {
   await useDashboardLayout.getState().reload();
 };
 
-const createBackup = async (db: SQLite.SQLiteDatabase): Promise<string> => {
-  const settings = await collectSettings();
-  const sqlDump = await createBackupSql(db, appVersion(), settings);
-  const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
-  const file = writeDumpFile(`backup-before-import-${timestamp}.sql`, sqlDump);
-  return file.uri;
-};
-
 const getErrorMessage = (error: unknown): string =>
   error instanceof Error ? error.message : String(error);
 
 export const useDBExport = function () {
   const db = SQLite.useSQLiteContext();
   const { showToast } = useToast();
+  const { t } = useLanguage();
+
+  /** Writes the pre-import backup to app storage so it survives cache cleanup. */
+  const createBackup = async (db: SQLite.SQLiteDatabase): Promise<string> => {
+    const settings = await collectSettings();
+    const sqlDump = await createBackupSql(db, appVersion(), settings);
+    const file = writeDumpFile(
+      timestampName('backup-before-import'),
+      sqlDump,
+      Paths.document
+    );
+    return file.uri;
+  };
+
+  const restoreSql = async (sqlContent: string) => {
+    const metadata = parseBackupMetadata(sqlContent);
+    validateSqlDump(sqlContent);
+
+    // Keep a restorable copy before touching the current database.
+    const backupUri = await createBackup(db);
+
+    await db.execAsync('PRAGMA foreign_keys = OFF;');
+    try {
+      await withExclusiveTransaction(db, async (txn) => {
+        const tables = await txn.getAllAsync<{ name: string }>(
+          "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE 'expo_%';"
+        );
+
+        for (const table of tables) {
+          await txn.execAsync(`DROP TABLE IF EXISTS "${table.name}";`);
+        }
+
+        await txn.execAsync(sqlContent);
+      });
+    } finally {
+      await db.execAsync('PRAGMA foreign_keys = ON;');
+    }
+
+    // Normalize legacy dumps and create any missing canonical tables.
+    await migrateDb(db);
+
+    // Run the savings repair explicitly: an old dump may already be marked as
+    // migrated but still carry the initial movement out of order.
+    await repairSavingsInitialOrder(db);
+
+    // Restore app settings (record type selection, modes, language, theme,
+    // etc.). Old backups without settings remain valid.
+    await applySettings(metadata?.settings);
+
+    // Keep the pointer outside the settings snapshot so restoring an older
+    // backup does not overwrite the path to the backup created just now.
+    await AsyncStorage.setItem(LAST_BACKUP_KEY, backupUri);
+  };
 
   const exportDatabase = async () => {
     try {
@@ -98,20 +166,52 @@ export const useDBExport = function () {
 
       if (await Sharing.isAvailableAsync()) {
         await Sharing.shareAsync(dumpFile.uri);
-        showToast({ message: 'Exportación lista', type: 'success' });
+        showToast({
+          title: t('settings.export'),
+          message: t('settings.exportReady'),
+          type: 'success',
+        });
       } else {
         showToast({
-          title: 'Exportación lista',
+          title: t('settings.export'),
           message: dumpFile.uri,
           type: 'success',
           duration: 6000,
         });
       }
     } catch (error) {
-      console.error('Error detallado en dump:', error);
+      console.error('Error al exportar:', error);
       showToast({
-        title: 'Error al exportar',
-        message: getErrorMessage(error),
+        title: t('settings.export'),
+        message: `${t('settings.exportError')}\n${getErrorMessage(error)}`,
+        type: 'error',
+        duration: 6000,
+      });
+    }
+  };
+
+  const saveDatabase = async () => {
+    try {
+      const settings = await collectSettings();
+      const sqlDump = await createBackupSql(db, appVersion(), settings);
+      const directory = await pickSaveDirectory();
+      if (!directory) return;
+
+      const file = directory.createFile(
+        timestampName('pockettool-backup'),
+        'application/x-sql'
+      );
+      file.write(sqlDump);
+      showToast({
+        title: t('settings.saveToDevice'),
+        message: t('settings.exportSaved'),
+        type: 'success',
+      });
+    } catch (error) {
+      console.error('Error al guardar:', error);
+      showToast({
+        title: t('settings.saveToDevice'),
+        message: `${t('settings.exportError')}\n${getErrorMessage(error)}`,
         type: 'error',
         duration: 6000,
       });
@@ -119,64 +219,82 @@ export const useDBExport = function () {
   };
 
   const importDatabase = async () => {
-    let backupUri: string | null = null;
-
     try {
       const sqlContent = await pickSqlFile();
       if (sqlContent === null) return;
 
-      // JSON metadata is optional for backwards compatibility with SQL dumps.
-      const metadata = parseBackupMetadata(sqlContent);
-      validateSqlDump(sqlContent);
-
-      // Keep a restorable copy before touching the current database.
-      backupUri = await createBackup(db);
-
-      await db.execAsync('PRAGMA foreign_keys = OFF;');
-      try {
-        await withExclusiveTransaction(db, async (txn) => {
-          const tables = await txn.getAllAsync<{ name: string }>(
-            "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE 'expo_%';"
-          );
-
-          for (const table of tables) {
-            await txn.execAsync(`DROP TABLE IF EXISTS "${table.name}";`);
-          }
-
-          await txn.execAsync(sqlContent);
-        });
-      } finally {
-        await db.execAsync('PRAGMA foreign_keys = ON;');
-      }
-
-      // Normalize legacy dumps and create any missing canonical tables.
-      await migrateDb(db);
-
-      // Restore app settings (record type selection, modes, language, theme,
-      // etc.). Old backups without settings remain valid.
-      await applySettings(metadata?.settings);
-
+      await restoreSql(sqlContent);
       showToast({
-        title: 'Importación exitosa',
-        message: backupUri
-          ? `Los datos y las configuraciones han sido restaurados.\nSi el idioma o el tema no cambian, reinicia la app.\nBackup previo:\n${backupUri}`
-          : 'Los datos y las configuraciones han sido restaurados.',
+        title: t('settings.import'),
+        message: t('settings.importSuccess'),
         type: 'success',
         duration: 7000,
       });
     } catch (error) {
-      console.error('Error detallado en importación:', error);
+      console.error('Error al importar:', error);
       showToast({
-        title: 'Error al importar',
-        message: `${getErrorMessage(error)}${backupUri ? `\nBackup previo:\n${backupUri}` : ''}`,
+        title: t('settings.import'),
+        message: `${t('settings.importError')}\n${getErrorMessage(error)}`,
         type: 'error',
         duration: 7000,
       });
     }
   };
 
+  const restorePreviousBackup = async () => {
+    try {
+      const uri = await AsyncStorage.getItem(LAST_BACKUP_KEY);
+      if (!uri) {
+        showToast({
+          message: t('settings.previousBackupMissing'),
+          type: 'warning',
+        });
+        return;
+      }
+
+      const file = new File(uri);
+      if (!file.exists) {
+        showToast({
+          message: t('settings.previousBackupMissing'),
+          type: 'warning',
+        });
+        return;
+      }
+
+      await restoreSql(await file.text());
+      showToast({
+        title: t('settings.restorePrevious'),
+        message: t('settings.previousBackupRestored'),
+        type: 'success',
+        duration: 7000,
+      });
+    } catch (error) {
+      console.error('Error al restaurar el respaldo previo:', error);
+      showToast({
+        title: t('settings.restorePrevious'),
+        message: `${t('settings.importError')}\n${getErrorMessage(error)}`,
+        type: 'error',
+        duration: 7000,
+      });
+    }
+  };
+
+  const restartApp = async () => {
+    try {
+      await reloadAppAsync('Backup restored');
+    } catch (error) {
+      showToast({
+        message: getErrorMessage(error),
+        type: 'error',
+      });
+    }
+  };
+
   return {
     exportDatabase,
+    saveDatabase,
     importDatabase,
+    restorePreviousBackup,
+    restartApp,
   };
 };

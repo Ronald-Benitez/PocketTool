@@ -9,7 +9,6 @@ import { SavingsSettingsPanel } from '@/src/components/savings/SavingsSettingsPa
 import { SettingsSection } from '@/src/components/settings/SettingsSection';
 import { useFeatures } from '@/src/features';
 import { useDBExport } from '@/src/db/utils';
-import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useConfigs } from '@/src/hooks/useConfigs';
 import { useCreateCurrentGroup } from '@/src/hooks/useCreateCurrentGroup';
 import type { PendingPaymentDateMode } from '@/src/domain/credits/pending';
@@ -20,7 +19,6 @@ import type {
 import type { GroupPeriodMode } from '@/src/domain/groups/types';
 import { useDataStore } from '@/src/stores';
 import { Button } from '@/src/ui/actions/Button';
-import { IconButton } from '@/src/ui/actions/IconButton';
 import { ColoredSelectOption } from '@/src/ui/forms/ColoredSelectOption';
 import { MultiSelectField } from '@/src/ui/forms/MultiSelectField';
 import { SelectField } from '@/src/ui/forms/SelectField';
@@ -384,20 +382,49 @@ const SettingsScreen = () => {
                     keywords={['backup', 'export', 'import', 'respaldo', 'exportar', 'importar']}
                     search={search}
                 >
-                    <View style={{ flexDirection: 'row', justifyContent: 'space-around' }}>
-                        <IconButton
-                            label={t('settings.export')}
-                            variant='surface'
-                            icon={<MaterialCommunityIcons name="cloud-upload-outline" size={24} color={colors.text} />}
-                            onPress={() => exportHook.exportDatabase()}
+                    <Stack gap='sm'>
+                        <Row gap='sm'>
+                            <Button
+                                label={t('settings.export')}
+                                variant='outline'
+                                size='sm'
+                                onPress={() => exportHook.exportDatabase()}
+                                style={{ flex: 1 }}
+                            />
+                            <Button
+                                label={t('settings.saveToDevice')}
+                                variant='outline'
+                                size='sm'
+                                onPress={() => exportHook.saveDatabase()}
+                                style={{ flex: 1 }}
+                            />
+                        </Row>
+                        <Row gap='sm'>
+                            <Button
+                                label={t('settings.import')}
+                                variant='outline'
+                                size='sm'
+                                onPress={() => exportHook.importDatabase()}
+                                style={{ flex: 1 }}
+                            />
+                            <Button
+                                label={t('settings.restorePrevious')}
+                                variant='outline'
+                                size='sm'
+                                onPress={() => exportHook.restorePreviousBackup()}
+                                style={{ flex: 1 }}
+                            />
+                        </Row>
+                        <Button
+                            label={t('settings.restartApp')}
+                            variant='ghost'
+                            size='sm'
+                            onPress={() => exportHook.restartApp()}
                         />
-                        <IconButton
-                            label={t('settings.import')}
-                            variant='surface'
-                            icon={<MaterialCommunityIcons name="cloud-download-outline" size={24} color={colors.text} />}
-                            onPress={() => exportHook.importDatabase()}
-                        />
-                    </View>
+                        <AppText variant='caption' color='muted'>
+                            {t('settings.restartHint')}
+                        </AppText>
+                    </Stack>
                 </SettingsSection>
 
                 {enabled.savings ? (

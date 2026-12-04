@@ -31,6 +31,9 @@ Límites.
   registro), FF-03 (`formatDate`/`useFormatDate` en toda fecha visible),
   FF-04 (unidades normalizadas + migración `0030`) y FF-17 (plurales de
   Compras) resueltos con pruebas.
+- **Hito 3:** FF-05 (guardar en el dispositivo y restaurar respaldo previo),
+  FF-06 (botón Reiniciar app) y reparación de `SavingsHistory` al importar;
+  ayuda `backup` bilingüe y acciones con etiqueta visible (FF-10).
 - **FF-18:** `mapDatabaseError` lee el `cause` del ORM; `SettlementForm`
   traduce `dbErrors.*`, limita notas a 240 y tiene prueba. Falta validarlo con
   un pago real en el emulador.

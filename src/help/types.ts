@@ -31,7 +31,8 @@ export type HelpTopicId =
   | 'closing'
   | 'filters'
   | 'theme'
-  | 'experience';
+  | 'experience'
+  | 'backup';
 
 export type HelpTopicSection = {
   titleKey: TranslationKey;
