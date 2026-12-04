@@ -17,13 +17,34 @@ export class DatabaseMappedError extends Error {
   }
 }
 
+const errorChainText = (error: unknown): string => {
+  const parts: string[] = [];
+  const seen = new Set<unknown>();
+  let current: unknown = error;
+
+  while (current != null && !seen.has(current)) {
+    seen.add(current);
+    if (current instanceof Error) {
+      parts.push(current.message);
+    } else {
+      parts.push(String(current));
+    }
+    current =
+      typeof current === 'object' && current !== null && 'cause' in current
+        ? (current as { cause?: unknown }).cause
+        : undefined;
+  }
+
+  return parts.join(' ').toLowerCase();
+};
+
 export const mapDatabaseError = (
   error: unknown,
   fallbackMessage = 'Database operation failed'
 ): DatabaseMappedError => {
   if (error instanceof DatabaseMappedError) return error;
   const message = error instanceof Error ? error.message : String(error);
-  const normalized = message.toLowerCase();
+  const normalized = errorChainText(error);
 
   if (
     normalized.includes('no such table') ||

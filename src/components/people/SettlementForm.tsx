@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { usePersonSettlementsRepository } from '@/src/db';
+import { mapDatabaseError } from '@/src/db/errors';
 import type { Person } from '@/src/interfaces/schema';
 import { useLanguage } from '@/src/lang/LanguageContext';
 import useRecordsStore from '@/src/stores/RecordsStore';
@@ -40,7 +41,7 @@ export const SettlementForm = ({
   const [direction, setDirection] =
     useState<SettlementDirection>('they_paid_me');
   const [amountCents, setAmountCents] = useState(0);
-  const [date, setDate] = useState(0);
+  const [date, setDate] = useState(() => Date.now());
   const [notes, setNotes] = useState('');
   const [saving, setSaving] = useState(false);
 
@@ -72,12 +73,14 @@ export const SettlementForm = ({
       onClose();
     } catch (error) {
       if (__DEV__) console.warn('[people] settlement save failed', error);
-      const message = error instanceof Error ? error.message : '';
+      const rawMessage = error instanceof Error ? error.message : '';
+      if (rawMessage === 'SHARED_PERSON_NOT_FOUND') {
+        showToast({ message: t('shared.personRequired'), type: 'error' });
+        return;
+      }
+      const mapped = mapDatabaseError(error, t('toast.error'));
       showToast({
-        message:
-          message === 'SHARED_PERSON_NOT_FOUND'
-            ? t('shared.personRequired')
-            : t('toast.error'),
+        message: t(`dbErrors.${mapped.code}` as never),
         type: 'error',
       });
     } finally {
@@ -147,6 +150,7 @@ export const SettlementForm = ({
           onChangeText={setNotes}
           multiline
           numberOfLines={2}
+          maxLength={240}
         />
       </Stack>
     </Modal>
