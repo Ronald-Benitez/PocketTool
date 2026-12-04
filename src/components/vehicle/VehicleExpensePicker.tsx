@@ -4,6 +4,7 @@ import { View } from 'react-native';
 import { useVehicleExpenseLinksRepository } from '@/src/db';
 import type { VehicleExpenseOption } from '@/src/db/repositories/vehicle';
 import { useLanguage } from '@/src/lang/LanguageContext';
+import { useFormatDate } from '@/src/hooks/useFormatDate';
 import { formatMoneyWithSymbol } from '@/src/utils';
 import { Button } from '@/src/ui/actions/Button';
 import { FinanceValue } from '@/src/ui/data-display/FinanceValue';
@@ -31,6 +32,7 @@ export const VehicleExpensePicker = ({
   onSelect,
 }: VehicleExpensePickerProps) => {
   const { t } = useLanguage();
+  const { formatDate } = useFormatDate();
   const repository = useVehicleExpenseLinksRepository();
   const [search, setSearch] = useState('');
   const [options, setOptions] = useState<VehicleExpenseOption[]>([]);
@@ -93,7 +95,7 @@ export const VehicleExpensePicker = ({
               <ListItem
                 key={option.id}
                 title={option.name}
-                subtitle={`${new Date(option.date).toLocaleDateString()} · ${
+                subtitle={`${formatDate(option.date)} · ${
                   option.categoryName || t('vehicle.records.category')
                 } · ${option.paymentMethodName}`}
                 trailing={<FinanceValue cents={option.amount} size='sm' />}

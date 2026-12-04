@@ -6,7 +6,7 @@ import { Ionicons, MaterialCommunityIcons, MaterialIcons } from '@expo/vector-ic
 import { useShoppingListsRepository } from '@/src/db';
 import { mapDatabaseError } from '@/src/db/errors';
 import { calculateShoppingTotal } from '@/src/domain/shopping/totals';
-import { formatQuantity } from '@/src/domain/shopping/units';
+import { formatQuantity, isShoppingUnit } from '@/src/domain/shopping/units';
 import type {
   ShoppingListFilter,
   ShoppingListView,
@@ -17,7 +17,9 @@ import { ShoppingListForm } from '@/src/components/shopping/ShoppingListForm';
 import { ShoppingPurchaseForm } from '@/src/components/shopping/ShoppingPurchaseForm';
 import { ReceiptScanModal } from '@/src/components/shopping/ReceiptScanModal';
 import { useGroupRefresh } from '@/src/hooks/useGroupRefresh';
+import type { TranslationKey } from '@/src/lang/messages';
 import { useLanguage } from '@/src/lang/LanguageContext';
+import { useFormatDate } from '@/src/hooks/useFormatDate';
 import useRecordsStore from '@/src/stores/RecordsStore';
 import { formatMoneyWithSymbol } from '@/src/utils';
 import { Button } from '@/src/ui/actions/Button';
@@ -39,6 +41,12 @@ import { useTheme } from '@/src/ui/theme/ThemeProvider';
 
 const FILTERS: ShoppingListFilter[] = ['open', 'closed', 'all'];
 
+const itemCountKey = (count: number): TranslationKey =>
+  count === 1 ? 'shopping.list.itemsOne' : 'shopping.list.itemsOther';
+
+const checkedCountKey = (total: number): TranslationKey =>
+  total === 1 ? 'shopping.list.checkedOne' : 'shopping.list.checkedOther';
+
 const shoppingErrorKey = (message: string) => {
   if (!message.startsWith('SHOPPING_')) return null;
   const suffix = message.slice('SHOPPING_'.length).toLowerCase();
@@ -49,6 +57,7 @@ const shoppingErrorKey = (message: string) => {
 
 const Index = () => {
   const { t } = useLanguage();
+  const { formatDate } = useFormatDate();
   const { colors } = useTheme();
   const { showToast } = useToast();
   const { group } = useRecordsStore();
@@ -544,7 +553,7 @@ const Index = () => {
                               color='muted'
                               numberOfLines={1}
                             >
-                              {t('shopping.list.items', {
+                              {t(itemCountKey(selected.itemCount), {
                                 count: selected.itemCount,
                               })}{' '}
                               · {formatMoneyWithSymbol(selected.totalCents)}
@@ -602,7 +611,7 @@ const Index = () => {
                         </AppText>
                         {list ? (
                           <AppText variant='caption' color='muted'>
-                            {t('shopping.list.items', {
+                            {t(itemCountKey(list.itemCount), {
                               count: list.itemCount,
                             })}{' '}
                             · {formatMoneyWithSymbol(list.totalCents)} ·{' '}
@@ -623,7 +632,7 @@ const Index = () => {
         {selected ? (
           <SectionCard
             title={selected.list_name}
-            subtitle={`${t('shopping.list.checked', {
+            subtitle={`${t(checkedCountKey(selected.itemCount), {
               checked: selected.checkedCount,
               total: selected.itemCount,
             })}`}
@@ -691,15 +700,14 @@ const Index = () => {
                       item.price_cents == null
                         ? t('shopping.item.noPrice')
                         : formatMoneyWithSymbol(item.price_cents);
+                    const unitText = item.unit
+                      ? isShoppingUnit(item.unit)
+                        ? t(`shopping.item.units.${item.unit}` as never)
+                        : item.unit
+                      : '';
                     const quantityText =
                       item.quantity != null
-                        ? `${formatQuantity(item.quantity)} ${
-                            item.unit
-                              ? t(
-                                  `shopping.item.units.${item.unit}` as never
-                                )
-                              : ''
-                          }`.trim()
+                        ? `${formatQuantity(item.quantity)} ${unitText}`.trim()
                         : null;
                     return (
                       <ListItem
@@ -808,9 +816,7 @@ const Index = () => {
                       <AppText variant='caption' color='muted'>
                         {formatMoneyWithSymbol(selected.recordAmount)}
                         {selected.recordDate
-                          ? ` · ${new Date(
-                              selected.recordDate
-                            ).toLocaleDateString()}`
+                          ? ` · ${formatDate(selected.recordDate)}`
                           : ''}
                       </AppText>
                     ) : null}

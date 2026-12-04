@@ -18,6 +18,7 @@ import type {
   FinancingWithRelations,
 } from '@/src/interfaces/schema';
 import { useLanguage } from '@/src/lang/LanguageContext';
+import { useFormatDate } from '@/src/hooks/useFormatDate';
 import { useDataStore } from '@/src/stores';
 import { formatMoneyWithSymbol } from '@/src/utils';
 import { SwipeAction } from '@/src/ui/actions/SwipeAction';
@@ -40,6 +41,7 @@ type FinancingRow = {
 
 const FinancingsScreen = () => {
   const { t } = useLanguage();
+  const { formatDate } = useFormatDate();
   const { colors } = useTheme();
   const { showToast } = useToast();
   const repository = useFinancingsRepository();
@@ -171,9 +173,7 @@ const FinancingsScreen = () => {
     }
     if (summary.adjustment) {
       lines.push(
-        `${t('financings.lastAdjustment')}: ${new Date(
-          summary.adjustment.date
-        ).toLocaleDateString()} · ${t(
+        `${t('financings.lastAdjustment')}: ${formatDate(summary.adjustment.date)} · ${t(
           `financings.adjustmentKinds.${summary.adjustment.kind}` as never
         )}`
       );
@@ -266,7 +266,7 @@ const FinancingsScreen = () => {
                   <Stack gap='xxs' style={{ flex: 1 }}>
                     <AppText numberOfLines={1}>{row.financing.name}</AppText>
                     <AppText variant='caption' color='muted'>
-                      {new Date(row.next.date).toLocaleDateString()} ·{' '}
+                      {formatDate(row.next.date)} ·{' '}
                       {t('financings.payment')} #{row.next.number}
                     </AppText>
                   </Stack>
@@ -354,9 +354,7 @@ const FinancingsScreen = () => {
                       {' · '}
                       {`${(summary.effectiveRateBps / 100).toFixed(2)}%`}
                       {summary.payoffDate
-                        ? ` · ${t('financings.payoffDate')}: ${new Date(
-                            summary.payoffDate
-                          ).toLocaleDateString()}`
+                        ? ` · ${t('financings.payoffDate')}: ${formatDate(summary.payoffDate)}`
                         : ''}
                     </AppText>
                     <Row gap='sm' wrap>

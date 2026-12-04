@@ -4,6 +4,8 @@ import { StyleSheet, View } from 'react-native';
 import { useLanguage } from '@/src/lang/LanguageContext';
 import {
   formatQuantity,
+  isShoppingUnit,
+  normalizeShoppingUnit,
   parseQuantityInput,
   SHOPPING_UNITS,
   type ShoppingUnit,
@@ -56,7 +58,8 @@ export const ShoppingItemForm = ({
     setQuantity(
       initial?.quantity != null ? formatQuantity(initial.quantity) : ''
     );
-    setUnit((initial?.unit as ShoppingUnit) ?? 'unit');
+    const normalizedUnit = normalizeShoppingUnit(initial?.unit);
+    setUnit(isShoppingUnit(normalizedUnit) ? normalizedUnit : 'unit');
     setLocalError(null);
   }, [
     visible,

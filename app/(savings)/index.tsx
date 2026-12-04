@@ -14,6 +14,7 @@ import { buildSavingChartSpec } from '@/src/domain/savings/charts';
 import type { SavingMovementView, SavingView } from '@/src/db/repositories/savings';
 import { FeatureGate } from '@/src/features';
 import { useLanguage } from '@/src/lang/LanguageContext';
+import { useFormatDate } from '@/src/hooks/useFormatDate';
 import useRecordsStore from '@/src/stores/RecordsStore';
 import { useGroupRefresh } from '@/src/hooks/useGroupRefresh';
 import useSavingsStore from '@/src/stores/SavingsStore';
@@ -56,6 +57,7 @@ const contributionTone = (status: string) => {
 
 const Index = () => {
   const { t } = useLanguage();
+  const { formatDate } = useFormatDate();
   const { colors } = useTheme();
   const { showToast } = useToast();
   const repository = useSavings();
@@ -537,13 +539,13 @@ const Index = () => {
                         {view.goal.actualDate ? (
                           <Row justify='space-between' gap='sm'>
                             <AppText color='muted'>{t('savings.goal.actualProjection')}</AppText>
-                            <AppText>{new Date(view.goal.actualDate).toLocaleDateString()}</AppText>
+                            <AppText>{formatDate(view.goal.actualDate)}</AppText>
                           </Row>
                         ) : null}
                         {view.goal.expectedDate ? (
                           <Row justify='space-between' gap='sm'>
                             <AppText color='muted'>{t('savings.goal.expectedProjection')}</AppText>
-                            <AppText>{new Date(view.goal.expectedDate).toLocaleDateString()}</AppText>
+                            <AppText>{formatDate(view.goal.expectedDate)}</AppText>
                           </Row>
                         ) : null}
                       </>
@@ -604,7 +606,7 @@ const Index = () => {
                       <ListItem
                         key={movement.id}
                         title={t(`savings.movement.kinds.${movement.kind}` as never)}
-                        subtitle={`${new Date(movement.change_date).toLocaleDateString()} · ${personName}${
+                        subtitle={`${formatDate(movement.change_date)} · ${personName}${
                           movement.note ? ` · ${movement.note}` : ''
                         }`}
                         leading={

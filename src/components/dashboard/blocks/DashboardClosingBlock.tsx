@@ -2,6 +2,7 @@ import React from 'react';
 
 import { useClosings } from '@/src/hooks/useClosings';
 import { useLanguage } from '@/src/lang/LanguageContext';
+import { useFormatDate } from '@/src/hooks/useFormatDate';
 import { LoadingState } from '@/src/ui/feedback/LoadingState';
 import { StatTile } from '@/src/ui/data-display/StatTile';
 import { AppText } from '@/src/ui/primitives/AppText';
@@ -9,6 +10,7 @@ import { Row, Stack } from '@/src/ui/primitives/Stack';
 
 export const DashboardClosingBlock = () => {
   const { t } = useLanguage();
+  const { formatDate } = useFormatDate();
   const { closings, loading } = useClosings();
 
   if (loading && closings.length === 0) return <LoadingState />;
@@ -49,7 +51,7 @@ export const DashboardClosingBlock = () => {
         />
       </Row>
       <AppText variant='caption' color='muted'>
-        {statusLabel} · {new Date(latest.close_date).toLocaleDateString()}
+        {statusLabel} · {formatDate(latest.close_date)}
       </AppText>
     </Stack>
   );

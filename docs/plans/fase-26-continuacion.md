@@ -25,8 +25,15 @@ Límites.
 
 - Plan de Fase 26 con FF-01 a FF-19 (sección Hallazgos) y los pendientes del
   borrador futuro (sección Pendientes heredados).
+- **Hito 1:** glass fuera de `Surface`, `SectionCard`, Registros, tabla y
+  galería; contrato visual y prueba de superficie actualizados.
+- **Hito 2:** FF-01 (placeholder de `SelectField`), FF-02 (títulos de
+  registro), FF-03 (`formatDate`/`useFormatDate` en toda fecha visible),
+  FF-04 (unidades normalizadas + migración `0030`) y FF-17 (plurales de
+  Compras) resueltos con pruebas.
 - **FF-18:** `mapDatabaseError` lee el `cause` del ORM; `SettlementForm`
-  traduce `dbErrors.*`, limita notas a 240 y tiene prueba.
+  traduce `dbErrors.*`, limita notas a 240 y tiene prueba. Falta validarlo con
+  un pago real en el emulador.
 - **FF-19:** caso de dos compras con pagadores distintos documentado; falta
   separar compras/pagos en la tarjeta y mostrar reconciliación.
 - Snapshot `.penpot`, checksum y comando `npm run design:env`.

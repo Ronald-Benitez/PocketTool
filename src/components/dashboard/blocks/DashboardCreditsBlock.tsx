@@ -4,6 +4,7 @@ import { resolvePendingPaymentDate } from '@/src/domain/credits/pending';
 import { groupPeriodFromRow } from '@/src/domain/groups/period';
 import { useConfigs } from '@/src/hooks/useConfigs';
 import { useLanguage } from '@/src/lang/LanguageContext';
+import { useFormatDate } from '@/src/hooks/useFormatDate';
 import { useDashboardRefresh } from '@/src/components/dashboard/DashboardRefreshContext';
 import { useCreditStore } from '@/src/stores/CreditsStore';
 import useRecordsStore from '@/src/stores/RecordsStore';
@@ -15,6 +16,7 @@ import { Row, Stack } from '@/src/ui/primitives/Stack';
 
 export const DashboardCreditsBlock = () => {
   const { t } = useLanguage();
+  const { formatDate } = useFormatDate();
   const { credits } = useCreditStore();
   const { configs } = useConfigs();
   const { group } = useRecordsStore();
@@ -77,7 +79,7 @@ export const DashboardCreditsBlock = () => {
         <StatTile
           label={t('credits.nextPaymentDate')}
           value={
-            next ? new Date(next.date).toLocaleDateString() : t('resume.noData')
+            next ? formatDate(next.date) : t('resume.noData')
           }
           size='sm'
           style={{ flex: 1 }}

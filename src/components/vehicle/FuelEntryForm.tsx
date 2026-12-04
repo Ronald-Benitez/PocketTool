@@ -19,6 +19,7 @@ import type {
 import { resolveOdometerMode } from '@/src/domain/vehicle/fuel';
 import useRecordsStore from '@/src/stores/RecordsStore';
 import { useLanguage } from '@/src/lang/LanguageContext';
+import { useFormatDate } from '@/src/hooks/useFormatDate';
 import { formatMoneyWithSymbol } from '@/src/utils';
 import { Button } from '@/src/ui/actions/Button';
 import { InlineMessage } from '@/src/ui/feedback/InlineMessage';
@@ -71,6 +72,7 @@ export const FuelEntryForm = ({
   onSaved,
 }: FuelEntryFormProps) => {
   const { t } = useLanguage();
+  const { formatDate } = useFormatDate();
   const { showToast } = useToast();
   const { group } = useRecordsStore();
   const repository = useVehicleFuelRepository();
@@ -684,7 +686,7 @@ export const FuelEntryForm = ({
                           {t('vehicle.records.fuelDate')}
                         </AppText>
                         <AppText>
-                          {new Date(date).toLocaleDateString()}
+                          {formatDate(date)}
                         </AppText>
                       </View>
                       <View style={styles.compareRow}>
@@ -692,7 +694,7 @@ export const FuelEntryForm = ({
                           {t('vehicle.records.linkedDate')}
                         </AppText>
                         <AppText>
-                          {new Date(linkedRecord.date).toLocaleDateString()}
+                          {formatDate(linkedRecord.date)}
                         </AppText>
                       </View>
                       {totalCost !== linkedRecord.amount ||

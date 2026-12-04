@@ -40,6 +40,7 @@ import { useVehicle } from '@/src/hooks/useVehicle';
 import type { Group, Vehicle, VehicleReminder } from '@/src/interfaces/schema';
 import { FeatureGate } from '@/src/features';
 import { useLanguage } from '@/src/lang/LanguageContext';
+import { useFormatDate } from '@/src/hooks/useFormatDate';
 import { formatMoneyWithSymbol } from '@/src/utils';
 import { Button } from '@/src/ui/actions/Button';
 import { LinkButton } from '@/src/ui/actions/LinkButton';
@@ -69,7 +70,8 @@ const reminderLabel = (
     : t('vehicle.reminders.statusDueSoon');
 
 const Index = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const { formatDate } = useFormatDate();
   const { colors } = useTheme();
   const router = useRouter();
   const { vehicles, vehicle, selectVehicle, loading, refresh } = useVehicle();
@@ -135,9 +137,10 @@ const Index = () => {
         fuelEntries,
         historyMode,
         groups,
-        t('vehicle.history.noGroup')
+        t('vehicle.history.noGroup'),
+        language
       ),
-    [fuelEntries, historyMode, groups, t]
+    [fuelEntries, historyMode, groups, t, language]
   );
   const maintenanceHistory = useMemo(
     () =>
@@ -145,9 +148,10 @@ const Index = () => {
         maintenance,
         historyMode,
         groups,
-        t('vehicle.history.noGroup')
+        t('vehicle.history.noGroup'),
+        language
       ),
-    [maintenance, historyMode, groups, t]
+    [maintenance, historyMode, groups, t, language]
   );
   const spendChart = useMemo(
     () => buildPeriodSpendChart(fuelHistory, t('vehicle.chart.spendByPeriod')),
@@ -174,10 +178,10 @@ const Index = () => {
   const bestValue = selectConsumption(stats.best?.segmentMetrics ?? null, format);
   const worstValue = selectConsumption(stats.worst?.segmentMetrics ?? null, format);
   const bestDate = stats.best
-    ? new Date(stats.best.entry.date).toLocaleDateString()
+    ? formatDate(stats.best.entry.date)
     : null;
   const worstDate = stats.worst
-    ? new Date(stats.worst.entry.date).toLocaleDateString()
+    ? formatDate(stats.worst.entry.date)
     : null;
   const distanceLabel =
     vehicle?.distance_unit === 'km'
@@ -521,9 +525,7 @@ const Index = () => {
             {lastMaintenance ? (
               <ListItem
                 title={lastMaintenance.title}
-                subtitle={`${new Date(
-                  lastMaintenance.date
-                ).toLocaleDateString()} · ${t(
+                subtitle={`${formatDate(lastMaintenance.date)} · ${t(
                   `vehicle.serviceTypes.${lastMaintenance.service_type}` as never
                 )} · ${formatMoneyWithSymbol(lastMaintenance.cost)}`}
                 leading={
@@ -750,7 +752,7 @@ const Index = () => {
                 return (
                   <ListItem
                     key={entry.id}
-                    title={new Date(entry.date).toLocaleDateString()}
+                    title={formatDate(entry.date)}
                     subtitle={
                       isBaseline
                         ? `${t('vehicle.fuel.baselineBadge')} · ${

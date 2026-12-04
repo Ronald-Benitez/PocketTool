@@ -11,6 +11,8 @@ Pendientes heredados · Orden · Datos · Diseño · Pruebas · Criterios · Rie
 No objetivos.
 
 **Estado:** 🚧 En progreso · **Inicio:** 2026-12-03 · **Fase:** 26
+**Avance:** Hitos 1 y 2 completos (glass, i18n, fechas, unidades y plurales);
+sigue el Hito 3 (respaldos) y la validación de FF-18 en el emulador.
 **Base:** FF-01 a FF-19 y el borrador de pendientes futuros, absorbidos aquí.
 **Continuación:** [`fase-26-continuacion.md`](fase-26-continuacion.md).
 
@@ -116,7 +118,7 @@ generado desde el esquema real.
 | FF-14 | Resumen | “Credit expenses” aparece en $0 aunque existe una compra a crédito de $450; el resto de tipos sí suma. | Confirmar si el efecto `=` debe excluirse del resumen o si falta incluir el saldo pendiente de crédito. | P2 |
 | FF-15 | Créditos | Con límite 0 y consumo de $1450, “Crédito disponible” y “Utilización” muestran $0 y 0 %. | Mostrar “Sin límite” o “N/A” cuando no hay límite, y evitar la división por cero. | P2 |
 | FF-16 | Ahorros | Un `kind` de movimiento desconocido (`contribution`) muestra la clave cruda `savings.movement.kinds.c…`. | Validar el `kind` al leer/importar y mostrar un fallback legible. | P2 |
-| FF-17 | Compras | Con un solo artículo, la lista muestra “1 artículos” y “0 de 1 marcados”; el plural es fijo. | Pluralizar `shopping.list.items` y `shopping.list.checked` por cantidad y agregar pruebas de idioma. | P3 |
+| FF-17 | Compras | Con un solo artículo, la lista muestra “1 artículos” y “0 de 1 marcados”; el plural es fijo. | Pluralizar `shopping.list.itemsOne`/`itemsOther` y `checkedOne`/`checkedOther` por cantidad y agregar pruebas de idioma. | P3 |
 | FF-18 | Personas | Al registrar un pago aparece “No se pudo completar la acción”, incluso cuando el error real es de base de datos o de validación. | `mapDatabaseError` lee el `cause` del ORM y `SettlementForm` traduce `dbErrors.*`; notas limitadas a 240 y cubierto con prueba. Corregido al preparar la Fase 26. | P1 |
 | FF-19 | Personas | Con dos compras de pagadores distintos, la tarjeta suma compras y pagos bajo “Pagado por…” y el saldo puede parecer incorrecto; hace falta distinguir ambos conceptos y reconciliar el detalle. | Separar compras y pagos en la tarjeta, mostrar el cálculo del saldo y verificar el caso $100 del usuario + $50 de la otra persona con y sin pagos. | P1 |
 

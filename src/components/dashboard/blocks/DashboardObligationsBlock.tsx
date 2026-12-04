@@ -27,6 +27,7 @@ import type {
   VehicleReminder,
 } from '@/src/interfaces/schema';
 import { useLanguage } from '@/src/lang/LanguageContext';
+import { useFormatDate } from '@/src/hooks/useFormatDate';
 import { useCreditStore } from '@/src/stores/CreditsStore';
 import useRecordsStore from '@/src/stores/RecordsStore';
 import { FinanceValue } from '@/src/ui/data-display/FinanceValue';
@@ -56,6 +57,7 @@ const urgencyColor = (
 
 export const DashboardObligationsBlock = () => {
   const { t } = useLanguage();
+  const { formatDate } = useFormatDate();
   const { colors } = useTheme();
   const { showToast } = useToast();
   const { group } = useRecordsStore();
@@ -271,7 +273,7 @@ export const DashboardObligationsBlock = () => {
                           {item.title}
                         </AppText>
                         <AppText variant='caption' color='muted'>
-                          {new Date(item.date).toLocaleDateString()}
+                          {formatDate(item.date)}
                         </AppText>
                       </View>
                     </Row>

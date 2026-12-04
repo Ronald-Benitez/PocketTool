@@ -32,6 +32,7 @@ import { useVehicle } from '@/src/hooks/useVehicle';
 import { useGroupRefresh } from '@/src/hooks/useGroupRefresh';
 import { FeatureGate } from '@/src/features';
 import { useLanguage } from '@/src/lang/LanguageContext';
+import { useFormatDate } from '@/src/hooks/useFormatDate';
 import useRecordsStore from '@/src/stores/RecordsStore';
 import { formatMoneyWithSymbol } from '@/src/utils';
 import { Button } from '@/src/ui/actions/Button';
@@ -62,6 +63,7 @@ const formats = [
 
 const FuelScreen = () => {
   const { t } = useLanguage();
+  const { formatDate } = useFormatDate();
   const { colors } = useTheme();
   const { vehicle, loading } = useVehicle();
   const { group } = useRecordsStore();
@@ -386,12 +388,8 @@ const FuelScreen = () => {
               .reverse()
               .map((segment) => {
                 const value = selectConsumption(segment.metrics, format);
-                const startDate = new Date(
-                  segment.startEntry.date
-                ).toLocaleDateString();
-                const endDate = new Date(
-                  segment.endEntry.date
-                ).toLocaleDateString();
+                const startDate = formatDate(segment.startEntry.date);
+                const endDate = formatDate(segment.endEntry.date);
                 const title =
                   segment.status === 'complete'
                     ? `${startDate} → ${endDate}`
@@ -507,7 +505,7 @@ const FuelScreen = () => {
                       return (
                         <ListItem
                           key={entry.id ?? `${segment.id}-${index}`}
-                          title={new Date(entry.date).toLocaleDateString()}
+                          title={formatDate(entry.date)}
                           subtitle={
                             isBaseline
                               ? `${t('vehicle.fuel.baselineBadge')} · ${

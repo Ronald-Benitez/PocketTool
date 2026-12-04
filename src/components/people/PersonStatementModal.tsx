@@ -5,6 +5,7 @@ import type { PersonStatement } from '@/src/db';
 import type { Person } from '@/src/interfaces/schema';
 import type { TranslationKey } from '@/src/lang/messages';
 import { useLanguage } from '@/src/lang/LanguageContext';
+import { useFormatDate } from '@/src/hooks/useFormatDate';
 import { formatMoneyWithSymbol } from '@/src/utils';
 import { Button } from '@/src/ui/actions/Button';
 import { Badge } from '@/src/ui/data-display/Badge';
@@ -41,6 +42,7 @@ export const PersonStatementModal = ({
   onRegisterPayment,
 }: PersonStatementModalProps) => {
   const { t } = useLanguage();
+  const { formatDate } = useFormatDate();
   const entries = statement?.entries ?? [];
   const summary = statement?.summary;
   const showSummary = Boolean(
@@ -147,7 +149,7 @@ export const PersonStatementModal = ({
                           {entry.label || t('shared.settlement')}
                         </AppText>
                         <AppText variant='caption' color='muted'>
-                          {new Date(entry.date).toLocaleDateString()} ·{' '}
+                          {formatDate(entry.date)} ·{' '}
                           {sourceLabel(t, entry.source)}
                           {isPurchase && entry.sharePercent != null
                             ? ` · ${entry.sharePercent.toFixed(0)}%`

@@ -4,6 +4,7 @@ import { View } from 'react-native';
 import { useFinancingsRepository } from '@/src/db';
 import type { FinancingRecordOption } from '@/src/db/repositories/financings';
 import { useLanguage } from '@/src/lang/LanguageContext';
+import { useFormatDate } from '@/src/hooks/useFormatDate';
 import { formatMoneyWithSymbol } from '@/src/utils';
 import { Button } from '@/src/ui/actions/Button';
 import { FinanceValue } from '@/src/ui/data-display/FinanceValue';
@@ -33,6 +34,7 @@ export const FinancingRecordPicker = ({
   onSelect,
 }: FinancingRecordPickerProps) => {
   const { t } = useLanguage();
+  const { formatDate } = useFormatDate();
   const repository = useFinancingsRepository();
   const [search, setSearch] = useState('');
   const [options, setOptions] = useState<FinancingRecordOption[]>([]);
@@ -91,7 +93,7 @@ export const FinancingRecordPicker = ({
               <ListItem
                 key={option.id}
                 title={option.name}
-                subtitle={`${new Date(option.date).toLocaleDateString()} · ${
+                subtitle={`${formatDate(option.date)} · ${
                   option.categoryName || t('financings.records.category')
                 } · ${option.paymentMethodName}`}
                 trailing={<FinanceValue cents={option.amount} size='sm' />}

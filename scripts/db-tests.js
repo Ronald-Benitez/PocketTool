@@ -44,6 +44,9 @@ Module._resolveFilename = function (request, ...args) {
   }
   return originalResolve.call(this, request, ...args);
 };
+const { SCHEMA_VERSION } = require(
+  path.join(ROOT, 'src/db/schema/tables.ts')
+);
 const { ORM } = require(path.join(ROOT, 'src/orm/index.ts'));
 const { resolveRecordSources } = require(
   path.join(ROOT, 'src/db/repositories/recordSources.ts')
@@ -455,7 +458,10 @@ async function testEmptyDatabase() {
   assert.strictEqual(q(raw, 'SELECT goal FROM groups')[0].goal, 500000);
   assert.strictEqual(q(raw, 'SELECT amount FROM records ORDER BY id')[0].amount, 100000);
   assert.strictEqual(q(raw, 'SELECT migration_name FROM migrations')[0].migration_name, '0001_baseline');
-  assert.strictEqual(q(raw, 'PRAGMA user_version')[0].user_version, 29);
+  assert.strictEqual(
+    q(raw, 'PRAGMA user_version')[0].user_version,
+    SCHEMA_VERSION
+  );
   const seededGroup = q(raw, 'SELECT month, period_start, period_end, period_mode FROM groups')[0];
   assert.strictEqual(seededGroup.month, new Date().getMonth());
   assert.ok(seededGroup.period_start != null, 'seed group should have a period start');
@@ -499,7 +505,7 @@ async function testExportImport() {
   assert.ok(metadata);
   assert.strictEqual(metadata.formatVersion, BACKUP_FORMAT_VERSION);
   assert.strictEqual(metadata.appVersion, 'test-version');
-  assert.strictEqual(metadata.schemaVersion, 29);
+  assert.strictEqual(metadata.schemaVersion, SCHEMA_VERSION);
   assert.ok(metadata.tables.includes('records'));
   assert.doesNotThrow(() => validateSqlDump(backupSql));
   assert.strictEqual(parseBackupMetadata(dump), null);
@@ -566,7 +572,10 @@ async function testAuditTimestampMigration() {
   const backfilled = q(raw, 'SELECT created_at, updated_at FROM records LIMIT 1')[0];
   assert.ok(backfilled.created_at > 0);
   assert.ok(backfilled.updated_at > 0);
-  assert.strictEqual(q(raw, 'PRAGMA user_version')[0].user_version, 29);
+  assert.strictEqual(
+    q(raw, 'PRAGMA user_version')[0].user_version,
+    SCHEMA_VERSION
+  );
   assert.strictEqual(
     q(raw, "SELECT COUNT(*) AS c FROM migrations WHERE migration_name = '0002_audit_timestamps'")[0].c,
     1
@@ -2231,6 +2240,32 @@ async function testShoppingLists() {
   console.log('shopping lists: OK');
 }
 
+async function testShoppingUnitNormalizationMigration() {
+  const raw = new DatabaseSync(':memory:');
+  raw.exec(`
+    CREATE TABLE shopping_list_items (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      unit TEXT
+    );
+    INSERT INTO shopping_list_items (unit) VALUES ('u'), ('KGS'), ('oz'), (NULL);
+  `);
+
+  const migration = require(path.join(
+    ROOT,
+    'src/db/migrations/0030_normalize_shopping_units.ts'
+  )).default;
+  await migration.up(shim(raw));
+
+  const units = raw
+    .prepare('SELECT unit FROM shopping_list_items ORDER BY id')
+    .all()
+    .map((row) => row.unit);
+  assert.deepStrictEqual(units, ['unit', 'kg', 'oz', null]);
+
+  raw.close();
+  console.log('shopping unit normalization: OK');
+}
+
 async function testRecordSources() {
   const raw = new DatabaseSync(':memory:');
   const db = shim(raw);
@@ -2435,6 +2470,7 @@ async function testRecordSources() {
   await testSharedParticipantAmounts();
   await testGroupClosings();
   await testShoppingLists();
+  await testShoppingUnitNormalizationMigration();
   await testRecordSources();
   await testVehicleSettingsRecordTypeMigration();
   await testVehicleInsert();

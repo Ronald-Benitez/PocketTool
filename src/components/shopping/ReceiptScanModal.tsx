@@ -16,6 +16,8 @@ import {
 } from '@/src/domain/shopping/receipt';
 import {
   formatQuantity,
+  isShoppingUnit,
+  normalizeShoppingUnit,
   parseQuantityInput,
   SHOPPING_UNITS,
   type ShoppingUnit,
@@ -135,15 +137,18 @@ export const ReceiptScanModal = ({ visible, onClose, onCreated }: Props) => {
         }
         const result = await ocr.recognizeText(uri);
         const scan = parseReceiptBlocks(result.blocks);
-        const nextDrafts: ReceiptDraft[] = scan.items.map((item, index) => ({
-          key: `ocr-${index}-${item.name}`,
-          include: true,
-          name: item.name,
-          priceCents: item.priceCents,
-          quantity:
-            item.quantity != null ? formatQuantity(item.quantity) : '',
-          unit: (item.unit as ShoppingUnit) ?? 'unit',
-        }));
+        const nextDrafts: ReceiptDraft[] = scan.items.map((item, index) => {
+          const normalizedUnit = normalizeShoppingUnit(item.unit);
+          return {
+            key: `ocr-${index}-${item.name}`,
+            include: true,
+            name: item.name,
+            priceCents: item.priceCents,
+            quantity:
+              item.quantity != null ? formatQuantity(item.quantity) : '',
+            unit: isShoppingUnit(normalizedUnit) ? normalizedUnit : 'unit',
+          };
+        });
         setDrafts(nextDrafts);
         setReceiptTotalCents(scan.totalCents);
         setReceiptDate(scan.date);

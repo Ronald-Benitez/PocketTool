@@ -8,6 +8,7 @@ import {
 } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 
+import { useLanguage } from '@/src/lang/LanguageContext';
 import { useTheme } from '../theme/ThemeProvider';
 import { controlHeight, radii, spacing } from '../theme/tokens';
 import { AppText } from '../primitives/AppText';
@@ -55,9 +56,9 @@ export const SelectField = <T extends string | number,>({
   hint,
   error,
   tooltip,
-  placeholder = 'Select an option',
+  placeholder,
   title,
-  emptyMessage = 'No options available',
+  emptyMessage,
   closeLabel,
   value,
   options,
@@ -69,10 +70,14 @@ export const SelectField = <T extends string | number,>({
   renderTrigger,
   extra,
   searchable = false,
-  searchPlaceholder = 'Search',
+  searchPlaceholder,
   accessibilityLabel,
 }: SelectFieldProps<T>) => {
+  const { t } = useLanguage();
   const { colors } = useTheme();
+  const resolvedPlaceholder = placeholder ?? t('selectPlaceholder');
+  const resolvedEmptyMessage = emptyMessage ?? t('noOptions');
+  const resolvedSearchPlaceholder = searchPlaceholder ?? t('searchPlaceholder');
   const [visible, setVisible] = useState(false);
   const [search, setSearch] = useState('');
   const selected = options.find((option) => option.value === value);
@@ -134,7 +139,7 @@ export const SelectField = <T extends string | number,>({
                   color={selected ? 'default' : 'muted'}
                   numberOfLines={1}
                 >
-                  {selected?.label ?? placeholder}
+                  {selected?.label ?? resolvedPlaceholder}
                 </AppText>
               )}
             </View>
@@ -149,7 +154,7 @@ export const SelectField = <T extends string | number,>({
           setVisible(false);
           setSearch('');
         }}
-        title={title ?? label ?? placeholder}
+        title={title ?? label ?? resolvedPlaceholder}
         closeLabel={closeLabel}
         scrollable
       >
@@ -157,7 +162,7 @@ export const SelectField = <T extends string | number,>({
           <TextField
             value={search}
             onChangeText={setSearch}
-            placeholder={searchPlaceholder}
+            placeholder={resolvedSearchPlaceholder}
             autoCapitalize='none'
             autoCorrect={false}
             leftIcon={<MaterialIcons name='search' size={18} color={colors.textMuted} />}
@@ -166,7 +171,7 @@ export const SelectField = <T extends string | number,>({
         {extra ? <View style={{ paddingBottom: spacing.md }}>{extra}</View> : null}
         {visibleOptions.length === 0 ? (
           <AppText color='muted' align='center'>
-            {emptyMessage}
+            {resolvedEmptyMessage}
           </AppText>
         ) : (
           <View style={styles.options}>

@@ -4,6 +4,7 @@ import { View } from 'react-native';
 import { useSavings } from '@/src/db';
 import type { SavingRecordOption } from '@/src/db/repositories/savings';
 import { useLanguage } from '@/src/lang/LanguageContext';
+import { useFormatDate } from '@/src/hooks/useFormatDate';
 import { formatMoneyWithSymbol } from '@/src/utils';
 import { Button } from '@/src/ui/actions/Button';
 import { FinanceValue } from '@/src/ui/data-display/FinanceValue';
@@ -31,6 +32,7 @@ export const SavingRecordPicker = ({
   onSelect,
 }: SavingRecordPickerProps) => {
   const { t } = useLanguage();
+  const { formatDate } = useFormatDate();
   const repository = useSavings();
   const [search, setSearch] = useState('');
   const [options, setOptions] = useState<SavingRecordOption[]>([]);
@@ -89,7 +91,7 @@ export const SavingRecordPicker = ({
               <ListItem
                 key={option.id}
                 title={option.name}
-                subtitle={`${new Date(option.date).toLocaleDateString()} · ${
+                subtitle={`${formatDate(option.date)} · ${
                   option.categoryName || t('savings.records.category')
                 } · ${option.paymentMethodName}`}
                 trailing={<FinanceValue cents={option.amount} size='sm' />}

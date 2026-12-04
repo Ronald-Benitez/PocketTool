@@ -1,5 +1,6 @@
 import React from 'react';
 
+import { useFormatDate } from '@/src/hooks/useFormatDate';
 import { useLanguage } from '@/src/lang/LanguageContext';
 import useRecordsStore from '@/src/stores/RecordsStore';
 import { useDashboardNavigation } from '@/src/components/dashboard/useDashboardNavigation';
@@ -11,6 +12,7 @@ import { useTheme } from '@/src/ui/theme/ThemeProvider';
 
 export const DashboardRecentRecordsBlock = () => {
   const { t } = useLanguage();
+  const { formatDate } = useFormatDate();
   const { colors } = useTheme();
   const { records } = useRecordsStore();
   const { openBlock } = useDashboardNavigation();
@@ -33,9 +35,9 @@ export const DashboardRecentRecordsBlock = () => {
         <ListItem
           key={record.id ?? `${record.date}-${index}`}
           title={record.record_name}
-          subtitle={`${record.RecordTypes?.type_name ?? ''} · ${new Date(
+          subtitle={`${record.RecordTypes?.type_name ?? ''} · ${formatDate(
             record.date
-          ).toLocaleDateString()}`}
+          )}`}
           leading={
             <View
               style={{

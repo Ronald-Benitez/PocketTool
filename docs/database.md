@@ -81,8 +81,10 @@ y se documentan por tabla en [`schema.md`](schema.md).
 
 ## Migraciones
 
-El historial completo (0001–0027) vive en `src/db/migrations/` y en
-[`legacy/migration-history.md`](legacy/migration-history.md).
+El historial completo (0001–0030) vive en `src/db/migrations/` y en
+[`legacy/migration-history.md`](legacy/migration-history.md). La migración
+`0030` normaliza unidades antiguas de Compras (`u` → `unit`); los valores
+desconocidos se conservan y la UI los muestra tal cual.
 
 Reglas: transacción exclusiva, registro tras el commit, `PRAGMA user_version`
 como versión rápida, sin capturar errores y tabla `migrations` creada antes del

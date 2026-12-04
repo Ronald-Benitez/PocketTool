@@ -14,6 +14,7 @@ import type { VehicleMaintenanceView } from '@/src/db/repositories/vehicle';
 import { useVehicle } from '@/src/hooks/useVehicle';
 import { useGroupRefresh } from '@/src/hooks/useGroupRefresh';
 import { useLanguage } from '@/src/lang/LanguageContext';
+import { useFormatDate } from '@/src/hooks/useFormatDate';
 import useRecordsStore from '@/src/stores/RecordsStore';
 import { formatMoneyWithSymbol } from '@/src/utils';
 import { Badge } from '@/src/ui/data-display/Badge';
@@ -29,6 +30,7 @@ import { useTheme } from '@/src/ui/theme/ThemeProvider';
 
 const MaintenanceScreen = () => {
   const { t } = useLanguage();
+  const { formatDate } = useFormatDate();
   const { colors } = useTheme();
   const { vehicle } = useVehicle();
   const { group } = useRecordsStore();
@@ -106,7 +108,7 @@ const MaintenanceScreen = () => {
               <ListItem
                 key={entry.id ?? index}
                 title={entry.title}
-                subtitle={`${new Date(entry.date).toLocaleDateString()} · ${t(
+                subtitle={`${formatDate(entry.date)} · ${t(
                   `vehicle.serviceTypes.${entry.service_type}` as never
                 )}${entry.items.length ? ` · ${entry.items.length} ${t('vehicle.maintenance.items')}` : ''}`}
                 leading={<MaterialIcons name='build' size={20} color={colors.chartMaintenanceCost} />}

@@ -3,6 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 
 import type { SavingMovementView } from '@/src/db/repositories/savings';
+import { useFormatDate } from '@/src/hooks/useFormatDate';
 import { useLanguage } from '@/src/lang/LanguageContext';
 import { formatMoneyWithSymbol } from '@/src/utils';
 import { Button } from '@/src/ui/actions/Button';
@@ -27,12 +28,6 @@ const kindIcon = (kind: string) => {
   return 'arrow-upward';
 };
 
-const formatDate = (value?: number | null) =>
-  value != null ? new Date(value).toLocaleDateString() : '';
-
-const formatDateTime = (value?: number | null) =>
-  value != null ? new Date(value).toLocaleString() : '';
-
 const DetailRow = ({ label, value }: { label: string; value: string }) => (
   <Row justify='space-between' align='flex-start' gap='md'>
     <AppText color='muted'>{label}</AppText>
@@ -47,17 +42,17 @@ export const SavingMovementDetails = ({
   onClose,
 }: Props) => {
   const { t } = useLanguage();
+  const { formatDate, formatDateTime } = useFormatDate();
   const { colors } = useTheme();
 
   if (!movement) return null;
 
   const period =
     movement.period_year > 0 && movement.period_month > 0
-      ? new Date(
-          movement.period_year,
-          movement.period_month - 1,
-          1
-        ).toLocaleDateString(undefined, { month: 'long', year: 'numeric' })
+      ? formatDate(
+          new Date(movement.period_year, movement.period_month - 1, 1),
+          { month: 'long', year: 'numeric' }
+        )
       : formatDate(movement.change_date);
 
   return (

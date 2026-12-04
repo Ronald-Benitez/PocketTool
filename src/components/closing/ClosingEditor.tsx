@@ -28,6 +28,7 @@ import { useClosingSources } from '@/src/hooks/useClosingSources';
 import { useClosingSuggestions } from '@/src/hooks/useClosingSuggestions';
 import { useConfigs } from '@/src/hooks/useConfigs';
 import { useLanguage } from '@/src/lang/LanguageContext';
+import { useFormatDate } from '@/src/hooks/useFormatDate';
 import type { Group, GroupClosingView } from '@/src/interfaces/schema';
 import { Button } from '@/src/ui/actions/Button';
 import { Badge } from '@/src/ui/data-display/Badge';
@@ -75,6 +76,7 @@ export const ClosingEditor = ({
   onUpdate,
 }: ClosingEditorProps) => {
   const { t } = useLanguage();
+  const { formatDate } = useFormatDate();
   const { colors } = useTheme();
   const { showToast } = useToast();
   const { configs } = useConfigs();
@@ -458,14 +460,14 @@ export const ClosingEditor = ({
           ) : (
             <Stack gap='xs'>
               <AppText variant='caption' color='muted'>
-                {t('closing.period.start')}: {new Date(periodStart).toLocaleDateString()}
+                {t('closing.period.start')}: {formatDate(periodStart)}
               </AppText>
               <AppText variant='caption' color='muted'>
-                {t('closing.period.end')}: {new Date(periodEnd).toLocaleDateString()}
+                {t('closing.period.end')}: {formatDate(periodEnd)}
               </AppText>
               <AppText variant='caption' color='muted'>
                 {t('closing.period.editableUntil')}:{' '}
-                {new Date(editableUntil).toLocaleDateString()}
+                {formatDate(editableUntil)}
               </AppText>
             </Stack>
           )}

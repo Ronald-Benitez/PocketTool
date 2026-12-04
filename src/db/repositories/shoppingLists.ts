@@ -3,6 +3,7 @@ import { useSQLiteContext } from 'expo-sqlite';
 import { mapDatabaseError } from '@/src/db/errors';
 import { withExclusiveTransaction } from '@/src/db/transaction';
 import { calculateShoppingTotal } from '@/src/domain/shopping/totals';
+import { normalizeShoppingUnit } from '@/src/domain/shopping/units';
 import { ORM, useORM } from '@/src/orm';
 import type {
   FinancingPayment,
@@ -108,7 +109,11 @@ const loadItems = async (
   if (listIds) {
     query = query.where('shopping_list_id', listIds as never, 'IN');
   }
-  return (await query.getAll()) as ShoppingListItem[];
+  const items = (await query.getAll()) as ShoppingListItem[];
+  return items.map((item) => ({
+    ...item,
+    unit: normalizeShoppingUnit(item.unit),
+  }));
 };
 
 export const useShoppingListsRepository = () => {
@@ -283,7 +288,7 @@ export const useShoppingListsRepository = () => {
             input.quantity != null && input.quantity > 0
               ? input.quantity
               : null,
-          unit: input.unit?.trim() || null,
+          unit: normalizeShoppingUnit(input.unit),
           is_checked: false,
           sort_order: (last?.sort_order ?? -1) + 1,
         });
@@ -328,7 +333,7 @@ export const useShoppingListsRepository = () => {
               item.quantity != null && item.quantity > 0
                 ? item.quantity
                 : null,
-            unit: item.unit?.trim() || null,
+            unit: normalizeShoppingUnit(item.unit),
             is_checked: item.is_checked ?? false,
             sort_order: index,
           });
@@ -377,7 +382,7 @@ export const useShoppingListsRepository = () => {
           unit:
             input.unit === undefined
               ? undefined
-              : input.unit?.trim() || null,
+              : normalizeShoppingUnit(input.unit),
         });
         await items.update(id, payload);
       });

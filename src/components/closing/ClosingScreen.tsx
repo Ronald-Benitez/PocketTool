@@ -13,6 +13,7 @@ import { useClosings } from '@/src/hooks/useClosings';
 import { useConfigs } from '@/src/hooks/useConfigs';
 import { useGroupRefresh } from '@/src/hooks/useGroupRefresh';
 import { useLanguage } from '@/src/lang/LanguageContext';
+import { useFormatDate } from '@/src/hooks/useFormatDate';
 import useRecordsStore from '@/src/stores/RecordsStore';
 import type { GroupClosingView } from '@/src/interfaces/schema';
 import { formatMoneyWithSymbol } from '@/src/utils';
@@ -34,6 +35,7 @@ import { useTheme } from '@/src/ui/theme/ThemeProvider';
 
 export const ClosingScreen = () => {
   const { t } = useLanguage();
+  const { formatDate } = useFormatDate();
   const { colors } = useTheme();
   const { group } = useRecordsStore();
   const { configs } = useConfigs();
@@ -183,11 +185,9 @@ export const ClosingScreen = () => {
           {closings.map((closing) => {
             const editable = isClosingEditable(closing.editable_until);
             const status = closing.status as ClosingStatus;
-            const period = `${new Date(
+            const period = `${formatDate(
               closing.period_start
-            ).toLocaleDateString()} – ${new Date(
-              closing.period_end
-            ).toLocaleDateString()}`;
+            )} – ${formatDate(closing.period_end)}`;
             const result = closing.result_cents;
             return (
               <Surface key={closing.id} variant='outlined' padding='md'>
@@ -222,7 +222,7 @@ export const ClosingScreen = () => {
                         </AppText>
                         <AppText variant='caption' color='muted'>
                           {t('closing.period.editableUntil')}:{' '}
-                          {new Date(closing.editable_until).toLocaleDateString()}
+                          {formatDate(closing.editable_until)}
                         </AppText>
                       </View>
                       <View style={{ alignItems: 'flex-end' }}>

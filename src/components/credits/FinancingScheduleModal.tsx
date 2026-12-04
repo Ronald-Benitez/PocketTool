@@ -8,6 +8,7 @@ import {
 } from '@/src/domain/credits/charts';
 import { FeatureGate } from '@/src/features';
 import { useLanguage } from '@/src/lang/LanguageContext';
+import { useFormatDate } from '@/src/hooks/useFormatDate';
 import { formatMoneyWithSymbol } from '@/src/utils';
 import { ChartCard } from '@/src/ui/charts';
 import { ListItem } from '@/src/ui/data-display/ListItem';
@@ -30,6 +31,7 @@ export const FinancingScheduleModal = ({
   onClose,
 }: FinancingScheduleModalProps) => {
   const { t } = useLanguage();
+  const { formatDate } = useFormatDate();
   const rows = summary?.schedule.rows ?? [];
   const balanceChart = useMemo(
     () => (summary ? buildBalanceChart(summary, t('financings.balanceChart')) : null),
@@ -68,7 +70,7 @@ export const FinancingScheduleModal = ({
           rows.map((row) => (
             <ListItem
               key={row.number}
-              title={`#${row.number} · ${new Date(row.date).toLocaleDateString()}`}
+              title={`#${row.number} · ${formatDate(row.date)}`}
               subtitle={`${t('financings.interest')}: ${formatMoneyWithSymbol(
                 row.interestCents
               )} · ${t('financings.principalLabel')}: ${formatMoneyWithSymbol(
@@ -121,7 +123,7 @@ export const FinancingScheduleModal = ({
               {summary.payoffDate ? (
                 <AppText>
                   {t('financings.payoffDate')}:{' '}
-                  {new Date(summary.payoffDate).toLocaleDateString()}
+                  {formatDate(summary.payoffDate)}
                 </AppText>
               ) : null}
             </Stack>

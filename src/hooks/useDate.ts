@@ -28,12 +28,10 @@ export default function useDate() {
 
   const create = (dateValue?: string) => {
     const base = dateValue ? new Date(dateValue) : new Date();
-    const value = base.toLocaleDateString();
-    const newDate = value.split("/");
-    if (newDate[0].length === 1) newDate[0] = `0${newDate[0]}`;
-    if (newDate[1].length === 1) newDate[1] = `0${newDate[1]}`;
-    const val = `${newDate[2]}/${newDate[0]}/${newDate[1]}`;
-    return val;
+    const pad = (value: number) => String(value).padStart(2, '0');
+    return `${base.getFullYear()}/${pad(base.getMonth() + 1)}/${pad(
+      base.getDate()
+    )}`;
   };
 
   const months = [
