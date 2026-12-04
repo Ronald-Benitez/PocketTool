@@ -91,6 +91,8 @@ npm run design:env -- --build   # solo si toca APK
 - `npm run lint`: 0 errores.
 - `npm run docs:audit`: presupuesto en verde.
 - `npx expo export --platform android`: bundle generado.
+- APK local `4.0.7` generado en `dist/apk-local/PocketTool-4.0.7.apk`
+  (release con firma debug, solo para probar).
 - `npm run design:env -- --check`: entorno listo; no había emulador conectado,
   así que FF-18 y la revisión visual siguen pendientes.
 
