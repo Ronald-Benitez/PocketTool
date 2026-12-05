@@ -119,6 +119,18 @@ El export es un dump SQL con cabecera opcional:
 - Exportar permite compartir o guardar el `.sql` en una carpeta elegida por el
   usuario.
 
+## Datos e IA
+
+- El puente con IA usa JSON `pockettool-ai` v1, no SQL, y no cambia el esquema.
+- Exporta bloques con ORM, sin IDs ni timestamps internos; dinero decimal y
+  fechas ISO.
+- Importa de forma aditiva y transaccional, con previsualización; nunca borra,
+  solo fusiona líneas de presupuesto y rechaza cierres finales.
+- Antes de importar escribe un backup SQL completo y guarda
+  `lastImportBackupUri` para “Restaurar respaldo previo”.
+- El contrato y las reglas viven en `docs/legacy/fase-28-contrato-ia.md`; el
+  detalle de tablas y migraciones no cambia.
+
 ## Acceso a datos
 
 - `src/orm/`: ORM tipado, joins, soft delete, transacciones y errores tipados.

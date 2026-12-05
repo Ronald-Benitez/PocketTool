@@ -64,3 +64,17 @@ Interacciones · Datos · Cierre.
   [archivada](../legacy/fase-26-estetica-limpia-y-correcciones-plan.md#hallazgos)).
 - [ ] `npm run docs:audit` en verde.
 - [ ] El builder implementó el diseño aprobado y las pruebas pasan.
+
+## Registro Fase 28
+
+**2026-12-05 · Datos e IA**
+
+- [x] `26`–`26n` y `23e`–`23f` existen en Bright y Dark, con flow único.
+- [x] Drawer antes de Ajustes, switch `ai` en Experiencia y pill de grupo.
+- [x] Exportar compacto con chips + “Editar”, previsualización y acciones.
+- [x] Importar con estados, errores por ruta, confirmación y resultado.
+- [x] Agente con prompt, token, tareas, Compromisos y Vehículo.
+- [x] Ayuda compartible y tema `aiData` con flujo de ejemplo.
+- [x] APK instalado y flujo exportar → copiar → importar → presupuesto probado.
+- [ ] Recorrido manual de todos los flows en modo visualización.
+- [ ] Tablero de resultado de importación (toast/acciones) en Penpot.

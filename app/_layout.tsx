@@ -292,6 +292,17 @@ const AppDrawer = () => {
         }}
       />
       <Drawer.Screen
+        name="(ai)"
+        options={{
+          title: t('headers.ai'),
+          headerShown: false,
+          drawerItemStyle: drawerItemStyle('ai'),
+          drawerIcon: ({ color, size }) => (
+            <MaterialIcons name="auto-awesome" size={size} color={color as string | undefined} />
+          ),
+        }}
+      />
+      <Drawer.Screen
         name="(settings)/index"
         options={{
           title: t('headers.settings'),

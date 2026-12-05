@@ -21,12 +21,17 @@ export const HELP_TOPIC_FEATURES: Partial<Record<HelpTopicId, FeatureId>> = {
   settlements: 'people',
   filters: 'filters',
   charts: 'charts',
+  aiData: 'ai',
 };
+
+export const getHelpTopicFeature = (
+  id: HelpTopicId
+): FeatureId | undefined => HELP_TOPIC_FEATURES[id];
 
 export const isHelpTopicEnabled = (
   id: HelpTopicId,
   enabled: Record<FeatureId, boolean>
 ): boolean => {
-  const feature = HELP_TOPIC_FEATURES[id];
+  const feature = getHelpTopicFeature(id);
   return !feature || enabled[feature];
 };

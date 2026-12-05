@@ -1,6 +1,10 @@
 export { FeatureGate, useFeature } from './FeatureGate';
 export { FeatureProvider } from './FeatureProvider';
-export { HELP_TOPIC_FEATURES, isHelpTopicEnabled } from './help';
+export {
+  HELP_TOPIC_FEATURES,
+  getHelpTopicFeature,
+  isHelpTopicEnabled,
+} from './help';
 export {
   EXPERIENCE_ONBOARDED_KEY,
   EXPERIENCE_ONBOARDED_VERSION,

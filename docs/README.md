@@ -81,6 +81,17 @@ vive en una sola capa. El procedimiento y los límites están en la skill
   archivado.
 - [`legacy/fase-27-cobertura-captura.md`](legacy/fase-27-cobertura-captura.md):
   cobertura de captura por bloques, archivada con la Fase 27.
+- [`legacy/fase-28-datos-ia-plan.md`](legacy/fase-28-datos-ia-plan.md): Datos e
+  IA, export/import por bloques, agente y ayuda compartible (Fase 28),
+  finalizado y archivado.
+- [`legacy/fase-28-contrato-ia.md`](legacy/fase-28-contrato-ia.md): contrato
+  `pockettool-ai`, reglas y pruebas, archivado con la Fase 28.
+- [`legacy/fase-28-diseno-ia.md`](legacy/fase-28-diseno-ia.md): tableros e
+  interacciones de Datos e IA, archivado con la Fase 28.
+- [`legacy/fase-28-ajustes-alcance.md`](legacy/fase-28-ajustes-alcance.md):
+  filtros, relaciones del contexto y ayuda completa, archivado con la Fase 28.
+- [`legacy/fase-28-verificacion.md`](legacy/fase-28-verificacion.md): QA, APK,
+  hotfixes y pendientes de la Fase 28, archivado.
 
 ### Contexto para agentes
 

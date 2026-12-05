@@ -64,12 +64,13 @@ Hotfixes · Componentes · Flujo · Deuda · Enlaces.
 | 10 | Presupuestos | 20–20e |
 | 11 | Vehículo | 21–21h |
 | 12 | Cierre | 22–22f |
-| 13 | Ayuda | 23–23d |
+| 13 | Ayuda | 23–23h |
 | 14 | Ajustes | 24–24d |
 | 15 | Bolsas | 25–25k |
+| 16 | Datos e IA | 26–26o |
 
-- Estado actual: **15/15 bloques**, **105 tableros por página**, **856
-  interacciones por página** (288 navegaciones, 354 overlays, 214 cierres).
+- Estado actual: **16/16 bloques**, **124 tableros por página**, **1227
+  interacciones por página** (555 navegaciones, 448 overlays, 224 cierres).
 - Cada página conserva un flujo: `PocketTool · Bright` y `PocketTool · Dark`,
   desde `12 · Inicio`.
 - `Propuestas` contiene P01–P07 de los fixes de grupo global, registros,
@@ -98,6 +99,17 @@ Hotfixes · Componentes · Flujo · Deuda · Enlaces.
 - **Compras:** sin selector local; `19d` muestra `Grupo activo` de solo lectura.
 - **Ahorros:** el movimiento `initial` abre la serie y el gráfico.
 - **Liquidaciones:** usan el grupo activo, sin selector propio.
+- **Datos e IA:** fila propia en el drawer antes de Ajustes, switch en
+  Experiencia y bloque `26`–`26o`. Exportar/Importar/Agente respetan los flags
+  de módulo; el multi-selector de grupos es un campo, no un contexto de
+  pantalla.
+- **Alcance:** `26` resume grupos/entidades y `26o` filtra por año y por
+  ahorros, personas, compras, fijos, financiamientos, vehículos y bolsas.
+- **Drawer:** `Bolsas` enlaza `25 · Bolsas` en ambas páginas.
+- **Ajustes:** pill `Diciembre 2026`; `24` alineado con `Bright` también en
+  `Dark` para evitar el solape con `25`.
+- **Ayuda:** `23b` comparte el tema como Markdown (`23e`); el hub enlaza `23f`
+  con el flujo de ejemplo y `23g` con la ayuda completa/por bloques (`23h`).
 
 ## Componentes
 
@@ -134,6 +146,8 @@ solo cambia una pantalla, actualiza su bloque.
   grupo abre `12c` y el cierre final usa `22f` de solo lectura.
 - Prueba manual de todos los flows en modo visualización pendiente.
 - La paridad se verifica por bloque; no hay captura automática app↔Penpot.
+- El resultado de importación (toast, “Ver sección afectada” y “Restaurar
+  respaldo previo”) no tiene tablero propio: `26i` vuelve a la tab Importar.
 - El diseño de `Propuestas` no forma parte de los flows de producto.
 
 ## Enlaces

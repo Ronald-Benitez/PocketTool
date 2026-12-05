@@ -6,7 +6,7 @@ histórico de PocketTool.
 la arquitectura. Las reglas no viven aquí.
 **Secciones:** Estado · Fase activa · Resumen histórico · Decisiones.
 
-**Última actualización:** 2026-12-04
+**Última actualización:** 2026-12-05
 
 ## Estado
 
@@ -41,6 +41,7 @@ la arquitectura. Las reglas no viven aquí.
 | Fase 25.1 — Fixes de grupo global y registros | ✅ Finalizada | 2026-12-02 |
 | Fase 26 — Estética limpia y correcciones | ✅ Finalizada | 2026-12-04 |
 | Fase 27 — Bolsas de valores a mano alzada | ✅ Finalizada | 2026-12-04 |
+| Fase 28 — Datos e IA: export/import y agente | ✅ Finalizada | 2026-12-05 |
 
 ## Fase activa
 
@@ -67,6 +68,7 @@ verificaciones, vive en [`legacy/README.md`](legacy/README.md).
   descripción contextual, selector Grupo | Bolsa y cobertura de los bloques A–L
   del drawer.
 
+
 ## Resultado Fase 27
 
 - Tablas `Bags`/`BagItems`, migración `0031` y repositorio transaccional.
@@ -77,6 +79,21 @@ verificaciones, vive en [`legacy/README.md`](legacy/README.md).
   20/20 y `docs:audit` verde; APK local probado en el emulador.
 - Detalle: [`legacy/fase-27-bolsas-mano-alzada-plan.md`](legacy/fase-27-bolsas-mano-alzada-plan.md)
   y [`legacy/fase-27-cobertura-captura.md`](legacy/fase-27-cobertura-captura.md).
+
+## Resultado Fase 28
+
+- Sección 16 “Datos e IA” con Exportar, Importar y Agente; flag `ai` y ayuda
+  compartible completa o por bloques.
+- Contrato `pockettool-ai` v1, export de 13 bloques, import aditivo con backup,
+  prompts con estructura por bloque y agente.
+- QA en emulador, simulación de IA externa y hotfixes de Presupuestos y Ahorros;
+  APK probado por el usuario.
+- Verificación: `typecheck`, 515 tests, `test:db`, lint 0 errores, `doctor`
+  20/20, `docs:audit` verde y `expo export`.
+- Detalle: [`legacy/fase-28-datos-ia-plan.md`](legacy/fase-28-datos-ia-plan.md),
+  [`legacy/fase-28-contrato-ia.md`](legacy/fase-28-contrato-ia.md),
+  [`legacy/fase-28-diseno-ia.md`](legacy/fase-28-diseno-ia.md) y
+  [`legacy/fase-28-verificacion.md`](legacy/fase-28-verificacion.md).
 
 ## Decisiones
 

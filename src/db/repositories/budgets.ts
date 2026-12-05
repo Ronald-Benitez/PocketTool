@@ -33,6 +33,7 @@ import {
 } from '@/src/validation/entities';
 import { averageBudgetTotals } from '@/src/domain/budgets/average';
 import { isMonthlyCashRecord } from '@/src/domain/summaries/monthly';
+import { recordEffect } from '@/src/domain/records/effect';
 import { calculateBudgetPlanView } from '@/src/domain/budgets/comparison';
 import { groupPeriodFromRow } from '@/src/domain/groups/period';
 import type {
@@ -677,21 +678,23 @@ export const useBudgetPlansRepository = () => {
       .order('date', 'DESC')
       .getAll()) as RecordView[];
 
-    return rows.filter((record) => {
-      if (saleOf(line.scope) === 'fixed') {
-        return line.fixed_id != null && record.fixed_id === line.fixed_id;
-      }
-      if (
-        record.category_id !== line.category_id ||
-        record.record_type_id !== line.record_type_id
-      ) {
-        return false;
-      }
-      if (record.fixed_id != null && fixedLineIds.has(record.fixed_id)) {
-        return false;
-      }
-      return true;
-    });
+    return rows
+      .filter((record) => {
+        if (saleOf(line.scope) === 'fixed') {
+          return line.fixed_id != null && record.fixed_id === line.fixed_id;
+        }
+        if (
+          record.category_id !== line.category_id ||
+          record.record_type_id !== line.record_type_id
+        ) {
+          return false;
+        }
+        if (record.fixed_id != null && fixedLineIds.has(record.fixed_id)) {
+          return false;
+        }
+        return true;
+      })
+      .map((record) => ({ ...record, effect: recordEffect(record) }));
   };
 
   const listLines = async (planId: number): Promise<BudgetLineView[]> => {

@@ -23,5 +23,7 @@
 | `(shopping)/index` | Listas, artículos y registro de compra | `shopping`; usa grupos y catálogos base |
 | `(closing)/index` | Cierre y cobertura | `closing`; lee `credits`, `savings`, `fixeds`, `financings` y `people` |
 | `(people)/index` | Personas, saldos y liquidaciones | `people`; lee `savings`, `fixeds` y `financings` |
+| `(bags)/index` | Bolsas y valores copiados | Siempre visible; selector de bolsa |
+| `(ai)/*` | Exportar, Importar y Agente | `ai`; bloques y tareas filtrados por el resto de flags |
 | `(settings)/index` | Experiencia y ajustes por área | `experience`; secciones según flags |
-| `(help)/index` | Hub de ayuda | Filtra por `src/features/help.ts` |
+| `(help)/index` | Hub de ayuda y compartir ayuda | Filtra por `src/features/help.ts` |

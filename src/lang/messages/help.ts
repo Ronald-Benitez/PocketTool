@@ -1,6 +1,39 @@
 import type { MessageShape } from './types';
 
 export const helpEn = {
+    "share": {
+        "action": "Share help",
+        "hubTitle": "Share help with AI",
+        "hubSubtitle": "Open this guide and copy or share it as Markdown for any AI.",
+        "title": "Share help",
+        "subtitle": "Official content in Markdown, ready to paste into an external AI.",
+        "previewLabel": "Preview",
+        "copy": "Copy",
+        "share": "Share",
+        "close": "Close",
+        "copied": "Help copied to the clipboard.",
+        "shared": "Help file ready to share.",
+        "copyError": "The help text could not be copied.",
+        "shareError": "The help file could not be shared.",
+        "privacyTitle": "No financial data",
+        "privacy": "This text is official help. It does not contain your financial data.",
+        "openAiData": "Open Data & AI",
+        "allTitle": "Share the complete help",
+        "allSubtitle": "Copy or share the entire help center as Markdown for any AI.",
+        "blocksTitle": "Share help by blocks",
+        "blocksSubtitle": "Choose one or more help categories to share.",
+        "scopeTitle": "Share help by blocks",
+        "scopeHint": "Select the help blocks the AI should receive.",
+        "shareSelected": "Share selected",
+        "completeMarkdownTitle": "PocketTool · Complete help",
+        "collectionIntro": "Official PocketTool help with {count} topics. It contains no financial data.",
+        "guideLabel": "Guiding question",
+        "markdownTitle": "PocketTool · {topic}",
+        "officialNotice": "Official PocketTool help. It contains no financial data.",
+        "responsibilityNotice": "Sharing help with an external AI is your responsibility. PocketTool does not control that service and its output can be wrong. It is not financial advice.",
+        "guideQuestion": "Explain how «{topic}» works in PocketTool and answer my questions. Do not modify my data.",
+        "collectionGuideQuestion": "Use this official PocketTool help to answer my questions and explain the flow step by step. Do not modify my data."
+    },
     "hub": {
         "title": "Help center",
         "subtitle": "Learn how PocketTool works, understand the logic behind each section, and see practical examples.",
@@ -300,7 +333,7 @@ export const helpEn = {
             },
             "how": {
                 "title": "How it works",
-                "body": "The app compares planned and actual amounts by category and record type using the group period, not a fixed calendar month. It shows the current net, expected end balance for consumption and cash, remaining income and expenses, days left and a daily allowance. Consumption follows the selected amount mode. Cash adds pending fixed commitments, active financings, vehicle reminders that will fall due, own savings contributions and pending card payments, avoiding duplicates with plan lines and records. Expenses paid from a savings account do not count as monthly consumption. Drag the handle on a line to change its order. Savings linked to Records appear as suggestions to include in the plan. Projection is an estimate, not a commitment."
+                "body": "The app compares planned and actual amounts by category and record type using the group period, not a fixed calendar month. It shows the current net, expected end balance for consumption and cash, remaining income and expenses, days left and a daily allowance. Consumption follows the selected amount mode, and the Home budget block uses the same mode. Cash adds pending fixed commitments, active financings, vehicle reminders that will fall due, own savings contributions and pending card payments, avoiding duplicates with plan lines and records. Expenses paid from a savings account do not count as monthly consumption. Drag the handle on a line to change its order. Savings linked to Records appear as suggestions to include in the plan. Projection is an estimate, not a commitment."
             },
             "steps": {
                 "title": "Step by step",
@@ -660,7 +693,7 @@ export const helpEn = {
             },
             "how": {
                 "title": "How it works",
-                "body": "Every movement is typed: initial balance, deposit, withdrawal, interest or adjustment. The initial balance always opens the series so the chart starts with the opening amount, even for savings created before movements existed; a repair migration fixes older histories where the initial movement appeared after other movements. You can assign a movement to a person or to your own share. Interest is distributed by participant percentage and the remainder stays in your share. When the saving has a goal, the app shows progress and projects the date with your actual contributions or with the expected contribution. The goal-reached alert appears inside the saving; the general list uses a metallic trophy. Archiving is manual and keeps the history. Tap a movement to open a read-only detail with its date, person, note, previous and new balance, and the linked record; movements cannot be edited."
+                "body": "Every movement is typed: initial balance, deposit, withdrawal, interest or adjustment. The initial balance opens the series when its date is the earliest, so the chart starts with the opening amount. If an older backup left it out of order, you can edit only its date from the movement detail; a repair migration also fixes histories where the initial movement appeared after other movements. You can assign a movement to a person or to your own share. Interest is distributed by participant percentage and the remainder stays in your share. When the saving has a goal, the app shows progress and projects the date with your actual contributions or with the expected contribution. The goal-reached alert appears inside the saving; the general list uses a metallic trophy. Archiving is manual and keeps the history. The history list shows each movement amount and the resulting balance. Tap a movement to open a read-only detail with its date, person, note, previous and new balance, and the linked record; only the initial balance can edit its date, while the rest stays read-only."
             },
             "steps": {
                 "title": "Step by step",
@@ -860,11 +893,74 @@ export const helpEn = {
                 "title": "Common mistake",
                 "body": "Importing replaces the current database. The pre-import copy remains available with Restore previous backup."
             }
+        },
+        "aiData": {
+            "title": "Data & AI",
+            "summary": "Export official context to an external AI, import the validated result and keep control of your data.",
+            "what": {
+                "title": "What it is",
+                "body": "Data & AI is a local bridge between PocketTool and an AI you use outside the app. It turns the sections you choose into a readable JSON or Markdown package with decimal amounts, ISO dates and stable references, and it also generates task prompts and a system prompt for an agent. PocketTool does not call any API, send data or control the external service: you decide where to paste or share the file."
+            },
+            "how": {
+                "title": "How it works",
+                "body": "Enable ai in Experience to show the section. Choose blocks and narrow the scope by group, savings account, person, shopping list, fixed commitment, financing, vehicle or bag; empty means everything. Global blocks are exported in full. JSON carries the data, Markdown produces a ready-to-paste package, and the empty template only contains examples. The context includes names and refs so the AI can relate rows to their group, account, list or vehicle. To import, paste the JSON in Import, review what will be created or reused, and confirm after the previous SQL backup is saved. Importing is additive: it never deletes or renames, and it only merges budget lines. Movements follow the Records rules. The agent prompt describes your current catalogs and warns you when they change. It also includes the `data` structure for every available block, so you can copy it once and keep chatting; task prompts use placeholders and tell the AI to use the real conversation data. Warnings, such as a movement without a linked record, do not block the import. If the AI returns a flat `budgets` list with `category` and `limitAmount`, the app converts it into a plan with lines."
+            },
+            "steps": {
+                "title": "Step by step",
+                "step1": "Open Experience, turn on Data & AI and open the Data & AI section.",
+                "step2": "Choose blocks and groups, pick JSON or Markdown, export the file and copy the prompt the AI should answer.",
+                "step3": "Paste the result in Import, review the preview and confirm; copy the agent prompt again if catalogs changed."
+            },
+            "example": {
+                "title": "Example: from budget to shopping list",
+                "body": "1. You export the December 2026 group with a budget of $1,250.00 and its catalog context.\n2. You ask the AI for a distribution of the $1,250.00 and a “Supermarket” list with four items.\n3. You paste its JSON in Import and review what will be created or reused.\n4. You confirm the import and keep the previous SQL backup in case something looks wrong.\n5. You repeat the flow with Commitments to evaluate a new fixed payment or with Vehicle to compare repairing, replacing or selling; the AI must state its assumptions and the result is not financial advice."
+            },
+            "tips": {
+                "title": "Tips",
+                "body": "Copy the agent prompt again whenever you add catalogs, groups or people, or when the app says the prompt changed, because the prompt describes your current names and structure. Use Export data for this task to preselect only the blocks a task needs. For a budget, narrow by group; for savings, choose the account; for shopping, choose the list. The exported context names every related entity, so the AI can follow group, account, record, list and vehicle links. A photo or text of an invoice can become a shopping list or a vehicle cost through the external AI, and you import the result afterward."
+            },
+            "warning": {
+                "title": "Before you share",
+                "body": "What you share with an external AI is your responsibility and outside PocketTool’s control. The output can be wrong: review amounts, dates and assumptions before importing. This export is not a backup; use the SQL backup to restore the app. It is not financial advice."
+            }
         }
     }
 } as const;
 
 export const helpEs: MessageShape<typeof helpEn> = {
+    "share": {
+        "action": "Compartir ayuda",
+        "hubTitle": "Compartir ayuda con IA",
+        "hubSubtitle": "Abre esta guía y cópiala o compártela como Markdown para cualquier IA.",
+        "title": "Compartir ayuda",
+        "subtitle": "Contenido oficial en Markdown, listo para pegar en una IA externa.",
+        "previewLabel": "Vista previa",
+        "copy": "Copiar",
+        "share": "Compartir",
+        "close": "Cerrar",
+        "copied": "Ayuda copiada al portapapeles.",
+        "shared": "Archivo de ayuda listo para compartir.",
+        "copyError": "No se pudo copiar el texto de ayuda.",
+        "shareError": "No se pudo compartir el archivo de ayuda.",
+        "privacyTitle": "Sin datos financieros",
+        "privacy": "Este texto es ayuda oficial. No contiene tus datos financieros.",
+        "openAiData": "Abrir Datos e IA",
+        "allTitle": "Compartir la ayuda completa",
+        "allSubtitle": "Copia o comparte todo el centro de ayuda como Markdown para cualquier IA.",
+        "blocksTitle": "Compartir ayuda por bloques",
+        "blocksSubtitle": "Elige una o varias categorías de ayuda para compartir.",
+        "scopeTitle": "Compartir ayuda por bloques",
+        "scopeHint": "Selecciona los bloques de ayuda que debe recibir la IA.",
+        "shareSelected": "Compartir selección",
+        "completeMarkdownTitle": "PocketTool · Ayuda completa",
+        "collectionIntro": "Ayuda oficial de PocketTool con {count} temas. No contiene datos financieros.",
+        "guideLabel": "Pregunta guía",
+        "markdownTitle": "PocketTool · {topic}",
+        "officialNotice": "Ayuda oficial de PocketTool. No contiene datos financieros.",
+        "responsibilityNotice": "Compartir la ayuda con una IA externa es responsabilidad del usuario. La app no controla ese servicio y la salida puede ser incorrecta; no es asesoría financiera.",
+        "guideQuestion": "Explícame cómo funciona «{topic}» en PocketTool y responde mis dudas. No modifiques mis datos.",
+        "collectionGuideQuestion": "Usa esta ayuda oficial de PocketTool para responder mis dudas y explícame el flujo paso a paso. No modifiques mis datos."
+    },
     "hub": {
         "title": "Centro de ayuda",
         "subtitle": "Aprende cómo funciona PocketTool, entiende la lógica de cada sección y consulta ejemplos prácticos.",
@@ -1164,7 +1260,7 @@ export const helpEs: MessageShape<typeof helpEn> = {
             },
             "how": {
                 "title": "Cómo funciona",
-                "body": "La app compara lo planificado y lo real por categoría y tipo de registro usando el periodo del grupo, no un mes calendario fijo. Muestra el neto actual, el saldo esperado de consumo y de caja, los ingresos y gastos restantes, los días que quedan y el disponible por día. El consumo sigue el modo de importe elegido. La caja suma fijos pendientes, financiamientos activos, recordatorios de vehículo que caerán en el periodo, aportes propios a ahorros y pagos pendientes de tarjeta, evitando duplicados con las líneas del plan y los registros. Los gastos pagados desde un ahorro no cuentan como consumo del mes. Arrastra el asa de una línea para cambiar su orden. Los ahorros vinculados a Registros aparecen como sugerencias para incluir en el plan. La proyección es una estimación, no un compromiso."
+                "body": "La app compara lo planificado y lo real por categoría y tipo de registro usando el periodo del grupo, no un mes calendario fijo. Muestra el neto actual, el saldo esperado de consumo y de caja, los ingresos y gastos restantes, los días que quedan y el disponible por día. El consumo sigue el modo de importe elegido y el bloque de presupuesto del Inicio usa el mismo modo. La caja suma fijos pendientes, financiamientos activos, recordatorios de vehículo que caerán en el periodo, aportes propios a ahorros y pagos pendientes de tarjeta, evitando duplicados con las líneas del plan y los registros. Los gastos pagados desde un ahorro no cuentan como consumo del mes. Arrastra el asa de una línea para cambiar su orden. Los ahorros vinculados a Registros aparecen como sugerencias para incluir en el plan. La proyección es una estimación, no un compromiso."
             },
             "steps": {
                 "title": "Paso a paso",
@@ -1524,7 +1620,7 @@ export const helpEs: MessageShape<typeof helpEn> = {
             },
             "how": {
                 "title": "Cómo funciona",
-                "body": "Cada movimiento tiene tipo: saldo inicial, aporte, retiro, interés o ajuste. El saldo inicial siempre abre la serie para que el gráfico arranque con el monto de apertura, incluso en ahorros creados antes de que existieran los movimientos; una migración de reparación corrige los historiales antiguos donde el inicial aparecía después de otros movimientos. Puedes asignar un movimiento a una persona o a tu propia parte. Los intereses se reparten por porcentaje de participantes y el remanente queda en tu parte. Cuando el ahorro tiene meta, la app muestra el progreso y proyecta la fecha con tus aportes reales o con el aporte esperado. La alerta de meta alcanzada aparece dentro del ahorro; la lista general usa un trofeo metálico. El archivo es manual y conserva el historial. Toca un movimiento para abrir un detalle de solo lectura con fecha, persona, nota, saldo anterior y nuevo, y el registro vinculado; los movimientos no se pueden editar."
+                "body": "Cada movimiento tiene tipo: saldo inicial, aporte, retiro, interés o ajuste. El saldo inicial abre la serie cuando su fecha es la más antigua, para que el gráfico arranque con el monto de apertura. Si un backup antiguo lo dejó fuera de orden, puedes editar solo su fecha desde el detalle; una migración de reparación también corrige historiales donde el inicial aparecía después de otros movimientos. Puedes asignar un movimiento a una persona o a tu propia parte. Los intereses se reparten por porcentaje de participantes y el remanente queda en tu parte. Cuando el ahorro tiene meta, la app muestra el progreso y proyecta la fecha con tus aportes reales o con el aporte esperado. La alerta de meta alcanzada aparece dentro del ahorro; la lista general usa un trofeo metálico. El archivo es manual y conserva el historial. La lista muestra el monto de cada movimiento y el saldo resultante. Toca un movimiento para abrir un detalle de solo lectura con fecha, persona, nota, saldo anterior y nuevo, y el registro vinculado; solo el saldo inicial permite editar su fecha, el resto sigue de solo lectura."
             },
             "steps": {
                 "title": "Paso a paso",
@@ -1723,6 +1819,36 @@ export const helpEs: MessageShape<typeof helpEn> = {
             "warning": {
                 "title": "Error común",
                 "body": "Importar reemplaza la base de datos actual. La copia previa queda disponible con Restaurar respaldo previo."
+            }
+        },
+        "aiData": {
+            "title": "Datos e IA",
+            "summary": "Exporta contexto oficial a una IA externa, importa el resultado validado y mantén el control de tus datos.",
+            "what": {
+                "title": "Qué es",
+                "body": "Datos e IA es un puente local entre PocketTool y una IA que uses fuera de la app. Convierte las secciones que elijas en un paquete JSON o Markdown legible, con montos decimales, fechas ISO y referencias estables; también genera prompts por tarea y un system prompt para un agente. PocketTool no llama a ninguna API, no envía datos ni controla el servicio externo: tú decides dónde pegar o compartir el archivo."
+            },
+            "how": {
+                "title": "Cómo funciona",
+                "body": "Activa ai en Experiencia para mostrar la sección. Elige bloques y acota por grupo, cuenta de ahorro, persona, lista de compras, compromiso fijo, financiamiento, vehículo o bolsa; vacío significa todo. Los bloques globales se exportan completos. El JSON lleva los datos, Markdown arma un paquete listo para pegar y la plantilla vacía solo contiene ejemplos. El contexto incluye nombres y refs para que la IA relacione cada fila con su grupo, cuenta, lista o vehículo. Para importar, pega el JSON en Importar, revisa qué se creará o reutilizará y confirma después de guardar el respaldo SQL previo. La importación es aditiva: nunca borra ni renombra y solo fusiona líneas de presupuesto. Los movimientos siguen las reglas de Registros. El prompt del agente describe tus catálogos actuales y avisa cuando cambian. También incluye la estructura de `data` de cada bloque disponible, así que puedes copiarlo una vez y seguir conversando; los prompts por tarea usan marcadores y le piden a la IA usar los datos reales de la conversación. Las advertencias, como un movimiento sin registro vinculado, no bloquean la importación. Si la IA devuelve una lista plana de `budgets` con `category` y `limitAmount`, la app la convierte en un plan con líneas."
+            },
+            "steps": {
+                "title": "Paso a paso",
+                "step1": "Abre Experiencia, activa Datos e IA y entra a la sección Datos e IA.",
+                "step2": "Elige bloques y grupos, selecciona JSON o Markdown, exporta el archivo y copia el prompt que debe responder la IA.",
+                "step3": "Pega el resultado en Importar, revisa la vista previa y confirma; vuelve a copiar el prompt del agente si cambiaron los catálogos."
+            },
+            "example": {
+                "title": "Ejemplo: del presupuesto a la lista de compras",
+                "body": "1. Exportas el grupo Diciembre 2026 con un presupuesto de $1,250.00 y su contexto de catálogos.\n2. Pides a la IA un reparto de los $1,250.00 y una lista “Supermercado” con cuatro artículos.\n3. Pegas su JSON en Importar y revisas qué se creará o reutilizará.\n4. Confirmas la importación y conservas el respaldo SQL previo por si algo no cuadra.\n5. Repites el flujo con Compromisos para evaluar un nuevo fijo o con Vehículo para comparar reparar, cambiar o vender; la IA debe explicar sus supuestos y el resultado no es asesoría financiera."
+            },
+            "tips": {
+                "title": "Consejos",
+                "body": "Vuelve a copiar el prompt del agente cada vez que agregues catálogos, grupos o personas, o cuando la app indique que el prompt cambió, porque el prompt describe tus nombres y estructura actuales. Usa Exportar datos para esta tarea para preseleccionar solo los bloques que necesita una tarea. Para un presupuesto, acota por grupo; para ahorros, elige la cuenta; para compras, la lista. El contexto exportado nombra cada entidad relacionada, así la IA sigue los vínculos de grupo, cuenta, registro, lista y vehículo. Una foto o un texto de factura puede convertirse en lista de compras o en un costo del vehículo mediante la IA externa, y después importas el resultado."
+            },
+            "warning": {
+                "title": "Antes de compartir",
+                "body": "Lo que compartas con una IA externa es tu responsabilidad y queda fuera del control de PocketTool. La salida puede ser incorrecta: revisa montos, fechas y supuestos antes de importar. Esta exportación no es un respaldo; usa el backup SQL para restaurar la app. No es asesoría financiera."
             }
         }
     }

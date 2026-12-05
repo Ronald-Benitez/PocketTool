@@ -118,6 +118,10 @@ export const summariesEn = {
             "adjustment": "Adjustment",
             "amount": "Amount",
             "date": "Date",
+            "editDate": "Edit date",
+            "initialDateHint": "Only the initial balance can adjust its date, so the chart starts with the opening amount.",
+            "dateUpdated": "Date updated",
+            "dateError": "Could not update the date.",
             "person": "Person",
             "own": "Your part",
             "note": "Note",
@@ -127,7 +131,7 @@ export const summariesEn = {
             "useSuggested": "Use suggested",
             "saved": "Movement saved",
             "detailsTitle": "Movement details",
-            "detailsHint": "Read-only information. Movements cannot be edited.",
+            "detailsHint": "Read-only information. Only the initial balance can adjust its date.",
             "viewDetails": "View details",
             "balanceBefore": "Previous balance",
             "balanceAfter": "New balance",
@@ -155,7 +159,8 @@ export const summariesEn = {
             "newest": "Newest",
             "oldest": "Oldest",
             "delete": "Delete movement",
-            "deleteConfirm": "Delete this movement? The balance will be recalculated."
+            "deleteConfirm": "Delete this movement? The balance will be recalculated.",
+            "runningBalance": "Balance after"
         },
         "form": {
             "required": "Enter a name and an amount.",
@@ -344,6 +349,10 @@ export const summariesEs: MessageShape<typeof summariesEn> = {
             "adjustment": "Ajuste",
             "amount": "Monto",
             "date": "Fecha",
+            "editDate": "Editar fecha",
+            "initialDateHint": "Solo el saldo inicial puede ajustar su fecha, para que el gráfico arranque con el monto de apertura.",
+            "dateUpdated": "Fecha actualizada",
+            "dateError": "No se pudo actualizar la fecha.",
             "person": "Persona",
             "own": "Tu parte",
             "note": "Nota",
@@ -353,7 +362,7 @@ export const summariesEs: MessageShape<typeof summariesEn> = {
             "useSuggested": "Usar sugerido",
             "saved": "Movimiento guardado",
             "detailsTitle": "Detalle del movimiento",
-            "detailsHint": "Información de solo lectura. Los movimientos no se pueden editar.",
+            "detailsHint": "Información de solo lectura. Solo el saldo inicial puede ajustar su fecha.",
             "viewDetails": "Ver detalles",
             "balanceBefore": "Saldo anterior",
             "balanceAfter": "Saldo nuevo",
@@ -381,7 +390,8 @@ export const summariesEs: MessageShape<typeof summariesEn> = {
             "newest": "Recientes",
             "oldest": "Antiguos",
             "delete": "Eliminar movimiento",
-            "deleteConfirm": "¿Eliminar este movimiento? El saldo se recalculará."
+            "deleteConfirm": "¿Eliminar este movimiento? El saldo se recalculará.",
+            "runningBalance": "Saldo después"
         },
         "form": {
             "required": "Ingresa un nombre y un monto.",

@@ -34,6 +34,12 @@ describe('feature presets', () => {
     expect(enabled.savings).toBe(false);
   });
 
+  it('enables Datos e IA in every preset', () => {
+    expect(createDefaultEnabled('essential').ai).toBe(true);
+    expect(createDefaultEnabled('balanced').ai).toBe(true);
+    expect(createDefaultEnabled('complete').ai).toBe(true);
+  });
+
   it('keeps complete as the current experience', () => {
     const enabled = createDefaultEnabled('complete');
     expect(enabled.savings).toBe(true);

@@ -85,6 +85,11 @@ export const featuresEn = {
                 label: 'Shared purchases',
                 description: 'Participants, payer and shared amounts.',
             },
+            ai: {
+                label: 'Data & AI',
+                description:
+                    'Export blocks, import results and build prompts for an external AI. Everything stays on your phone.',
+            },
             advancedCatalogs: {
                 label: 'Advanced catalogs',
                 description: 'Payment types and record types management.',
@@ -213,6 +218,11 @@ export const featuresEs: MessageShape<typeof featuresEn> = {
             shared: {
                 label: 'Compras compartidas',
                 description: 'Participantes, pagador y montos compartidos.',
+            },
+            ai: {
+                label: 'Datos e IA',
+                description:
+                    'Exporta bloques, importa resultados y crea prompts para una IA externa. Todo queda en tu teléfono.',
             },
             advancedCatalogs: {
                 label: 'Catálogos avanzados',

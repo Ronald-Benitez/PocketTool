@@ -26,7 +26,8 @@ export const headersEn = {
         "fixeds": "Fixed transactions",
         "commitments": "Commitments",
         "people": "People",
-        "financings": "Financings"
+        "financings": "Financings",
+        "ai": "Data & AI"
     }
 } as const;
 
@@ -56,6 +57,7 @@ export const headersEs: MessageShape<typeof headersEn> = {
         "fixeds": "Transacciones fijas",
         "commitments": "Compromisos",
         "people": "Personas",
-        "financings": "Financiamientos"
+        "financings": "Financiamientos",
+        "ai": "Datos e IA"
     }
 };

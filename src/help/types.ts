@@ -33,7 +33,8 @@ export type HelpTopicId =
   | 'filters'
   | 'theme'
   | 'experience'
-  | 'backup';
+  | 'backup'
+  | 'aiData';
 
 export type HelpTopicSection = {
   titleKey: TranslationKey;

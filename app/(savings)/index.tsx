@@ -11,6 +11,7 @@ import { SavingsGoalTrophy } from '@/src/components/savings/SavingsGoalTrophy';
 import { usePeopleRepository, useSavings } from '@/src/db';
 import { mapDatabaseError } from '@/src/db/errors';
 import { buildSavingChartSpec } from '@/src/domain/savings/charts';
+import { sortSavingMovements } from '@/src/domain/savings/ordering';
 import type { SavingMovementView, SavingView } from '@/src/db/repositories/savings';
 import { FeatureGate } from '@/src/features';
 import { useLanguage } from '@/src/lang/LanguageContext';
@@ -229,15 +230,10 @@ const Index = () => {
     [view, t]
   );
 
-  const orderedMovements = useMemo(() => {
-    const rows = view?.movements ?? [];
-    const initials = rows.filter((movement) => movement.kind === 'initial');
-    const rest = rows.filter((movement) => movement.kind !== 'initial');
-    return [
-      ...initials,
-      ...(movementOrder === 'asc' ? rest : [...rest].reverse()),
-    ];
-  }, [view?.movements, movementOrder]);
+  const orderedMovements = useMemo(
+    () => sortSavingMovements(view?.movements ?? [], movementOrder),
+    [view?.movements, movementOrder]
+  );
 
   const detailPersonName =
     detailMovement?.person_id != null
@@ -295,6 +291,32 @@ const Index = () => {
     } catch (cause) {
       const mapped = mapDatabaseError(cause, t('toast.error'));
       showToast({ message: t(`dbErrors.${mapped.code}` as never), type: 'error' });
+    }
+  };
+
+  const updateInitialMovementDate = async (date: number) => {
+    if (!detailMovement?.id) return;
+    try {
+      await repository.updateInitialMovementDate(detailMovement.id, date);
+      const next = new Date(date);
+      setDetailMovement({
+        ...detailMovement,
+        change_date: date,
+        period_year: next.getFullYear(),
+        period_month: next.getMonth() + 1,
+      });
+      showToast({
+        message: t('savings.movement.dateUpdated'),
+        type: 'success',
+      });
+      refresh();
+    } catch (cause) {
+      const mapped = mapDatabaseError(cause, t('toast.error'));
+      showToast({
+        message: t(`dbErrors.${mapped.code}` as never),
+        type: 'error',
+      });
+      throw cause;
     }
   };
 
@@ -653,7 +675,16 @@ const Index = () => {
                         }
                         trailing={
                           <Row gap='xs' align='center'>
-                            <AppText>{formatMoneyWithSymbol(movement.amount_cents)}</AppText>
+                            <Stack gap='xxs' style={{ alignItems: 'flex-end' }}>
+                              <AppText>
+                                {formatMoneyWithSymbol(movement.amount_cents)}
+                              </AppText>
+                              <AppText variant='caption' color='muted'>
+                                {`${t(
+                                  'savings.history.runningBalance'
+                                )}: ${formatMoneyWithSymbol(movement.new_amount)}`}
+                              </AppText>
+                            </Stack>
                             <IconButton
                               label={t('savings.history.delete')}
                               size='sm'
@@ -688,6 +719,7 @@ const Index = () => {
         movement={detailMovement}
         personName={detailPersonName}
         onClose={() => setDetailMovement(null)}
+        onUpdateInitialDate={updateInitialMovementDate}
       />
       <ConfirmDialog
         visible={deleteVisible}

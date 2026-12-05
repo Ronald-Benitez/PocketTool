@@ -81,6 +81,20 @@ detalle, usa `**Secciones:**` y busca el encabezado con
   implementado, verificado y archivado.
 - [`fase-27-cobertura-captura.md`](fase-27-cobertura-captura.md): cobertura de
   captura por bloques del drawer, archivada con la Fase 27.
+- [`fase-28-datos-ia-plan.md`](fase-28-datos-ia-plan.md): Datos e IA,
+  export/import por bloques, importación aditiva, agente y ayuda compartible
+  (Fase 28), implementado, verificado y archivado.
+- [`fase-28-contrato-ia.md`](fase-28-contrato-ia.md): contrato `pockettool-ai`,
+  reglas por bloque, errores, prompts y matriz de pruebas, archivado con la
+  Fase 28.
+- [`fase-28-diseno-ia.md`](fase-28-diseno-ia.md): tableros `26`–`26o` y
+  `23`–`23h`, interacciones y ayuda compartible, archivado con la Fase 28.
+- [`fase-28-ajustes-alcance.md`](fase-28-ajustes-alcance.md): selector de grupos
+  por año, filtros por entidad, relaciones del contexto y ayuda completa,
+  archivado con la Fase 28.
+- [`fase-28-verificacion.md`](fase-28-verificacion.md): QA, APK, simulación de
+  IA externa, hotfixes de Presupuestos/Ahorros y pendientes no bloqueantes,
+  archivado con la Fase 28.
 - [`db-summary.md`](db-summary.md): resumen anterior de la base de datos,
   reemplazado por [`../database.md`](../database.md).
 - [`migration-history.md`](migration-history.md): tabla histórica de las

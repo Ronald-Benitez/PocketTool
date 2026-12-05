@@ -2,19 +2,19 @@
 
 **Cuándo leer:** al buscar un tablero, añadir un bloque, actualizar interacciones
 o comprobar qué existe en `Bright`/`Dark`.
-**Resumen:** mapa de los 79 tableros por página, bloques terminados, propuestas y
-pendientes. Las cifras y la fecha se actualizan al cerrar cada bloque.
+**Resumen:** mapa de los 124 tableros por página, bloques terminados, propuestas
+y pendientes. Las cifras y la fecha se actualizan al cerrar cada bloque.
 **Secciones:** Estado · Convención · Bloques · Hotfix · Pendientes · Propuestas.
 
 ## Estado
 
-- **Última actualización:** 2026-12-04.
-- **15 de 15 bloques** terminados.
-- **105 tableros por página** (210 en total en `Bright` + `Dark`).
-- **856 interacciones por página** (288 navegaciones, 354 overlays, 214
+- **Última actualización:** 2026-12-05.
+- **16 de 16 bloques** terminados.
+- **124 tableros por página** (248 en total en `Bright` + `Dark`).
+- **1227 interacciones por página** (555 navegaciones, 448 overlays, 224
   cierres), sin destinos nulos ni duplicados.
 - Flujos: `PocketTool · Bright` y `PocketTool · Dark`, desde `12 · Inicio`.
-- Los flujos de producto cubren los bloques 1–15. Quedan fuera los tableros de
+- Los flujos de producto cubren los bloques 1–16. Quedan fuera los tableros de
   fundamentos/kit (`01`–`10b`) y el estado de documentación `13l`; `19j` sí es
   alcanzable desde la compra confirmada.
 
@@ -28,8 +28,8 @@ pendientes. Las cifras y la fecha se actualizan al cerrar cada bloque.
 | `NNd · Estado` | Estado especial o documentación | `19j · Compras · Cerrada` |
 | `P0N` | Propuesta puntual | `P04 · Compra · sin selector` |
 
-Un bloque nuevo usa el siguiente número libre (`22` para Cierre, `23` para
-Ayuda, `24` para Ajustes) y replica la estructura en ambas páginas.
+Un bloque nuevo usa el siguiente número libre (`27` para el siguiente bloque) y
+replica la estructura en ambas páginas.
 
 ## Bloques
 
@@ -47,9 +47,10 @@ Ayuda, `24` para Ajustes) y replica la estructura en ambas páginas.
 | 10 | Presupuestos | `20`–`20e` | ✅ |
 | 11 | Vehículo | `21`–`21h` | ✅ |
 | 12 | Cierre | `22`–`22f` | ✅ |
-| 13 | Ayuda | `23`–`23d` | ✅ |
+| 13 | Ayuda | `23`–`23h` | ✅ |
 | 14 | Ajustes | `24`–`24d` | ✅ |
 | 15 | Bolsas | `25`–`25k` | ✅ |
+| 16 | Datos e IA | `26`–`26o` | ✅ |
 
 ### Detalle por bloque
 
@@ -74,13 +75,20 @@ Ayuda, `24` para Ajustes) y replica la estructura en ambas páginas.
   formularios.
 - **22–22f:** Cierre, editor, línea, finalizar, estado vacío y cierre final de
   solo lectura con “Reabrir”.
-- **23–23d:** Ayuda, tema, búsqueda sin resultados y novedades. El catálogo de
-  temas se genera solo; estos tableros documentan el patrón, no cada tema.
+- **23–23h:** Ayuda, tema, búsqueda sin resultados, novedades, compartir ayuda
+  como Markdown (tema, bloque o ayuda completa), selección de categorías y flujo
+  de ejemplo de Datos e IA. El catálogo de temas se genera solo; estos tableros
+  documentan el patrón, no cada tema.
 - **24–24d:** Ajustes, grupos y periodos, respaldo y confirmación de restaurar.
   Las secciones restantes siguen el mismo patrón de tarjeta colapsable.
 - **25–25k:** lista de bolsas, lista vacía, detalle, detalle vacío, selector de
   bolsa, selector con swipe, nueva bolsa, agregar a bolsa, varios montos, valor
   y confirmación de eliminación.
+- **26–26o:** Datos e IA · Exportar, alcance por año/entidades, bloques, vista
+  previa y compartir; Importar, validando, errores, previsualización y
+  confirmación; Agente, vista previa, prompt desactualizado, Compromisos y
+  Vehículo. Incluye el switch “Datos e IA” en `24 · Ajustes` y la fila del
+  drawer antes de Ajustes.
 
 ## Hotfix reflejado
 
@@ -94,17 +102,31 @@ Ayuda, `24` para Ajustes) y replica la estructura en ambas páginas.
 - **Bolsas:** la pill de la cabecera es de bolsa y abre `25c`; reemplaza a la
   pill de grupo en esa sección.
 - **Ahorros:** el `initial` abre la serie del gráfico.
+- **Datos e IA:** se agregó la fila del drawer antes de Ajustes, el switch en
+  `24 · Ajustes` y el bloque `26`–`26n` con tabs Exportar/Importar/Agente. La
+  cabecera conserva la pill de grupo; el multi-selector de grupos es un campo.
+- **Drawer:** `Bolsas` enlaza `25 · Bolsas` en ambas páginas.
+- **Ajustes:** la pill de grupo muestra `Diciembre 2026`; en `Dark`, `24` se
+  alineó con `Bright` para no solaparse con `25`.
+- **Ayuda:** `23b` abre `23e` con “Compartir ayuda”; el hub enlaza `23f` y
+  `23g`; `23g` ofrece ayuda completa/por bloques y `23h` selecciona categorías
+  con preview.
+- **Alcance:** `26` muestra una tarjeta compacta; `26o` filtra por año, grupos
+  ordenados y entidades (ahorros, personas, compras, fijos, financiamientos,
+  vehículos y bolsas).
 
 ## Pendientes
 
 - Recorrer todos los flows en modo visualización y corregir enlaces muertos.
 - Ayuda no enumera cada tema: el hub y el detalle se generan desde `src/help`;
-  si cambia una categoría o se agrega un tema, se valida con `23`–`23d`.
+  si cambia una categoría o se agrega un tema, se valida con `23`–`23h`.
 - Ajustes no dibuja cada sección: el patrón de tarjeta colapsable se valida con
   `24`–`24d`; una sección nueva debe reutilizarlo.
 - El selector y los filtros de Compras son visuales; no hay tableros de lista
   filtrada ni selector.
 - El swipe se documenta con `13l`; no es un gesto reproducible en Penpot.
+- El resultado de importación (toast, “Ver sección afectada” y “Restaurar
+  respaldo previo”) no tiene tablero propio: `26i` vuelve a la tab Importar.
 
 ## Propuestas
 

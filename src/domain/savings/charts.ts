@@ -1,5 +1,6 @@
 import type { ChartSpec } from '@/src/domain/charts/types';
 import { computeSavingSnapshot } from './balances';
+import { sortSavingMovements } from './ordering';
 import type {
   SavingChartPoint,
   SavingMovementLike,
@@ -10,13 +11,7 @@ export const buildSavingChart = (
   movements: SavingMovementLike[],
   participants: SavingParticipantLike[] = []
 ): SavingChartPoint[] => {
-  const sorted = [...movements].sort((left, right) => {
-    const byDate = left.change_date - right.change_date
-    if (byDate !== 0) return byDate
-    if (left.kind === 'initial') return -1
-    if (right.kind === 'initial') return 1
-    return 0
-  });
+  const sorted = sortSavingMovements(movements, 'asc');
   const points: SavingChartPoint[] = [];
   for (let index = 0; index < sorted.length; index += 1) {
     const snapshot = computeSavingSnapshot(

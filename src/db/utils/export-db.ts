@@ -101,22 +101,40 @@ const applySettings = async (settings?: BackupSettings) => {
 const getErrorMessage = (error: unknown): string =>
   error instanceof Error ? error.message : String(error);
 
+/** Writes a complete SQL dump to app storage and returns its URI. */
+const writeBackupDump = async (
+  db: SQLite.SQLiteDatabase
+): Promise<string> => {
+  const settings = await collectSettings();
+  const sqlDump = await createBackupSql(db, appVersion(), settings);
+  const file = writeDumpFile(
+    timestampName('backup-before-import'),
+    sqlDump,
+    Paths.document
+  );
+  return file.uri;
+};
+
+/**
+ * Creates the mandatory backup before an AI import and stores its URI as the
+ * `lastImportBackupUri` pointer used by “Restaurar respaldo previo”.
+ */
+export const createPreImportBackup = async (
+  db: SQLite.SQLiteDatabase
+): Promise<string> => {
+  const uri = await writeBackupDump(db);
+  await AsyncStorage.setItem(LAST_BACKUP_KEY, uri);
+  return uri;
+};
+
 export const useDBExport = function () {
   const db = SQLite.useSQLiteContext();
   const { showToast } = useToast();
   const { t } = useLanguage();
 
   /** Writes the pre-import backup to app storage so it survives cache cleanup. */
-  const createBackup = async (db: SQLite.SQLiteDatabase): Promise<string> => {
-    const settings = await collectSettings();
-    const sqlDump = await createBackupSql(db, appVersion(), settings);
-    const file = writeDumpFile(
-      timestampName('backup-before-import'),
-      sqlDump,
-      Paths.document
-    );
-    return file.uri;
-  };
+  const createBackup = async (db: SQLite.SQLiteDatabase): Promise<string> =>
+    writeBackupDump(db);
 
   const restoreSql = async (sqlContent: string) => {
     const metadata = parseBackupMetadata(sqlContent);

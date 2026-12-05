@@ -1,3 +1,4 @@
+import { aiEn, aiEs } from './ai';
 import { budgetEn, budgetEs } from './budget';
 import { bagsEn, bagsEs } from './bags';
 import { catalogsEn, catalogsEs } from './catalogs';
@@ -23,6 +24,7 @@ import type { Language, Leaves, MessageShape } from './types';
 
 export const en = {
   ...commonEn,
+  ...aiEn,
   ...chartsEn,
   ...closingEn,
   ...datesEn,
@@ -47,6 +49,7 @@ export const en = {
 
 export const es: MessageShape<typeof en> = {
   ...commonEs,
+  ...aiEs,
   ...chartsEs,
   ...closingEs,
   ...datesEs,
@@ -84,10 +87,12 @@ export type HelpTopicKeys = {
 export type HelpTranslationKey =
   | Leaves<typeof helpEn.hub, 'help.hub.'>
   | Leaves<typeof helpEn.categories, 'help.categories.'>
+  | Leaves<typeof helpEn.share, 'help.share.'>
   | HelpTopicKeys;
 
 export type TranslationKey =
   | Leaves<typeof commonEn>
+  | Leaves<typeof aiEn>
   | Leaves<typeof chartsEn>
   | Leaves<typeof closingEn>
   | Leaves<typeof datesEn>

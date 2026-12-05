@@ -18,6 +18,7 @@ import {
   computeGoalProgress,
 } from '@/src/domain/savings/goals';
 import { validateSavingRecordMatch } from '@/src/domain/savings/movements';
+import { canEditSavingMovementDate } from '@/src/domain/savings/editing';
 import type {
   SavingChartPoint,
   SavingContributionSummary,
@@ -642,6 +643,33 @@ export const useSavingsRepository = () => {
     }
   };
 
+  /**
+   * Hotfix: backups created before the repair migration can keep an initial
+   * movement with a wrong date, which distorts the savings chart. Only the
+   * initial movement can be adjusted, and only its date (plus the derived
+   * period) changes; the amount and every other movement stay read-only.
+   */
+  const updateInitialMovementDate = async (id: number, date: number) => {
+    try {
+      await withExclusiveTransaction(db, async (txn) => {
+        const history = new ORM(txn, 'SavingsHistory');
+        const movement = (await history.getById(id)) as SavingsHistoryEntry | null;
+        if (!movement) throw new Error('MOVEMENT_NOT_FOUND');
+        if (!canEditSavingMovementDate(movement.kind)) {
+          throw new Error('ONLY_INITIAL_MOVEMENT');
+        }
+        const period = periodOf(date);
+        await history.update(id, {
+          change_date: date,
+          period_year: period.year,
+          period_month: period.month,
+        });
+      });
+    } catch (error) {
+      throw mapDatabaseError(error, 'Could not update initial saving movement');
+    }
+  };
+
   const searchRecords = async ({
     from,
     to,
@@ -737,6 +765,7 @@ export const useSavingsRepository = () => {
     deleteSaving,
     addMovement,
     deleteMovement,
+    updateInitialMovementDate,
     searchRecords,
     fetchParticipantTotals,
     fetchSettings,

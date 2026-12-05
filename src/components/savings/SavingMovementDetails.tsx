@@ -1,13 +1,17 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 
 import type { SavingMovementView } from '@/src/db/repositories/savings';
 import { movementKindKey } from '@/src/components/savings/movementKind';
+import { canEditSavingMovementDate } from '@/src/domain/savings/editing';
 import { useFormatDate } from '@/src/hooks/useFormatDate';
 import { useLanguage } from '@/src/lang/LanguageContext';
 import { formatMoneyWithSymbol } from '@/src/utils';
 import { Button } from '@/src/ui/actions/Button';
+import { LinkButton } from '@/src/ui/actions/LinkButton';
+import { InlineMessage } from '@/src/ui/feedback/InlineMessage';
+import { DateField } from '@/src/ui/forms/DateField';
 import { Modal } from '@/src/ui/overlays/Modal';
 import { AppText } from '@/src/ui/primitives/AppText';
 import { Divider } from '@/src/ui/primitives/Divider';
@@ -20,6 +24,7 @@ type Props = {
   movement: SavingMovementView | null;
   personName?: string | null;
   onClose: () => void;
+  onUpdateInitialDate?: (date: number) => Promise<void>;
 };
 
 const kindIcon = (kind: string) => {
@@ -41,12 +46,43 @@ export const SavingMovementDetails = ({
   movement,
   personName,
   onClose,
+  onUpdateInitialDate,
 }: Props) => {
   const { t } = useLanguage();
   const { formatDate, formatDateTime } = useFormatDate();
   const { colors } = useTheme();
+  const [editingDate, setEditingDate] = useState(false);
+  const [dateValue, setDateValue] = useState<number>(
+    movement?.change_date ?? 0
+  );
+  const [savingDate, setSavingDate] = useState(false);
+  const [dateError, setDateError] = useState<string | null>(null);
+
+  useEffect(() => {
+    setEditingDate(false);
+    setDateValue(movement?.change_date ?? 0);
+    setDateError(null);
+  }, [movement?.id, movement?.change_date]);
 
   if (!movement) return null;
+
+  const saveDate = async () => {
+    if (!onUpdateInitialDate) return;
+    setSavingDate(true);
+    setDateError(null);
+    try {
+      await onUpdateInitialDate(dateValue);
+      setEditingDate(false);
+    } catch {
+      setDateError(t('savings.movement.dateError'));
+    } finally {
+      setSavingDate(false);
+    }
+  };
+
+  const canEditDate =
+    canEditSavingMovementDate(movement.kind) &&
+    typeof onUpdateInitialDate === 'function';
 
   const period =
     movement.period_year > 0 && movement.period_month > 0
@@ -95,10 +131,53 @@ export const SavingMovementDetails = ({
         </AppText>
 
         <Stack gap='sm'>
-          <DetailRow
-            label={t('savings.movement.date')}
-            value={formatDate(movement.change_date)}
-          />
+          {canEditDate && editingDate ? (
+            <DateField
+              label={t('savings.movement.date')}
+              value={dateValue}
+              onChange={setDateValue}
+              closeLabel={t('close')}
+            />
+          ) : (
+            <DetailRow
+              label={t('savings.movement.date')}
+              value={formatDate(movement.change_date)}
+            />
+          )}
+          {canEditDate && !editingDate ? (
+            <LinkButton
+              label={t('savings.movement.editDate')}
+              onPress={() => {
+                setDateValue(movement.change_date);
+                setDateError(null);
+                setEditingDate(true);
+              }}
+            />
+          ) : null}
+          {canEditDate ? (
+            <AppText variant='caption' color='muted'>
+              {t('savings.movement.initialDateHint')}
+            </AppText>
+          ) : null}
+          {canEditDate && editingDate ? (
+            <Row gap='sm'>
+              <Button
+                label={t('cancel')}
+                variant='outline'
+                onPress={() => setEditingDate(false)}
+                style={{ flex: 1 }}
+              />
+              <Button
+                label={t('save')}
+                onPress={saveDate}
+                loading={savingDate}
+                style={{ flex: 1 }}
+              />
+            </Row>
+          ) : null}
+          {dateError ? (
+            <InlineMessage variant='error' message={dateError} />
+          ) : null}
           <DetailRow
             label={t('savings.movement.person')}
             value={personName || t('savings.movement.own')}

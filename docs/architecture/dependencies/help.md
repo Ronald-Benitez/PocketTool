@@ -19,4 +19,5 @@ El mapa vive en `src/features/help.ts`:
 | `sharedPurchases` | `shared` |
 | `filters` | `filters` |
 | `charts` | `charts` |
+| `aiData` | `ai` |
 | `gettingStarted`, `whatsNew`, `groups`, `records`, `amountModes`, `theme`, `experience` | Siempre visibles |

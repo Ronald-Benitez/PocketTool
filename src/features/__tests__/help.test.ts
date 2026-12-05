@@ -25,4 +25,17 @@ describe('help feature map', () => {
     expect(isHelpTopicEnabled('savings', essential)).toBe(false);
     expect(isHelpTopicEnabled('summaries', essential)).toBe(true);
   });
+
+  it('maps the ai help topic to the ai feature', () => {
+    expect(HELP_TOPIC_FEATURES.aiData).toBe('ai');
+    expect(isHelpTopicEnabled('aiData', createDefaultEnabled('essential'))).toBe(
+      true
+    );
+    expect(
+      isHelpTopicEnabled('aiData', {
+        ...createDefaultEnabled('essential'),
+        ai: false,
+      })
+    ).toBe(false);
+  });
 });

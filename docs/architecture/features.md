@@ -24,6 +24,7 @@ Pantallas · Escaneo de facturas · Captura · Agregar una feature · Pruebas.
 | `closing` | modules | — | — | — | ✅ |
 | `people` | modules | — | — | — | ✅ |
 | `shared` | modules | `people` | — | — | ✅ |
+| `ai` | modules | — | ✅ | ✅ | ✅ |
 | `charts` | advanced | — | — | ✅ | ✅ |
 | `filters` | advanced | — | — | ✅ | ✅ |
 | `advancedCatalogs` | advanced | — | — | — | ✅ |
@@ -32,6 +33,10 @@ Pantallas · Escaneo de facturas · Captura · Agregar una feature · Pruebas.
 
 Siempre visibles: Inicio, Registros, Grupos, Bolsas, Ajustes y Ayuda. Los flags viven en
 `src/features/definitions.ts`; no dupliques esta tabla en componentes.
+
+`ai` muestra “Datos e IA” (Exportar, Importar y Agente). Sus bloques, tareas
+y prompts se filtran por los demás flags: una sección oculta no aparece ni se
+exporta. Apagarlo oculta la sección y conserva los datos y prompts guardados.
 
 ## Presets
 

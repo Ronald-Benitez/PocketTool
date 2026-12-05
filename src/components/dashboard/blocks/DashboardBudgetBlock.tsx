@@ -1,6 +1,7 @@
 import React from 'react';
 
 import { useBudgetProjection } from '@/src/hooks/useBudgetProjection';
+import { useSummaryMode } from '@/src/hooks/useSummaryMode';
 import { useLanguage } from '@/src/lang/LanguageContext';
 import useRecordsStore from '@/src/stores/RecordsStore';
 import { LoadingState } from '@/src/ui/feedback/LoadingState';
@@ -15,7 +16,11 @@ export const DashboardBudgetBlock = () => {
   const { t } = useLanguage();
   const { colors } = useTheme();
   const { group } = useRecordsStore();
-  const { plan, consumptionBalance, loading } = useBudgetProjection(group?.id);
+  const { mode } = useSummaryMode();
+  const { plan, consumptionBalance, loading } = useBudgetProjection(
+    group?.id,
+    mode
+  );
 
   if (loading && !plan) return <LoadingState />;
 

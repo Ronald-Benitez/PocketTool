@@ -14,6 +14,7 @@ const GROUP_FEATURES: Record<string, FeatureId> = {
   '(closing)': 'closing',
   '(people)': 'people',
   '(summaries)': 'summaries',
+  '(ai)': 'ai',
 };
 
 export const resolveRouteFeature = (
