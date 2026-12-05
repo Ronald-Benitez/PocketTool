@@ -68,8 +68,11 @@ const {
   shoppingListInputSchema,
   shoppingListItemInputSchema,
   shoppingPurchaseInputSchema,
+  bagInputSchema,
+  bagItemInputSchema,
   vehicleInputSchema,
 } = require(path.join(ROOT, 'src/validation/entities.ts'));
+const { bagTotalCents } = require(path.join(ROOT, 'src/domain/bags/totals.ts'));
 const { getCreditPeriods } = require(path.join(ROOT, 'src/utils/creditPeriods.ts'));
 
 const normalizeParams = (params) => {
@@ -2291,8 +2294,115 @@ async function testShoppingLists() {
   console.log('shopping lists: OK');
 }
 
-async function testShoppingUnitNormalizationMigration() {
+async function testBags() {
   const raw = new DatabaseSync(':memory:');
+  raw.exec('PRAGMA foreign_keys = ON');
+  const db = shim(raw);
+  await migrateDb(db);
+
+  const bags = new ORM(db, 'Bags');
+  const items = new ORM(db, 'BagItems');
+
+  const bagId = await bags.insert(bagInputSchema.parse({ bag_name: 'Diciembre' }));
+  const bagRow = q(raw, 'SELECT * FROM bags WHERE id = ?', [bagId])[0];
+  assert.strictEqual(bagRow.bag_name, 'Diciembre');
+  assert.ok(bagRow.created_at != null, 'bag audit timestamp');
+
+  const addId = await items.insert(
+    bagItemInputSchema.parse({
+      bag_id: bagId,
+      item_name: 'Ahorro Viaje',
+      description: 'Ahorro «Viaje» · 4 dic 2026',
+      amount_cents: 125000,
+      direction: 'add',
+      source_kind: 'saving',
+      source_id: 9,
+      source_name: 'Viaje',
+      source_date: Date.now(),
+    })
+  );
+  await items.insert(
+    bagItemInputSchema.parse({
+      bag_id: bagId,
+      item_name: 'Súper semanal',
+      amount_cents: 32050,
+      direction: 'subtract',
+      source_kind: 'shopping',
+    })
+  );
+  await items.insert(
+    bagItemInputSchema.parse({
+      bag_id: bagId,
+      item_name: 'Ingresos',
+      amount_cents: 200000,
+      direction: 'add',
+      source_kind: 'summary',
+    })
+  );
+
+  const rows = await items.where('bag_id', bagId).order('id', 'ASC').getAll();
+  assert.strictEqual(rows.length, 3);
+  assert.strictEqual(rows[0].id, addId);
+  assert.strictEqual(rows[0].source_kind, 'saving');
+  assert.strictEqual(rows[0].source_id, 9);
+  assert.strictEqual(bagTotalCents(rows), 292950);
+
+  const defaults = await items.insert(
+    bagItemInputSchema.parse({
+      bag_id: bagId,
+      item_name: 'Manual',
+      amount_cents: 100,
+    })
+  );
+  const manual = q(raw, 'SELECT * FROM bag_items WHERE id = ?', [defaults])[0];
+  assert.strictEqual(manual.direction, 'add');
+  assert.strictEqual(manual.source_kind, 'manual');
+
+  await assert.rejects(
+    async () =>
+      items.insert(
+        bagItemInputSchema.parse({
+          bag_id: bagId,
+          item_name: 'Bad',
+          amount_cents: 0,
+        })
+      ),
+    'bag items require a positive amount'
+  );
+  await assert.rejects(
+    async () =>
+      items.insert(
+        bagItemInputSchema.parse({
+          bag_id: bagId,
+          item_name: 'Bad direction',
+          amount_cents: 100,
+          direction: 'divide',
+        })
+      ),
+    'bag direction is limited to add/subtract'
+  );
+
+  const indexes = q(
+    raw,
+    "SELECT name FROM sqlite_master WHERE type = 'index' AND tbl_name IN ('bags', 'bag_items')"
+  );
+  assert.ok(indexes.some((index) => index.name === 'idx_bags_active'));
+  assert.ok(indexes.some((index) => index.name === 'idx_bag_items_bag'));
+
+  await items.deleteWhere('bag_id', bagId);
+  await bags.delete(bagId);
+  assert.strictEqual((await bags.getAll()).length, 0);
+  assert.strictEqual(
+    (await items.where('bag_id', bagId).getAll()).length,
+    0,
+    'items of a deleted bag are hidden'
+  );
+
+  raw.close();
+  console.log('bags: OK');
+}
+
+async function testShoppingUnitNormalizationMigration() {  const raw = new DatabaseSync(':memory:');
   raw.exec(`
     CREATE TABLE shopping_list_items (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -2521,6 +2631,7 @@ async function testRecordSources() {
   await testSharedParticipantAmounts();
   await testGroupClosings();
   await testShoppingLists();
+  await testBags();
   await testShoppingUnitNormalizationMigration();
   await testImportWithLegacyForeignKeys();
   await testRecordSources();

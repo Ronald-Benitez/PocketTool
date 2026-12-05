@@ -387,6 +387,26 @@ export interface ShoppingListItem extends Entity, SoftDeletable {
   updated_at?: TimestampMs | null;
 }
 
+export interface Bag extends Entity, SoftDeletable {
+  bag_name: string;
+  created_at?: TimestampMs | null;
+  updated_at?: TimestampMs | null;
+}
+
+export interface BagItem extends Entity, SoftDeletable {
+  bag_id: number;
+  item_name: string;
+  description?: string | null;
+  amount_cents: Cents;
+  direction: string;
+  source_kind: string;
+  source_id?: number | null;
+  source_name?: string | null;
+  source_date?: TimestampMs | null;
+  created_at?: TimestampMs | null;
+  updated_at?: TimestampMs | null;
+}
+
 export interface Migration extends Entity {
   migration_name: string;
   applied_at: TimestampMs;

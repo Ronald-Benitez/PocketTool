@@ -41,3 +41,4 @@ Dinero en centavos, fechas en ms, dominio puro y UI sin cálculos: ver
 | Periodos y grupos | [`domains/periods.md`](domains/periods.md) | Periodos locales y grupos automáticos. |
 | Cierre | [`domains/closing.md`](domains/closing.md) | Snapshots, líneas y cierre inmutable. |
 | Gráficos | [`domains/charts.md`](domains/charts.md) | Specs, builders y límites entre dominio y UI. |
+| Bolsas | [`domains/bags.md`](domains/bags.md) | Valores copiados, signos, total y captura. |

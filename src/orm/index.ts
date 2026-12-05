@@ -8,6 +8,8 @@ import {
   QueryError,
 } from './errors';
 import type {
+  Bag,
+  BagItem,
   Group,
   ChartPreference,
   PaymentType,
@@ -101,6 +103,8 @@ export type BaseSchemaMap = {
   VehicleExpenseLinks: VehicleExpenseLink;
   ShoppingLists: ShoppingList;
   ShoppingListItems: ShoppingListItem;
+  Bags: Bag;
+  BagItems: BagItem;
   Migrations: Migration;
 };
 
@@ -141,6 +145,8 @@ export type RelationsSchemaMap = {
   VehicleExpenseLinks: VehicleExpenseLinkWithRelations;
   ShoppingLists: ShoppingList;
   ShoppingListItems: ShoppingListItem;
+  Bags: Bag;
+  BagItems: BagItem;
   Migrations: Migration;
 };
 

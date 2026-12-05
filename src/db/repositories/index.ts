@@ -983,3 +983,6 @@ export type {
   RecordSourcesRepository,
 } from './recordSources';
 
+export { useBagsRepository } from './bags';
+export type { BagDetail, BagSummary, BagsRepository } from './bags';
+

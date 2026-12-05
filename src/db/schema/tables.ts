@@ -1,6 +1,6 @@
 import type { TableDefinition, TableSchema } from '../types';
 
-export const SCHEMA_VERSION = 30;
+export const SCHEMA_VERSION = 31;
 
 export type TableName =
   | 'Groups'
@@ -37,6 +37,8 @@ export type TableName =
   | 'VehicleExpenseLinks'
   | 'ShoppingLists'
   | 'ShoppingListItems'
+  | 'Bags'
+  | 'BagItems'
   | 'Migrations';
 
 const softDelete = { name: 'deleted_at', type: 'INTEGER', kind: 'timestamp', defaultValue: null } as const;
@@ -1022,6 +1024,51 @@ export const APP_SCHEMA: Record<TableName, TableDefinition> = {
       {
         name: 'idx_shopping_list_items_list',
         columns: ['shopping_list_id', 'sort_order'],
+        where: 'deleted_at IS NULL',
+      },
+    ],
+  },
+  Bags: {
+    name: 'Bags',
+    sqlName: 'bags',
+    entity: 'Bag',
+    columns: [
+      { name: 'id', type: 'INTEGER', primaryKey: true, autoIncrement: true },
+      { name: 'bag_name', type: 'TEXT', notNull: true },
+      ...timestamps,
+      softDelete,
+    ],
+    indexes: [
+      { name: 'idx_bags_active', columns: ['bag_name'], where: 'deleted_at IS NULL' },
+    ],
+  },
+  BagItems: {
+    name: 'BagItems',
+    sqlName: 'bag_items',
+    entity: 'BagItem',
+    columns: [
+      { name: 'id', type: 'INTEGER', primaryKey: true, autoIncrement: true },
+      {
+        name: 'bag_id',
+        type: 'INTEGER',
+        references: { table: 'Bags', column: 'id', onDelete: 'CASCADE' },
+        notNull: true,
+      },
+      { name: 'item_name', type: 'TEXT', notNull: true },
+      { name: 'description', type: 'TEXT' },
+      { name: 'amount_cents', type: 'INTEGER', kind: 'money', notNull: true },
+      { name: 'direction', type: 'TEXT', notNull: true, defaultValue: 'add' },
+      { name: 'source_kind', type: 'TEXT', notNull: true, defaultValue: 'manual' },
+      { name: 'source_id', type: 'INTEGER' },
+      { name: 'source_name', type: 'TEXT' },
+      { name: 'source_date', type: 'INTEGER', kind: 'timestamp' },
+      ...timestamps,
+      softDelete,
+    ],
+    indexes: [
+      {
+        name: 'idx_bag_items_bag',
+        columns: ['bag_id', 'id'],
         where: 'deleted_at IS NULL',
       },
     ],

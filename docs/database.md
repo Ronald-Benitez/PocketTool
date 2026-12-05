@@ -70,6 +70,8 @@ El inventario completo de tablas, columnas, índices y relaciones está en
 | `VehicleExpenseLinks` | Vínculo uno a uno con `Records` para combustible y mantenimiento. |
 | `ShoppingLists` | Lista global de compras; `status` la vuelve de solo lectura y `record_id` (único) guarda la compra vinculada. |
 | `ShoppingListItems` | Artículos con precio, cantidad y unidad opcionales, check persistente y orden; pertenecen a una `ShoppingList`. |
+| `Bags` | Bolsas globales de cálculo; solo nombre y auditoría, sin grupo ni periodo. |
+| `BagItems` | Valores copiados con monto positivo, `direction` (`add`/`subtract`) y origen congelado (`source_kind`, `source_id`, `source_name`, `source_date`); `source_id` no es FK y el origen puede desaparecer. |
 | `ChartPreferences` | Preferencias por gráfico: colapsado, modo, series ocultas, límite, orden y zoom. |
 | `Migrations` | Historial de migraciones aplicadas. |
 
@@ -81,10 +83,10 @@ y se documentan por tabla en [`schema.md`](schema.md).
 
 ## Migraciones
 
-El historial completo (0001–0030) vive en `src/db/migrations/` y en
+El historial completo (0001–0031) vive en `src/db/migrations/` y en
 [`legacy/migration-history.md`](legacy/migration-history.md). La migración
-`0030` normaliza unidades antiguas de Compras (`u` → `unit`); los valores
-desconocidos se conservan y la UI los muestra tal cual.
+`0030` normaliza unidades antiguas de Compras (`u` → `unit`); la `0031` crea
+`bags` y `bag_items` para las bolsas de valores copiados.
 
 Reglas: transacción exclusiva, registro tras el commit, `PRAGMA user_version`
 como versión rápida, sin capturar errores y tabla `migrations` creada antes del

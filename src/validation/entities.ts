@@ -850,6 +850,36 @@ export const shoppingListItemUpdateSchema = shoppingListItemInputSchema
 
 export const shoppingPurchaseMode = z.enum(['create', 'link', 'none']);
 
+export const bagDirection = z.enum(['add', 'subtract']);
+
+export const bagInputSchema = z
+  .object({
+    bag_name: z.string().trim().min(1).max(120),
+    ...auditTimestamps,
+  })
+  .strict();
+
+export const bagUpdateSchema = bagInputSchema.partial().extend(updateMeta);
+
+export const bagItemInputSchema = z
+  .object({
+    bag_id: z.number().int().positive(),
+    item_name: z.string().trim().min(1).max(160),
+    description: z.string().max(240).nullable().optional(),
+    amount_cents: cents.positive(),
+    direction: bagDirection.optional().default('add'),
+    source_kind: z.string().trim().min(1).max(40).optional().default('manual'),
+    source_id: z.number().int().positive().nullable().optional(),
+    source_name: z.string().max(160).nullable().optional(),
+    source_date: timestamp.nullable().optional(),
+    ...auditTimestamps,
+  })
+  .strict();
+
+export const bagItemUpdateSchema = bagItemInputSchema
+  .partial()
+  .extend(updateMeta);
+
 export const shoppingPurchaseInputSchema = z
   .object({
     mode: shoppingPurchaseMode,

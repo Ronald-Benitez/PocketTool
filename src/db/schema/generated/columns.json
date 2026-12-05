@@ -2231,6 +2231,33 @@
     "ShoppingLists.Records.People.updated_at": "ShoppingLists.Records.People.updated_at",
     "ShoppingLists.Records.People.deleted_at": "ShoppingLists.Records.People.deleted_at"
   },
+  "Bags": {
+    "id": "id",
+    "bag_name": "bag_name",
+    "created_at": "created_at",
+    "updated_at": "updated_at",
+    "deleted_at": "deleted_at"
+  },
+  "BagItems": {
+    "id": "id",
+    "bag_id": "bag_id",
+    "item_name": "item_name",
+    "description": "description",
+    "amount_cents": "amount_cents",
+    "direction": "direction",
+    "source_kind": "source_kind",
+    "source_id": "source_id",
+    "source_name": "source_name",
+    "source_date": "source_date",
+    "created_at": "created_at",
+    "updated_at": "updated_at",
+    "deleted_at": "deleted_at",
+    "Bags.id": "Bags.id",
+    "Bags.bag_name": "Bags.bag_name",
+    "Bags.created_at": "Bags.created_at",
+    "Bags.updated_at": "Bags.updated_at",
+    "Bags.deleted_at": "Bags.deleted_at"
+  },
   "Migrations": {
     "id": "id",
     "migration_name": "migration_name",

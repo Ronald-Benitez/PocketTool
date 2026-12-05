@@ -6,6 +6,8 @@
  * `deleted_at` is also stored as a millisecond timestamp, or null when active.
  */
 import type {
+  Bag,
+  BagItem,
   BudgetLine,
   BudgetPlan,
   BudgetTemplate,
@@ -47,6 +49,8 @@ import type {
 } from '../db/schema/generated/types';
 
 export type {
+  Bag,
+  BagItem,
   BudgetLine,
   BudgetPlan,
   BudgetTemplate,

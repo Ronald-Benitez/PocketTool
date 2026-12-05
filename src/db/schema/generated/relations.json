@@ -222,6 +222,10 @@
     "ShoppingLists.Records.Savings": "ShoppingLists.Records.Savings",
     "ShoppingLists.Records.People": "ShoppingLists.Records.People"
   },
+  "Bags": {},
+  "BagItems": {
+    "Bags": "Bags"
+  },
   "Migrations": {},
   "Vehicles": {},
   "VehicleFuelEntries": {
