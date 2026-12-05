@@ -22,6 +22,7 @@ import { useLanguage } from '@/src/lang/LanguageContext';
 import { useFormatDate } from '@/src/hooks/useFormatDate';
 import useRecordsStore from '@/src/stores/RecordsStore';
 import { formatMoneyWithSymbol } from '@/src/utils';
+import { MoneySourceProvider } from '@/src/ui/money';
 import { Button } from '@/src/ui/actions/Button';
 import { IconButton } from '@/src/ui/actions/IconButton';
 import { Badge } from '@/src/ui/data-display/Badge';
@@ -669,14 +670,24 @@ const Index = () => {
           >
             <Stack gap='md'>
               <Surface variant='muted' padding='md'>
-                <Row justify='space-between' align='center'>
-                  <AppText variant='caption' color='muted'>
-                    {t('shopping.total.label')}
-                  </AppText>
-                  <AppText variant='title'>
-                    {formatMoneyWithSymbol(selected.totalCents)}
-                  </AppText>
-                </Row>
+                <MoneySourceProvider
+                  source={{
+                    kind: 'shopping',
+                    id: selected.id,
+                    name: selected.list_name,
+                    date: selected.purchase_date ?? null,
+                    scope: 'shopping',
+                  }}
+                >
+                  <Row justify='space-between' align='center'>
+                    <AppText variant='caption' color='muted'>
+                      {t('shopping.total.label')}
+                    </AppText>
+                    <AppText variant='title'>
+                      {formatMoneyWithSymbol(selected.totalCents)}
+                    </AppText>
+                  </Row>
+                </MoneySourceProvider>
                 {selected.isPartial ? (
                   <InlineMessage
                     variant='warning'

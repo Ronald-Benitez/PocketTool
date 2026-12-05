@@ -8,6 +8,7 @@ import { useLanguage } from '@/src/lang/LanguageContext';
 import { FinanceValue } from '@/src/ui/data-display/FinanceValue';
 import { SectionCard } from '@/src/ui/data-display/SectionCard';
 import { InlineMessage } from '@/src/ui/feedback/InlineMessage';
+import { MoneySourceProvider } from '@/src/ui/money';
 import { AppText } from '@/src/ui/primitives/AppText';
 import { Row, Stack } from '@/src/ui/primitives/Stack';
 import { useTheme } from '@/src/ui/theme/ThemeProvider';
@@ -23,6 +24,13 @@ export const BudgetCashCard = ({ cash, obligations }: BudgetCashCardProps) => {
   const positive = cash.expectedEndCashCents >= 0;
 
   return (
+    <MoneySourceProvider
+      source={{
+        kind: 'summary',
+        name: t('budget.cashExpected'),
+        scope: 'budget',
+      }}
+    >
     <SectionCard
       title={t('budget.cashExpected')}
       tooltip={{
@@ -64,5 +72,6 @@ export const BudgetCashCard = ({ cash, obligations }: BudgetCashCardProps) => {
         ) : null}
       </Stack>
     </SectionCard>
+    </MoneySourceProvider>
   );
 };

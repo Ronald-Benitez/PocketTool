@@ -48,12 +48,30 @@ const signedSummaryAmount = (
     );
 };
 
+const summaryTitle = (value: SummaryValue): string =>
+    'category_name' in value
+        ? value.category_name
+        : 'method_name' in value
+            ? value.method_name
+            : value.payment_type_name ?? '';
+
+const scopeFor = (
+    render: props['render']
+): 'summaryCategory' | 'summaryMethod' | 'summaryType' =>
+    render === 'categories'
+        ? 'summaryCategory'
+        : render === 'payments'
+            ? 'summaryMethod'
+            : 'summaryType';
+
 const toGroupItems = (
     value: SummaryValue,
     mode: SummaryMode,
-    onSummarySelected: props['onSummarySelected']
-): SummaryGroupItem[] =>
-    (value.totalPerRecordType ?? [])
+    onSummarySelected: props['onSummarySelected'],
+    scope: ReturnType<typeof scopeFor>
+): SummaryGroupItem[] => {
+    const groupTitle = summaryTitle(value)
+    return (value.totalPerRecordType ?? [])
         .map((item) => ({
             item,
             amount: pickSummaryAmount(mode, item),
@@ -67,18 +85,27 @@ const toGroupItems = (
                 : amount,
             color: item.record_color,
             onPress: () => onSummarySelected(value.id, item.id),
+            source: {
+                kind: 'summary',
+                id: item.id ?? null,
+                name: groupTitle ? `${item.type_name} - ${groupTitle}` : item.type_name,
+                scope,
+            },
         }))
+}
 
 const SummaryList = ({
     title,
     values,
     mode,
+    scope,
     onSummarySelected,
     showTitle = true,
 }: {
     title: string,
     values: SummaryValue[],
     mode: SummaryMode,
+    scope: ReturnType<typeof scopeFor>,
     onSummarySelected: props['onSummarySelected'],
     showTitle?: boolean,
 }) => (
@@ -88,15 +115,15 @@ const SummaryList = ({
         {values.map((value, index) => (
             <SummaryGroup
                 key={value.id ?? index}
-                title={
-                    'category_name' in value
-                        ? value.category_name
-                        : 'method_name' in value
-                            ? value.method_name
-                            : value.payment_type_name ?? ''
-                }
+                title={summaryTitle(value)}
                 totalCents={signedSummaryAmount(value, mode)}
-                items={toGroupItems(value, mode, onSummarySelected)}
+                items={toGroupItems(value, mode, onSummarySelected, scope)}
+                source={{
+                    kind: 'summary',
+                    id: value.id ?? null,
+                    name: summaryTitle(value),
+                    scope,
+                }}
                 onPress={() => onSummarySelected(value.id, undefined)}
             />
         ))}
@@ -116,6 +143,7 @@ const FinnanceTableBlock = ({ render, fixed, showTitle = true, onSummarySelected
                 title={t("resume.summaryByCategories")}
                 values={balanceByCategory ?? []}
                 mode={mode}
+                scope={scopeFor(render)}
                 onSummarySelected={onSummarySelected}
                 showTitle={showTitle}
             />
@@ -128,6 +156,7 @@ const FinnanceTableBlock = ({ render, fixed, showTitle = true, onSummarySelected
                 title={t("resume.summaryByPayments")}
                 values={balanceByPaymentMethod ?? []}
                 mode={mode}
+                scope={scopeFor(render)}
                 onSummarySelected={onSummarySelected}
                 showTitle={showTitle}
             />
@@ -140,6 +169,7 @@ const FinnanceTableBlock = ({ render, fixed, showTitle = true, onSummarySelected
                 title={t("resume.summaryByTypes")}
                 values={balanceByPaymentType ?? []}
                 mode={mode}
+                scope={scopeFor(render)}
                 onSummarySelected={onSummarySelected}
                 showTitle={showTitle}
             />

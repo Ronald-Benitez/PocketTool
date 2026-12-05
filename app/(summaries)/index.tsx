@@ -26,6 +26,7 @@ import { Screen } from '@/src/ui/primitives/Screen';
 import { SectionCard } from '@/src/ui/data-display/SectionCard';
 import { useTheme } from '@/src/ui/theme/ThemeProvider';
 import { formatMoneyWithSymbol } from '@/src/utils';
+import { MoneySourceProvider } from '@/src/ui/money';
 
 const Index = () => {
     const { t } = useLanguage();
@@ -130,11 +131,19 @@ const Index = () => {
                                         />
                                         <AppText variant='subtitle'>{item.label}</AppText>
                                     </Row>
-                                    <FinanceValue
-                                        cents={item.cents}
-                                        size='lg'
-                                        color={colors.text}
-                                    />
+                                    <MoneySourceProvider
+                                        source={{
+                                            kind: 'summary',
+                                            name: item.label,
+                                            scope: 'summaryBalance',
+                                        }}
+                                    >
+                                        <FinanceValue
+                                            cents={item.cents}
+                                            size='lg'
+                                            color={colors.text}
+                                        />
+                                    </MoneySourceProvider>
                                 </Row>
                             </React.Fragment>
                         ))}
@@ -236,15 +245,24 @@ const Index = () => {
                                     />
                                 }
                                 trailing={
-                                    <FinanceValue
-                                        cents={
-                                            effectiveBalanceMode === 'cash'
-                                                ? item.cash
-                                                : pickSummaryAmount(mode, item)
-                                        }
-                                        size='lg'
-                                        color={colors.text}
-                                    />
+                                    <MoneySourceProvider
+                                        source={{
+                                            kind: 'summary',
+                                            id: item?.id ?? null,
+                                            name: item.type_name,
+                                            scope: 'summaryType',
+                                        }}
+                                    >
+                                        <FinanceValue
+                                            cents={
+                                                effectiveBalanceMode === 'cash'
+                                                    ? item.cash
+                                                    : pickSummaryAmount(mode, item)
+                                            }
+                                            size='lg'
+                                            color={colors.text}
+                                        />
+                                    </MoneySourceProvider>
                                 }
                                 onPress={() => openRecordType(item.id)}
                                 showDivider={index < balanceByRecordType.length - 1}

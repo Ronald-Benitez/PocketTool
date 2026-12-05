@@ -9,6 +9,7 @@ import { useDashboardRefresh } from '@/src/components/dashboard/DashboardRefresh
 import { LinkButton } from '@/src/ui/actions/LinkButton';
 import { ProgressBar } from '@/src/ui/data-display/ProgressBar';
 import { StatTile } from '@/src/ui/data-display/StatTile';
+import { MoneySourceProvider } from '@/src/ui/money';
 import { LoadingState } from '@/src/ui/feedback/LoadingState';
 import { useToast } from '@/src/ui/feedback/ToastProvider';
 import { SwitchField } from '@/src/ui/forms/SwitchField';
@@ -153,10 +154,18 @@ export const DashboardSavingsBlock = () => {
     <Stack gap='md'>
       {included.length > 0 ? (
         <>
-          <StatTile
-            label={t('savings.summary.total')}
-            cents={totalCents}
-          />
+          <MoneySourceProvider
+            source={{
+              kind: 'saving',
+              name: t('savings.summary.total'),
+              scope: 'savingTotal',
+            }}
+          >
+            <StatTile
+              label={t('savings.summary.total')}
+              cents={totalCents}
+            />
+          </MoneySourceProvider>
           {targetCents > 0 ? (
             <ProgressBar
               progress={progress}

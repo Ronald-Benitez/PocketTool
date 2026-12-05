@@ -11,6 +11,7 @@ import { Button } from '@/src/ui/actions/Button';
 import { LinkButton } from '@/src/ui/actions/LinkButton';
 import { Badge } from '@/src/ui/data-display/Badge';
 import { ListItem } from '@/src/ui/data-display/ListItem';
+import { MoneySourceProvider } from '@/src/ui/money';
 import { SectionCard } from '@/src/ui/data-display/SectionCard';
 import { EmptyState } from '@/src/ui/feedback/EmptyState';
 import { LoadingState } from '@/src/ui/feedback/LoadingState';
@@ -109,6 +110,14 @@ const Index = () => {
           ) : (
             templates.map((template, index) => (
               <View key={template.id}>
+                <MoneySourceProvider
+                  source={{
+                    kind: 'summary',
+                    id: template.id ?? null,
+                    name: template.name,
+                    scope: 'budgetTemplate',
+                  }}
+                >
                 <ListItem
                   title={template.name}
                   subtitle={
@@ -142,6 +151,7 @@ const Index = () => {
                   onPress={() => setEditingId(template.id)}
                   showDivider={index < templates.length - 1}
                 />
+                </MoneySourceProvider>
                 <Row gap='xs' wrap style={{ paddingHorizontal: 12, paddingBottom: 12 }}>
                   <Button
                     label={t('budget.templates.duplicate')}

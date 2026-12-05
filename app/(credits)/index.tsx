@@ -18,6 +18,7 @@ import useDate from '@/src/hooks/useDate';
 import { formatMoneyWithSymbol } from '@/src/utils';
 import { SectionCard } from '@/src/ui/data-display/SectionCard';
 import { StatTile } from '@/src/ui/data-display/StatTile';
+import { MoneySourceProvider } from '@/src/ui/money';
 import { EmptyState } from '@/src/ui/feedback/EmptyState';
 import { LoadingState } from '@/src/ui/feedback/LoadingState';
 import { useToast } from '@/src/ui/feedback/ToastProvider';
@@ -176,6 +177,13 @@ const Index = () => {
             <Stack gap='xl'>
                 <SummaryModeToggle />
 
+                <MoneySourceProvider
+                    source={{
+                        kind: 'summary',
+                        name: t('headers.credits'),
+                        scope: 'credit',
+                    }}
+                >
                 <SectionCard title={t('headers.credits')}>
                     <Stack gap='md'>
                         <Row gap='md'>
@@ -233,6 +241,7 @@ const Index = () => {
                         </Row>
                     </Stack>
                 </SectionCard>
+                </MoneySourceProvider>
 
                 {cardMetrics.length === 0 ? (
                     <EmptyState title={t('resume.noData')} />
@@ -271,8 +280,16 @@ const Index = () => {
                             ].join('\n');
 
                             return (
-                                <SectionCard
+                                <MoneySourceProvider
                                     key={credit.id}
+                                    source={{
+                                        kind: 'credit',
+                                        id: credit.id ?? null,
+                                        name: credit.method_name,
+                                        scope: 'credit',
+                                    }}
+                                >
+                                <SectionCard
                                     title={credit.method_name}
                                     tooltip={{
                                         title: credit.method_name,
@@ -347,6 +364,7 @@ const Index = () => {
                                             : 'N/A'}
                                     </AppText>
                                 </SectionCard>
+                                </MoneySourceProvider>
                             );
                         }
                     )

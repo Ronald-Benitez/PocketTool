@@ -20,6 +20,7 @@ import useRecordsStore from '@/src/stores/RecordsStore';
 import { useGroupRefresh } from '@/src/hooks/useGroupRefresh';
 import useSavingsStore from '@/src/stores/SavingsStore';
 import { formatMoneyWithSymbol } from '@/src/utils';
+import { MoneySourceProvider } from '@/src/ui/money';
 import { Button } from '@/src/ui/actions/Button';
 import { IconButton } from '@/src/ui/actions/IconButton';
 import { InfoHint } from '@/src/ui/overlays/InfoHint';
@@ -399,6 +400,14 @@ const Index = () => {
 
           {view ? (
             <>
+              <MoneySourceProvider
+                source={{
+                  kind: 'saving',
+                  id: view.id,
+                  name: view.saving_name,
+                  scope: 'saving',
+                }}
+              >
               <SectionCard
                 title={view.saving_name}
                 subtitle={formatMoneyWithSymbol(view.amount)}
@@ -488,6 +497,7 @@ const Index = () => {
                   )}
                 </Stack>
               </SectionCard>
+              </MoneySourceProvider>
 
               <SectionCard
                 title={t('savings.contribution.title')}

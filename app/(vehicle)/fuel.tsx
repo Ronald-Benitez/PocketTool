@@ -35,6 +35,7 @@ import { useLanguage } from '@/src/lang/LanguageContext';
 import { useFormatDate } from '@/src/hooks/useFormatDate';
 import useRecordsStore from '@/src/stores/RecordsStore';
 import { formatMoneyWithSymbol } from '@/src/utils';
+import { MoneySourceProvider } from '@/src/ui/money';
 import { Button } from '@/src/ui/actions/Button';
 import { Badge } from '@/src/ui/data-display/Badge';
 import { ListItem } from '@/src/ui/data-display/ListItem';
@@ -232,6 +233,14 @@ const FuelScreen = () => {
 
   return (
     <Screen scroll edges={['left', 'right']}>
+      <MoneySourceProvider
+        source={{
+          kind: 'vehicle',
+          id: vehicle?.id ?? null,
+          name: vehicle?.name ?? t('vehicle.fuel.title'),
+          scope: 'vehicleFuel',
+        }}
+      >
       <Stack gap='xl'>
         <Row justify='space-between' align='flex-start' gap='md'>
           <Stack gap='xxs' style={{ flex: 1 }}>
@@ -587,6 +596,7 @@ const FuelScreen = () => {
           </SectionCard>
         )}
       </Stack>
+      </MoneySourceProvider>
 
       <FuelEntryForm
         visible={formVisible}

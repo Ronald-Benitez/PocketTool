@@ -34,6 +34,7 @@ import { LinkButton } from '@/src/ui/actions/LinkButton';
 import { Badge, type BadgeTone } from '@/src/ui/data-display/Badge';
 import { FinanceValue } from '@/src/ui/data-display/FinanceValue';
 import { ListItem } from '@/src/ui/data-display/ListItem';
+import { MoneySourceProvider } from '@/src/ui/money';
 import { SummaryBlock } from '@/src/ui/data-display/SummaryBlock';
 import { EmptyState } from '@/src/ui/feedback/EmptyState';
 import { InlineMessage } from '@/src/ui/feedback/InlineMessage';
@@ -529,6 +530,13 @@ const Index = () => {
           </SectionCard>
         ) : (
           <>
+            <MoneySourceProvider
+              source={{
+                kind: 'summary',
+                name: plan.planName,
+                scope: 'budget',
+              }}
+            >
             <SectionCard
               title={plan.planName}
               subtitle={t('budget.planSubtitle')}
@@ -659,6 +667,7 @@ const Index = () => {
                 </Stack>
               </Stack>
             </SectionCard>
+            </MoneySourceProvider>
 
             {consumptionBalance ? (
               <BudgetBalanceCard
@@ -775,6 +784,16 @@ const Index = () => {
                           </Row>
                         }
                         trailing={
+                          <MoneySourceProvider
+                            source={{
+                              kind: 'budget',
+                              id: line.lineId ?? null,
+                              name: `${line.categoryName || t('budget.lines.noCategory')} - ${
+                                line.typeName || t('budget.lines.noType')
+                              }`,
+                              scope: 'budget',
+                            }}
+                          >
                           <Stack gap='xxs' align='flex-end'>
                             <FinanceValue cents={line.actualCents} size='sm' />
                             <AppText variant='caption' color='muted'>
@@ -794,6 +813,7 @@ const Index = () => {
                               onPress={() => void removeLine(line)}
                             />
                           </Stack>
+                          </MoneySourceProvider>
                         }
                         onPress={() => openEditLine(line)}
                         showDivider={index < plan.lines.length - 1}
@@ -818,7 +838,17 @@ const Index = () => {
                       subtitle={`${t('budget.unplanned.records', { count: bucket.recordCount })} · ${
                         bucket.typeName || t('budget.lines.noType')
                       }`}
-                      trailing={<FinanceValue cents={bucket.actualCents} size='sm' />}
+                      trailing={<MoneySourceProvider
+                        source={{
+                          kind: 'budget',
+                          name: `${bucket.categoryName || t('budget.lines.noCategory')} - ${
+                            bucket.typeName || t('budget.lines.noType')
+                          }`,
+                          scope: 'budget',
+                        }}
+                      >
+                        <FinanceValue cents={bucket.actualCents} size='sm' />
+                      </MoneySourceProvider>}
                       showDivider={index < plan.unplanned.length - 1}
                     />
                   ))}
@@ -859,6 +889,13 @@ const Index = () => {
                           />
                         }
                         trailing={
+                          <MoneySourceProvider
+                            source={{
+                              kind: 'fixed',
+                              name: fixed.name,
+                              scope: 'fixed',
+                            }}
+                          >
                           <Stack gap='xs' align='flex-end'>
                             <FinanceValue cents={fixed.amountCents} size='sm' />
                             {fixed.lineId ? (
@@ -887,6 +924,7 @@ const Index = () => {
                               />
                             ) : null}
                           </Stack>
+                          </MoneySourceProvider>
                         }
                         showDivider={index < plan.fixedCommitments.length - 1}
                       />

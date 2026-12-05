@@ -22,6 +22,7 @@ import { IconButton } from '@/src/ui/actions/IconButton';
 import { LinkButton } from '@/src/ui/actions/LinkButton';
 import { Badge } from '@/src/ui/data-display/Badge';
 import { FinanceValue } from '@/src/ui/data-display/FinanceValue';
+import { MoneySourceProvider } from '@/src/ui/money';
 import { EmptyState } from '@/src/ui/feedback/EmptyState';
 import { InlineMessage } from '@/src/ui/feedback/InlineMessage';
 import { LoadingState } from '@/src/ui/feedback/LoadingState';
@@ -190,7 +191,17 @@ export const ClosingScreen = () => {
             )} – ${formatDate(closing.period_end)}`;
             const result = closing.result_cents;
             return (
-              <Surface key={closing.id} variant='outlined' padding='md'>
+              <MoneySourceProvider
+                key={closing.id}
+                source={{
+                  kind: 'closing',
+                  id: closing.id ?? null,
+                  name: closing.close_name,
+                  date: closing.close_date,
+                  scope: 'closing',
+                }}
+              >
+              <Surface variant='outlined' padding='md'>
                 <Stack gap='sm'>
                   <Pressable onPress={() => openExisting(closing.id as number)}>
                     <Row justify='space-between' align='center' gap='sm'>
@@ -295,6 +306,7 @@ export const ClosingScreen = () => {
                   </Row>
                 </Stack>
               </Surface>
+              </MoneySourceProvider>
             );
           })}
         </Stack>

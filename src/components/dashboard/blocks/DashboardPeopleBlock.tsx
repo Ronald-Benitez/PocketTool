@@ -7,6 +7,7 @@ import { useDashboardRefresh } from '@/src/components/dashboard/DashboardRefresh
 import { useToast } from '@/src/ui/feedback/ToastProvider';
 import { LoadingState } from '@/src/ui/feedback/LoadingState';
 import { StatTile } from '@/src/ui/data-display/StatTile';
+import { MoneySourceProvider } from '@/src/ui/money';
 import { AppText } from '@/src/ui/primitives/AppText';
 import { Row, Stack } from '@/src/ui/primitives/Stack';
 
@@ -76,20 +77,36 @@ export const DashboardPeopleBlock = () => {
   return (
     <Stack gap='md'>
       <Row gap='md'>
-        <StatTile
-          label={t('shared.theyOweYou')}
-          cents={totals.theyOweCents}
-          tone='income'
-          size='sm'
-          style={{ flex: 1 }}
-        />
-        <StatTile
-          label={t('shared.youOweThem')}
-          cents={totals.iOweThemCents}
-          tone='expense'
-          size='sm'
-          style={{ flex: 1 }}
-        />
+        <MoneySourceProvider
+          source={{
+            kind: 'summary',
+            name: t('shared.theyOweYou'),
+            scope: 'people',
+          }}
+        >
+          <StatTile
+            label={t('shared.theyOweYou')}
+            cents={totals.theyOweCents}
+            tone='income'
+            size='sm'
+            style={{ flex: 1 }}
+          />
+        </MoneySourceProvider>
+        <MoneySourceProvider
+          source={{
+            kind: 'summary',
+            name: t('shared.youOweThem'),
+            scope: 'people',
+          }}
+        >
+          <StatTile
+            label={t('shared.youOweThem')}
+            cents={totals.iOweThemCents}
+            tone='expense'
+            size='sm'
+            style={{ flex: 1 }}
+          />
+        </MoneySourceProvider>
       </Row>
       <AppText variant='caption' color='muted'>
         {t('shared.peopleTitle')}: {totals.peopleCount}

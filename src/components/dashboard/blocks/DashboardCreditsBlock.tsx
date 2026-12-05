@@ -11,6 +11,7 @@ import useRecordsStore from '@/src/stores/RecordsStore';
 import { formatMoneyWithSymbol } from '@/src/utils';
 import { LoadingState } from '@/src/ui/feedback/LoadingState';
 import { StatTile } from '@/src/ui/data-display/StatTile';
+import { MoneySourceProvider } from '@/src/ui/money';
 import { AppText } from '@/src/ui/primitives/AppText';
 import { Row, Stack } from '@/src/ui/primitives/Stack';
 
@@ -70,12 +71,20 @@ export const DashboardCreditsBlock = () => {
   return (
     <Stack gap='md'>
       <Row gap='md'>
-        <StatTile
-          label={t('credits.pending')}
-          cents={totalCents}
-          size='sm'
-          style={{ flex: 1 }}
-        />
+        <MoneySourceProvider
+          source={{
+            kind: 'credit',
+            name: t('credits.pending'),
+            scope: 'credit',
+          }}
+        >
+          <StatTile
+            label={t('credits.pending')}
+            cents={totalCents}
+            size='sm'
+            style={{ flex: 1 }}
+          />
+        </MoneySourceProvider>
         <StatTile
           label={t('credits.nextPaymentDate')}
           value={
@@ -86,9 +95,17 @@ export const DashboardCreditsBlock = () => {
         />
       </Row>
       {totalLimit > 0 ? (
-        <AppText variant='caption' color='muted'>
-          {t('credits.totalLimit')}: {formatMoneyWithSymbol(totalLimit)}
-        </AppText>
+        <MoneySourceProvider
+          source={{
+            kind: 'credit',
+            name: t('credits.totalLimit'),
+            scope: 'credit',
+          }}
+        >
+          <AppText variant='caption' color='muted'>
+            {t('credits.totalLimit')}: {formatMoneyWithSymbol(totalLimit)}
+          </AppText>
+        </MoneySourceProvider>
       ) : null}
     </Stack>
   );

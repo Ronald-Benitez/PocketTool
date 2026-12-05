@@ -33,6 +33,7 @@ import type { Group, GroupClosingView } from '@/src/interfaces/schema';
 import { Button } from '@/src/ui/actions/Button';
 import { Badge } from '@/src/ui/data-display/Badge';
 import { FinanceValue } from '@/src/ui/data-display/FinanceValue';
+import { MoneySourceProvider } from '@/src/ui/money';
 import { InlineMessage } from '@/src/ui/feedback/InlineMessage';
 import { useToast } from '@/src/ui/feedback/ToastProvider';
 import { DateField } from '@/src/ui/forms/DateField';
@@ -562,37 +563,65 @@ export const ClosingEditor = ({
             <AppText variant='label' color='muted'>
               {t('closing.summary.available')}
             </AppText>
-            <FinanceValue cents={totals.availableCents} size='md' color={colors.text} />
+            <MoneySourceProvider
+              source={{
+                kind: 'closing',
+                name: t('closing.summary.available'),
+                scope: 'closing',
+              }}
+            >
+              <FinanceValue cents={totals.availableCents} size='md' color={colors.text} />
+            </MoneySourceProvider>
           </Row>
           <Row justify='space-between' align='center'>
             <AppText variant='label' color='muted'>
               {t('closing.summary.obligations')}
             </AppText>
-            <FinanceValue
-              cents={totals.obligationsCents}
-              size='md'
-              color={colors.text}
-            />
+            <MoneySourceProvider
+              source={{
+                kind: 'closing',
+                name: t('closing.summary.obligations'),
+                scope: 'closing',
+              }}
+            >
+              <FinanceValue
+                cents={totals.obligationsCents}
+                size='md'
+                color={colors.text}
+              />
+            </MoneySourceProvider>
           </Row>
           <Divider />
           <Row justify='space-between' align='center'>
             <AppText variant='subtitle'>{resultLabel}</AppText>
-            <FinanceValue
-              cents={Math.abs(totals.resultCents)}
-              size='lg'
-              color={totals.resultCents < 0 ? colors.expense : colors.income}
-            />
+            <MoneySourceProvider
+              source={{ kind: 'closing', name: resultLabel, scope: 'closing' }}
+            >
+              <FinanceValue
+                cents={Math.abs(totals.resultCents)}
+                size='lg'
+                color={totals.resultCents < 0 ? colors.expense : colors.income}
+              />
+            </MoneySourceProvider>
           </Row>
           {totals.resultCents !== 0 ? (
             <Row justify='space-between' align='center'>
               <AppText variant='caption' color='muted'>
                 {t('closing.summary.remaining')}
               </AppText>
-              <FinanceValue
-                cents={Math.abs(totals.remainingCents)}
-                size='sm'
-                color={totals.remainingCents === 0 ? colors.income : colors.warning}
-              />
+              <MoneySourceProvider
+                source={{
+                  kind: 'closing',
+                  name: t('closing.summary.remaining'),
+                  scope: 'closing',
+                }}
+              >
+                <FinanceValue
+                  cents={Math.abs(totals.remainingCents)}
+                  size='sm'
+                  color={totals.remainingCents === 0 ? colors.income : colors.warning}
+                />
+              </MoneySourceProvider>
             </Row>
           ) : null}
         </Stack>

@@ -19,6 +19,7 @@ import useRecordsStore from '@/src/stores/RecordsStore';
 import { formatMoneyWithSymbol } from '@/src/utils';
 import { Badge } from '@/src/ui/data-display/Badge';
 import { ListItem } from '@/src/ui/data-display/ListItem';
+import { MoneySourceProvider } from '@/src/ui/money';
 import { SectionCard } from '@/src/ui/data-display/SectionCard';
 import { LinkButton } from '@/src/ui/actions/LinkButton';
 import { EmptyState } from '@/src/ui/feedback/EmptyState';
@@ -105,8 +106,17 @@ const MaintenanceScreen = () => {
         ) : (
           <>
             {entries.map((entry, index) => (
-              <ListItem
+              <MoneySourceProvider
                 key={entry.id ?? index}
+                source={{
+                  kind: 'vehicle',
+                  id: entry.id ?? null,
+                  name: entry.title,
+                  date: entry.date,
+                  scope: 'vehicleMaintenance',
+                }}
+              >
+              <ListItem
                 title={entry.title}
                 subtitle={`${formatDate(entry.date)} · ${t(
                   `vehicle.serviceTypes.${entry.service_type}` as never
@@ -132,6 +142,7 @@ const MaintenanceScreen = () => {
                 }}
                 showDivider={index < entries.length - 1}
               />
+              </MoneySourceProvider>
             ))}
           </>
         )}

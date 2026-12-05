@@ -8,6 +8,7 @@ import { AppText } from '@/src/ui/primitives/AppText';
 import { Row, Stack } from '@/src/ui/primitives/Stack';
 import { StatTile } from '@/src/ui/data-display/StatTile';
 import { SummaryBlock } from '@/src/ui/data-display/SummaryBlock';
+import { MoneySourceProvider } from '@/src/ui/money';
 import { useTheme } from '@/src/ui/theme/ThemeProvider';
 
 export const DashboardBudgetBlock = () => {
@@ -32,26 +33,50 @@ export const DashboardBudgetBlock = () => {
   return (
     <Stack gap='md'>
       <Row gap='md'>
-        <StatTile
-          label={t('budget.totals.plannedExpense')}
-          cents={plan.totals.plannedExpenseCents}
-          size='sm'
-          style={{ flex: 1 }}
-        />
-        <StatTile
-          label={t('budget.totals.actualExpense')}
-          cents={plan.totals.actualExpenseCents}
-          size='sm'
-          style={{ flex: 1 }}
-        />
+        <MoneySourceProvider
+          source={{
+            kind: 'summary',
+            name: t('budget.totals.plannedExpense'),
+            scope: 'budget',
+          }}
+        >
+          <StatTile
+            label={t('budget.totals.plannedExpense')}
+            cents={plan.totals.plannedExpenseCents}
+            size='sm'
+            style={{ flex: 1 }}
+          />
+        </MoneySourceProvider>
+        <MoneySourceProvider
+          source={{
+            kind: 'summary',
+            name: t('budget.totals.actualExpense'),
+            scope: 'budget',
+          }}
+        >
+          <StatTile
+            label={t('budget.totals.actualExpense')}
+            cents={plan.totals.actualExpenseCents}
+            size='sm'
+            style={{ flex: 1 }}
+          />
+        </MoneySourceProvider>
       </Row>
-      <SummaryBlock
-        label={t('budget.expectedBalance')}
-        cents={expected}
-        size='md'
-        valueColorOverride={expected >= 0 ? colors.success : colors.expense}
-        accentColor={expected >= 0 ? colors.success : colors.expense}
-      />
+      <MoneySourceProvider
+        source={{
+          kind: 'summary',
+          name: t('budget.expectedBalance'),
+          scope: 'budget',
+        }}
+      >
+        <SummaryBlock
+          label={t('budget.expectedBalance')}
+          cents={expected}
+          size='md'
+          valueColorOverride={expected >= 0 ? colors.success : colors.expense}
+          accentColor={expected >= 0 ? colors.success : colors.expense}
+        />
+      </MoneySourceProvider>
     </Stack>
   );
 };

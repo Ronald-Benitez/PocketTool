@@ -48,6 +48,7 @@ import { Badge, type BadgeTone } from '@/src/ui/data-display/Badge';
 import { ListItem } from '@/src/ui/data-display/ListItem';
 import { SectionCard } from '@/src/ui/data-display/SectionCard';
 import { SummaryBlock } from '@/src/ui/data-display/SummaryBlock';
+import { MoneySourceProvider } from '@/src/ui/money';
 import { EmptyState } from '@/src/ui/feedback/EmptyState';
 import { LoadingState } from '@/src/ui/feedback/LoadingState';
 import { ChartCard, ChartSection } from '@/src/ui/charts';
@@ -309,6 +310,14 @@ const Index = () => {
 
   return (
     <Screen scroll edges={['left', 'right']}>
+      <MoneySourceProvider
+        source={{
+          kind: 'vehicle',
+          id: vehicle?.id ?? null,
+          name: vehicle?.name ?? t('vehicle.title'),
+          scope: 'vehicle',
+        }}
+      >
       <Stack gap='xl'>
         <Row justify='space-between' align='center' gap='md'>
           <View style={{ flex: 1 }}>
@@ -787,6 +796,7 @@ const Index = () => {
           )}
         </SectionCard>
       </Stack>
+      </MoneySourceProvider>
 
       <VehicleForm
         visible={vehicleFormVisible}

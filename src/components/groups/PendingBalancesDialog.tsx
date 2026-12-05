@@ -5,6 +5,7 @@ import type { Person } from '@/src/interfaces/schema';
 import { useLanguage } from '@/src/lang/LanguageContext';
 import { Button } from '@/src/ui/actions/Button';
 import { FinanceValue } from '@/src/ui/data-display/FinanceValue';
+import { MoneySourceProvider } from '@/src/ui/money';
 import { Modal } from '@/src/ui/overlays/Modal';
 import { AppText } from '@/src/ui/primitives/AppText';
 import { Row, Stack } from '@/src/ui/primitives/Stack';
@@ -116,11 +117,20 @@ export const PendingBalancesDialog = ({
                           : t('shared.balanceInTheirFavor')}
                       </AppText>
                     </Stack>
-                    <FinanceValue
-                      cents={item.balanceCents}
-                      size='md'
-                      tone={positive ? 'income' : 'expense'}
-                    />
+                    <MoneySourceProvider
+                      source={{
+                        kind: 'person',
+                        id: personId ?? null,
+                        name: item.person.name,
+                        scope: 'people',
+                      }}
+                    >
+                      <FinanceValue
+                        cents={item.balanceCents}
+                        size='md'
+                        tone={positive ? 'income' : 'expense'}
+                      />
+                    </MoneySourceProvider>
                   </Row>
                   {personId !== undefined ? (
                     <SwitchField

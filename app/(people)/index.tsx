@@ -26,6 +26,7 @@ import { ConfirmDialog } from '@/src/ui/overlays/Dialog';
 import { InfoHint } from '@/src/ui/overlays/InfoHint';
 import { Modal } from '@/src/ui/overlays/Modal';
 import { AppText } from '@/src/ui/primitives/AppText';
+import { MoneySourceProvider } from '@/src/ui/money';
 import { Screen } from '@/src/ui/primitives/Screen';
 import { Row, Stack } from '@/src/ui/primitives/Stack';
 import { useTheme } from '@/src/ui/theme/ThemeProvider';
@@ -210,8 +211,7 @@ const PeopleScreen = () => {
         ) : (
           <Stack gap='md'>
             {people.map((person) => {
-              const statement = statementFor(person);
-              const summary = statement?.summary;
+              const statement = statementFor(person);              const summary = statement?.summary;
               const hasStatement = Boolean(
                 summary &&
                   (summary.purchasePaidByMeCents > 0 ||
@@ -222,8 +222,16 @@ const PeopleScreen = () => {
               );
               const savings = person.id != null ? savingsTotals.get(person.id) : undefined;
               return (
-                <SectionCard
+                <MoneySourceProvider
                   key={person.id}
+                  source={{
+                    kind: 'person',
+                    id: person.id ?? null,
+                    name: person.name,
+                    scope: 'people',
+                  }}
+                >
+                <SectionCard
                   title={person.name}
                   subtitle={person.notes ?? undefined}
                   action={
@@ -242,7 +250,10 @@ const PeopleScreen = () => {
                   <Stack gap='sm'>
 
                     {hasStatement && summary ? (
-                      <PersonBalanceSummary summary={summary} />
+                      <PersonBalanceSummary
+                        summary={summary}
+                        personName={person.name}
+                      />
                     ) : null}
 
                     {showSavings && savings ? (
@@ -251,17 +262,35 @@ const PeopleScreen = () => {
                           <AppText variant='caption' color='muted'>
                             {t('shared.savingsContributed')}
                           </AppText>
-                          <AppText weight='600'>
-                            {formatMoneyWithSymbol(savings.contributedCents)}
-                          </AppText>
+                          <MoneySourceProvider
+                            source={{
+                              kind: 'person',
+                              id: person.id ?? null,
+                              name: `${t('shared.savingsContributed')} - ${person.name}`,
+                              scope: 'people',
+                            }}
+                          >
+                            <AppText weight='600'>
+                              {formatMoneyWithSymbol(savings.contributedCents)}
+                            </AppText>
+                          </MoneySourceProvider>
                         </Stack>
                         <Stack gap='xxs' align='flex-end'>
                           <AppText variant='caption' color='muted'>
                             {t('shared.savingsBalance')}
                           </AppText>
-                          <AppText weight='600'>
-                            {formatMoneyWithSymbol(savings.balanceCents)}
-                          </AppText>
+                          <MoneySourceProvider
+                            source={{
+                              kind: 'person',
+                              id: person.id ?? null,
+                              name: `${t('shared.savingsBalance')} - ${person.name}`,
+                              scope: 'people',
+                            }}
+                          >
+                            <AppText weight='600'>
+                              {formatMoneyWithSymbol(savings.balanceCents)}
+                            </AppText>
+                          </MoneySourceProvider>
                         </Stack>
                       </Row>
                     ) : null}
@@ -309,6 +338,7 @@ const PeopleScreen = () => {
                     </Stack>
                   </Stack>
                 </SectionCard>
+                </MoneySourceProvider>
               );
             })}
           </Stack>
