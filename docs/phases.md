@@ -90,6 +90,7 @@ verificaciones, vive en [`legacy/README.md`](legacy/README.md).
   APK probado por el usuario.
 - Verificación: `typecheck`, 515 tests, `test:db`, lint 0 errores, `doctor`
   20/20, `docs:audit` verde y `expo export`.
+- Commit: `e8bfb29` (`feat(ai): datos e IA, prompts y cierre de fase 28`).
 - Detalle: [`legacy/fase-28-datos-ia-plan.md`](legacy/fase-28-datos-ia-plan.md),
   [`legacy/fase-28-contrato-ia.md`](legacy/fase-28-contrato-ia.md),
   [`legacy/fase-28-diseno-ia.md`](legacy/fase-28-diseno-ia.md) y
