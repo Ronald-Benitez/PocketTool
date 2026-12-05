@@ -18,6 +18,10 @@ Reglas locales de navegación y pantallas.
 - Todo texto visible usa `t()`; toda pantalla o flujo nuevo se refleja en la
   ayuda con `pockettool-help`.
 - Si la pantalla mueve dinero, revisa `pockettool-records` antes de implementar.
+- Toda pantalla o sección nueva que muestre montos debe envolver cada bloque en
+  `MoneySourceProvider` con `kind`, `name`, `scope` y, si aplica, `groupName`.
+  Así la captura a bolsas autocompleta nombre y descripción; el detalle vive en
+  `docs/architecture/domains/bags.md`.
 - Si cambia una pantalla visible, actualiza el diseño en Penpot y verifica
   paridad con `pockettool-design`; registra el tablero en
   `docs/design/board-inventory.md`.

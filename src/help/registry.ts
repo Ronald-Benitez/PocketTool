@@ -173,6 +173,12 @@ const seeds: HelpTopicSeed[] = [
     related: ['summaries', 'closing'],
   },
   {
+    id: 'bags',
+    icon: 'inventory-2',
+    category: 'tools',
+    related: ['savings', 'shopping', 'summaries', 'records'],
+  },
+  {
     id: 'shopping',
     icon: 'shopping-cart',
     category: 'planning',

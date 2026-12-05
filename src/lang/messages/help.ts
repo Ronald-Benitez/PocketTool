@@ -681,6 +681,36 @@ export const helpEn = {
                 "body": "Interest is not a new deposit. Register it as interest so it is distributed correctly. Deleting a saving removes its movements and history; archive it instead when you want to keep the data."
             }
         },
+        "bags": {
+            "title": "Bags",
+            "summary": "Save amounts as independent copies and combine them with additions and subtractions.",
+            "what": {
+                "title": "What it is",
+                "body": "A bag is a calculation notebook, not an account. It stores values copied from any amount shown in the app, or values you type yourself. Each value keeps its own amount, name, description and a frozen reference to where it came from. Bags are global and do not belong to a group."
+            },
+            "how": {
+                "title": "How it works",
+                "body": "Hold an amount with a dollar sign anywhere in the app to open the capture sheet. The app detects the amount, proposes the source name and description, and lets you choose add or subtract and the destination bag. Values are copies: editing or deleting the source saving, purchase or summary never changes the bag. The bag total is the algebraic sum of its values in cents. Creating, editing or deleting a bag or a value never creates a record or moves real money."
+            },
+            "steps": {
+                "title": "Step by step",
+                "step1": "Open Bags from the drawer or choose the Bag tab in the header selector.",
+                "step2": "Create a bag, or hold an amount on any screen and choose or create the destination bag in the capture sheet.",
+                "step3": "Review the total, edit or remove values, and switch bags from the header pill at any time."
+            },
+            "example": {
+                "title": "Example",
+                "body": "A December bag adds a 1,250 savings total and a 2,000 summary income, and subtracts a 320.50 purchase. Its total is 2,929.50. If the savings is later edited or deleted, the bag keeps 1,250."
+            },
+            "tips": {
+                "title": "Tips",
+                "body": "Use the sign to subtract purchases or pending amounts. Keep the description as a note of where the value came from; you can edit it later without touching the source."
+            },
+            "warning": {
+                "title": "Common mistake",
+                "body": "A bag is not a bank account: its total does not change your balance or your monthly accounts. If you need the movement to affect Records, create a record instead."
+            }
+        },
         "shopping": {
             "title": "Shopping lists",
             "summary": "Plan purchases, check items and record the purchase.",
@@ -1513,6 +1543,36 @@ export const helpEs: MessageShape<typeof helpEn> = {
             "warning": {
                 "title": "Error común",
                 "body": "El interés no es un aporte nuevo. Regístralo como interés para que se reparta correctamente. Eliminar un ahorro borra sus movimientos e historial; archívalo si quieres conservar los datos."
+            }
+        },
+        "bags": {
+            "title": "Bolsas",
+            "summary": "Guarda montos como copias independientes y combínalos con sumas y restas.",
+            "what": {
+                "title": "Qué es",
+                "body": "Una bolsa es un cuaderno de cálculo, no una cuenta. Guarda valores copiados de cualquier monto visible en la app, o valores que escribes a mano. Cada valor conserva su monto, nombre, descripción y una referencia congelada de dónde salió. Las bolsas son globales y no pertenecen a un grupo."
+            },
+            "how": {
+                "title": "Cómo funciona",
+                "body": "Mantén presionado un monto con símbolo de dólar en cualquier pantalla para abrir la hoja de captura. La app detecta el monto, propone el nombre y la descripción del origen, y te deja elegir sumar o restar y la bolsa destino. Los valores son copias: editar o eliminar el ahorro, la compra o el resumen de origen nunca cambia la bolsa. El total de la bolsa es la suma algebraica de sus valores en centavos. Crear, editar o eliminar una bolsa o un valor nunca crea un registro ni mueve dinero real."
+            },
+            "steps": {
+                "title": "Paso a paso",
+                "step1": "Abre Bolsas desde el menú o elige la pestaña Bolsa en el selector de la cabecera.",
+                "step2": "Crea una bolsa, o mantén presionado un monto en cualquier pantalla y elige o crea la bolsa destino en la hoja de captura.",
+                "step3": "Revisa el total, edita o elimina valores, y cambia de bolsa desde la pill de la cabecera cuando quieras."
+            },
+            "example": {
+                "title": "Ejemplo",
+                "body": "Una bolsa Diciembre suma un ahorro de 1,250 y un ingreso de resumen de 2,000, y resta una compra de 320.50. Su total es 2,929.50. Si después editas o eliminas el ahorro, la bolsa conserva 1,250."
+            },
+            "tips": {
+                "title": "Consejos",
+                "body": "Usa el signo para restar compras o montos pendientes. Deja la descripción como nota de dónde salió el valor; puedes editarla después sin tocar el origen."
+            },
+            "warning": {
+                "title": "Error común",
+                "body": "Una bolsa no es una cuenta bancaria: su total no cambia tu balance ni tus cuentas del mes. Si necesitas que el movimiento afecte Registros, crea un registro."
             }
         },
         "shopping": {

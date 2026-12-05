@@ -27,6 +27,7 @@ export type HelpTopicId =
   | 'settlements'
   | 'amountModes'
   | 'savings'
+  | 'bags'
   | 'shopping'
   | 'closing'
   | 'filters'

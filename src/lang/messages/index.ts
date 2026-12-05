@@ -1,4 +1,5 @@
 import { budgetEn, budgetEs } from './budget';
+import { bagsEn, bagsEs } from './bags';
 import { catalogsEn, catalogsEs } from './catalogs';
 import { chartsEn, chartsEs } from './charts';
 import { closingEn, closingEs } from './closings';
@@ -36,6 +37,7 @@ export const en = {
   ...sharedEn,
   ...summariesEn,
   budget: budgetEn,
+  ...bagsEn,
   ...financingsEn,
   vehicle: vehicleEn,
   shopping: shoppingEn,
@@ -59,6 +61,7 @@ export const es: MessageShape<typeof en> = {
   ...sharedEs,
   ...summariesEs,
   budget: budgetEs,
+  ...bagsEs,
   ...financingsEs,
   vehicle: vehicleEs,
   shopping: shoppingEs,
@@ -99,6 +102,7 @@ export type TranslationKey =
   | Leaves<typeof sharedEn>
   | Leaves<typeof summariesEn>
   | Leaves<typeof budgetEn, 'budget.'>
+  | Leaves<typeof bagsEn>
   | Leaves<typeof financingsEn>
   | Leaves<typeof vehicleEn, 'vehicle.'>
   | Leaves<typeof shoppingEn, 'shopping.'>
