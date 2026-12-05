@@ -13,6 +13,7 @@ import { AppText } from '../primitives/AppText';
 import { Row, Stack } from '../primitives/Stack';
 import { Surface } from '../primitives/Surface';
 import { FinanceValue } from './FinanceValue';
+import { MoneySourceProvider, type MoneySource } from '../money';
 
 export type SummaryGroupItem = {
   key: string | number;
@@ -20,6 +21,7 @@ export type SummaryGroupItem = {
   cents: number;
   color?: string | null;
   onPress?: () => void;
+  source?: MoneySource | null;
 };
 
 export type SummaryGroupProps = {
@@ -27,6 +29,7 @@ export type SummaryGroupProps = {
   totalCents: number;
   items: SummaryGroupItem[];
   onPress?: () => void;
+  source?: MoneySource | null;
   style?: StyleProp<ViewStyle>;
 };
 
@@ -35,9 +38,22 @@ export const SummaryGroup = ({
   totalCents,
   items,
   onPress,
+  source,
   style,
 }: SummaryGroupProps) => {
   const { colors } = useTheme();
+
+  const value = (cents: number, itemSource?: MoneySource | null) => {
+    const resolved = itemSource ?? source;
+    const finance = (
+      <FinanceValue cents={cents} size='md' color={colors.text} />
+    );
+    return resolved ? (
+      <MoneySourceProvider source={resolved}>{finance}</MoneySourceProvider>
+    ) : (
+      finance
+    );
+  };
 
   return (
     <Surface variant='outlined' padding='md' style={style}>
@@ -55,7 +71,7 @@ export const SummaryGroup = ({
           <AppText variant='label' numberOfLines={2} style={{ flex: 1 }}>
             {title}
           </AppText>
-          <FinanceValue cents={totalCents} size='md' color={colors.text} />
+          {value(totalCents)}
         </Row>
       </Pressable>
 
@@ -81,7 +97,7 @@ export const SummaryGroup = ({
                     {item.label}
                   </AppText>
                 </Row>
-                <FinanceValue cents={item.cents} size='md' color={colors.text} />
+                {value(item.cents, item.source)}
               </Row>
             </Pressable>
           ))}
