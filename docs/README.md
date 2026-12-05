@@ -24,7 +24,8 @@ vive en una sola capa. El procedimiento y los límites están en la skill
   [créditos](architecture/domains/credits.md), [ahorros](architecture/domains/savings.md),
   [vehículo](architecture/domains/vehicle.md), [personas](architecture/domains/people.md),
   [compromisos](architecture/domains/fixeds.md), [periodos](architecture/domains/periods.md),
-  [cierre](architecture/domains/closing.md) y [gráficos](architecture/domains/charts.md).
+  [cierre](architecture/domains/closing.md), [gráficos](architecture/domains/charts.md) y
+  [bolsas](architecture/domains/bags.md).
 - [`architecture/features.md`](architecture/features.md): experiencia, flags,
   presets, captura rápida y ayuda por módulo.
 - [`architecture/dependencies.md`](architecture/dependencies.md): índice de
@@ -75,6 +76,11 @@ vive en una sola capa. El procedimiento y los límites están en la skill
   implementadas, verificadas y archivadas.
 - [`legacy/fase-26-continuacion.md`](legacy/fase-26-continuacion.md): estado y
   verificaciones con los que se retomó y cerró la Fase 26, archivado.
+- [`legacy/fase-27-bolsas-mano-alzada-plan.md`](legacy/fase-27-bolsas-mano-alzada-plan.md):
+  bolsas, captura universal y selector de contexto (Fase 27), finalizado y
+  archivado.
+- [`legacy/fase-27-cobertura-captura.md`](legacy/fase-27-cobertura-captura.md):
+  cobertura de captura por bloques, archivada con la Fase 27.
 
 ### Contexto para agentes
 

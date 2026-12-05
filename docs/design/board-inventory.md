@@ -8,13 +8,13 @@ pendientes. Las cifras y la fecha se actualizan al cerrar cada bloque.
 
 ## Estado
 
-- **Última actualización:** 2026-12-03.
-- **14 de 14 bloques** terminados.
-- **94 tableros por página** (188 en total en `Bright` + `Dark`).
-- **725 interacciones por página** (273 navegaciones, 296 overlays, 156
+- **Última actualización:** 2026-12-04.
+- **15 de 15 bloques** terminados.
+- **105 tableros por página** (210 en total en `Bright` + `Dark`).
+- **856 interacciones por página** (288 navegaciones, 354 overlays, 214
   cierres), sin destinos nulos ni duplicados.
 - Flujos: `PocketTool · Bright` y `PocketTool · Dark`, desde `12 · Inicio`.
-- Los flujos de producto cubren los bloques 1–11. Quedan fuera los tableros de
+- Los flujos de producto cubren los bloques 1–15. Quedan fuera los tableros de
   fundamentos/kit (`01`–`10b`) y el estado de documentación `13l`; `19j` sí es
   alcanzable desde la compra confirmada.
 
@@ -49,6 +49,7 @@ Ayuda, `24` para Ajustes) y replica la estructura en ambas páginas.
 | 12 | Cierre | `22`–`22f` | ✅ |
 | 13 | Ayuda | `23`–`23d` | ✅ |
 | 14 | Ajustes | `24`–`24d` | ✅ |
+| 15 | Bolsas | `25`–`25k` | ✅ |
 
 ### Detalle por bloque
 
@@ -77,6 +78,9 @@ Ayuda, `24` para Ajustes) y replica la estructura en ambas páginas.
   temas se genera solo; estos tableros documentan el patrón, no cada tema.
 - **24–24d:** Ajustes, grupos y periodos, respaldo y confirmación de restaurar.
   Las secciones restantes siguen el mismo patrón de tarjeta colapsable.
+- **25–25k:** lista de bolsas, lista vacía, detalle, detalle vacío, selector de
+  bolsa, selector con swipe, nueva bolsa, agregar a bolsa, varios montos, valor
+  y confirmación de eliminación.
 
 ## Hotfix reflejado
 
@@ -87,6 +91,8 @@ Ayuda, `24` para Ajustes) y replica la estructura en ambas páginas.
 - **Compra (`19d`):** `Grupo activo` de solo lectura, sin selector.
 - **Formularios de gasto:** muestran el grupo activo o lo heredan de la cabecera.
 - **Pill de grupo:** abre el selector `12c` desde todas las cabeceras.
+- **Bolsas:** la pill de la cabecera es de bolsa y abre `25c`; reemplaza a la
+  pill de grupo en esa sección.
 - **Ahorros:** el `initial` abre la serie del gráfico.
 
 ## Pendientes

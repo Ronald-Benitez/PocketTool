@@ -40,6 +40,7 @@ la arquitectura. Las reglas no viven aquí.
 | Fase 25 — Diseño en Penpot desde cero | ✅ Finalizada | 2026-12-03 |
 | Fase 25.1 — Fixes de grupo global y registros | ✅ Finalizada | 2026-12-02 |
 | Fase 26 — Estética limpia y correcciones | ✅ Finalizada | 2026-12-04 |
+| Fase 27 — Bolsas de valores a mano alzada | ✅ Finalizada | 2026-12-04 |
 
 ## Fase activa
 
@@ -62,6 +63,20 @@ verificaciones, vive en [`legacy/README.md`](legacy/README.md).
 - **Fase 24:** escaneo de facturas para Compras, en espera.
 - **Fases 25–26:** espejo de Penpot, estética sólida sin glass y correcciones
   FF-01 a FF-20.
+- **Fase 27:** bolsas de valores copiados, captura universal con nombre y
+  descripción contextual, selector Grupo | Bolsa y cobertura de los bloques A–L
+  del drawer.
+
+## Resultado Fase 27
+
+- Tablas `Bags`/`BagItems`, migración `0031` y repositorio transaccional.
+- Captura por pulsación larga en cualquier monto con `$`; valores copiados sin
+  dependencia del origen.
+- Selector de contexto, lista/detalle de bolsas, formularios y ayuda bilingüe.
+- Verificación: `typecheck`, 420 tests, `test:db`, lint sin errores, `doctor`
+  20/20 y `docs:audit` verde; APK local probado en el emulador.
+- Detalle: [`legacy/fase-27-bolsas-mano-alzada-plan.md`](legacy/fase-27-bolsas-mano-alzada-plan.md)
+  y [`legacy/fase-27-cobertura-captura.md`](legacy/fase-27-cobertura-captura.md).
 
 ## Decisiones
 

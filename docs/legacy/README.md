@@ -76,6 +76,11 @@ detalle, usa `**Secciones:**` y busca el encabezado con
   pendientes heredados (Fase 26), implementado, verificado y archivado.
 - [`fase-26-continuacion.md`](fase-26-continuacion.md): estado, emulador y
   verificaciones de la Fase 26, archivado con ella.
+- [`fase-27-bolsas-mano-alzada-plan.md`](fase-27-bolsas-mano-alzada-plan.md):
+  bolsas de valores copiados, captura universal y selector de contexto (Fase 27),
+  implementado, verificado y archivado.
+- [`fase-27-cobertura-captura.md`](fase-27-cobertura-captura.md): cobertura de
+  captura por bloques del drawer, archivada con la Fase 27.
 - [`db-summary.md`](db-summary.md): resumen anterior de la base de datos,
   reemplazado por [`../database.md`](../database.md).
 - [`migration-history.md`](migration-history.md): tabla histórica de las

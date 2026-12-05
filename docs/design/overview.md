@@ -66,11 +66,10 @@ Hotfixes · Componentes · Flujo · Deuda · Enlaces.
 | 12 | Cierre | 22–22f |
 | 13 | Ayuda | 23–23d |
 | 14 | Ajustes | 24–24d |
-| 13 | Ayuda | pendiente; usar 23–23x |
-| 14 | Ajustes | pendiente; usar 24–24x |
+| 15 | Bolsas | 25–25k |
 
-- Estado actual: **14/14 bloques**, **94 tableros por página**, **725
-  interacciones por página** (273 navegaciones, 296 overlays, 156 cierres).
+- Estado actual: **15/15 bloques**, **105 tableros por página**, **856
+  interacciones por página** (288 navegaciones, 354 overlays, 214 cierres).
 - Cada página conserva un flujo: `PocketTool · Bright` y `PocketTool · Dark`,
   desde `12 · Inicio`.
 - `Propuestas` contiene P01–P07 de los fixes de grupo global, registros,

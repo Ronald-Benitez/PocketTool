@@ -21,6 +21,8 @@ Interacciones · Datos · Cierre.
 - [ ] No hay glass ni sombras duras en el espejo.
 - [ ] El espaciado y los tamaños coinciden con la captura.
 - [ ] La pill de grupo está en la cabecera y no tapa el título.
+- [ ] En secciones con selector propio (Bolsas), la pill del selector ocupa el
+  lugar de la pill de grupo y abre su hoja.
 - [ ] Dark conserva contraste y no reutiliza colores de Bright.
 
 ## Texto

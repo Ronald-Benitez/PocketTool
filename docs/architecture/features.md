@@ -30,7 +30,7 @@ Pantallas · Escaneo de facturas · Captura · Agregar una feature · Pruebas.
 | `quickAdd` | capture | — | ✅ | ✅ | — |
 | `smartDefaults` | capture | — | ✅ | ✅ | — |
 
-Siempre visibles: Inicio, Registros, Grupos, Ajustes y Ayuda. Los flags viven en
+Siempre visibles: Inicio, Registros, Grupos, Bolsas, Ajustes y Ayuda. Los flags viven en
 `src/features/definitions.ts`; no dupliques esta tabla en componentes.
 
 ## Presets
