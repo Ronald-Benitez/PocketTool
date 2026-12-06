@@ -26,6 +26,11 @@ Por defecto, inglés y español; solo modo claro.
 7. Copia a `docs/design/playstore/{en,es}` y `play-store/images`; añade
    el icono 512×512. Actualiza `docs/design/board-inventory.md`,
    `docs/design/playstore/README.md` y ejecuta `npm run docs:audit`.
+8. Si una captura se reutiliza en un video o en redes, revisa la sección
+   **Moderación** de `docs/design/tiktok-video.md`: en español evita
+   “crédito”, “préstamo”, “límite” y “disponible” en titulares, y no muestres
+   VISA/Mastercard. Crea una copia editada solo para el video
+   (`phone-creditos-tarjetas.png`); la captura de Play Store no se toca.
 
 Si recapturas el emulador, importa un backup ficticio y termina con
 `adb shell pm clear com.empanada.PoketTool`.
