@@ -38,11 +38,14 @@ compartir. El tercio inferior queda libre para usuario, caption y música.
 4. Resumen / Summary.
 5. Ahorros / Savings.
 6. Presupuestos / Budgets.
-7. Créditos / Credits.
+7. Tarjetas / Cards. En español, evita “crédito”, “límite”, “disponible” y
+   “préstamo” en el titular: el clasificador puede leerlo como oferta de
+   crédito. Usa “Tus tarjetas, bajo control”.
 8. Vehículo / Vehicle.
-9. Privacidad (3–4 s): “Tus datos son tuyos”, 100 % local, sin cuentas,
-   sin nube, nada se comparte.
-10. CTA (3–4 s): “Gratis en Google Play” + “100 % local”.
+9. Privacidad (3–4 s): “Tus datos son tuyos”, 100 % local, sin cuentas y sin
+   nube. Evita los absolutos “sin rastreo” y “nada se comparte”.
+10. CTA (3–4 s): “Disponible en Google Play” y “No es un préstamo”; no uses
+    “Gratis” en el texto en pantalla.
 
 Cada función dura 2,5–4 s. Los cortes deben caer en la rejilla de la música.
 La privacidad es el mensaje principal: el usuario es dueño de sus datos.
@@ -58,13 +61,40 @@ La privacidad es el mensaje principal: el usuario es dueño de sus datos.
 - Teléfono: escala 0.62, `x=-90`, `y=250`; entrada con escala 0.55→0.62.
 - Transiciones `fade` 0.2–0.3 s; no tapes el texto.
 - Privacidad: fondo teal, titular grande, 3 bullets con check, footer.
-- CTA: icono, nombre, tagline y pill “Gratis en Google Play”.
+- CTA: icono, nombre, tagline y pill “Disponible en Google Play”.
 - Añade marcadores en los cortes para editar después.
+
+## Moderación
+
+Un video idéntico puede pasar en inglés y caer en español: el clasificador y
+el mercado son distintos. En español, finanzas + tarjetas + montos + “gratis”
+se parecen demasiado a una oferta de préstamo. Antes de exportar:
+
+- **Vocabulario prohibido en titulares:** “crédito”, “préstamo”, “límite”,
+  “disponible”, “gana dinero”, “haz crecer tu dinero”.
+- **Sin marcas de tarjetas** (VISA, Mastercard) ni nombres de bancos reales;
+  usa “Banco Demo” y una tarjeta sin logo.
+- **Sin “Gratis”** en pantalla ni en el caption; usa “Disponible en Google
+  Play”.
+- **Sin claims absolutos:** “sin rastreo”, “nada se comparte”, “100 %
+  privado”. Basta “sin cuentas y sin nube”.
+- **Añade el contexto:** “App de finanzas personales. No es un préstamo.”
+- **Música distinta por idioma** (o al menos distinta de un corte eliminado):
+  el audio idéntico facilita que lo lean como duplicado.
+- **No subas el mismo montaje traducido**: cambia gancho, orden o música.
+- Si eliminan un video, **apela antes de volver a subirlo**; resubir el mismo
+  archivo puede leerse como evasión. La categoría exacta aparece en
+  **Perfil → Configuración y privacidad → Soporte → Estado de la cuenta**.
 
 ## Música
 
 - **Sin crédito:** Pixabay Content License. No es NCS: NCS exige crédito.
+- **Openverse/Jamendo:** si la licencia es CC BY, acredita canción, artista y
+  enlace en el caption y en `music.txt`. Evita CC BY-SA si no quieres compartir
+  igual.
 - **NCS:** se puede usar, pero hay que acreditar canción, artista y enlace.
+- Usa una pista distinta por idioma para no reutilizar el audio de un video
+  eliminado.
 - Descarga con `fablecut_import_media` desde una URL directa.
 - Ajusta el tempo si hace falta:
 
@@ -138,7 +168,8 @@ Copia a:
 - `play-store/video/`
 
 Incluye MP4 H.264, preview VP9, portadas 1080×1920, `caption.txt` y
-`music.txt` (track, autor, fuente y licencia). Actualiza
+`music.txt` (track, autor, fuente, licencia y crédito). Si la licencia es
+CC BY, el crédito va también en el caption. Actualiza
 `docs/design/playstore/README.md` y ejecuta `npm run docs:audit`.
 
 ## Pitfalls
@@ -151,3 +182,9 @@ Incluye MP4 H.264, preview VP9, portadas 1080×1920, `caption.txt` y
 - Sin ffmpeg con `libx264`, FableCut falla al exportar.
 - TikTok cubre arriba, abajo y la derecha; no pongas texto ahí.
 - Datos siempre inventados; nunca el backup real del emulador.
+- La misma pieza puede pasar en un idioma y caer en otro: revisa el guion con
+  la lista de Moderación antes de exportar.
+- No reutilices el audio de un video eliminado ni subas el mismo montaje
+  traducido; cambia pista y estructura.
+- Si editas una captura para el video, guarda una copia aparte
+  (`phone-*.png` en FableCut); no toques la captura de Play Store.

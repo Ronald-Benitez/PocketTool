@@ -139,10 +139,11 @@ No se usó el backup real del emulador.
 Español:
 
 - `video/pockettool-tiktok-es.mp4`: master para TikTok, 1080×1920, 30 fps,
-  H.264 Main 4.2, AAC-LC, 32,1 s, 4,5 MB, −16,1 LUFS.
-- `video/pockettool-tiktok-es-vp9.webm`: vista previa VP9/Opus, 2,8 MB.
+  H.264 Main 4.2, AAC-LC, 32,1 s, 4,4 MB, −16,1 LUFS, −7,3 dBFS de pico;
+  re-render con “Tarjetas” en lugar de “Créditos”.
+- `video/pockettool-tiktok-es-vp9.webm`: vista previa VP9/Opus, 2,6 MB.
 - `video/covers/cover-hook.png` y `cover-cta.png`: portadas.
-- `video/caption.txt`: texto de publicación sin crédito de música.
+- `video/caption.txt`: texto de publicación con crédito de música (CC BY).
 
 Inglés:
 
@@ -175,13 +176,16 @@ La vista previa VP9/WebM se reproduce con el VLC actual sin cambios.
 
 ## Música
 
-- Track: **“Corporate Motivational Technology Inspiring”** — alexrockbeat
-- Fuente: Pixabay
-- Licencia: **Pixabay Content License**
-- Atribución: no obligatoria para usar la pista en el video.
-- Ajustada a 117,5 BPM para mantener los cortes.
+Español: **“The Corporate Upbeat”** — Soundrider/Dope (Jamendo, vía Openverse),
+**CC BY 3.0**; el crédito va en `video/caption.txt`. Copia ajustada a
+117,5 BPM.
 
-Detalle en `video/music.txt`. No es NCS: las pistas de NCS sí exigen crédito.
+Inglés: **“Corporate Motivational Technology Inspiring”** — alexrockbeat
+(Pixabay Content License, sin atribución obligatoria), ajustada a 117,5 BPM.
+
+Detalle en `video/music.txt` (ES) y
+`docs/design/playstore/tiktok/en/music.txt` (EN). No es NCS: las pistas de NCS
+sí exigen crédito.
 
 ## Notas
 
@@ -191,3 +195,6 @@ Detalle en `video/music.txt`. No es NCS: las pistas de NCS sí exigen crédito.
 - Las capturas y el banner vienen de la página `Play Store` de Penpot.
 - Videos generados en FableCut: `PocketTool · TikTok ES` y
   `PocketTool · TikTok EN`.
+- El re-render ES de diciembre 2026 quita el vocabulario de crédito/préstamo,
+  el logo VISA, “Gratis” y los claims absolutos para evitar el falso positivo
+  de moderación; detalle en `docs/design/playstore/README.md`.

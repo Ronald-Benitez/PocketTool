@@ -57,6 +57,10 @@ El eje de la ficha es la privacidad:
 | 7 | Your car, covered. | Tu carro, bajo control. |
 | 8 | Your data stays yours. | Tus datos son tuyos. |
 
+Si estos textos se reutilizan en un video de TikTok en español, sustituye
+“Conoce tu crédito siempre” por “Tus tarjetas, bajo control” y evita el logo
+VISA; ver **Moderación** más abajo.
+
 Los datos de las pantallas son de demostración: grupo `Demo`, entidades genéricas
 (`Everyday card` / `Tarjeta diaria`, `Emergency fund` / `Fondo de emergencia`) y
 montos inventados. **No se usó el backup real del emulador.** Si se regeneran las
@@ -76,19 +80,39 @@ kilometrajes ni montos reales.
 - Proyecto editable en FableCut: `PocketTool · TikTok ES`.
 
 Especificaciones: 1080×1920 (9:16), 30 fps, H.264 Main 4.2 yuv420p + AAC-LC,
-32,1 s, 4,5 MB, −16,1 LUFS y −2,1 dBTP. La vista previa es VP9/Opus en WebM,
-pensada para VLC.
+32,1 s, 4,4 MB, −16,1 LUFS y −7,3 dBFS de pico. La vista previa es VP9/Opus en
+WebM, pensada para VLC.
 Zona segura usada: 240 px arriba, 660 px abajo, 120 px a los lados y 300 px
 a la derecha por debajo de y=840 (plantilla In-Feed de TikTok). Todo el texto
 queda dentro; el teléfono se desplaza a la izquierda para no quedar bajo la
 columna de botones.
 
-Música: pista de Pixabay bajo la **Pixabay Content License** (uso comercial,
-sin atribución obligatoria). No es NCS: las pistas de NCS sí exigen crédito.
+Música: **“The Corporate Upbeat”** de Soundrider/Dope, **CC BY 3.0** (crédito
+obligatorio; va en el caption). Sustituye a la pista de Pixabay del primer corte
+para no reutilizar el audio eliminado. La copia está ajustada a 117,5 BPM
+(`atempo=117.5/130`, tono preservado).
 
 Estructura: gancho (0–3,6 s), Inicio, Registros, Resumen, Ahorros,
-Presupuestos, Créditos, Vehículo, privacidad y CTA. La música se ajustó a
-117,5 BPM para mantener los cortes.
+Presupuestos, **Tarjetas** (antes “Créditos”), Vehículo, privacidad y CTA.
+
+### Moderación (re-render de diciembre 2026)
+
+El primer corte en español se eliminó por “Community Guidelines” (aviso
+genérico; el inglés, casi idéntico y subido después, no). Para el re-render se
+quitaron las señales que el clasificador en español podía leer como oferta de
+crédito:
+
+- “Conoce tu crédito siempre” → “Tus tarjetas, bajo control”.
+- Captura de la pantalla de créditos editada solo para el video: “Tarjetas”,
+  “Monto total”, “Saldo disponible” y sin el logo VISA.
+- Fuera “Gratis”, “sin rastreo” y los “nada se comparte” absolutos.
+- CTA “Disponible en Google Play” y cierre “Finanzas personales · No es un
+  préstamo”.
+- Música distinta a la del video eliminado.
+
+La imagen editada vive en FableCut (`phone-creditos-tarjetas.png`); la captura
+de Play Store (`06-creditos.png`) no se tocó. No reutilices este video para
+volver a subirlo sin apelar antes: TikTok puede leerlo como evasión.
 
 ## TikTok en inglés
 
