@@ -105,6 +105,42 @@ export const whatsNewEn = {
       title: 'More Android devices',
       body: 'PocketTool no longer requires portrait support on Android, so it can be installed on more devices such as tablets and foldables. The app still opens in portrait.',
     },
+    experienceLevels: {
+      title: 'Levels that fit you',
+      body: 'Essential, Balanced and Complete show only the modules you need, and you can turn each one on or off. Hiding a module never deletes its data or changes calculations; Home, the menu and help follow your choice.',
+    },
+    quickCapture: {
+      title: 'Faster records',
+      body: 'Quick add leaves Type, Amount, Category, Payment method and Date at hand and moves the rest to More options. Remember last values can fill in the last type, category, payment method and payment target after a successful save.',
+    },
+    homeDashboard: {
+      title: 'A Home you can shape',
+      body: 'The new start screen brings together balance, pending payments, budget, savings, people, credits, vehicle and closing in blocks. Reorder or hide blocks, choose up to four quick actions and reset the layout whenever you want. Data refreshes when you return to Home.',
+    },
+    budgetExpected: {
+      title: 'Expected balance',
+      body: 'Budgets now use the group period and show planned and actual income, expenses and net, plus the expected end balance for consumption and cash. It includes pending commitments, financings, savings contributions, vehicle reminders and card payments, warns you if money is short and suggests what to complete. It is still a calculation: it does not create or move records.',
+    },
+    shoppingList: {
+      title: 'Shopping lists',
+      body: 'Create open or closed lists, add items with optional price, quantity and unit, and check what you bought. The total uses checked items with a price, closing locks the list, and you can create, link or skip the purchase record.',
+    },
+    bags: {
+      title: 'Bags',
+      body: 'A bag is a calculation notebook: hold any amount with $ to copy it, then add or subtract values and see the total. Each value keeps the source name and date, bags are global, and nothing moves money or changes records, budgets or savings.',
+    },
+    dataAi: {
+      title: 'Data & AI',
+      body: 'Export your data by blocks as JSON or Markdown, import results with a preview and an automatic backup, and copy prompts for an external AI, including tasks for budgets, shopping, savings, commitments and vehicles. The app does not call an AI service or send your data.',
+    },
+    backupRestore: {
+      title: 'Backups you can restore',
+      body: 'Save the backup file on your device as well as sharing it, and restore the copy saved before an import. After restoring, PocketTool offers to restart so every screen loads the recovered data, including experience, dashboard and chart settings.',
+    },
+    polish: {
+      title: 'Clearer screens and details',
+      body: 'Screens use solid surfaces and a cleaner hierarchy, with optional explanations in tooltips. Dates and units follow the app language, money fields are easier to edit, and people statements separate purchases from payments. Credit limits, savings history and several record, purchase and group details were corrected.',
+    },
   },
 } as const;
 
@@ -216,6 +252,42 @@ export const whatsNewEs = {
     androidAvailability: {
       title: 'Más dispositivos Android',
       body: 'PocketTool ya no exige compatibilidad con pantalla vertical en Android, así que se puede instalar en más dispositivos, como tablets y plegables. La app sigue abriéndose en vertical.',
+    },
+    experienceLevels: {
+      title: 'Niveles a tu medida',
+      body: 'Esencial, Equilibrado y Completo muestran solo los módulos que necesitas, y puedes activar o desactivar cada uno. Ocultar un módulo nunca borra sus datos ni cambia los cálculos; Inicio, el menú y la ayuda siguen tu elección.',
+    },
+    quickCapture: {
+      title: 'Registros más rápidos',
+      body: 'El alta rápida deja a mano Tipo, Monto, Categoría, Método de pago y Fecha, y mueve el resto a Más opciones. Recordar últimos valores puede completar el último tipo, categoría, método de pago y método a pagar después de guardar correctamente.',
+    },
+    homeDashboard: {
+      title: 'Un Inicio a tu medida',
+      body: 'La nueva pantalla de inicio reúne saldo, pagos pendientes, presupuesto, ahorros, personas, créditos, vehículo y cierre en bloques. Reordena u oculta bloques, elige hasta cuatro acciones rápidas y restablece el diseño cuando quieras. Los datos se actualizan al volver a Inicio.',
+    },
+    budgetExpected: {
+      title: 'Saldo esperado',
+      body: 'Presupuestos ahora usa el periodo del grupo y muestra ingresos, gastos y neto planificados y reales, además del saldo esperado al cierre de consumo y caja. Incluye compromisos pendientes, financiamientos, aportes a ahorros, recordatorios de vehículo y pagos de tarjeta, avisa si falta dinero y sugiere qué completar. Sigue siendo un cálculo: no crea ni mueve registros.',
+    },
+    shoppingList: {
+      title: 'Listas de compras',
+      body: 'Crea listas abiertas o cerradas, agrega artículos con precio, cantidad y unidad opcionales, y marca lo que compraste. El total usa los artículos marcados con precio, cerrar bloquea la lista y puedes crear, vincular u omitir el registro de compra.',
+    },
+    bags: {
+      title: 'Bolsas',
+      body: 'Una bolsa es un cuaderno de cálculo: mantén pulsado cualquier monto con $ para copiarlo, luego suma o resta valores y consulta el total. Cada valor conserva el nombre y la fecha del origen, las bolsas son globales y nada mueve dinero ni cambia registros, presupuestos o ahorros.',
+    },
+    dataAi: {
+      title: 'Datos e IA',
+      body: 'Exporta tus datos por bloques como JSON o Markdown, importa resultados con vista previa y respaldo automático, y copia prompts para una IA externa, incluidas tareas de presupuestos, compras, ahorros, compromisos y vehículo. La app no llama a un servicio de IA ni envía tus datos.',
+    },
+    backupRestore: {
+      title: 'Respaldos que puedes restaurar',
+      body: 'Guarda el archivo de respaldo en tu dispositivo además de compartirlo, y restaura la copia guardada antes de una importación. Después de restaurar, PocketTool ofrece reiniciar para que cada pantalla cargue los datos recuperados, incluidas las preferencias de experiencia, Inicio y gráficos.',
+    },
+    polish: {
+      title: 'Pantallas y detalles más claros',
+      body: 'Las pantallas usan superficies sólidas y una jerarquía más limpia, con explicaciones opcionales en tooltips. Las fechas y unidades siguen el idioma de la app, los campos de dinero son más fáciles de editar y el estado de cuenta de personas separa compras de pagos. Se corrigieron límites de crédito, historial de ahorros y varios detalles de registros, compras y grupos.',
     },
   },
 } as const;

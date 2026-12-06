@@ -73,4 +73,19 @@ export const RELEASE_NOTES: ReleaseNote[] = [
       whatsNewItem('androidAvailability', 'fix'),
     ],
   },
+  {
+    version: '4.0.8',
+    date: '2026-12-05',
+    items: [
+      whatsNewItem('experienceLevels', 'feature'),
+      whatsNewItem('quickCapture', 'feature'),
+      whatsNewItem('homeDashboard', 'feature'),
+      whatsNewItem('budgetExpected', 'feature'),
+      whatsNewItem('shoppingList', 'feature'),
+      whatsNewItem('bags', 'feature'),
+      whatsNewItem('dataAi', 'feature'),
+      whatsNewItem('backupRestore', 'improvement'),
+      whatsNewItem('polish', 'fix'),
+    ],
+  },
 ];
