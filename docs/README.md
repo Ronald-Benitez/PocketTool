@@ -46,6 +46,8 @@ vive en una sola capa. El procedimiento y los límites están en la skill
   aceptación app ↔ Penpot.
 - [`design/penpot-backup.md`](design/penpot-backup.md): snapshot `.penpot`,
   restauración, validación y comando `design:env`.
+- [`design/playstore/README.md`](design/playstore/README.md): capturas y banner
+  de Google Play en inglés y español, con datos inventados y foco en privacidad.
 - [`design/tiktok-video.md`](design/tiktok-video.md): estándares 2026, zona
   segura, guion, FableCut, música, export H.264 y verificación en VLC.
 - [`plans/fase-24-escaneo-facturas-plan.md`](plans/fase-24-escaneo-facturas-plan.md):

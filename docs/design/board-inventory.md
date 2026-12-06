@@ -128,6 +128,18 @@ replica la estructura en ambas páginas.
 - El resultado de importación (toast, “Ver sección afectada” y “Restaurar
   respaldo previo”) no tiene tablero propio: `26i` vuelve a la tab Importar.
 
+## Play Store (marketing)
+
+Página `Play Store`, solo modo claro y fuera de los flows de producto. Contiene
+8 capturas de teléfono 1080×1920 y 1 banner 1024×500 por idioma, con datos de
+demostración inventados. El detalle y los PNG listos para subir viven en
+[`playstore/README.md`](playstore/README.md).
+
+| Grupo | Tableros |
+| --- | --- |
+| EN | `PS · EN · 01`–`08` y `PS · EN · Banner 1024x500` |
+| ES | `PS · ES · 01`–`08` y `PS · ES · Banner 1024x500` |
+
 ## Propuestas
 
 Página `Propuestas` (fuera de los flows de producto):

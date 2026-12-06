@@ -28,6 +28,9 @@ Hotfixes · Componentes · Flujo · Deuda · Enlaces.
   - `Dark`: id `2b439be4-e05a-8049-8009-05c16e17fda6`.
   - `Propuestas`: id `fa27d0e4-6526-803e-8009-099f4da1564d`; propuestas
     puntuales y comparaciones antes/después.
+  - `Play Store`: assets de marketing en modo claro (8 capturas y 1 banner por
+    idioma, EN/ES) con datos inventados; ver
+    [`playstore/README.md`](playstore/README.md).
 - MCP: contenedor `penpot-mcp`, plugin abierto sobre el archivo; si la sesión se
   pierde, reabrir el plugin en el navegador.
 - Entorno: Docker + Penpot 2.18, Android Studio/AVD, Node 22. APK local con
@@ -75,6 +78,8 @@ Hotfixes · Componentes · Flujo · Deuda · Enlaces.
   desde `12 · Inicio`.
 - `Propuestas` contiene P01–P07 de los fixes de grupo global, registros,
   compras y ahorros.
+- `Play Store` es un anexo de marketing: 16 capturas 1080×1920 y 2 banners
+  1024×500, solo modo claro y sin flows de producto.
 
 ## Convenciones
 
@@ -156,6 +161,8 @@ solo cambia una pantalla, actualiza su bloque.
 - [`board-inventory.md`](board-inventory.md)
 - [`penpot-workflow.md`](penpot-workflow.md)
 - [`parity-checklist.md`](parity-checklist.md)
+- [`playstore/README.md`](playstore/README.md)
+- [`tiktok-video.md`](tiktok-video.md)
 - [`../legacy/fase-25-diseno-penpot-plan.md`](../legacy/fase-25-diseno-penpot-plan.md)
 - [`../legacy/fase-25-continuacion.md`](../legacy/fase-25-continuacion.md)
 - [`../legacy/fase-26-estetica-limpia-y-correcciones-plan.md`](../legacy/fase-26-estetica-limpia-y-correcciones-plan.md)
