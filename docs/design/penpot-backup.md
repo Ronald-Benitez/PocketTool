@@ -12,12 +12,12 @@ Problemas.
 | Dato | Valor |
 | --- | --- |
 | Archivo | `docs/design/penpot/pockettool.penpot` |
-| Tamaño | 35 MB |
-| SHA-256 | `54dd88b7a1114059295864128b5b5ca13de84dc13abb7ec37adf2afa82d8b824` |
+| Tamaño | 38.1 MB |
+| SHA-256 | `c87604c91a7b9b03cf18f57ac8c6d6346b1865bc4eb501cc0a8ce0aa4e65a414` |
 | File ID | `36bdccea-6225-81d0-8009-05a5cba3683d` |
-| Revisión | 318 |
+| Revisión | 358 |
 | Penpot | 2.18.7 |
-| Contenido | `Bright` (130 tableros), `Dark` (130), `Propuestas` (8), `Play Store` (56) |
+| Contenido | `Bright` (148 tableros), `Dark` (148), `Propuestas` (8), `Play Store` (56) |
 
 El `.penpot` es un ZIP con JSON y assets. Es el único artefacto que se versiona:
 conserva páginas, tableros, tokens, componentes, interacciones y flows.
