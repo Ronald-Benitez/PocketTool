@@ -34,6 +34,7 @@ export type HelpTopicId =
   | 'theme'
   | 'experience'
   | 'widgets'
+  | 'reminders'
   | 'backup'
   | 'aiData';
 

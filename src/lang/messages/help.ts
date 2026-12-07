@@ -933,7 +933,7 @@ export const helpEn = {
             },
             "how": {
                 "title": "How it works",
-                "body": "The app sends the snapshot to the Android module, which draws three widgets: Summary, Shopping and Fuel. Summary shows the primary and secondary balances, each with its own income and expenses, plus the available budget limit for consumption and cash. It also includes a New record shortcut that opens the record form. In Settings → Widgets you can choose the Summary widget's primary and secondary figures: consumption, cash, total, shared, paid, month expenses or income. Shopping is a compact 2×1 widget that shows the last purchase according to your filter —any purchase, the last open one or the last closed one— plus a New purchase shortcut. Fuel uses the active group period and shows average consumption, distance, volume, total and average price. Tapping an action opens PocketTool with the form prefilled; you confirm and save as usual. Amounts can be hidden and the widget text size can be set to Automatic, Normal or Large from the same screen. Widgets refresh when you open the app or save a change, including new or closed shopping lists; they do not run in the background."
+                "body": "The app sends the snapshot to the Android module, which draws four widgets: Summary, Shopping, Fuel and Reminders. Reminders lists the next notices ordered by date and opens the Reminders section; if notifications are off it shows that in the footer. Summary shows the primary and secondary balances, each with its own income and expenses, plus the available budget limit for consumption and cash. It also includes a New record shortcut that opens the record form. In Settings → Widgets you can choose the Summary widget's primary and secondary figures: consumption, cash, total, shared, paid, month expenses or income. Shopping is a compact 2×1 widget that shows the last purchase according to your filter —any purchase, the last open one or the last closed one— plus a New purchase shortcut. Fuel uses the active group period and shows average consumption, distance, volume, total and average price. Tapping an action opens PocketTool with the form prefilled; you confirm and save as usual. Amounts can be hidden and the widget text size can be set to Automatic, Normal or Large from the same screen. Widget labels follow the app language, not the phone language. Each widget has a refresh target that opens PocketTool with refresh=1 and republishes the snapshot. Widgets refresh when you open the app or save a change, including new or closed shopping lists; they do not run in the background."
             },
             "steps": {
                 "title": "Step by step",
@@ -952,6 +952,36 @@ export const helpEn = {
             "warning": {
                 "title": "Before you rely on it",
                 "body": "Widgets only refresh when the app publishes a snapshot; after 24 hours they show a reminder to open PocketTool. They are Android-only in this version and do not replace the full app for editing or reviewing history."
+            }
+        },
+        "reminders": {
+            "title": "Reminders",
+            "summary": "Manual reminders and local notices for commitments, financings and vehicle.",
+            "what": {
+                "title": "What it is",
+                "body": "Reminders is a separate section with manual reminders and the upcoming notices of other modules. It uses local notifications: the phone schedules and shows them, with no server and no account. Manual reminders never move money and never create records."
+            },
+            "how": {
+                "title": "How it works",
+                "body": "Create a manual reminder with a title, optional note, date and time. The section also lists automatic reminders for fixed expenses, financings and vehicle deadlines ordered by date. In Settings → Notifications you grant the permission and choose whether notices are on, the time for automatic ones and how many days before each source warns. The master switch turns everything off, each source has its own switch, and amounts can be hidden. Notifications are delivered with approximate timing because the system may delay background alarms."
+            },
+            "steps": {
+                "title": "Step by step",
+                "step1": "Open Reminders and tap New reminder.",
+                "step2": "Write a title, pick a future date and time and save.",
+                "step3": "Open Settings → Notifications, allow the permission and choose sources and the notice time."
+            },
+            "example": {
+                "title": "Example",
+                "body": "A manual reminder for “Call the bank” today at 16:30 rings at that time. A fixed rent on day 5 rings at 09:00 on the 5th, and with 3 days before it also warns on day 2."
+            },
+            "tips": {
+                "title": "Tips",
+                "body": "Hide amounts if the lock screen is visible to other people. Turn off a single source to silence it without disabling the rest. Completing a manual reminder stops its notice and keeps it in history."
+            },
+            "warning": {
+                "title": "Before you rely on it",
+                "body": "Reminders do not run in the background: the app refreshes the schedule when you open it or save a change. If you do not open PocketTool for 45 days, the upcoming window empties, and battery savers can delay an alarm. Vehicle reminders use dates, not kilometres."
             }
         }
     }
@@ -1890,7 +1920,7 @@ export const helpEs: MessageShape<typeof helpEn> = {
             },
             "how": {
                 "title": "Cómo funciona",
-                "body": "La app envía el snapshot al módulo Android, que dibuja tres widgets: Resumen, Compras y Gasolina. Resumen muestra el balance principal y el secundario, cada uno con sus ingresos y gastos, además del presupuesto disponible de consumo y caja. También incluye un acceso Nuevo registro que abre el formulario de registro. En Ajustes → Widgets puedes elegir la cifra principal y la secundaria del widget Resumen: consumo, caja, total, compartido, pagado, gastos del mes o ingresos. Compras es un widget compacto 2×1 que muestra la última compra según tu filtro —cualquiera, la última sin cerrar o la última cerrada— y un acceso Nueva compra. Gasolina usa el periodo del grupo activo y muestra consumo medio, distancia, volumen, total y precio medio. Al tocar una acción se abre PocketTool con el formulario precargado; tú confirmas y guardas como siempre. Los montos se pueden ocultar y el tamaño de texto de los widgets se puede elegir entre Automático, Normal y Grande en la misma pantalla. Los widgets se actualizan al abrir la app o guardar un cambio, incluidas listas de compras nuevas o cerradas; no corren en segundo plano."
+                "body": "La app envía el snapshot al módulo Android, que dibuja cuatro widgets: Resumen, Compras, Gasolina y Recordatorios. Recordatorios lista los próximos avisos por fecha y abre la sección de Recordatorios; si las notificaciones están apagadas lo indica en el pie. Resumen muestra el balance principal y el secundario, cada uno con sus ingresos y gastos, además del presupuesto disponible de consumo y caja. También incluye un acceso Nuevo registro que abre el formulario de registro. En Ajustes → Widgets puedes elegir la cifra principal y la secundaria del widget Resumen: consumo, caja, total, compartido, pagado, gastos del mes o ingresos. Compras es un widget compacto 2×1 que muestra la última compra según tu filtro —cualquiera, la última sin cerrar o la última cerrada— y un acceso Nueva compra. Gasolina usa el periodo del grupo activo y muestra consumo medio, distancia, volumen, total y precio medio. Al tocar una acción se abre PocketTool con el formulario precargado; tú confirmas y guardas como siempre. Los montos se pueden ocultar y el tamaño de texto de los widgets se puede elegir entre Automático, Normal y Grande en la misma pantalla. Las etiquetas de los widgets siguen el idioma de la app, no el del teléfono. Cada widget tiene un objetivo de recarga que abre PocketTool con refresh=1 y republica el snapshot. Los widgets se actualizan al abrir la app o guardar un cambio, incluidas listas de compras nuevas o cerradas; no corren en segundo plano."
             },
             "steps": {
                 "title": "Paso a paso",
@@ -1909,6 +1939,36 @@ export const helpEs: MessageShape<typeof helpEn> = {
             "warning": {
                 "title": "Antes de confiar en él",
                 "body": "Los widgets solo se actualizan cuando la app publica un snapshot; después de 24 horas muestran un aviso para abrir PocketTool. En esta versión son solo Android y no reemplazan la app completa para editar o revisar el historial."
+            }
+        },
+        "reminders": {
+            "title": "Recordatorios",
+            "summary": "Recordatorios manuales y avisos locales de compromisos, financiamientos y vehículo.",
+            "what": {
+                "title": "Qué es",
+                "body": "Recordatorios es una sección aparte con recordatorios manuales y los próximos avisos de otros módulos. Usa notificaciones locales: el teléfono las programa y las muestra, sin servidor ni cuenta. Los recordatorios manuales nunca mueven dinero ni crean registros."
+            },
+            "how": {
+                "title": "Cómo funciona",
+                "body": "Crea un recordatorio manual con título, nota opcional, fecha y hora. La sección también lista los avisos automáticos de gastos fijos, financiamientos y plazos del vehículo, ordenados por fecha. En Ajustes → Notificaciones concedes el permiso y eliges si los avisos están activos, la hora de los automáticos y cuántos días antes avisa cada fuente. El interruptor maestro apaga todo, cada fuente tiene el suyo y los montos se pueden ocultar. El sistema puede entregar los avisos con unos minutos de retraso."
+            },
+            "steps": {
+                "title": "Paso a paso",
+                "step1": "Abre Recordatorios y toca Nuevo recordatorio.",
+                "step2": "Escribe un título, elige una fecha y hora futuras y guarda.",
+                "step3": "Abre Ajustes → Notificaciones, concede el permiso y elige fuentes y hora del aviso."
+            },
+            "example": {
+                "title": "Ejemplo",
+                "body": "Un recordatorio manual “Llamar al banco” hoy a las 16:30 suena a esa hora. Una renta fija del día 5 suena a las 09:00 del día 5 y, con 3 días antes, también avisa el día 2."
+            },
+            "tips": {
+                "title": "Consejos",
+                "body": "Oculta montos si la pantalla bloqueada es visible para otras personas. Apaga una sola fuente para silenciarla sin desactivar el resto. Completar un recordatorio manual detiene su aviso y lo conserva en el historial."
+            },
+            "warning": {
+                "title": "Antes de confiar",
+                "body": "Los recordatorios no corren en segundo plano: la app refresca la agenda al abrirse o al guardar un cambio. Si no abres PocketTool en 45 días, la ventana de próximos avisos se agota, y el ahorro de batería puede retrasar una alarma. Los avisos de vehículo usan fechas, no kilómetros."
             }
         }
     }

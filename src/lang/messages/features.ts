@@ -90,6 +90,11 @@ export const featuresEn = {
                 description:
                     'Export blocks, import results and build prompts for an external AI. Everything stays on your phone.',
             },
+            reminders: {
+                label: 'Reminders',
+                description:
+                    'Manual reminders and local notices for commitments, financings and vehicle.',
+            },
             advancedCatalogs: {
                 label: 'Advanced catalogs',
                 description: 'Payment types and record types management.',
@@ -223,6 +228,11 @@ export const featuresEs: MessageShape<typeof featuresEn> = {
                 label: 'Datos e IA',
                 description:
                     'Exporta bloques, importa resultados y crea prompts para una IA externa. Todo queda en tu teléfono.',
+            },
+            reminders: {
+                label: 'Recordatorios',
+                description:
+                    'Recordatorios manuales y avisos locales de compromisos, financiamientos y vehículo.',
             },
             advancedCatalogs: {
                 label: 'Catálogos avanzados',

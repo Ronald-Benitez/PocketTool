@@ -27,6 +27,9 @@ import { LanguageProvider, useLanguage } from '@/src/lang/LanguageContext';
 import { ToastProvider } from '@/src/ui/feedback/ToastProvider';
 import { ThemeProvider, useTheme } from '@/src/ui/theme/ThemeProvider';
 import { WidgetSync } from '@/src/widgets/sync';
+import { ReminderSync } from '@/src/reminders/sync';
+import { ReminderDeepLinks } from '@/src/reminders/deepLinks';
+import { WidgetRefreshLink } from '@/src/widgets/deepLink';
 
 // Keep the native splash until React mounts, then hide it.
 SplashScreen.preventAutoHideAsync();
@@ -46,7 +49,17 @@ export default function RootLayout() {
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <ThemeProvider>
-        <SQLiteProvider databaseName='db.db' onInit={migrateDb}>
+        <SQLiteProvider
+          databaseName='db.db'
+          onInit={async (db) => {
+            try {
+              await migrateDb(db);
+            } catch (cause) {
+              console.error('[migration] failed', cause);
+              throw cause;
+            }
+          }}
+        >
           <LanguageProvider>
             <ToastProvider>
               <BagCaptureProvider>
@@ -90,6 +103,9 @@ const FeatureShell = () => {
   return (
     <>
       <WidgetSync />
+      <WidgetRefreshLink />
+      <ReminderSync />
+      <ReminderDeepLinks />
       <AppDrawer />
       <ExperienceOnboardingGate />
     </>
@@ -144,6 +160,29 @@ const AppDrawer = () => {
           drawerIcon: ({ color, size }) => (
             <Ionicons name="repeat" size={size} color={color as string | undefined} />
           ),
+        }}
+      />
+      <Drawer.Screen
+        name="(reminders)"
+        options={{
+          title: t('headers.reminders'),
+          headerShown: false,
+          drawerItemStyle: drawerItemStyle('reminders'),
+          drawerIcon: ({ color, size }) => (
+            <MaterialIcons
+              name="notifications-none"
+              size={size}
+              color={color as string | undefined}
+            />
+          ),
+        }}
+      />
+      <Drawer.Screen
+        name="(settings)/reminders"
+        options={{
+          title: t('reminders.notifications.title'),
+          headerShown: true,
+          drawerItemStyle: { display: 'none' },
         }}
       />
       <Drawer.Screen
@@ -314,6 +353,14 @@ const AppDrawer = () => {
         name="shopping"
         options={{
           title: t('headers.shopping'),
+          headerShown: true,
+          drawerItemStyle: { display: 'none' },
+        }}
+      />
+      <Drawer.Screen
+        name="reminders"
+        options={{
+          title: t('headers.reminders'),
           headerShown: true,
           drawerItemStyle: { display: 'none' },
         }}

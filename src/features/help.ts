@@ -22,6 +22,7 @@ export const HELP_TOPIC_FEATURES: Partial<Record<HelpTopicId, FeatureId>> = {
   filters: 'filters',
   charts: 'charts',
   aiData: 'ai',
+  reminders: 'reminders',
 };
 
 export const getHelpTopicFeature = (

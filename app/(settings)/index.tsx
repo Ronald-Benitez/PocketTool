@@ -279,8 +279,7 @@ const SettingsScreen = () => {
                 ) : null}
 
                 <SettingsSection
-                    title={t('settings.sections.groups')}
-                    description={`${t('settings.sections.groupsDescription')}\n\n${t('settings.groupPeriodExample')}`}
+                    title={t('settings.sections.groups')}                    description={`${t('settings.sections.groupsDescription')}\n\n${t('settings.groupPeriodExample')}`}
                     keywords={['groups', 'grupos', 'period', 'periodo', 'automatic', 'automático', 'start day', 'día de inicio']}
                     search={search}
                 >
@@ -457,6 +456,21 @@ const SettingsScreen = () => {
                 >
                     <ColorSettings />
                 </SettingsSection>
+
+                {enabled.reminders ? (
+                    <SettingsSection
+                        title={t('reminders.notifications.title')}
+                        description={t('reminders.notifications.intro')}
+                        keywords={['reminders', 'recordatorios', 'notifications', 'notificaciones', 'avisos']}
+                        search={search}
+                    >
+                        <Button
+                            label={t('reminders.settingsLink')}
+                            variant='outline'
+                            onPress={() => router.push('/(settings)/reminders' as never)}
+                        />
+                    </SettingsSection>
+                ) : null}
 
                 {Platform.OS === 'android' ? (
                     <SettingsSection
