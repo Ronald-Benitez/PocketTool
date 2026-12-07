@@ -19,6 +19,7 @@ import { featuresEn, featuresEs } from './features';
 import { filtersEn, filtersEs } from './filters';
 import { financingsEn, financingsEs } from './financings';
 import { vehicleEn, vehicleEs } from './vehicle';
+import { widgetsEn, widgetsEs } from './widgets';
 import { whatsNewEn, whatsNewEs } from './whatsNew';
 import type { Language, Leaves, MessageShape } from './types';
 
@@ -43,6 +44,7 @@ export const en = {
   ...financingsEn,
   vehicle: vehicleEn,
   shopping: shoppingEn,
+  widgets: widgetsEn.widgets,
   whatsNew: whatsNewEn,
   help: helpEn,
 } as const;
@@ -68,6 +70,7 @@ export const es: MessageShape<typeof en> = {
   ...financingsEs,
   vehicle: vehicleEs,
   shopping: shoppingEs,
+  widgets: widgetsEs.widgets,
   whatsNew: whatsNewEs,
   help: helpEs,
 };
@@ -111,5 +114,6 @@ export type TranslationKey =
   | Leaves<typeof financingsEn>
   | Leaves<typeof vehicleEn, 'vehicle.'>
   | Leaves<typeof shoppingEn, 'shopping.'>
+  | Leaves<typeof widgetsEn>
   | Leaves<typeof whatsNewEn, 'whatsNew.'>
   | HelpTranslationKey;

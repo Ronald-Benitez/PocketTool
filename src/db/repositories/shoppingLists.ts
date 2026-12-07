@@ -1,6 +1,7 @@
 import { useSQLiteContext } from 'expo-sqlite';
 
 import { mapDatabaseError } from '@/src/db/errors';
+import { notifyDataChanged } from '@/src/db/dataEvents';
 import { withExclusiveTransaction } from '@/src/db/transaction';
 import { calculateShoppingTotal } from '@/src/domain/shopping/totals';
 import { normalizeShoppingUnit } from '@/src/domain/shopping/units';
@@ -210,13 +211,30 @@ export const useShoppingListsRepository = () => {
     }
   };
 
+  const fetchLatest = async (
+    filter: ShoppingListFilter = 'all'
+  ): Promise<ShoppingListView | null> => {
+    try {
+      let query = listsOrm.order('id', 'DESC');
+      if (filter !== 'all') query = query.where('status', filter);
+      const list = (await query.first()) as ShoppingList | null;
+      if (!list) return null;
+      const items = await loadItems(itemsOrm, [list.id as number]);
+      return await buildView(list, items);
+    } catch (error) {
+      throw mapDatabaseError(error, 'Could not load the latest shopping list');
+    }
+  };
+
   const createList = async (listName: string): Promise<number> => {
     try {
       const payload = shoppingListInputSchema.parse({
         list_name: listName.trim(),
         status: 'open',
       });
-      return await listsOrm.insert(payload as Insertable<ShoppingList>);
+      const id = await listsOrm.insert(payload as Insertable<ShoppingList>);
+      notifyDataChanged();
+      return id;
     } catch (error) {
       throw rethrowShoppingError(error, 'Could not create the shopping list');
     }
@@ -231,6 +249,7 @@ export const useShoppingListsRepository = () => {
         list_name: listName.trim(),
       });
       await listsOrm.update(id, payload);
+      notifyDataChanged();
     } catch (error) {
       throw rethrowShoppingError(error, 'Could not rename the shopping list');
     }
@@ -711,6 +730,7 @@ export const useShoppingListsRepository = () => {
   return {
     fetchLists,
     fetchList,
+    fetchLatest,
     createList,
     createListWithItems,
     renameList,

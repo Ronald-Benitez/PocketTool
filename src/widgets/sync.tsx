@@ -1,0 +1,444 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { AppState } from 'react-native';
+import { create } from 'zustand';
+
+import { useFixeds, useShoppingListsRepository, useVehicleFuelRepository } from '@/src/db';
+import { subscribeDataChanged } from '@/src/db/dataEvents';
+import type { ShoppingListView } from '@/src/db/repositories/shoppingLists';
+import { buildFuelHistory } from '@/src/domain/vehicle/history';
+import {
+  consumptionUnits,
+  convertVolume,
+  distanceUnitOf,
+  fromKm,
+  selectConsumption,
+  volumeUnitOf,
+} from '@/src/domain/vehicle/units';
+import { useGroupRefresh } from '@/src/hooks/useGroupRefresh';
+import { useBudgetProjection } from '@/src/hooks/useBudgetProjection';
+import { useVehicle } from '@/src/hooks/useVehicle';
+import { useFeatures } from '@/src/features';
+import { useLanguage } from '@/src/lang/LanguageContext';
+import { useDataStore } from '@/src/stores';
+import useRecordsStore from '@/src/stores/RecordsStore';
+import { useResumesStore } from '@/src/stores/ResumesStore';
+import { useTheme } from '@/src/ui/theme/ThemeProvider';
+import { buildWidgetSnapshot } from '@/src/domain/widgets/snapshot';
+import type { WidgetPalette } from './types';
+import { updateNativeWidgets } from './native';
+import { saveWidgetSnapshot } from './snapshotStore';
+import { useWidgetSettings } from './settings';
+
+type RefreshState = {
+  key: number;
+  refresh: () => void;
+};
+
+export const useWidgetRefresh = create<RefreshState>((set) => ({
+  key: 0,
+  refresh: () => set((state) => ({ key: state.key + 1 })),
+}));
+
+export const refreshWidgets = () => useWidgetRefresh.getState().refresh();
+
+export const WidgetSync = () => {
+  const { t, language } = useLanguage();
+  const { colors } = useTheme();
+  const enabled = useFeatures((state) => state.enabled);
+  const { group, records } = useRecordsStore();
+  const {
+    balance,
+    cashBalance,
+    totalPurchasesCents,
+    sharedBalance,
+    paidBalanceCents,
+    cashIncomeCents,
+    cashPaidCents,
+    grossPaidCents,
+    settlementsPaidCents,
+    settlementsReceivedCents,
+    balanceByRecordType,
+  } = useResumesStore();
+  const { refreshGroupData } = useGroupRefresh();
+  const { fetchFixeds } = useFixeds();
+  const { setFixeds } = useDataStore();
+  const { vehicle, refresh: refreshVehicle } = useVehicle();
+  const fuelRepository = useVehicleFuelRepository();
+  const shoppingRepository = useShoppingListsRepository();
+  const budgetProjection = useBudgetProjection(
+    enabled.budget ? group?.id : undefined
+  );
+  const hideAmounts = useWidgetSettings((state) => state.hideAmounts);
+  const primaryMetric = useWidgetSettings((state) => state.primaryMetric);
+  const secondaryMetric = useWidgetSettings((state) => state.secondaryMetric);
+  const shoppingFilter = useWidgetSettings((state) => state.shoppingFilter);
+  const textScale = useWidgetSettings((state) => state.textScale);
+  const loadSettings = useWidgetSettings((state) => state.load);
+  const refreshKey = useWidgetRefresh((state) => state.key);
+  const [fuelEntries, setFuelEntries] = useState<
+    Awaited<ReturnType<typeof fuelRepository.fetchFuelEntries>>
+  >([]);
+  const [latestShopping, setLatestShopping] = useState<ShoppingListView | null>(
+    null
+  );
+  const groupId = group?.id;
+  const lastPublished = useRef<string | null>(null);
+  const fuelRepositoryRef = useRef(fuelRepository);
+  const shoppingRepositoryRef = useRef(shoppingRepository);
+  const fetchFixedsRef = useRef(fetchFixeds);
+  const setFixedsRef = useRef(setFixeds);
+  const refreshVehicleRef = useRef(refreshVehicle);
+  const budgetRefreshRef = useRef(budgetProjection.refresh);
+  const refreshTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  fuelRepositoryRef.current = fuelRepository;
+  shoppingRepositoryRef.current = shoppingRepository;
+  fetchFixedsRef.current = fetchFixeds;
+  setFixedsRef.current = setFixeds;
+  refreshVehicleRef.current = refreshVehicle;
+  budgetRefreshRef.current = budgetProjection.refresh;
+
+  useEffect(() => {
+    void loadSettings();
+  }, [loadSettings]);
+
+  useEffect(
+    () =>
+      subscribeDataChanged(() => {
+        if (refreshTimer.current) clearTimeout(refreshTimer.current);
+        refreshTimer.current = setTimeout(() => refreshWidgets(), 300);
+      }),
+    []
+  );
+
+  useEffect(
+    () => () => {
+      if (refreshTimer.current) clearTimeout(refreshTimer.current);
+    },
+    []
+  );
+
+  useEffect(() => {
+    // Let the write transaction release the database before reloading.
+    const timer = setTimeout(() => {
+      void loadSettings();
+      if (groupId) refreshGroupData(groupId).catch(() => undefined);
+      void refreshVehicleRef.current();
+      fetchFixedsRef.current()
+        .then((rows) => setFixedsRef.current(rows ?? []))
+        .catch(() => undefined);
+    }, 250);
+    return () => clearTimeout(timer);
+  }, [groupId, loadSettings, refreshGroupData, refreshKey]);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      void budgetRefreshRef.current().catch(() => undefined);
+    }, 250);
+    return () => clearTimeout(timer);
+  }, [refreshKey]);
+
+  useEffect(() => {
+    if (!vehicle?.id) {
+      setFuelEntries([]);
+      return;
+    }
+    let active = true;
+    const timer = setTimeout(() => {
+      fuelRepositoryRef.current
+        .fetchFuelEntries(vehicle.id)
+        .then((rows) => {
+          if (active) setFuelEntries(rows);
+        })
+        .catch(() => {
+          if (active) setFuelEntries([]);
+        });
+    }, 250);
+    return () => {
+      active = false;
+      clearTimeout(timer);
+    };
+  }, [refreshKey, vehicle?.id]);
+
+  useEffect(() => {
+    if (!enabled.shopping) {
+      setLatestShopping(null);
+      return;
+    }
+    let active = true;
+    const timer = setTimeout(() => {
+      shoppingRepositoryRef.current
+        .fetchLatest(shoppingFilter)
+        .then((row) => {
+          if (active) setLatestShopping(row);
+        })
+        .catch(() => {
+          if (active) setLatestShopping(null);
+        });
+    }, 250);
+    return () => {
+      active = false;
+      clearTimeout(timer);
+    };
+  }, [enabled.shopping, refreshKey, shoppingFilter]);
+
+  useEffect(() => {
+    const subscription = AppState.addEventListener('change', (state) => {
+      if (state === 'active') refreshWidgets();
+    });
+    return () => subscription.remove();
+  }, []);
+
+  const summaryBreakdown = useMemo(() => {
+    const sumByEffect = (
+      effect: '+' | '-',
+      field: 'own' | 'total' | 'shared' | 'paid' | 'cash'
+    ) =>
+      balanceByRecordType
+        .filter((type) => type.effect === effect)
+        .reduce((total, type) => total + (type[field] ?? 0), 0);
+
+    const ownIncomeCents = sumByEffect('+', 'own');
+    const ownExpenseCents = sumByEffect('-', 'own');
+    const totalIncomeCents = sumByEffect('+', 'total');
+    const totalExpenseCents = sumByEffect('-', 'total');
+    const sharedIncomeCents = sumByEffect('+', 'shared');
+    const sharedExpenseCents = sumByEffect('-', 'shared');
+
+    return {
+      consumption: {
+        incomeCents: ownIncomeCents,
+        expenseCents: ownExpenseCents,
+      },
+      cash: {
+        incomeCents: cashIncomeCents + settlementsReceivedCents,
+        expenseCents: cashPaidCents + settlementsPaidCents,
+      },
+      total: {
+        incomeCents: 0,
+        expenseCents: totalPurchasesCents,
+      },
+      shared: {
+        incomeCents: sharedIncomeCents,
+        expenseCents: sharedExpenseCents,
+      },
+      paid: {
+        incomeCents: cashIncomeCents,
+        expenseCents: grossPaidCents,
+      },
+      expenses: {
+        incomeCents: 0,
+        expenseCents: totalExpenseCents,
+      },
+      income: {
+        incomeCents: totalIncomeCents,
+        expenseCents: 0,
+      },
+    };
+  }, [
+    balanceByRecordType,
+    cashIncomeCents,
+    cashPaidCents,
+    grossPaidCents,
+    settlementsPaidCents,
+    settlementsReceivedCents,
+    totalPurchasesCents,
+  ]);
+
+  const budgetLimitConsumptionCents = budgetProjection.plan
+    ? (budgetProjection.consumptionBalance ?? budgetProjection.plan.balance)
+        .remainingPlanExpenseCents
+    : null;
+  const budgetLimitCashCents = budgetProjection.cashBalance
+    ? budgetProjection.cashBalance.currentCashCents +
+      budgetProjection.cashBalance.remainingIncomeCents -
+      budgetProjection.cashBalance.obligationsCashCents
+    : null;
+
+  const budgetLimits = useMemo(
+    () =>
+      enabled.budget && budgetLimitConsumptionCents != null
+        ? {
+            consumptionCents: budgetLimitConsumptionCents,
+            cashCents: budgetLimitCashCents,
+          }
+        : null,
+    [budgetLimitCashCents, budgetLimitConsumptionCents, enabled.budget]
+  );
+
+  const shopping = useMemo(() => {
+    if (!latestShopping) return null;
+    return {
+      name: latestShopping.list_name,
+      status:
+        latestShopping.status === 'open'
+          ? ('open' as const)
+          : ('closed' as const),
+      totalCents: latestShopping.recordAmount ?? latestShopping.totalCents,
+      itemCount: latestShopping.itemCount,
+      checkedCount: latestShopping.checkedCount,
+      date:
+        latestShopping.purchase_date ??
+        latestShopping.closed_at ??
+        latestShopping.created_at ??
+        null,
+    };
+  }, [latestShopping]);
+
+  const fuel = useMemo(() => {
+    if (!vehicle) return null;
+    const format = (vehicle.consumption_format ?? 'km_l') as Parameters<
+      typeof selectConsumption
+    >[1];
+    const summary =
+      group != null
+        ? buildFuelHistory(
+            fuelEntries,
+            'group',
+            [group],
+            '',
+            'en'
+          ).find((item) => item.key === `group-${group.id}`)
+        : undefined;
+    const consumption = selectConsumption(
+      summary?.averageMetrics ?? null,
+      format
+    );
+    const distanceUnit = distanceUnitOf(vehicle.distance_unit);
+    const volumeUnit = volumeUnitOf(vehicle.volume_unit);
+    const distance =
+      summary && summary.distanceKm > 0
+        ? fromKm(summary.distanceKm, distanceUnit)
+        : null;
+    const volume =
+      summary && summary.totalVolumeL > 0
+        ? convertVolume(summary.totalVolumeL, 'L', volumeUnit)
+        : null;
+    return {
+      name: vehicle.name,
+      consumption,
+      consumptionUnit: consumptionUnits(format),
+      distance,
+      distanceUnit,
+      volume,
+      volumeUnit,
+      totalCostCents: summary?.totalCostCents ?? 0,
+      averagePriceCents:
+        volume != null && volume > 0
+          ? Math.round((summary?.totalCostCents ?? 0) / volume)
+          : null,
+    };
+  }, [fuelEntries, group, vehicle]);
+
+  const palette: WidgetPalette = useMemo(
+    () => ({
+      background: colors.background,
+      surface: colors.surface,
+      surfaceMuted: colors.surfaceMuted,
+      text: colors.text,
+      textMuted: colors.textMuted,
+      border: colors.border,
+      primary: colors.primary,
+      onPrimary: colors.onPrimary,
+      success: colors.income,
+      danger: colors.expense,
+      chipBg: colors.chipBg,
+      chipText: colors.chipText,
+    }),
+    [
+      colors.background,
+      colors.surface,
+      colors.surfaceMuted,
+      colors.text,
+      colors.textMuted,
+      colors.border,
+      colors.primary,
+      colors.onPrimary,
+      colors.income,
+      colors.expense,
+      colors.chipBg,
+      colors.chipText,
+    ]
+  );
+
+  const labels = useMemo(
+    () => ({
+      newRecord: t('widgets.labels.newRecord'),
+      shoppingOpen: t('widgets.shopping.open'),
+      shoppingClosed: t('widgets.shopping.closed'),
+      metrics: {
+        consumption: t('resume.consumptionBalance'),
+        cash: t('resume.cashBalance'),
+        total: t('resume.total'),
+        shared: t('resume.shared'),
+        paid: t('resume.paid'),
+        expenses: t('resume.expenses'),
+        income: t('resume.incomes'),
+      },
+    }),
+    [t]
+  );
+
+  const publish = useCallback(() => {
+    const snapshot = buildWidgetSnapshot(
+      {
+        now: Date.now(),
+        language,
+        hideAmounts,
+        textScale,
+        palette,
+        groupName: group?.group_name ?? null,
+        summaryMetrics: {
+          consumption: balance,
+          cash: cashBalance,
+          total: totalPurchasesCents,
+          shared: sharedBalance,
+          paid: paidBalanceCents,
+          expenses: summaryBreakdown.expenses.expenseCents,
+          income: summaryBreakdown.income.incomeCents,
+        },
+        summaryBreakdown,
+        primaryMetric,
+        secondaryMetric,
+        summariesEnabled: enabled.summaries,
+        budgetLimits,
+        shoppingEnabled: enabled.shopping,
+        shopping,
+        vehicleEnabled: enabled.vehicle,
+        vehicle: fuel,
+      },
+      labels
+    );
+    const serialized = JSON.stringify(snapshot);
+    if (lastPublished.current === serialized) return;
+    lastPublished.current = serialized;
+    saveWidgetSnapshot(snapshot).catch(() => undefined);
+    updateNativeWidgets(snapshot);
+  }, [
+    balance,
+    budgetLimits,
+    cashBalance,
+    enabled.shopping,
+    enabled.summaries,
+    enabled.vehicle,
+    fuel,
+    group?.group_name,
+    hideAmounts,
+    labels,
+    language,
+    paidBalanceCents,
+    palette,
+    primaryMetric,
+    secondaryMetric,
+    sharedBalance,
+    shopping,
+    summaryBreakdown,
+    textScale,
+    totalPurchasesCents,
+  ]);
+
+  useEffect(() => {
+    publish();
+  }, [publish, refreshKey, records.length]);
+
+  return null;
+};

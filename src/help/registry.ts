@@ -215,6 +215,12 @@ const seeds: HelpTopicSeed[] = [
     related: ['experience', 'theme', 'gettingStarted'],
   },
   {
+    id: 'widgets',
+    icon: 'widgets',
+    category: 'start',
+    related: ['dashboard', 'records', 'shopping', 'vehicleFuel', 'experience'],
+  },
+  {
     id: 'aiData',
     icon: 'auto-awesome',
     category: 'tools',

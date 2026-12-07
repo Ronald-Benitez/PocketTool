@@ -33,6 +33,7 @@ export type HelpTopicId =
   | 'filters'
   | 'theme'
   | 'experience'
+  | 'widgets'
   | 'backup'
   | 'aiData';
 

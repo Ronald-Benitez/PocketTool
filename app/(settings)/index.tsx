@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from 'react';
+import { Platform } from 'react-native';
+import { useRouter } from 'expo-router';
 
 import { useLanguage } from '@/src/lang/LanguageContext';
 import ColorSettings from "@/src/components/settings/colors-settings"
@@ -30,6 +32,7 @@ import type { RecordType } from '@/src/interfaces/schema';
 
 const SettingsScreen = () => {
     const { language, changeLanguage, t } = useLanguage();
+    const router = useRouter();
     const { configs, saveConfigs, loadConfigs } = useConfigs();
     const { createCurrentGroup } = useCreateCurrentGroup();
     const exportHook = useDBExport()
@@ -454,6 +457,26 @@ const SettingsScreen = () => {
                 >
                     <ColorSettings />
                 </SettingsSection>
+
+                {Platform.OS === 'android' ? (
+                    <SettingsSection
+                        title={t('widgets.sectionTitle')}
+                        description={t('widgets.sectionDescription')}
+                        keywords={['widgets', 'widget', 'android', 'inicio', 'home']}
+                        search={search}
+                    >
+                        <Stack gap='sm'>
+                            <AppText color='muted'>
+                                {t('widgets.sectionDescription')}
+                            </AppText>
+                            <Button
+                                label={t('widgets.openSettings')}
+                                variant='outline'
+                                onPress={() => router.push('/(settings)/widgets' as never)}
+                            />
+                        </Stack>
+                    </SettingsSection>
+                ) : null}
             </Stack>
         </Screen>
     );

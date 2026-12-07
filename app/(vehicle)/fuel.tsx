@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { MaterialIcons } from '@expo/vector-icons';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 
 import { useVehicleFuelRepository } from '@/src/db';
 import { FuelEntryForm } from '@/src/components/vehicle/FuelEntryForm';
@@ -50,6 +51,7 @@ import { Row, Stack } from '@/src/ui/primitives/Stack';
 import { Surface } from '@/src/ui/primitives/Surface';
 import { spacing } from '@/src/ui/theme/tokens';
 import { useTheme } from '@/src/ui/theme/ThemeProvider';
+import { refreshWidgets } from '@/src/widgets/sync';
 
 const formats = [
   'mi_gal',
@@ -66,6 +68,8 @@ const FuelScreen = () => {
   const { t } = useLanguage();
   const { formatDate } = useFormatDate();
   const { colors } = useTheme();
+  const router = useRouter();
+  const params = useLocalSearchParams<{ new?: string }>();
   const { vehicle, loading } = useVehicle();
   const { group } = useRecordsStore();
   const { refreshGroupData } = useGroupRefresh();
@@ -74,6 +78,13 @@ const FuelScreen = () => {
   const [entries, setEntries] = useState<VehicleFuelEntryView[]>([]);
   const [formVisible, setFormVisible] = useState(false);
   const [selected, setSelected] = useState<VehicleFuelEntryView | null>(null);
+
+  useEffect(() => {
+    if (params.new !== '1' || !vehicle) return;
+    setSelected(null);
+    setFormVisible(true);
+    router.setParams({ new: undefined });
+  }, [params.new, router, vehicle]);
   const [format, setFormat] = useState<(typeof formats)[number]>('mi_gal');
   const [displayVolumeUnit, setDisplayVolumeUnit] = useState<'L' | 'gal'>('L');
   useEffect(() => {
@@ -611,6 +622,7 @@ const FuelScreen = () => {
               if (__DEV__) console.warn('[fuel] group refresh failed', cause);
             });
           }
+          refreshWidgets();
         }}
       />
     </Screen>

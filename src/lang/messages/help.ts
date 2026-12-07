@@ -923,6 +923,36 @@ export const helpEn = {
                 "title": "Before you share",
                 "body": "What you share with an external AI is your responsibility and outside PocketTool’s control. The output can be wrong: review amounts, dates and assumptions before importing. This export is not a backup; use the SQL backup to restore the app. It is not financial advice."
             }
+        },
+        "widgets": {
+            "title": "Android widgets",
+            "summary": "See quick summaries and open new records or purchases from the home screen.",
+            "what": {
+                "title": "What it is",
+                "body": "Widgets are native Android cards outside the app. PocketTool publishes a snapshot with your active group, balance, month, fuel and last purchase. They never write to SQLite and never skip the normal record validation."
+            },
+            "how": {
+                "title": "How it works",
+                "body": "The app sends the snapshot to the Android module, which draws three widgets: Summary, Shopping and Fuel. Summary shows the primary and secondary balances, each with its own income and expenses, plus the available budget limit for consumption and cash. It also includes a New record shortcut that opens the record form. In Settings → Widgets you can choose the Summary widget's primary and secondary figures: consumption, cash, total, shared, paid, month expenses or income. Shopping is a compact 2×1 widget that shows the last purchase according to your filter —any purchase, the last open one or the last closed one— plus a New purchase shortcut. Fuel uses the active group period and shows average consumption, distance, volume, total and average price. Tapping an action opens PocketTool with the form prefilled; you confirm and save as usual. Amounts can be hidden and the widget text size can be set to Automatic, Normal or Large from the same screen. Widgets refresh when you open the app or save a change, including new or closed shopping lists; they do not run in the background."
+            },
+            "steps": {
+                "title": "Step by step",
+                "step1": "Touch and hold a space on the home screen, tap Widgets and find PocketTool.",
+                "step2": "Add Summary, Shopping or Fuel and resize it as you like.",
+                "step3": "Tap New record, New purchase or Register fuel, review the prefilled form, save and return; the widget updates with the new snapshot."
+            },
+            "example": {
+                "title": "Example: a new record",
+                "body": "First, open PocketTool once so the snapshot exists. Then add the Summary widget, tap New record, enter the amount and save. The record follows the usual group, category and payment rules, and the summary widget shows the new month total."
+            },
+            "tips": {
+                "title": "Tips",
+                "body": "Choose Last open for the shopping list you are still filling, or Last closed for the purchase you already finished. Hide amounts if the home screen is visible to other people. If a module is off, the widget explains how to enable it, and missing data is never replaced with invented figures."
+            },
+            "warning": {
+                "title": "Before you rely on it",
+                "body": "Widgets only refresh when the app publishes a snapshot; after 24 hours they show a reminder to open PocketTool. They are Android-only in this version and do not replace the full app for editing or reviewing history."
+            }
         }
     }
 } as const;
@@ -1849,6 +1879,36 @@ export const helpEs: MessageShape<typeof helpEn> = {
             "warning": {
                 "title": "Antes de compartir",
                 "body": "Lo que compartas con una IA externa es tu responsabilidad y queda fuera del control de PocketTool. La salida puede ser incorrecta: revisa montos, fechas y supuestos antes de importar. Esta exportación no es un respaldo; usa el backup SQL para restaurar la app. No es asesoría financiera."
+            }
+        },
+        "widgets": {
+            "title": "Widgets de Android",
+            "summary": "Consulta resúmenes y abre registros o compras nuevas desde la pantalla de inicio.",
+            "what": {
+                "title": "Qué es",
+                "body": "Los widgets son tarjetas nativas de Android fuera de la app. PocketTool publica un snapshot con el grupo activo, saldo, mes, combustible y última compra. Nunca escriben en SQLite ni se saltan las validaciones normales de registros."
+            },
+            "how": {
+                "title": "Cómo funciona",
+                "body": "La app envía el snapshot al módulo Android, que dibuja tres widgets: Resumen, Compras y Gasolina. Resumen muestra el balance principal y el secundario, cada uno con sus ingresos y gastos, además del presupuesto disponible de consumo y caja. También incluye un acceso Nuevo registro que abre el formulario de registro. En Ajustes → Widgets puedes elegir la cifra principal y la secundaria del widget Resumen: consumo, caja, total, compartido, pagado, gastos del mes o ingresos. Compras es un widget compacto 2×1 que muestra la última compra según tu filtro —cualquiera, la última sin cerrar o la última cerrada— y un acceso Nueva compra. Gasolina usa el periodo del grupo activo y muestra consumo medio, distancia, volumen, total y precio medio. Al tocar una acción se abre PocketTool con el formulario precargado; tú confirmas y guardas como siempre. Los montos se pueden ocultar y el tamaño de texto de los widgets se puede elegir entre Automático, Normal y Grande en la misma pantalla. Los widgets se actualizan al abrir la app o guardar un cambio, incluidas listas de compras nuevas o cerradas; no corren en segundo plano."
+            },
+            "steps": {
+                "title": "Paso a paso",
+                "step1": "Mantén pulsado un espacio en la pantalla de inicio, toca Widgets y busca PocketTool.",
+                "step2": "Agrega Resumen, Compras o Gasolina y redimensiónalo a tu gusto.",
+                "step3": "Toca Nuevo registro, Nueva compra o Registrar gasolina, revisa el formulario precargado, guarda y vuelve; el widget se actualiza con el nuevo snapshot."
+            },
+            "example": {
+                "title": "Ejemplo: un registro nuevo",
+                "body": "Primero abre PocketTool una vez para que exista el snapshot. Luego agrega el widget Resumen, toca Nuevo registro, escribe el monto y guarda. El registro sigue las reglas normales de grupo, categoría y método de pago, y el widget de Resumen muestra el nuevo total del mes."
+            },
+            "tips": {
+                "title": "Consejos",
+                "body": "Elige Última sin cerrar para la lista de compras que aún estás llenando, o Última cerrada para la compra que ya terminaste. Oculta los montos si la pantalla de inicio queda a la vista de otras personas. Si un módulo está apagado, el widget explica cómo activarlo, y los datos faltantes nunca se reemplazan con cifras inventadas."
+            },
+            "warning": {
+                "title": "Antes de confiar en él",
+                "body": "Los widgets solo se actualizan cuando la app publica un snapshot; después de 24 horas muestran un aviso para abrir PocketTool. En esta versión son solo Android y no reemplazan la app completa para editar o revisar el historial."
             }
         }
     }

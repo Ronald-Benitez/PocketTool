@@ -39,6 +39,7 @@ import { Screen } from '@/src/ui/primitives/Screen';
 import { Row, Stack } from '@/src/ui/primitives/Stack';
 import { Surface } from '@/src/ui/primitives/Surface';
 import { useTheme } from '@/src/ui/theme/ThemeProvider';
+import { refreshWidgets } from '@/src/widgets/sync';
 
 const FILTERS: ShoppingListFilter[] = ['open', 'closed', 'all'];
 
@@ -105,7 +106,11 @@ const Index = () => {
   const listsRef = useRef<ShoppingListView[]>([]);
   const hasLoadedRef = useRef(false);
   const appliedListParamRef = useRef<string | null>(null);
-  const { listId: listIdParam } = useLocalSearchParams<{ listId?: string }>();
+  const appliedNewParamRef = useRef<string | null>(null);
+  const { listId: listIdParam, new: newParam } = useLocalSearchParams<{
+    listId?: string;
+    new?: string;
+  }>();
 
   useEffect(() => {
     listsRef.current = lists;
@@ -163,6 +168,15 @@ const Index = () => {
     }
   }, [listIdParam, lists]);
 
+  useEffect(() => {
+    if (!newParam || appliedNewParamRef.current === newParam) return;
+    appliedNewParamRef.current = newParam;
+    setListFormEditing(false);
+    setListFormError(null);
+    setListFormVisible(true);
+    router.setParams({ new: undefined } as never);
+  }, [newParam, router]);
+
   const visibleLists = useMemo(
     () =>
       filter === 'all'
@@ -215,6 +229,7 @@ const Index = () => {
       setListFormVisible(false);
       setFilter('open');
       refresh();
+      refreshWidgets();
     } catch (cause) {
       const message = cause instanceof Error ? cause.message : '';
       const key = shoppingErrorKey(message);
@@ -253,6 +268,7 @@ const Index = () => {
       setItemFormVisible(false);
       setEditingItem(null);
       refresh();
+      refreshWidgets();
     } catch (cause) {
       const message = cause instanceof Error ? cause.message : '';
       const key = shoppingErrorKey(message);
@@ -319,6 +335,7 @@ const Index = () => {
         type: 'success',
       });
       refresh();
+      refreshWidgets();
       setPurchaseList(null);
       setPurchaseInitial(null);
       setPurchaseVisible(true);
@@ -393,6 +410,7 @@ const Index = () => {
       });
     }
     refresh();
+    refreshWidgets();
   };
 
   const handleScanCreated = async (

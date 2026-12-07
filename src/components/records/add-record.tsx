@@ -6,6 +6,7 @@ import { useLanguage } from "@/src/lang/LanguageContext";
 import useDate from "@/src/hooks/useDate";
 import useRecordsStore from '@/src/stores/RecordsStore';
 import { useToast } from "@/src/ui/feedback/ToastProvider";
+import { refreshWidgets } from "@/src/widgets/sync";
 import {
     usePaidCredits,
     usePaymentMethods,
@@ -57,6 +58,16 @@ import { Modal } from "@/src/ui/overlays/Modal";
 import { AppText } from "@/src/ui/primitives/AppText";
 import { Surface } from "@/src/ui/primitives/Surface";
 
+export type RecordInitialValues = {
+    recordTypeId?: number | null
+    recordTypeEffect?: '+' | '-' | '='
+    amountCents?: number
+    name?: string
+    categoryId?: number | null
+    paymentMethodId?: number | null
+    date?: number
+}
+
 interface AddItemProps {
     item?: RecordFormEntry
     children?: React.ReactNode
@@ -64,12 +75,13 @@ interface AddItemProps {
     open?: boolean
     onClose?: () => void
     onSaved?: () => void
+    initialValues?: RecordInitialValues
 }
 
 type SharingSource = 'fixed' | 'financing' | 'saving' | null;
 type FixedPaidMode = 'me_full' | 'me_own' | 'person_full';
 
-const AddItem = ({ item, children, open, onClose, onSaved }: AddItemProps) => {
+const AddItem = ({ item, children, open, onClose, onSaved, initialValues }: AddItemProps) => {
     const { setRecords, group, setPaidCredits } = useRecordsStore()
     const dateH = useDate()
     const { t, language } = useLanguage()
@@ -121,9 +133,45 @@ const AddItem = ({ item, children, open, onClose, onSaved }: AddItemProps) => {
     const compact = quickAdd && !item && !showMore
     const rememberDefaults = useRecordDefaults((state) => state.remember)
     const defaultsApplied = useRef(false)
+    const initialApplied = useRef(false)
     useEffect(() => {
         if (open) setVisible(true)
     }, [open])
+
+    useEffect(() => {
+        if (!visible) {
+            initialApplied.current = false
+            return
+        }
+        if (initialApplied.current || item || !initialValues) return
+        if (recordTypes.length === 0 || categories.length === 0 || paymentMethods.length === 0) {
+            return
+        }
+        const nextType =
+            recordTypes.find((value) => value.id === initialValues.recordTypeId) ??
+            recordTypes.find((value) => value.effect === initialValues.recordTypeEffect) ??
+            recordTypes.find((value) => value.effect === '-')
+        const nextCategory = categories.find((value) => value.id === initialValues.categoryId)
+        const nextPayment = paymentMethods.find((value) => value.id === initialValues.paymentMethodId)
+        setName(initialValues.name ?? '')
+        setDate(initialValues.date ?? Date.now())
+        setTotalCents(initialValues.amountCents ?? 0)
+        setType(nextType)
+        setCategory(nextCategory)
+        setPaymentMethod(nextPayment)
+        setGroupId(group?.id ?? group_id)
+        defaultsApplied.current = true
+        initialApplied.current = true
+    }, [
+        categories,
+        group?.id,
+        group_id,
+        initialValues,
+        item,
+        paymentMethods,
+        recordTypes,
+        visible,
+    ])
 
     useEffect(() => {
         let active = true
@@ -598,6 +646,7 @@ const AddItem = ({ item, children, open, onClose, onSaved }: AddItemProps) => {
             const credits = await fetchPaidCreditsByGroup(activeGroupId)
             setRecords(records ?? [])
             setPaidCredits(credits)
+            refreshWidgets()
             onSaved?.()
             closeModal()
         } catch (e) {

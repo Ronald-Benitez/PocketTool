@@ -1,5 +1,4 @@
 import { SQLiteProvider } from 'expo-sqlite';
-import { useFonts } from 'expo-font';
 import * as SplashScreen from 'expo-splash-screen';
 import * as SystemUI from 'expo-system-ui';
 import { StatusBar } from 'expo-status-bar';
@@ -27,8 +26,9 @@ import { ChartPreferencesProvider } from '@/src/ui/charts';
 import { LanguageProvider, useLanguage } from '@/src/lang/LanguageContext';
 import { ToastProvider } from '@/src/ui/feedback/ToastProvider';
 import { ThemeProvider, useTheme } from '@/src/ui/theme/ThemeProvider';
+import { WidgetSync } from '@/src/widgets/sync';
 
-// Prevent the splash screen from auto-hiding before asset loading is complete.
+// Keep the native splash until React mounts, then hide it.
 SplashScreen.preventAutoHideAsync();
 
 // These warnings come from navigation/drawer dependencies using Reanimated's
@@ -39,19 +39,9 @@ LogBox.ignoreLogs([
 ]);
 
 export default function RootLayout() {
-  const [loaded] = useFonts({
-    SpaceMono: require('../assets/fonts/SpaceMono-Regular.ttf'),
-  });
-
   useEffect(() => {
-    if (loaded) {
-      SplashScreen.hideAsync();
-    }
-  }, [loaded]);
-
-  if (!loaded) {
-    return null;
-  }
+    SplashScreen.hideAsync();
+  }, []);
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
@@ -99,6 +89,7 @@ const FeatureShell = () => {
 
   return (
     <>
+      <WidgetSync />
       <AppDrawer />
       <ExperienceOnboardingGate />
     </>
@@ -310,6 +301,29 @@ const AppDrawer = () => {
           drawerIcon: ({ color, size }) => (
             <Ionicons name="settings-outline" size={size} color={color as string | undefined} />
           ),
+        }}
+      />
+      <Drawer.Screen
+        name="quick-record"
+        options={{
+          headerShown: false,
+          drawerItemStyle: { display: 'none' },
+        }}
+      />
+      <Drawer.Screen
+        name="shopping"
+        options={{
+          title: t('headers.shopping'),
+          headerShown: true,
+          drawerItemStyle: { display: 'none' },
+        }}
+      />
+      <Drawer.Screen
+        name="(settings)/widgets"
+        options={{
+          title: t('widgets.settingsTitle'),
+          headerShown: true,
+          drawerItemStyle: { display: 'none' },
         }}
       />
       <Drawer.Screen
