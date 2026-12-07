@@ -28,6 +28,8 @@ import type { WidgetPalette } from './types';
 import { updateNativeWidgets } from './native';
 import { saveWidgetSnapshot } from './snapshotStore';
 import { useWidgetSettings } from './settings';
+import { useReminderPlan } from '@/src/reminders/store';
+import { useReminderSettings } from '@/src/reminders/settings';
 
 type RefreshState = {
   key: number;
@@ -73,6 +75,10 @@ export const WidgetSync = () => {
   const secondaryMetric = useWidgetSettings((state) => state.secondaryMetric);
   const shoppingFilter = useWidgetSettings((state) => state.shoppingFilter);
   const textScale = useWidgetSettings((state) => state.textScale);
+  const reminderItems = useReminderPlan((state) => state.items);
+  const remindersEnabledInSettings = useReminderSettings(
+    (state) => state.settings.enabled
+  );
   const loadSettings = useWidgetSettings((state) => state.load);
   const refreshKey = useWidgetRefresh((state) => state.key);
   const [fuelEntries, setFuelEntries] = useState<
@@ -365,6 +371,7 @@ export const WidgetSync = () => {
       newRecord: t('widgets.labels.newRecord'),
       shoppingOpen: t('widgets.shopping.open'),
       shoppingClosed: t('widgets.shopping.closed'),
+      remindersOff: t('widgets.remindersOff'),
       metrics: {
         consumption: t('resume.consumptionBalance'),
         cash: t('resume.cashBalance'),
@@ -378,6 +385,56 @@ export const WidgetSync = () => {
     [t]
   );
 
+  const widgetText = useMemo(
+    () => ({
+      updated: t('widgets.updated'),
+      newRecord: t('widgets.labels.newRecord'),
+      newPurchase: t('widgets.shopping.newPurchase'),
+      registerFuel: t('widgets.gas.register'),
+      income: t('widgets.labels.income'),
+      expense: t('widgets.labels.expense'),
+      budgetAvailable: t('widgets.labels.budgetAvailable'),
+      noBudget: t('widgets.labels.noBudget'),
+      limitConsumption: t('widgets.labels.limitConsumption'),
+      limitCash: t('widgets.labels.limitCash'),
+      titles: {
+        summary: t('widgets.summaryTitle'),
+        shopping: t('widgets.shopping.title'),
+        gas: t('widgets.gas.title'),
+        reminders: t('widgets.remindersTitle'),
+      },
+      states: {
+        noGroupTitle: t('widgets.states.noGroupTitle'),
+        noGroupBody: t('widgets.states.noGroupBody'),
+        moduleOffTitle: t('widgets.states.moduleOffTitle'),
+        moduleOffBody: t('widgets.states.moduleOffBody'),
+        noShoppingTitle: t('widgets.states.noShoppingTitle'),
+        noShoppingBody: t('widgets.states.noShoppingBody'),
+        noVehicleTitle: t('widgets.states.noVehicleTitle'),
+        noVehicleBody: t('widgets.states.noVehicleBody'),
+        noRemindersTitle: t('widgets.states.noRemindersTitle'),
+        noRemindersBody: t('widgets.states.noRemindersBody'),
+        emptyTitle: t('widgets.states.emptyTitle'),
+        emptyBody: t('widgets.states.emptyBody'),
+        stale: t('widgets.states.stale'),
+      },
+      gas: {
+        consumption: t('widgets.gas.consumptionLabel'),
+        distance: t('widgets.gas.distance'),
+        gallons: t('widgets.gas.gallons'),
+        liters: t('widgets.gas.liters'),
+        groupTotal: t('widgets.gas.groupTotal'),
+        averagePrice: t('widgets.gas.averagePrice'),
+      },
+      shopping: {
+        itemsOne: t('widgets.labels.itemsOne'),
+        itemsOther: t('widgets.labels.itemsOther'),
+      },
+      refresh: t('widgets.refreshLabel'),
+    }),
+    [t]
+  );
+
   const publish = useCallback(() => {
     const snapshot = buildWidgetSnapshot(
       {
@@ -386,6 +443,7 @@ export const WidgetSync = () => {
         hideAmounts,
         textScale,
         palette,
+        text: widgetText,
         groupName: group?.group_name ?? null,
         summaryMetrics: {
           consumption: balance,
@@ -405,14 +463,24 @@ export const WidgetSync = () => {
         shopping,
         vehicleEnabled: enabled.vehicle,
         vehicle: fuel,
+        remindersEnabled: enabled.reminders,
+        notificationsEnabled: remindersEnabledInSettings,
+        reminders: reminderItems.map((item) => ({
+          date: item.date,
+          title: item.title,
+          source: item.source,
+        })),
       },
       labels
     );
     const serialized = JSON.stringify(snapshot);
     if (lastPublished.current === serialized) return;
     lastPublished.current = serialized;
-    saveWidgetSnapshot(snapshot).catch(() => undefined);
-    updateNativeWidgets(snapshot);
+    // The native widget reads the stored snapshot, so publish only after the
+    // write finishes; otherwise it can render the previous payload.
+    saveWidgetSnapshot(snapshot)
+      .then(() => updateNativeWidgets(snapshot))
+      .catch(() => updateNativeWidgets(snapshot));
   }, [
     balance,
     budgetLimits,
@@ -430,10 +498,14 @@ export const WidgetSync = () => {
     primaryMetric,
     secondaryMetric,
     sharedBalance,
+    enabled.reminders,
     shopping,
     summaryBreakdown,
     textScale,
     totalPurchasesCents,
+    widgetText,
+    reminderItems,
+    remindersEnabledInSettings,
   ]);
 
   useEffect(() => {

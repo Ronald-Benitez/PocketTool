@@ -17,6 +17,7 @@ import androidx.glance.layout.Spacer
 import androidx.glance.layout.fillMaxSize
 import androidx.glance.layout.fillMaxWidth
 import androidx.glance.layout.height
+import androidx.glance.layout.width
 import androidx.glance.text.FontWeight
 
 internal class GasWidget : GlanceAppWidget() {
@@ -42,14 +43,15 @@ private fun GasContent() {
       WidgetStateView(
         state = data?.state(),
         palette = palette,
-        link = stateLink(data)
+        link = stateLink(data),
+        snapshot = snapshot
       )
       return@WidgetFrame
     }
     val volumeLabel = if (data.text("volumeUnit") == "gal") {
-      context.getString(R.string.widget_gallons)
+      widgetText(snapshot, context, "gas.gallons", R.string.widget_gallons)
     } else {
-      context.getString(R.string.widget_liters)
+      widgetText(snapshot, context, "gas.liters", R.string.widget_liters)
     }
 
     Column(modifier = GlanceModifier.fillMaxSize()) {
@@ -58,17 +60,19 @@ private fun GasContent() {
         verticalAlignment = Alignment.Vertical.CenterVertically
       ) {
         WText(
-          context.getString(R.string.widget_gas_title),
+          widgetText(snapshot, context, "titles.gas", R.string.widget_gas_title),
           palette.text,
           11,
           FontWeight.Bold,
           modifier = GlanceModifier.defaultWeight()
         )
         WText(data.text("vehicleName"), palette.textMuted, 9, maxLines = 1)
+        Spacer(GlanceModifier.width(4.dp))
+        WidgetRefresh(snapshot, palette, data.link("refresh"))
       }
       Spacer(GlanceModifier.height(2.dp))
       WText(
-        context.getString(R.string.widget_consumption_label),
+        widgetText(snapshot, context, "gas.consumption", R.string.widget_consumption_label),
         palette.textMuted,
         8,
         maxLines = 1
@@ -86,7 +90,7 @@ private fun GasContent() {
       Spacer(GlanceModifier.height(4.dp))
       Row(modifier = GlanceModifier.fillMaxWidth()) {
         Stat(
-          label = context.getString(R.string.widget_distance),
+          label = widgetText(snapshot, context, "gas.distance", R.string.widget_distance),
           value = data.text("distance") ?: "—",
           text = palette.text,
           muted = palette.textMuted,
@@ -103,14 +107,14 @@ private fun GasContent() {
       Spacer(GlanceModifier.height(2.dp))
       Row(modifier = GlanceModifier.fillMaxWidth()) {
         Stat(
-          label = context.getString(R.string.widget_group_total),
+          label = widgetText(snapshot, context, "gas.groupTotal", R.string.widget_group_total),
           value = data.text("total") ?: "—",
           text = palette.text,
           muted = palette.textMuted,
           modifier = GlanceModifier.defaultWeight()
         )
         Stat(
-          label = context.getString(R.string.widget_average_price),
+          label = widgetText(snapshot, context, "gas.averagePrice", R.string.widget_average_price),
           value = data.text("averagePrice") ?: "—",
           text = palette.text,
           muted = palette.textMuted,
@@ -119,10 +123,10 @@ private fun GasContent() {
       }
       Spacer(GlanceModifier.defaultWeight())
       if (isStale(snapshot)) {
-        StaleBanner(context, palette)
+        StaleBanner(context, palette, snapshot)
       }
       WidgetChip(
-        text = context.getString(R.string.widget_register_fuel),
+        text = widgetText(snapshot, context, "registerFuel", R.string.widget_register_fuel),
         symbol = "⛽",
         color = palette.onPrimary,
         background = palette.primary,

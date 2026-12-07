@@ -6,6 +6,8 @@
   <string name="widget_shopping_description">Summary of the last purchase and a shortcut to create one</string>
   <string name="widget_gas_name">PocketTool · Fuel</string>
   <string name="widget_gas_description">Group consumption, distance, volume, total and average price</string>
+  <string name="widget_reminders_name">PocketTool · Reminders</string>
+  <string name="widget_reminders_description">Next reminders ordered by date</string>
 
   <string name="widget_updated">Updated %1$s</string>
   <string name="widget_new_record">New</string>
@@ -25,6 +27,7 @@
   <string name="widget_group_total">Group total</string>
   <string name="widget_average_price">Average price</string>
   <string name="widget_register_fuel">Register fuel</string>
+  <string name="widget_reminders_title">Reminders</string>
 
   <plurals name="widget_items">
     <item quantity="one">%1$d item</item>
@@ -40,6 +43,8 @@
   <string name="widget_state_no_shopping_body">Create a shopping list to see its summary here.</string>
   <string name="widget_state_no_vehicle_title">Add your vehicle</string>
   <string name="widget_state_no_vehicle_body">Register fuel to see consumption and price.</string>
+  <string name="widget_state_no_reminders_title">No upcoming reminders</string>
+  <string name="widget_state_no_reminders_body">Open PocketTool to create one.</string>
   <string name="widget_empty_title">Open PocketTool to start</string>
   <string name="widget_empty_body">Add a widget after opening the app at least once.</string>
   <string name="widget_stale">Open PocketTool to update</string>

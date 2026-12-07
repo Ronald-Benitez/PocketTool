@@ -2,6 +2,7 @@ import { formatDate } from '@/src/utils/date';
 
 import type {
   GasWidgetData,
+  RemindersWidgetData,
   ShoppingWidgetData,
   SummaryWidgetData,
   WidgetLabels,
@@ -80,6 +81,7 @@ export const buildWidgetSnapshot = (
       summary: WIDGET_LINKS.summary,
       newRecord: WIDGET_LINKS.newRecord,
       settings: WIDGET_LINKS.settings,
+      refresh: WIDGET_LINKS.refresh,
     },
   };
 
@@ -106,6 +108,7 @@ export const buildWidgetSnapshot = (
     links: {
       shopping: WIDGET_LINKS.shopping,
       new: WIDGET_LINKS.shoppingNew,
+      refresh: WIDGET_LINKS.refresh,
       home: WIDGET_LINKS.home,
       settings: WIDGET_LINKS.settings,
     },
@@ -143,7 +146,32 @@ export const buildWidgetSnapshot = (
     links: {
       fuel: WIDGET_LINKS.fuel,
       register: WIDGET_LINKS.quickFuel,
+      refresh: WIDGET_LINKS.refresh,
       home: WIDGET_LINKS.home,
+      settings: WIDGET_LINKS.settings,
+    },
+  };
+
+  const reminders: RemindersWidgetData = {
+    state: !input.remindersEnabled
+      ? 'module_off'
+      : input.reminders.length === 0
+        ? 'empty'
+        : 'ready',
+    items: input.reminders.slice(0, 3).map((item) => ({
+      date: shortDate(item.date, input.language),
+      title: item.title,
+      source: item.source,
+    })),
+    notificationsEnabled: input.notificationsEnabled,
+    footer: input.notificationsEnabled
+      ? null
+      : labels.remindersOff,
+    updated,
+    links: {
+      reminders: WIDGET_LINKS.reminders,
+      home: WIDGET_LINKS.home,
+      refresh: WIDGET_LINKS.refresh,
       settings: WIDGET_LINKS.settings,
     },
   };
@@ -158,10 +186,12 @@ export const buildWidgetSnapshot = (
       light: palette(input.palette),
       dark: palette(input.palette),
     },
+    text: input.text,
     widgets: {
       summary,
       shopping,
       gas,
+      reminders,
     },
   };
 };

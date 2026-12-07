@@ -54,10 +54,10 @@ const WidgetsSettingsScreen = () => {
   const refresh = useCallback(() => {
     setRefreshing(true);
     refreshWidgets();
-    refreshNativeWidgets();
     setTimeout(() => {
+      refreshNativeWidgets();
       void readStatus().finally(() => setRefreshing(false));
-    }, 400);
+    }, 900);
   }, [readStatus]);
 
   const updatePrivacy = useCallback(
@@ -191,8 +191,7 @@ const WidgetsSettingsScreen = () => {
 
         <Surface variant='outlined' padding='lg' radius='xl'>
           <Stack gap='md'>
-            <AppText variant='label'>{t('widgets.textScaleTitle')}</AppText>
-            <AppText color='muted'>
+            <AppText variant='label'>{t('widgets.textScaleTitle')}</AppText>            <AppText color='muted'>
               {t('widgets.textScaleDescription')}
             </AppText>
             <SelectField
@@ -201,6 +200,16 @@ const WidgetsSettingsScreen = () => {
               options={textScaleOptions}
               onChange={updateTextScale}
             />
+          </Stack>
+        </Surface>
+
+        <Surface variant='outlined' padding='lg' radius='xl'>
+          <Stack gap='sm'>
+            <AppText variant='label'>{t('widgets.remindersTitle')}</AppText>
+            <AppText color='muted'>{t('widgets.sectionDescription')}</AppText>
+            <AppText variant='caption' color='muted'>
+              {t('widgets.remindersEmpty')}
+            </AppText>
           </Stack>
         </Surface>
 

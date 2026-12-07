@@ -20,6 +20,7 @@ const labels: WidgetLabels = {
   newRecord: 'Nuevo',
   shoppingOpen: 'Abierta',
   shoppingClosed: 'Cerrada',
+  remindersOff: 'Notificaciones apagadas',
   metrics: {
     consumption: 'Balance de consumo',
     cash: 'Balance de caja',
@@ -37,6 +38,44 @@ const base = (overrides: Partial<WidgetSnapshotInput> = {}): WidgetSnapshotInput
   hideAmounts: false,
   textScale: 'auto',
   palette,
+  text: {
+    updated: 'Actualizado',
+    newRecord: 'Nuevo',
+    newPurchase: 'Nueva compra',
+    registerFuel: 'Registrar gasolina',
+    income: 'Ingresos',
+    expense: 'Gastos',
+    budgetAvailable: 'Presupuesto disponible',
+    noBudget: 'Sin presupuesto',
+    limitConsumption: 'Consumo',
+    limitCash: 'Caja',
+    titles: { summary: 'Resumen', shopping: 'Compras', gas: 'Gasolina', reminders: 'Recordatorios' },
+    states: {
+      noGroupTitle: 'Elige un grupo',
+      noGroupBody: 'Usa un grupo',
+      moduleOffTitle: 'Apagado',
+      moduleOffBody: 'Actívalo',
+      noShoppingTitle: 'Sin compras',
+      noShoppingBody: 'Crea una',
+      noVehicleTitle: 'Sin vehículo',
+      noVehicleBody: 'Agrega uno',
+      noRemindersTitle: 'Sin avisos',
+      noRemindersBody: 'Crea uno',
+      emptyTitle: 'Abre PocketTool',
+      emptyBody: 'Agrega un widget',
+      stale: 'Abre PocketTool',
+    },
+    gas: {
+      consumption: 'Consumo',
+      distance: 'Distancia',
+      gallons: 'Galones',
+      liters: 'Litros',
+      groupTotal: 'Total',
+      averagePrice: 'Precio medio',
+    },
+    shopping: { itemsOne: '%d artículo', itemsOther: '%d artículos' },
+    refresh: 'Recargar',
+  },
   groupName: 'Casa',
   summaryMetrics: {
     consumption: 125000,
@@ -56,6 +95,11 @@ const base = (overrides: Partial<WidgetSnapshotInput> = {}): WidgetSnapshotInput
     expenses: { incomeCents: 0, expenseCents: 79794 },
     income: { incomeCents: 72900, expenseCents: 0 },
   },
+  remindersEnabled: true,
+  notificationsEnabled: true,
+  reminders: [
+    { date: new Date('2026-12-06T09:00:00').getTime(), title: 'Renta', source: 'fixed' },
+  ],
   primaryMetric: 'consumption',
   secondaryMetric: 'expenses',
   summariesEnabled: true,
@@ -191,5 +235,29 @@ describe('buildWidgetSnapshot', () => {
     expect(snapshot.widgets.shopping.state).toBe('no_shopping');
     expect(snapshot.widgets.shopping.total).toBeNull();
     expect(snapshot.widgets.gas.state).toBe('no_vehicle');
+  });
+});
+
+describe('reminders widget snapshot', () => {
+  it('includes localized labels and the next reminders', () => {
+    const snapshot = buildWidgetSnapshot(base(), labels);
+    expect(snapshot.text.titles.reminders).toBe('Recordatorios');
+    expect(snapshot.text.refresh).toBe('Recargar');
+    expect(snapshot.widgets.reminders.state).toBe('ready');
+    expect(snapshot.widgets.reminders.items).toHaveLength(1);
+    expect(snapshot.widgets.reminders.items[0].title).toBe('Renta');
+  });
+
+  it('marks the widget as empty without reminders', () => {
+    const snapshot = buildWidgetSnapshot(base({ reminders: [] }), labels);
+    expect(snapshot.widgets.reminders.state).toBe('empty');
+  });
+
+  it('honors the notifications-off footer', () => {
+    const snapshot = buildWidgetSnapshot(
+      base({ notificationsEnabled: false }),
+      labels
+    );
+    expect(snapshot.widgets.reminders.footer).toBe('Notificaciones apagadas');
   });
 });

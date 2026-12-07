@@ -6,6 +6,8 @@
   <string name="widget_shopping_description">Resumen de la última compra y acceso para crear una</string>
   <string name="widget_gas_name">PocketTool · Gasolina</string>
   <string name="widget_gas_description">Consumo, distancia, volumen, total y precio medio del grupo</string>
+  <string name="widget_reminders_name">PocketTool · Recordatorios</string>
+  <string name="widget_reminders_description">Próximos recordatorios ordenados por fecha</string>
 
   <string name="widget_updated">Actualizado %1$s</string>
   <string name="widget_new_record">Nuevo</string>
@@ -25,6 +27,7 @@
   <string name="widget_group_total">Total del grupo</string>
   <string name="widget_average_price">Precio medio</string>
   <string name="widget_register_fuel">Registrar gasolina</string>
+  <string name="widget_reminders_title">Recordatorios</string>
 
   <plurals name="widget_items">
     <item quantity="one">%1$d artículo</item>
@@ -40,6 +43,8 @@
   <string name="widget_state_no_shopping_body">Crea una lista de compras para ver su resumen aquí.</string>
   <string name="widget_state_no_vehicle_title">Agrega tu vehículo</string>
   <string name="widget_state_no_vehicle_body">Registra combustible para ver consumo y precio.</string>
+  <string name="widget_state_no_reminders_title">Sin avisos próximos</string>
+  <string name="widget_state_no_reminders_body">Abre PocketTool para crear uno.</string>
   <string name="widget_empty_title">Abre PocketTool para empezar</string>
   <string name="widget_empty_body">Agrega un widget después de abrir la app al menos una vez.</string>
   <string name="widget_stale">Abre PocketTool para actualizar</string>

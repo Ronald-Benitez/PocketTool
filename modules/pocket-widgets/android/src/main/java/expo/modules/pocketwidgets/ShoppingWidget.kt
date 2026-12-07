@@ -50,21 +50,21 @@ private fun ShoppingContent() {
       ) {
         Column(modifier = GlanceModifier.defaultWeight()) {
           WText(
-            context.getString(R.string.widget_shopping_title),
+            widgetText(snapshot, context, "titles.shopping", R.string.widget_shopping_title),
             palette.text,
             8,
             FontWeight.Bold,
             maxLines = 1
           )
           WText(
-            context.getString(R.string.widget_state_no_shopping_title),
+            widgetText(snapshot, context, "states.noShoppingTitle", R.string.widget_state_no_shopping_title),
             palette.textMuted,
             8,
             maxLines = 1
           )
         }
         WText(
-          "+ ${context.getString(R.string.widget_new_purchase)}",
+          "+ ${widgetText(snapshot, context, "newPurchase", R.string.widget_new_purchase)}",
           palette.primary,
           8,
           FontWeight.Bold,
@@ -79,16 +79,23 @@ private fun ShoppingContent() {
       WidgetStateView(
         state = data?.state(),
         palette = palette,
-        link = stateLink(data)
+        link = stateLink(data),
+        snapshot = snapshot
       )
       return@WidgetFrame
     }
 
-    val items = context.resources.getQuantityString(
+    val count = data.optInt("itemCount", 0)
+    val fallback = context.resources.getQuantityString(
       R.plurals.widget_items,
-      data.optInt("itemCount", 0),
-      data.optInt("itemCount", 0)
+      count,
+      count
     )
+    val template = snapshot
+      ?.optJSONObject("text")
+      ?.bundleText(if (count == 1) "shopping.itemsOne" else "shopping.itemsOther")
+      ?: fallback
+    val items = template.replace("%d", count.toString())
 
     Column(modifier = GlanceModifier.fillMaxSize()) {
       Row(
@@ -96,12 +103,14 @@ private fun ShoppingContent() {
         verticalAlignment = Alignment.Vertical.CenterVertically
       ) {
         WText(
-          context.getString(R.string.widget_shopping_title),
+          widgetText(snapshot, context, "titles.shopping", R.string.widget_shopping_title),
           palette.text,
           8,
           FontWeight.Bold,
           maxLines = 1
         )
+        Spacer(GlanceModifier.width(4.dp))
+        WidgetRefresh(snapshot, palette, data.link("refresh"))
         Spacer(GlanceModifier.width(4.dp))
         WText(
           data.text("statusLabel"),
@@ -112,7 +121,7 @@ private fun ShoppingContent() {
         )
         Spacer(GlanceModifier.defaultWeight())
         WText(
-          "+ ${context.getString(R.string.widget_new_purchase)}",
+          "+ ${widgetText(snapshot, context, "newPurchase", R.string.widget_new_purchase)}",
           palette.primary,
           7,
           FontWeight.Bold,
@@ -144,7 +153,7 @@ private fun ShoppingContent() {
       }
       Spacer(GlanceModifier.defaultWeight())
       if (isStale(snapshot)) {
-        StaleBanner(context, palette)
+        StaleBanner(context, palette, snapshot)
       }
     }
   }

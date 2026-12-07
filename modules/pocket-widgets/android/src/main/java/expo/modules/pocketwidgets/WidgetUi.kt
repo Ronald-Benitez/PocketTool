@@ -54,6 +54,45 @@ internal fun stateLink(data: JSONObject?): String? = when (data?.state()) {
   else -> data?.link("home")
 }
 
+internal fun JSONObject?.bundleText(path: String): String? {
+  var node: JSONObject = this ?: return null
+  val parts = path.split('.')
+  for (index in parts.indices) {
+    if (index == parts.size - 1) {
+      return node.optString(parts[index]).takeIf { it.isNotBlank() && it != "null" }
+    }
+    node = node.optJSONObject(parts[index]) ?: return null
+  }
+  return null
+}
+
+internal fun widgetText(
+  snapshot: JSONObject?,
+  context: Context,
+  key: String,
+  fallback: Int
+): String = snapshot?.optJSONObject("text").bundleText(key) ?: context.getString(fallback)
+
+@Composable
+internal fun WidgetRefresh(
+  snapshot: JSONObject?,
+  palette: WidgetPalette,
+  link: String?,
+  modifier: GlanceModifier = GlanceModifier
+) {
+  val context = LocalContext.current
+  val action = WidgetLinks.action(context, link)
+  val clickable = if (action != null) modifier.clickable(action) else modifier
+  WText(
+    "\u21bb",
+    palette.primary,
+    11,
+    FontWeight.Bold,
+    maxLines = 1,
+    modifier = clickable
+  )
+}
+
 internal fun isStale(snapshot: JSONObject?): Boolean {
   val generated = snapshot?.optLong("generatedAt", 0L) ?: 0L
   return generated > 0L && System.currentTimeMillis() - generated > STALE_MS
@@ -190,9 +229,24 @@ internal fun WidgetChip(
 internal fun WidgetStateView(
   state: String?,
   palette: WidgetPalette,
-  link: String?
+  link: String?,
+  snapshot: JSONObject? = null
 ) {
   val context = LocalContext.current
+  val titleKey = when (state) {
+    "no_group" -> "states.noGroupTitle"
+    "module_off" -> "states.moduleOffTitle"
+    "no_shopping" -> "states.noShoppingTitle"
+    "no_vehicle" -> "states.noVehicleTitle"
+    else -> "states.emptyTitle"
+  }
+  val bodyKey = when (state) {
+    "no_group" -> "states.noGroupBody"
+    "module_off" -> "states.moduleOffBody"
+    "no_shopping" -> "states.noShoppingBody"
+    "no_vehicle" -> "states.noVehicleBody"
+    else -> "states.emptyBody"
+  }
   val titleRes = when (state) {
     "no_group" -> R.string.widget_state_no_group_title
     "module_off" -> R.string.widget_state_module_off_title
@@ -211,9 +265,9 @@ internal fun WidgetStateView(
     modifier = GlanceModifier.fillMaxSize(),
     verticalAlignment = Alignment.Vertical.CenterVertically
   ) {
-    WText(context.getString(titleRes), palette.text, 13, FontWeight.Bold, maxLines = 2)
+    WText(widgetText(snapshot, context, titleKey, titleRes), palette.text, 13, FontWeight.Bold, maxLines = 2)
     Spacer(GlanceModifier.height(4.dp))
-    WText(context.getString(bodyRes), palette.textMuted, 10, maxLines = 3)
+    WText(widgetText(snapshot, context, bodyKey, bodyRes), palette.textMuted, 10, maxLines = 3)
     if (link != null) {
       Spacer(GlanceModifier.height(8.dp))
       WidgetChip(
@@ -230,9 +284,13 @@ internal fun WidgetStateView(
 }
 
 @Composable
-internal fun StaleBanner(context: Context, palette: WidgetPalette) {
+internal fun StaleBanner(
+  context: Context,
+  palette: WidgetPalette,
+  snapshot: JSONObject? = null
+) {
   WText(
-    context.getString(R.string.widget_stale),
+    widgetText(snapshot, context, "states.stale", R.string.widget_stale),
     palette.danger,
     9,
     FontWeight.Medium,

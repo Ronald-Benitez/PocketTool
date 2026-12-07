@@ -44,7 +44,8 @@ private fun SummaryContent() {
       WidgetStateView(
         state = data?.state(),
         palette = palette,
-        link = stateLink(data)
+        link = stateLink(data),
+        snapshot = snapshot
       )
       return@WidgetFrame
     }
@@ -62,14 +63,16 @@ private fun SummaryContent() {
           modifier = GlanceModifier.defaultWeight()
         )
         WText(
-          context.getString(R.string.widget_updated, data.optString("updated")),
+          "${widgetText(snapshot, context, "updated", R.string.widget_updated)} ${data.optString("updated")}",
           palette.textMuted,
           7,
           align = TextAlign.End
         )
+        Spacer(GlanceModifier.width(2.dp))
+        WidgetRefresh(snapshot, palette, data.link("refresh"))
         Spacer(GlanceModifier.width(4.dp))
         WidgetChip(
-          text = data.text("newRecordLabel") ?: context.getString(R.string.widget_new_record),
+          text = data.text("newRecordLabel") ?: widgetText(snapshot, context, "newRecord", R.string.widget_new_record),
           symbol = "+",
           color = palette.onPrimary,
           background = palette.primary,
@@ -91,8 +94,8 @@ private fun SummaryContent() {
           muted = palette.textMuted,
           success = palette.success,
           danger = palette.danger,
-          incomeLabel = context.getString(R.string.widget_income),
-          expenseLabel = context.getString(R.string.widget_expense),
+          incomeLabel = widgetText(snapshot, context, "income", R.string.widget_income),
+          expenseLabel = widgetText(snapshot, context, "expense", R.string.widget_expense),
           modifier = GlanceModifier.defaultWeight()
         )
         Spacer(GlanceModifier.width(8.dp))
@@ -105,8 +108,8 @@ private fun SummaryContent() {
           muted = palette.textMuted,
           success = palette.success,
           danger = palette.danger,
-          incomeLabel = context.getString(R.string.widget_income),
-          expenseLabel = context.getString(R.string.widget_expense),
+          incomeLabel = widgetText(snapshot, context, "income", R.string.widget_income),
+          expenseLabel = widgetText(snapshot, context, "expense", R.string.widget_expense),
           modifier = GlanceModifier.defaultWeight()
         )
       }
@@ -114,7 +117,7 @@ private fun SummaryContent() {
       WidgetDivider(palette.border)
       Spacer(GlanceModifier.height(4.dp))
       WText(
-        context.getString(R.string.widget_budget_available),
+        widgetText(snapshot, context, "budgetAvailable", R.string.widget_budget_available),
         palette.textMuted,
         7,
         FontWeight.Bold,
@@ -122,7 +125,7 @@ private fun SummaryContent() {
       )
       if (data.text("limitConsumption") == null && data.text("limitCash") == null) {
         WText(
-          context.getString(R.string.widget_no_budget),
+          widgetText(snapshot, context, "noBudget", R.string.widget_no_budget),
           palette.text,
           8,
           FontWeight.Bold,
@@ -131,7 +134,7 @@ private fun SummaryContent() {
       } else {
         Row(modifier = GlanceModifier.fillMaxWidth()) {
           LimitValue(
-            label = context.getString(R.string.widget_limit_consumption),
+            label = widgetText(snapshot, context, "limitConsumption", R.string.widget_limit_consumption),
             value = data.text("limitConsumption"),
             text = palette.text,
             muted = palette.textMuted,
@@ -139,7 +142,7 @@ private fun SummaryContent() {
           )
           Spacer(GlanceModifier.width(8.dp))
           LimitValue(
-            label = context.getString(R.string.widget_limit_cash),
+            label = widgetText(snapshot, context, "limitCash", R.string.widget_limit_cash),
             value = data.text("limitCash"),
             text = palette.text,
             muted = palette.textMuted,
@@ -149,7 +152,7 @@ private fun SummaryContent() {
       }
       Spacer(GlanceModifier.defaultWeight())
       if (isStale(snapshot)) {
-        StaleBanner(context, palette)
+        StaleBanner(context, palette, snapshot)
       }
     }
   }

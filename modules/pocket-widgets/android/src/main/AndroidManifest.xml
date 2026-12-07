@@ -35,5 +35,16 @@
         android:name="android.appwidget.provider"
         android:resource="@xml/widget_gas_info" />
     </receiver>
+    <receiver
+      android:name="expo.modules.pocketwidgets.RemindersWidgetReceiver"
+      android:exported="false"
+      android:label="@string/widget_reminders_name">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+      </intent-filter>
+      <meta-data
+        android:name="android.appwidget.provider"
+        android:resource="@xml/widget_reminders_info" />
+    </receiver>
   </application>
 </manifest>

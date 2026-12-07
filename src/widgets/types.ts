@@ -81,6 +81,74 @@ export type GasWidgetData = {
   links: WidgetLinks;
 };
 
+export type WidgetTextBundle = {
+  updated: string;
+  newRecord: string;
+  newPurchase: string;
+  registerFuel: string;
+  income: string;
+  expense: string;
+  budgetAvailable: string;
+  noBudget: string;
+  limitConsumption: string;
+  limitCash: string;
+  titles: {
+    summary: string;
+    shopping: string;
+    gas: string;
+    reminders: string;
+  };
+  states: {
+    noGroupTitle: string;
+    noGroupBody: string;
+    moduleOffTitle: string;
+    moduleOffBody: string;
+    noShoppingTitle: string;
+    noShoppingBody: string;
+    noVehicleTitle: string;
+    noVehicleBody: string;
+    noRemindersTitle: string;
+    noRemindersBody: string;
+    emptyTitle: string;
+    emptyBody: string;
+    stale: string;
+  };
+  gas: {
+    consumption: string;
+    distance: string;
+    gallons: string;
+    liters: string;
+    groupTotal: string;
+    averagePrice: string;
+  };
+  shopping: {
+    itemsOne: string;
+    itemsOther: string;
+  };
+  refresh: string;
+};
+
+export type ReminderWidgetState =
+  | 'ready'
+  | 'module_off'
+  | 'empty'
+  | 'stale';
+
+export type ReminderWidgetItem = {
+  date: string;
+  title: string;
+  source: 'fixed' | 'financing' | 'vehicle' | 'manual';
+};
+
+export type RemindersWidgetData = {
+  state: ReminderWidgetState;
+  items: ReminderWidgetItem[];
+  notificationsEnabled: boolean;
+  footer: string | null;
+  updated: string;
+  links: WidgetLinks;
+};
+
 export type WidgetSnapshot = {
   version: 1;
   generatedAt: number;
@@ -91,10 +159,12 @@ export type WidgetSnapshot = {
     light: WidgetPalette;
     dark: WidgetPalette;
   };
+  text: WidgetTextBundle;
   widgets: {
     summary: SummaryWidgetData;
     shopping: ShoppingWidgetData;
     gas: GasWidgetData;
+    reminders: RemindersWidgetData;
   };
 };
 
@@ -102,6 +172,7 @@ export type WidgetLabels = {
   newRecord: string;
   shoppingOpen: string;
   shoppingClosed: string;
+  remindersOff: string;
   metrics: Record<WidgetSummaryMetric, string>;
 };
 
@@ -111,6 +182,7 @@ export type WidgetSnapshotInput = {
   hideAmounts: boolean;
   textScale: WidgetTextScale;
   palette: WidgetPalette;
+  text: WidgetTextBundle;
   groupName: string | null;
   summaryMetrics: Record<WidgetSummaryMetric, number>;
   summaryBreakdown: Record<
@@ -119,8 +191,7 @@ export type WidgetSnapshotInput = {
   >;
   primaryMetric: WidgetSummaryMetric;
   secondaryMetric: WidgetSummaryMetric;
-  summariesEnabled: boolean;
-  budgetLimits: {
+  summariesEnabled: boolean;  budgetLimits: {
     consumptionCents: number;
     cashCents: number | null;
   } | null;
@@ -145,6 +216,13 @@ export type WidgetSnapshotInput = {
     totalCostCents: number;
     averagePriceCents: number | null;
   } | null;
+  remindersEnabled: boolean;
+  notificationsEnabled: boolean;
+  reminders: {
+    date: number;
+    title: string;
+    source: ReminderWidgetItem['source'];
+  }[];
 };
 
 export const WIDGET_LINKS = {
@@ -156,4 +234,6 @@ export const WIDGET_LINKS = {
   fuel: 'pockettool:///fuel',
   settings: 'pockettool:///widgets',
   quickFuel: 'pockettool:///fuel?new=1',
+  reminders: 'pockettool:///reminders',
+  refresh: 'pockettool:///widgets?refresh=1',
 } as const;
