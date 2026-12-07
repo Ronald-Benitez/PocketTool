@@ -71,9 +71,10 @@ Hotfixes · Componentes · Flujo · Deuda · Enlaces.
 | 14 | Ajustes | 24–24d |
 | 15 | Bolsas | 25–25k |
 | 16 | Datos e IA | 26–26o |
-| 17 | Widgets | 27–27c, 27e–27g |
+| 17 | Widgets | 27–27c, 27e–27i |
+| 18 | Recordatorios | 28–28p |
 
-- Estado actual: **17/17 bloques**, **130 tableros por página**, **1247
+- Estado actual: **18/18 bloques**, **148 tableros por página**, **1337
   interacciones por página**.
 - Cada página conserva un flujo: `PocketTool · Bright` y `PocketTool · Dark`,
   desde `12 · Inicio`.
@@ -118,6 +119,10 @@ Hotfixes · Componentes · Flujo · Deuda · Enlaces.
   con el flujo de ejemplo y `23g` con la ayuda completa/por bloques (`23h`).
 - **Widgets:** `27`–`27c` y `27e`–`27g` muestran las tres familias y sus estados;
   `27g` centraliza estado, privacidad, pasos y ayuda. `24 · Ajustes` enlaza `27g`.
+- **Recordatorios:** bloque `28`–`28p` con lista, filtros, vacío, vencidos, alta y
+  edición manual, confirmación, Notificaciones (permiso, maestro, fuentes, hora y
+  montos) y avisos. `24 · Ajustes` gana la fila `Recordatorios` y el drawer su
+  entrada; el widget vive en `27h`/`27i` y `27g` suma su tarjeta.
 
 ## Componentes
 

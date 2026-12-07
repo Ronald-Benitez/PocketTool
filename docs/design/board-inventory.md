@@ -2,16 +2,16 @@
 
 **Cuándo leer:** al buscar un tablero, añadir un bloque, actualizar interacciones
 o comprobar qué existe en `Bright`/`Dark`.
-**Resumen:** mapa de los 130 tableros por página, bloques terminados, propuestas
+**Resumen:** mapa de los 148 tableros por página, bloques terminados, propuestas
 y pendientes. Las cifras y la fecha se actualizan al cerrar cada bloque.
 **Secciones:** Estado · Convención · Bloques · Hotfix · Pendientes · Propuestas.
 
 ## Estado
 
-- **Última actualización:** 2026-12-06.
-- **17 de 17 bloques** terminados.
-- **130 tableros por página** (260 en total en `Bright` + `Dark`).
-- **1247 interacciones por página**, sin destinos nulos ni duplicados.
+- **Última actualización:** 2026-12-07.
+- **18 de 18 bloques** terminados.
+- **148 tableros por página** (296 en total en `Bright` + `Dark`).
+- **1337 interacciones por página**, sin destinos nulos ni duplicados.
 - Flujos: `PocketTool · Bright` y `PocketTool · Dark`, desde `12 · Inicio`.
 - Los flujos de producto cubren los bloques 1–17. Quedan fuera los tableros de
   fundamentos/kit (`01`–`10b`) y el estado de documentación `13l`; `19j` sí es
@@ -50,7 +50,8 @@ replica la estructura en ambas páginas.
 | 14 | Ajustes | `24`–`24d` | ✅ |
 | 15 | Bolsas | `25`–`25k` | ✅ |
 | 16 | Datos e IA | `26`–`26o` | ✅ |
-| 17 | Widgets | `27`–`27c`, `27e`–`27g` | ✅ |
+| 17 | Widgets | `27`–`27c`, `27e`–`27i` | ✅ |
+| 18 | Recordatorios | `28`–`28p` | ✅ |
 
 ### Detalle por bloque
 
@@ -89,13 +90,22 @@ replica la estructura en ambas páginas.
   confirmación; Agente, vista previa, prompt desactualizado, Compromisos y
   Vehículo. Incluye el switch “Datos e IA” en `24 · Ajustes` y la fila del
   drawer antes de Ajustes.
-- **27–27c, 27e–27g:** Widgets · portada con los tres widgets y cómo agregarlos; Resumen
-  4×2 con balance principal/secundario, ingresos/gastos y límites de presupuesto;
-  Compras 2×1 con última compra, estado, total, artículos, fecha y Nueva compra;
-  Gasolina 2×2 con consumo, distancia, galones, total y precio medio del grupo; estados
+- **27–27c, 27e–27i:** Widgets · portada con los cuatro widgets y cómo agregarlos;
+  Resumen 4×2 con balance principal/secundario, ingresos/gastos y límites de
+  presupuesto; Compras 2×1 con última compra, estado, total, artículos, fecha y
+  Nueva compra; Gasolina 2×2 con consumo, distancia, galones, total y precio
+  medio del grupo; Recordatorios 4×2 (`27h`) y su estado vacío (`27i`); estados
   (sin grupo, módulo apagado, montos ocultos, sin compras y datos viejos) y
-  Ajustes → Widgets con estado, selectores de resumen, compra y tamaño de texto,
-  privacidad, pasos y ayuda. `24 · Ajustes` incluye la fila `Widgets`.
+  Ajustes → Widgets con estado, selectores de resumen, compra, tamaño de texto,
+  tarjeta del widget de recordatorios, privacidad, pasos y ayuda. `24 · Ajustes`
+  incluye las filas `Recordatorios` y `Widgets`.
+- **28–28p:** Recordatorios · lista agrupada por cercanía (Hoy, Mañana, Esta
+  semana), filtros por fuente, vacío, vencidos, alta y edición manual, confirmar
+  eliminación, Notificaciones (permiso, maestro, hora, fuentes, montos y
+  próximos), sin permiso, permiso denegado, apagado, overlay de hora y cuatro
+  avisos (fijo, vehículo, manual y prueba). `24 · Ajustes` y el drawer enlazan
+  la sección. `27h`/`27i` se ubican debajo de `27f` para no tapar los widgets
+  existentes.
 
 ## Hotfix reflejado
 
@@ -121,9 +131,13 @@ replica la estructura en ambas páginas.
 - **Alcance:** `26` muestra una tarjeta compacta; `26o` filtra por año, grupos
   ordenados y entidades (ahorros, personas, compras, fijos, financiamientos,
   vehículos y bolsas).
-- **Widgets:** `27`–`27c` y `27e`–`27g` documentan las tres familias, estados y acciones;
+- **Widgets:** `27`–`27c`, `27e`–`27g` documentan las tres familias, estados y acciones;
   `27g` es la sección de Ajustes con selectores principal/secundario y de compra;
   `24` gana la fila `Widgets` en ambas páginas.
+- **Recordatorios:** `28`–`28p` en ambas páginas con drawer y fila en `24`;
+  `27h`/`27i` muestran el widget y su estado vacío; `27g` suma su tarjeta.
+  Interruptores maestro y por fuente, privacidad de montos y overlay de hora.
+  El código sigue siendo la fuente de verdad; el builder debe igualar tableros.
 
 ## Pendientes
 

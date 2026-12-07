@@ -15,6 +15,10 @@ Cerrar bloque · API · Comandos · Riesgos.
   responde `penpot`/`penpotUtils` como `undefined`, el plugin no está conectado.
 - Android Studio con AVD `Medium_Phone_API_37.0`; `adb devices` debe mostrar
   `emulator-5554`.
+- **Dispositivo primero:** ejecuta `adb devices` antes de decidir el emulador.
+  Si hay un teléfono físico conectado, úsalo; el emulador es el último recurso.
+- **ABI:** el teléfono suele ser `arm64-v8a`; el emulador `x86_64`. Compila e
+  instala el APK que coincida (`--abi arm64-v8a` o `--abi x86_64`).
 - APK local:
   `JAVA_HOME=/opt/android-studio/jbr npm run apk-local -- --no-prebuild`.
 - Capturas fuera del repo: `/tmp/opencode/shots` o `/tmp/opencode`.
@@ -83,6 +87,17 @@ Cerrar bloque · API · Comandos · Riesgos.
 
 ## API de Penpot
 
+- **El código de Penpot siempre viaja dentro de la herramienta MCP.** En el
+  runtime de Code Mode se llama
+  `tools.penpot.execute_code({ code: "…" })`; nunca escribas `penpot` o
+  `penpotUtils` sueltos en `execute`, porque ese runtime no los inyecta.
+- Síntoma de esa confusión: `Unknown identifier 'penpotUtils'` o
+  `typeof penpot === 'undefined'` **no** significan que el plugin esté caído.
+  Confirma primero la ruta de la herramienta y solo después revisa el plugin.
+- Un plugin desconectado falla al enviar la tarea o no responde; si
+  `execute_code` devuelve datos, la conexión está bien y el error es del código.
+- No reinicies contenedores por un `undefined` en Code Mode: reiniciar MCP y
+  frontend obliga a recargar la pestaña y reabrir el plugin, y pierde la sesión.
 - `penpotUtils.getPages()`, `getPageByName()`, `getPageById()`;
   `penpot.openPage(page)` cambia la página de forma asíncrona.
 - `removeInteraction` solo funciona sobre la página activa; `addInteraction`
@@ -113,6 +128,9 @@ npm run docs:audit
 ## Riesgos
 
 - **Plugin desconectado:** `penpot` undefined; reabrir el plugin.
+- **API fuera del plugin:** escribir `penpot`/`penpotUtils` en el runtime de
+  Code Mode devuelve `undefined`/`Unknown identifier`. El código va siempre en
+  `tools.penpot.execute_code`; ver “API de Penpot” y no reinicies contenedores.
 - **Página no activa:** clonar/borrar falla; abrir y esperar.
 - **Interacciones heredadas:** duplicados o destinos viejos; limpiar y revalidar.
 - **Flows automáticos:** Penpot crea varios al conectar; limpiar al final.

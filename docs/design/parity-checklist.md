@@ -65,6 +65,26 @@ Interacciones · Datos · Cierre.
 - [ ] `npm run docs:audit` en verde.
 - [ ] El builder implementó el diseño aprobado y las pruebas pasan.
 
+## Registro Fase 30
+
+**2026-12-07 · Recordatorios**
+
+- [x] Bloque 18 `28`–`28p` en Bright y Dark, misma estructura y textos.
+- [x] Drawer con Recordatorios y fila en `24 · Ajustes` en ambas páginas.
+- [x] `27h`/`27i` (widget y vacío) y tarjeta en `27g`.
+- [x] Conexiones: drawer → 28, Ajustes → 28h, chips → 28b, FAB → 28e, fila
+  manual → 28f, eliminar → 28g, hora → 28l, avisos → sección.
+- [x] Flujos únicos `PocketTool · Bright`/`Dark` desde `12 · Inicio`; sin
+  destinos nulos ni duplicados.
+- [x] Interruptores maestro y por fuente, privacidad y estados de permiso.
+- [x] Implementado: pantalla, filtros, estados, formularios, Notificaciones,
+  widget y entradas de Ajustes/drawer.
+- [x] Verificado en emulador (APK vc78): alta, edición, completar, permiso,
+  maestro, notificación de prueba y alarma programada.
+- [x] Widget registrado en el sistema con su descripción y snapshot localizado.
+- [ ] Widget visible en el launcher (QA manual) y APK en teléfono físico.
+- [ ] Exportar `.penpot` de cierre.
+
 ## Registro Fase 29
 
 **2026-12-06 · Widgets de Android**

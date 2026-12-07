@@ -19,20 +19,23 @@ description: Mantiene el espejo de diseño en Penpot, audita paridad con la app 
 ## Modo build
 
 1. Verifica Docker/Penpot/MCP y que el archivo `Pockettool` esté abierto en el
-   plugin.
-2. Trabaja en `Bright` y `Dark`; usa la página `Propuestas` solo para propuestas.
-3. Construye el tablero con tokens, textos reales y el kit de `src/ui`; respeta
+   plugin. Comprueba `adb devices`: si hay un teléfono conectado, úsalo antes
+   de levantar el emulador.
+2. Ejecuta la API **solo** con `tools.penpot.execute_code({ code })`; si usas
+   `penpot` suelto en Code Mode verás `undefined` y no es un plugin caído.
+3. Trabaja en `Bright` y `Dark`; usa la página `Propuestas` solo para propuestas.
+4. Construye el tablero con tokens, textos reales y el kit de `src/ui`; respeta
    la convención `NN · Sección`, `NNb · Tab`, `NNc · Modal`, `NNd · Estado`.
-4. Conecta drawer, tabs, botones, overlays y cierres; deja un flow por página.
-5. Exporta PNG y compara con la captura; corrige jerarquía, espaciado, color y
+5. Conecta drawer, tabs, botones, overlays y cierres; deja un flow por página.
+6. Exporta PNG y compara con la captura; corrige jerarquía, espaciado, color y
    truncamientos.
-6. Actualiza `docs/design/board-inventory.md`, el plan de la fase vigente y la
+7. Actualiza `docs/design/board-inventory.md`, el plan de la fase vigente y la
    ayuda si cambió algo visible.
-7. Registra defectos de app en la sección Hallazgos del plan de la fase vigente;
+8. Registra defectos de app en la sección Hallazgos del plan de la fase vigente;
    no los corrijas desde el diseño.
-8. Ejecuta `npm run docs:audit` y recorre el flow en visualización.
-9. Al cerrar fase o antes de un cambio grande, exporta el `.penpot` a
-   `docs/design/penpot/` y valídalo con `unzip -t`; ver `penpot-backup.md`.
+9. Ejecuta `npm run docs:audit` y recorre el flow en visualización.
+10. Al cerrar fase o antes de un cambio grande, exporta el `.penpot` a
+    `docs/design/penpot/` y valídalo con `unzip -t`; ver `penpot-backup.md`.
 
 ## Paridad y builder
 

@@ -143,9 +143,15 @@ start_penpot() {
 }
 
 start_emulator() {
-  section "Emulador"
-  if adb devices | awk 'NR>1 && $2=="device" {found=1} END {exit !found}'; then
-    ok "dispositivo ADB conectado"
+  section "Dispositivo"
+  local connected
+  connected="$(adb devices | awk 'NR>1 && $2=="device" {print $1; exit}')"
+  if [[ -n "$connected" ]]; then
+    if [[ "$connected" == emulator-* ]]; then
+      ok "emulador conectado ($connected)"
+    else
+      ok "teléfono conectado ($connected); no se levanta emulador"
+    fi
     return
   fi
   if ! command_exists emulator; then fail "emulator no está en PATH"; return; fi
@@ -175,6 +181,17 @@ build_apk() {
 }
 
 newest_apk() {
+  local abi
+  abi="$(adb shell getprop ro.product.cpu.abi 2>/dev/null | tr -d '\r')"
+  local match=""
+  if [[ -n "$abi" ]]; then
+    match="$(find "$APK_DIR" -maxdepth 1 -name "*${abi}*.apk" -printf '%T@ %p\n' 2>/dev/null \
+      | sort -nr | head -n 1 | cut -d' ' -f2-)"
+  fi
+  if [[ -n "$match" ]]; then
+    printf '%s\n' "$match"
+    return
+  fi
   find "$APK_DIR" -maxdepth 1 -name '*.apk' -printf '%T@ %p\n' 2>/dev/null \
     | sort -nr | head -n 1 | cut -d' ' -f2-
 }
@@ -189,7 +206,7 @@ install_apk() {
   fi
   ok "APK $(basename "$apk")"
   adb install -r "$apk" >/dev/null
-  ok "instalado en el emulador"
+  ok "instalado en el dispositivo conectado"
   if [[ "$LAUNCH_APP" == "1" ]]; then
     adb shell monkey -p com.empanada.PoketTool -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1 || true
     ok "app lanzada"
