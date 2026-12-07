@@ -28,6 +28,8 @@ vive en una sola capa. El procedimiento y los límites están en la skill
   [bolsas](architecture/domains/bags.md).
 - [`architecture/features.md`](architecture/features.md): experiencia, flags,
   presets, captura rápida y ayuda por módulo.
+- [`architecture/widgets.md`](architecture/widgets.md): widgets de Android,
+  snapshot, módulo Glance, deep links, refresco y builds.
 - [`architecture/dependencies.md`](architecture/dependencies.md): índice de
   dependencias y reglas de decisión. Detalle en
   [datos](architecture/dependencies/data.md), [pantallas](architecture/dependencies/screens.md),
@@ -97,6 +99,10 @@ vive en una sola capa. El procedimiento y los límites están en la skill
   filtros, relaciones del contexto y ayuda completa, archivado con la Fase 28.
 - [`legacy/fase-28-verificacion.md`](legacy/fase-28-verificacion.md): QA, APK,
   hotfixes y pendientes de la Fase 28, archivado.
+
+- [`legacy/fase-29-widgets-android-plan.md`](legacy/fase-29-widgets-android-plan.md):
+  widgets de Android, módulo Glance, snapshot, deep links, ajustes y cierre
+  (Fase 29), finalizado y archivado.
 
 ### Contexto para agentes
 

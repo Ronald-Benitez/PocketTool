@@ -4,9 +4,9 @@
 histórico de PocketTool.
 **Resumen:** estado de las fases, fase activa y enlaces al detalle histórico y a
 la arquitectura. Las reglas no viven aquí.
-**Secciones:** Estado · Fase activa · Resumen histórico · Decisiones.
+**Secciones:** Estado · Fase activa · Histórico · Decisiones.
 
-**Última actualización:** 2026-12-05
+**Última actualización:** 2026-12-06
 
 ## Estado
 
@@ -42,6 +42,7 @@ la arquitectura. Las reglas no viven aquí.
 | Fase 26 — Estética limpia y correcciones | ✅ Finalizada | 2026-12-04 |
 | Fase 27 — Bolsas de valores a mano alzada | ✅ Finalizada | 2026-12-04 |
 | Fase 28 — Datos e IA: export/import y agente | ✅ Finalizada | 2026-12-05 |
+| Fase 29 — Widgets de Android con módulo nativo | ✅ Finalizada | 2026-12-06 |
 
 ## Fase activa
 
@@ -52,8 +53,8 @@ No hay fase activa.
 Arquitectura vigente: [`architecture/ui.md`](architecture/ui.md),
 [`architecture/domains.md`](architecture/domains.md),
 [`architecture/features.md`](architecture/features.md) y
-[`database.md`](database.md). El detalle de cada fase, con criterios, commits y
-verificaciones, vive en [`legacy/README.md`](legacy/README.md).
+[`database.md`](database.md). El detalle por fase vive en
+[`legacy/README.md`](legacy/README.md).
 
 - **Fases 0–6:** base técnica, migraciones, ORM, repositorios, UI, traducciones y
   centro de ayuda.
@@ -95,6 +96,18 @@ verificaciones, vive en [`legacy/README.md`](legacy/README.md).
   [`legacy/fase-28-contrato-ia.md`](legacy/fase-28-contrato-ia.md),
   [`legacy/fase-28-diseno-ia.md`](legacy/fase-28-diseno-ia.md) y
   [`legacy/fase-28-verificacion.md`](legacy/fase-28-verificacion.md).
+
+## Resultado Fase 29
+
+- `pocket-widgets` con Glance: Resumen 4×2, Compras 2×1 y Gasolina 2×2;
+  snapshot, estados, escala de texto, refresco y deep links `/widgets`,
+  `/shopping`, `/fuel` y `/quick-record`.
+- Ajustes de resumen, compra y texto; respaldo Penpot rev318 con 130 tableros,
+  1247 interacciones y 4 páginas.
+- Verificación: `typecheck`, 524 tests, `test:db`, lint 0, `doctor` 20/20,
+  `docs:audit`, `expo export`; APK vc65 instalada.
+- Commits: `c48caa0`, `0d0c455`, `7c83120`, `74b2514`, `6b4e578`. Detalle:
+  [`legacy/fase-29-widgets-android-plan.md`](legacy/fase-29-widgets-android-plan.md).
 
 ## Decisiones
 

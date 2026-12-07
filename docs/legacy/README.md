@@ -95,6 +95,9 @@ detalle, usa `**Secciones:**` y busca el encabezado con
 - [`fase-28-verificacion.md`](fase-28-verificacion.md): QA, APK, simulación de
   IA externa, hotfixes de Presupuestos/Ahorros y pendientes no bloqueantes,
   archivado con la Fase 28.
+- [`fase-29-widgets-android-plan.md`](fase-29-widgets-android-plan.md): widgets
+  nativos Android con Glance, snapshot, refresco automático, deep links, ajustes
+  y respaldo Penpot (Fase 29), implementado, verificado y archivado.
 - [`db-summary.md`](db-summary.md): resumen anterior de la base de datos,
   reemplazado por [`../database.md`](../database.md).
 - [`migration-history.md`](migration-history.md): tabla histórica de las
