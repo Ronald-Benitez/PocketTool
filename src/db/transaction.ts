@@ -1,5 +1,7 @@
 import type { SQLiteDatabase } from 'expo-sqlite';
 
+import { notifyDataChanged } from './dataEvents';
+
 export type TransactionDatabase = SQLiteDatabase;
 
 const isWeb = () => typeof document !== 'undefined';
@@ -20,11 +22,13 @@ export const withExclusiveTransaction = async <T>(
     await db.withTransactionAsync(async () => {
       result = await task(db);
     });
+    notifyDataChanged();
     return result;
   }
 
   await db.withExclusiveTransactionAsync(async (txn) => {
     result = await task(txn);
   });
+  notifyDataChanged();
   return result;
 };

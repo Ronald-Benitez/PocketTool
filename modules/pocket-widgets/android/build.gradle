@@ -1,0 +1,37 @@
+buildscript {
+  repositories {
+    mavenCentral()
+  }
+  dependencies {
+    def kotlinVersion = project.findProperty('android.kotlinVersion') ?: '2.2.0'
+    classpath("org.jetbrains.kotlin.plugin.compose:org.jetbrains.kotlin.plugin.compose.gradle.plugin:${kotlinVersion}")
+  }
+}
+
+apply plugin: 'com.android.library'
+apply plugin: 'expo-module-gradle-plugin'
+apply plugin: 'org.jetbrains.kotlin.plugin.compose'
+
+group = 'expo.modules.pocketwidgets'
+version = '0.1.0'
+
+android {
+  namespace "expo.modules.pocketwidgets"
+  defaultConfig {
+    versionCode 1
+    versionName "0.1.0"
+    consumerProguardFiles("proguard-rules.pro")
+  }
+  buildFeatures {
+    compose true
+  }
+  lintOptions {
+    abortOnError false
+  }
+}
+
+dependencies {
+  implementation 'androidx.glance:glance-appwidget:1.2.0'
+  implementation 'androidx.work:work-runtime-ktx:2.10.5'
+  testImplementation 'junit:junit:4.13.2'
+}

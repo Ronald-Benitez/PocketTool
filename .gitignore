@@ -5,6 +5,7 @@ dist/
 extras/
 # Proyecto nativo generado por `expo prebuild` (npm run apk-local).
 /android/
+/modules/*/android/build/
 npm-debug.*
 *.jks
 *.p8

@@ -5,7 +5,10 @@
     "version": "4.0.8",
     "orientation": "portrait",
     "icon": "./assets/images/icon3.png",
-    "scheme": "myapp",
+    "scheme": [
+      "pockettool",
+      "myapp"
+    ],
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": true

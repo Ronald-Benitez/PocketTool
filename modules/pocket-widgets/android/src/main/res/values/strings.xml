@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="widget_summary_name">PocketTool · Summary</string>
+  <string name="widget_summary_description">Balance, month, next payment and new record</string>
+  <string name="widget_shopping_name">PocketTool · Shopping</string>
+  <string name="widget_shopping_description">Summary of the last purchase and a shortcut to create one</string>
+  <string name="widget_gas_name">PocketTool · Fuel</string>
+  <string name="widget_gas_description">Group consumption, distance, volume, total and average price</string>
+
+  <string name="widget_updated">Updated %1$s</string>
+  <string name="widget_new_record">New</string>
+  <string name="widget_expense">Expenses</string>
+  <string name="widget_income">Income</string>
+  <string name="widget_budget_available">Budget available</string>
+  <string name="widget_no_budget">No budget</string>
+  <string name="widget_limit_consumption">Consumption</string>
+  <string name="widget_limit_cash">Cash</string>
+  <string name="widget_shopping_title">Shopping</string>
+  <string name="widget_new_purchase">New purchase</string>
+  <string name="widget_gas_title">Fuel</string>
+  <string name="widget_consumption_label">Average consumption</string>
+  <string name="widget_distance">Distance</string>
+  <string name="widget_gallons">Gallons</string>
+  <string name="widget_liters">Liters</string>
+  <string name="widget_group_total">Group total</string>
+  <string name="widget_average_price">Average price</string>
+  <string name="widget_register_fuel">Register fuel</string>
+
+  <plurals name="widget_items">
+    <item quantity="one">%1$d item</item>
+    <item quantity="other">%1$d items</item>
+  </plurals>
+
+  <string name="widget_open">Open</string>
+  <string name="widget_state_no_group_title">Choose a group</string>
+  <string name="widget_state_no_group_body">Widgets use the active group in PocketTool.</string>
+  <string name="widget_state_module_off_title">Module is off</string>
+  <string name="widget_state_module_off_body">Enable it in Settings to see this widget.</string>
+  <string name="widget_state_no_shopping_title">No purchases yet</string>
+  <string name="widget_state_no_shopping_body">Create a shopping list to see its summary here.</string>
+  <string name="widget_state_no_vehicle_title">Add your vehicle</string>
+  <string name="widget_state_no_vehicle_body">Register fuel to see consumption and price.</string>
+  <string name="widget_empty_title">Open PocketTool to start</string>
+  <string name="widget_empty_body">Add a widget after opening the app at least once.</string>
+  <string name="widget_stale">Open PocketTool to update</string>
+</resources>

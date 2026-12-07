@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="widget_summary_name">PocketTool · Resumen</string>
+  <string name="widget_summary_description">Saldo, mes, próximo pago y registro nuevo</string>
+  <string name="widget_shopping_name">PocketTool · Compras</string>
+  <string name="widget_shopping_description">Resumen de la última compra y acceso para crear una</string>
+  <string name="widget_gas_name">PocketTool · Gasolina</string>
+  <string name="widget_gas_description">Consumo, distancia, volumen, total y precio medio del grupo</string>
+
+  <string name="widget_updated">Actualizado %1$s</string>
+  <string name="widget_new_record">Nuevo</string>
+  <string name="widget_expense">Gastos</string>
+  <string name="widget_income">Ingresos</string>
+  <string name="widget_budget_available">Presupuesto disponible</string>
+  <string name="widget_no_budget">Sin presupuesto</string>
+  <string name="widget_limit_consumption">Consumo</string>
+  <string name="widget_limit_cash">Caja</string>
+  <string name="widget_shopping_title">Compras</string>
+  <string name="widget_new_purchase">Nueva compra</string>
+  <string name="widget_gas_title">Gasolina</string>
+  <string name="widget_consumption_label">Consumo medio</string>
+  <string name="widget_distance">Distancia</string>
+  <string name="widget_gallons">Galones</string>
+  <string name="widget_liters">Litros</string>
+  <string name="widget_group_total">Total del grupo</string>
+  <string name="widget_average_price">Precio medio</string>
+  <string name="widget_register_fuel">Registrar gasolina</string>
+
+  <plurals name="widget_items">
+    <item quantity="one">%1$d artículo</item>
+    <item quantity="other">%1$d artículos</item>
+  </plurals>
+
+  <string name="widget_open">Abrir</string>
+  <string name="widget_state_no_group_title">Elige un grupo</string>
+  <string name="widget_state_no_group_body">Los widgets usan el grupo activo de PocketTool.</string>
+  <string name="widget_state_module_off_title">Módulo apagado</string>
+  <string name="widget_state_module_off_body">Actívalo en Ajustes para ver este widget.</string>
+  <string name="widget_state_no_shopping_title">Aún no hay compras</string>
+  <string name="widget_state_no_shopping_body">Crea una lista de compras para ver su resumen aquí.</string>
+  <string name="widget_state_no_vehicle_title">Agrega tu vehículo</string>
+  <string name="widget_state_no_vehicle_body">Registra combustible para ver consumo y precio.</string>
+  <string name="widget_empty_title">Abre PocketTool para empezar</string>
+  <string name="widget_empty_body">Agrega un widget después de abrir la app al menos una vez.</string>
+  <string name="widget_stale">Abre PocketTool para actualizar</string>
+</resources>

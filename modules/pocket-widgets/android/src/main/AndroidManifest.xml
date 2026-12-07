@@ -1,0 +1,39 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <application>
+    <receiver
+      android:name="expo.modules.pocketwidgets.SummaryWidgetReceiver"
+      android:exported="false"
+      android:label="@string/widget_summary_name">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+      </intent-filter>
+      <meta-data
+        android:name="android.appwidget.provider"
+        android:resource="@xml/widget_summary_info" />
+    </receiver>
+
+    <receiver
+      android:name="expo.modules.pocketwidgets.ShoppingWidgetReceiver"
+      android:exported="false"
+      android:label="@string/widget_shopping_name">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+      </intent-filter>
+      <meta-data
+        android:name="android.appwidget.provider"
+        android:resource="@xml/widget_shopping_info" />
+    </receiver>
+
+    <receiver
+      android:name="expo.modules.pocketwidgets.GasWidgetReceiver"
+      android:exported="false"
+      android:label="@string/widget_gas_name">
+      <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+      </intent-filter>
+      <meta-data
+        android:name="android.appwidget.provider"
+        android:resource="@xml/widget_gas_info" />
+    </receiver>
+  </application>
+</manifest>

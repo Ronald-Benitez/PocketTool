@@ -12,6 +12,7 @@ import {
 import { planCurrentGroup } from '@/src/domain/groups/auto';
 import type { GroupPeriodMode } from '@/src/domain/groups/types';
 import { mapDatabaseError } from '@/src/db/errors';
+import { notifyDataChanged } from '@/src/db/dataEvents';
 import { withExclusiveTransaction } from '@/src/db/transaction';
 import {
   clearOwnerParticipants,
@@ -186,18 +187,28 @@ export const useTableRepository = <T extends TableName>(table: T) => {
 
   const existsById = async (id: number) => (await orm.getById(id)) !== null;
 
-  const add = async (values: object) => orm.insert(values as never);
+  const add = async (values: object) => {
+    const id = await orm.insert(values as never);
+    notifyDataChanged();
+    return id;
+  };
 
   const edit = async (values: object & { id?: number }) => {
     const { id, ...rest } = values as Record<string, unknown> & { id?: number };
     if (!id) throw new Error(`Cannot update ${table} without an id`);
     await orm.update(id, rest as never);
+    notifyDataChanged();
   };
 
-  const deleteById = async (id: number) => orm.delete(id);
+  const deleteById = async (id: number) => {
+    await orm.delete(id);
+    notifyDataChanged();
+  };
 
-  const deleteWithWhere = async (column: string, value: string | number | boolean | null) =>
-    orm.deleteWhere(column, value);
+  const deleteWithWhere = async (column: string, value: string | number | boolean | null) => {
+    await orm.deleteWhere(column, value);
+    notifyDataChanged();
+  };
 
   return {
     fetchAll,
