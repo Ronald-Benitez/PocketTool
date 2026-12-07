@@ -82,7 +82,7 @@ Interacciones · Datos · Cierre.
 - [x] Verificado en emulador (APK vc78): alta, edición, completar, permiso,
   maestro, notificación de prueba y alarma programada.
 - [x] Widget registrado en el sistema con su descripción y snapshot localizado.
-- [ ] Widget visible en el launcher (QA manual) y APK en teléfono físico.
+- [x] Widget visible en el launcher y APK vc79 validado en teléfono físico.
 - [ ] Exportar `.penpot` de cierre.
 
 ## Registro Fase 29
