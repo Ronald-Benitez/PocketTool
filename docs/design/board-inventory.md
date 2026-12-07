@@ -2,19 +2,18 @@
 
 **Cuándo leer:** al buscar un tablero, añadir un bloque, actualizar interacciones
 o comprobar qué existe en `Bright`/`Dark`.
-**Resumen:** mapa de los 124 tableros por página, bloques terminados, propuestas
+**Resumen:** mapa de los 130 tableros por página, bloques terminados, propuestas
 y pendientes. Las cifras y la fecha se actualizan al cerrar cada bloque.
 **Secciones:** Estado · Convención · Bloques · Hotfix · Pendientes · Propuestas.
 
 ## Estado
 
-- **Última actualización:** 2026-12-05.
-- **16 de 16 bloques** terminados.
-- **124 tableros por página** (248 en total en `Bright` + `Dark`).
-- **1227 interacciones por página** (555 navegaciones, 448 overlays, 224
-  cierres), sin destinos nulos ni duplicados.
+- **Última actualización:** 2026-12-06.
+- **17 de 17 bloques** terminados.
+- **130 tableros por página** (260 en total en `Bright` + `Dark`).
+- **1247 interacciones por página**, sin destinos nulos ni duplicados.
 - Flujos: `PocketTool · Bright` y `PocketTool · Dark`, desde `12 · Inicio`.
-- Los flujos de producto cubren los bloques 1–16. Quedan fuera los tableros de
+- Los flujos de producto cubren los bloques 1–17. Quedan fuera los tableros de
   fundamentos/kit (`01`–`10b`) y el estado de documentación `13l`; `19j` sí es
   alcanzable desde la compra confirmada.
 
@@ -28,7 +27,7 @@ y pendientes. Las cifras y la fecha se actualizan al cerrar cada bloque.
 | `NNd · Estado` | Estado especial o documentación | `19j · Compras · Cerrada` |
 | `P0N` | Propuesta puntual | `P04 · Compra · sin selector` |
 
-Un bloque nuevo usa el siguiente número libre (`27` para el siguiente bloque) y
+Un bloque nuevo usa el siguiente número libre (`28` para el siguiente bloque) y
 replica la estructura en ambas páginas.
 
 ## Bloques
@@ -51,6 +50,7 @@ replica la estructura en ambas páginas.
 | 14 | Ajustes | `24`–`24d` | ✅ |
 | 15 | Bolsas | `25`–`25k` | ✅ |
 | 16 | Datos e IA | `26`–`26o` | ✅ |
+| 17 | Widgets | `27`–`27c`, `27e`–`27g` | ✅ |
 
 ### Detalle por bloque
 
@@ -89,6 +89,13 @@ replica la estructura en ambas páginas.
   confirmación; Agente, vista previa, prompt desactualizado, Compromisos y
   Vehículo. Incluye el switch “Datos e IA” en `24 · Ajustes` y la fila del
   drawer antes de Ajustes.
+- **27–27c, 27e–27g:** Widgets · portada con los tres widgets y cómo agregarlos; Resumen
+  4×2 con balance principal/secundario, ingresos/gastos y límites de presupuesto;
+  Compras 2×1 con última compra, estado, total, artículos, fecha y Nueva compra;
+  Gasolina 2×2 con consumo, distancia, galones, total y precio medio del grupo; estados
+  (sin grupo, módulo apagado, montos ocultos, sin compras y datos viejos) y
+  Ajustes → Widgets con estado, selectores de resumen, compra y tamaño de texto,
+  privacidad, pasos y ayuda. `24 · Ajustes` incluye la fila `Widgets`.
 
 ## Hotfix reflejado
 
@@ -114,6 +121,9 @@ replica la estructura en ambas páginas.
 - **Alcance:** `26` muestra una tarjeta compacta; `26o` filtra por año, grupos
   ordenados y entidades (ahorros, personas, compras, fijos, financiamientos,
   vehículos y bolsas).
+- **Widgets:** `27`–`27c` y `27e`–`27g` documentan las tres familias, estados y acciones;
+  `27g` es la sección de Ajustes con selectores principal/secundario y de compra;
+  `24` gana la fila `Widgets` en ambas páginas.
 
 ## Pendientes
 
@@ -127,6 +137,8 @@ replica la estructura en ambas páginas.
 - El swipe se documenta con `13l`; no es un gesto reproducible en Penpot.
 - El resultado de importación (toast, “Ver sección afectada” y “Restaurar
   respaldo previo”) no tiene tablero propio: `26i` vuelve a la tab Importar.
+- Recorrer el flow de Widgets en visualización: `24` → `27g` → ayuda y las
+  acciones de `27b`–`27c`, `27e`–`27f` hacia Inicio, Registros, Compras y Combustible.
 
 ## Play Store (marketing)
 

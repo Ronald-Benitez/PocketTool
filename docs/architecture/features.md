@@ -122,6 +122,18 @@ captura no cambian la etiqueta del preset.
   valores después de un guardado correcto y nunca adivina con opciones ambiguas.
 - Ninguno de los dos cambia el payload ni las validaciones de `saveRecord`.
 
+## Widgets de Android
+
+- Solo Android; el módulo local `pocket-widgets` usa Jetpack Glance y recibe un
+  snapshot de la app. No abre SQLite ni escribe registros.
+- Tres widgets: Resumen, Compras y Gasolina. El Resumen abre un registro nuevo;
+  Compras resume la última compra y abre una nueva; Gasolina abre el formulario
+  de combustible.
+- Se publican al arrancar, al volver a primer plano y tras guardar; no hay
+  refresco en segundo plano.
+- Ajustes → Widgets controla privacidad y actualización manual. Detalle en
+  [`widgets.md`](widgets.md).
+
 ## Agregar una feature
 
 1. Agrega el ID a `FeatureId` y su definición en `definitions.ts` con grupo,

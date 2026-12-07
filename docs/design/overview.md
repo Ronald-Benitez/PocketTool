@@ -71,9 +71,10 @@ Hotfixes · Componentes · Flujo · Deuda · Enlaces.
 | 14 | Ajustes | 24–24d |
 | 15 | Bolsas | 25–25k |
 | 16 | Datos e IA | 26–26o |
+| 17 | Widgets | 27–27c, 27e–27g |
 
-- Estado actual: **16/16 bloques**, **124 tableros por página**, **1227
-  interacciones por página** (555 navegaciones, 448 overlays, 224 cierres).
+- Estado actual: **17/17 bloques**, **130 tableros por página**, **1247
+  interacciones por página**.
 - Cada página conserva un flujo: `PocketTool · Bright` y `PocketTool · Dark`,
   desde `12 · Inicio`.
 - `Propuestas` contiene P01–P07 de los fixes de grupo global, registros,
@@ -115,6 +116,8 @@ Hotfixes · Componentes · Flujo · Deuda · Enlaces.
   `Dark` para evitar el solape con `25`.
 - **Ayuda:** `23b` comparte el tema como Markdown (`23e`); el hub enlaza `23f`
   con el flujo de ejemplo y `23g` con la ayuda completa/por bloques (`23h`).
+- **Widgets:** `27`–`27c` y `27e`–`27g` muestran las tres familias y sus estados;
+  `27g` centraliza estado, privacidad, pasos y ayuda. `24 · Ajustes` enlaza `27g`.
 
 ## Componentes
 

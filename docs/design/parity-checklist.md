@@ -65,6 +65,29 @@ Interacciones · Datos · Cierre.
 - [ ] `npm run docs:audit` en verde.
 - [ ] El builder implementó el diseño aprobado y las pruebas pasan.
 
+## Registro Fase 29
+
+**2026-12-06 · Widgets de Android**
+
+- [x] `27`–`27c` y `27e`–`27g` existen en Bright y Dark, con el mismo contenido y sin flows
+  extra.
+- [x] Portada, tres widgets, estados, ajustes y fila `Widgets` en
+  `24 · Ajustes`.
+- [x] Acciones conectadas a Inicio, Resumen, Compras, Combustible, grupo, ayuda
+  y alta nueva.
+- [x] Tokens Bright/Dark, tipografía y datos de ejemplo (`Casa`, Diciembre 2026).
+- [x] Resumen con balance principal y secundario, ingresos/gastos y límites de
+  presupuesto; Compras 2×1 con filtro general/abierta/cerrada; selectores de
+  resumen, compra y tamaño de texto en `27g`.
+- [x] Ayuda `widgets` bilingüe y ajustes con privacidad.
+- [x] APK release instalado; Resumen, Compras (estado vacío) y Gasolina
+  renderizados con snapshot real. R8 conserva las tres clases de widget.
+- [x] APK final vc65 instalada aceptando el aviso de MIUI.
+- [x] Deep links `quick-record`, `/shopping?new=1`, `/widgets` y `/fuel?new=1`
+  probados en teléfono.
+- [ ] Previews PNG del catálogo del launcher (hoy usa el icono).
+- [ ] QA manual de Resumen, Compras y Gasolina en teléfono y launcher alternativo.
+
 ## Registro Fase 28
 
 **2026-12-05 · Datos e IA**
