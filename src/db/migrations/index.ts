@@ -31,6 +31,7 @@ import shoppingItemQuantities from './0028_shopping_item_quantities';
 import savingsInitialOrder from './0029_savings_initial_order';
 import normalizeShoppingUnits from './0030_normalize_shopping_units';
 import bags from './0031_bags';
+import reminders from './0032_reminders';
 
 export interface Migration {
   version: number;
@@ -74,4 +75,5 @@ export const migrations: Migration[] = [
   savingsInitialOrder,
   normalizeShoppingUnits,
   bags,
+  reminders,
 ];

@@ -3,7 +3,7 @@
 > Documento generado por `scripts/generate-db-artifacts.js`. No editar a mano.
 > Fuente de verdad: `src/db/schema/tables.ts`.
 
-Versión de esquema: **31**
+Versión de esquema: **32**
 
 ## Convenciones
 
@@ -20,43 +20,44 @@ completo.
 
 | Tabla | Física | Entidad | Columnas | Índices | Línea |
 | --- | --- | --- | ---: | ---: | ---: |
-| `Groups` | `groups` | `Group` | 11 | 2 | 61 |
-| `PaymentTypes` | `payment_types` | `PaymentType` | 6 | 0 | 85 |
-| `PaymentMethods` | `payment_methods` | `PaymentMethod` | 17 | 1 | 100 |
-| `Categories` | `categories` | `Category` | 5 | 0 | 131 |
-| `RecordTypes` | `record_types` | `RecordType` | 7 | 0 | 145 |
-| `Fixed` | `fixed_records` | `FixedRecord` | 10 | 4 | 161 |
-| `People` | `people` | `Person` | 7 | 1 | 188 |
-| `Records` | `records` | `RecordEntry` | 18 | 7 | 207 |
-| `PaidCredits` | `paid_credits` | `PaidCredit` | 8 | 3 | 245 |
-| `Financings` | `financings` | `Financing` | 27 | 2 | 269 |
-| `FinancingPayments` | `financing_payments` | `FinancingPayment` | 19 | 2 | 311 |
-| `FinancingAdjustments` | `financing_adjustments` | `FinancingAdjustment` | 13 | 1 | 345 |
-| `PersonSettlements` | `person_settlements` | `PersonSettlement` | 10 | 2 | 372 |
-| `SharedExpenseParticipants` | `shared_expense_participants` | `SharedExpenseParticipant` | 11 | 2 | 397 |
-| `SharedPaymentAllocations` | `shared_payment_allocations` | `SharedPaymentAllocation` | 13 | 3 | 423 |
-| `BudgetTemplates` | `budget_templates` | `BudgetTemplate` | 8 | 0 | 452 |
-| `BudgetTemplateItems` | `budget_template_items` | `BudgetTemplateItem` | 13 | 4 | 469 |
-| `BudgetPlans` | `budget_plans` | `BudgetPlan` | 10 | 2 | 499 |
-| `BudgetLines` | `budget_lines` | `BudgetLine` | 15 | 6 | 524 |
-| `Savings` | `savings` | `Saving` | 21 | 1 | 558 |
-| `SavingsHistory` | `savings_history` | `SavingsHistoryEntry` | 17 | 4 | 591 |
-| `SavingsSettings` | `savings_settings` | `SavingsSetting` | 9 | 0 | 625 |
-| `GroupClosings` | `group_closings` | `GroupClosing` | 18 | 2 | 645 |
-| `GroupClosingLines` | `group_closing_lines` | `GroupClosingLine` | 20 | 9 | 678 |
-| `ChartPreferences` | `chart_preferences` | `ChartPreference` | 11 | 1 | 720 |
-| `ShoppingLists` | `shopping_lists` | `ShoppingList` | 10 | 2 | 743 |
-| `ShoppingListItems` | `shopping_list_items` | `ShoppingListItem` | 11 | 1 | 768 |
-| `Bags` | `bags` | `Bag` | 5 | 1 | 793 |
-| `BagItems` | `bag_items` | `BagItem` | 13 | 1 | 810 |
-| `Migrations` | `migrations` | `Migration` | 3 | 0 | 837 |
-| `Vehicles` | `vehicles` | `Vehicle` | 19 | 1 | 847 |
-| `VehicleFuelEntries` | `vehicle_fuel_entries` | `VehicleFuelEntry` | 19 | 2 | 878 |
-| `VehicleMaintenance` | `vehicle_maintenance` | `VehicleMaintenanceEntry` | 13 | 2 | 912 |
-| `VehicleMaintenanceItems` | `vehicle_maintenance_items` | `VehicleMaintenanceItem` | 10 | 1 | 940 |
-| `VehicleReminders` | `vehicle_reminders` | `VehicleReminder` | 17 | 1 | 964 |
-| `VehicleSettings` | `vehicle_settings` | `VehicleSetting` | 7 | 0 | 995 |
-| `VehicleExpenseLinks` | `vehicle_expense_links` | `VehicleExpenseLink` | 6 | 3 | 1013 |
+| `Groups` | `groups` | `Group` | 11 | 2 | 62 |
+| `PaymentTypes` | `payment_types` | `PaymentType` | 6 | 0 | 86 |
+| `PaymentMethods` | `payment_methods` | `PaymentMethod` | 17 | 1 | 101 |
+| `Categories` | `categories` | `Category` | 5 | 0 | 132 |
+| `RecordTypes` | `record_types` | `RecordType` | 7 | 0 | 146 |
+| `Fixed` | `fixed_records` | `FixedRecord` | 10 | 4 | 162 |
+| `People` | `people` | `Person` | 7 | 1 | 189 |
+| `Records` | `records` | `RecordEntry` | 18 | 7 | 208 |
+| `PaidCredits` | `paid_credits` | `PaidCredit` | 8 | 3 | 246 |
+| `Financings` | `financings` | `Financing` | 27 | 2 | 270 |
+| `FinancingPayments` | `financing_payments` | `FinancingPayment` | 19 | 2 | 312 |
+| `FinancingAdjustments` | `financing_adjustments` | `FinancingAdjustment` | 13 | 1 | 346 |
+| `PersonSettlements` | `person_settlements` | `PersonSettlement` | 10 | 2 | 373 |
+| `SharedExpenseParticipants` | `shared_expense_participants` | `SharedExpenseParticipant` | 11 | 2 | 398 |
+| `SharedPaymentAllocations` | `shared_payment_allocations` | `SharedPaymentAllocation` | 13 | 3 | 424 |
+| `BudgetTemplates` | `budget_templates` | `BudgetTemplate` | 8 | 0 | 453 |
+| `BudgetTemplateItems` | `budget_template_items` | `BudgetTemplateItem` | 13 | 4 | 470 |
+| `BudgetPlans` | `budget_plans` | `BudgetPlan` | 10 | 2 | 500 |
+| `BudgetLines` | `budget_lines` | `BudgetLine` | 15 | 6 | 525 |
+| `Savings` | `savings` | `Saving` | 21 | 1 | 559 |
+| `SavingsHistory` | `savings_history` | `SavingsHistoryEntry` | 17 | 4 | 592 |
+| `SavingsSettings` | `savings_settings` | `SavingsSetting` | 9 | 0 | 626 |
+| `GroupClosings` | `group_closings` | `GroupClosing` | 18 | 2 | 646 |
+| `GroupClosingLines` | `group_closing_lines` | `GroupClosingLine` | 20 | 9 | 679 |
+| `ChartPreferences` | `chart_preferences` | `ChartPreference` | 11 | 1 | 721 |
+| `ShoppingLists` | `shopping_lists` | `ShoppingList` | 10 | 2 | 744 |
+| `ShoppingListItems` | `shopping_list_items` | `ShoppingListItem` | 11 | 1 | 769 |
+| `Bags` | `bags` | `Bag` | 5 | 1 | 794 |
+| `BagItems` | `bag_items` | `BagItem` | 13 | 1 | 811 |
+| `Migrations` | `migrations` | `Migration` | 3 | 0 | 838 |
+| `Vehicles` | `vehicles` | `Vehicle` | 19 | 1 | 848 |
+| `VehicleFuelEntries` | `vehicle_fuel_entries` | `VehicleFuelEntry` | 19 | 2 | 879 |
+| `VehicleMaintenance` | `vehicle_maintenance` | `VehicleMaintenanceEntry` | 13 | 2 | 913 |
+| `VehicleMaintenanceItems` | `vehicle_maintenance_items` | `VehicleMaintenanceItem` | 10 | 1 | 941 |
+| `VehicleReminders` | `vehicle_reminders` | `VehicleReminder` | 17 | 1 | 965 |
+| `VehicleSettings` | `vehicle_settings` | `VehicleSetting` | 7 | 0 | 996 |
+| `VehicleExpenseLinks` | `vehicle_expense_links` | `VehicleExpenseLink` | 6 | 3 | 1014 |
+| `Reminders` | `reminders` | `Reminder` | 8 | 1 | 1036 |
 
 ## Groups (`groups`)
 
@@ -1029,6 +1030,26 @@ Relaciones navegables: `Records`, `Records.RecordTypes`, `Records.Groups`, `Reco
 - `idx_vehicle_expense_links_record` (record_id) UNIQUE
 - `idx_vehicle_expense_links_fuel` (fuel_entry_id) UNIQUE WHERE fuel_entry_id IS NOT NULL
 - `idx_vehicle_expense_links_maintenance` (maintenance_id) UNIQUE WHERE maintenance_id IS NOT NULL
+
+Triggers de auditoría: `created_at`/`updated_at` gestionados automáticamente.
+
+## Reminders (`reminders`)
+
+Entidad TypeScript: `Reminder`
+
+| Columna | SQL | TS | Notas |
+| --- | --- | --- | --- |
+| `id` | `INTEGER` | `number` | PK, autoincrement |
+| `title` | `TEXT` | `string` | NOT NULL |
+| `notes` | `TEXT` | `string` |  |
+| `due_at` | `INTEGER` | `TimestampMs` | NOT NULL, kind=timestamp |
+| `completed_at` | `INTEGER` | `TimestampMs` | kind=timestamp |
+| `created_at` | `INTEGER` | `TimestampMs` | kind=timestamp, default=null |
+| `updated_at` | `INTEGER` | `TimestampMs` | kind=timestamp, default=null |
+| `deleted_at` | `INTEGER` | `TimestampMs` | kind=timestamp, default=null |
+
+Índices:
+- `idx_reminders_due` (due_at) WHERE deleted_at IS NULL AND completed_at IS NULL
 
 Triggers de auditoría: `created_at`/`updated_at` gestionados automáticamente.
 

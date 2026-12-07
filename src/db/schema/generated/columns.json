@@ -2740,5 +2740,15 @@
     "VehicleMaintenance.Vehicles.created_at": "VehicleMaintenance.Vehicles.created_at",
     "VehicleMaintenance.Vehicles.updated_at": "VehicleMaintenance.Vehicles.updated_at",
     "VehicleMaintenance.Vehicles.deleted_at": "VehicleMaintenance.Vehicles.deleted_at"
+  },
+  "Reminders": {
+    "id": "id",
+    "title": "title",
+    "notes": "notes",
+    "due_at": "due_at",
+    "completed_at": "completed_at",
+    "created_at": "created_at",
+    "updated_at": "updated_at",
+    "deleted_at": "deleted_at"
   }
 }

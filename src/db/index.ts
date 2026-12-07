@@ -22,6 +22,7 @@ export {
   useShoppingListsRepository,
   useRecordSourcesRepository,
   useBagsRepository,
+  useRemindersRepository,
 } from './repositories';
 
 export { useRecordsRepository as useRecords } from './repositories';

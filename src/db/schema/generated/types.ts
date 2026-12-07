@@ -511,3 +511,12 @@ export interface VehicleExpenseLink extends Entity {
   created_at?: TimestampMs | null;
   updated_at?: TimestampMs | null;
 }
+
+export interface Reminder extends Entity, SoftDeletable {
+  title: string;
+  notes?: string | null;
+  due_at: TimestampMs;
+  completed_at?: TimestampMs | null;
+  created_at?: TimestampMs | null;
+  updated_at?: TimestampMs | null;
+}

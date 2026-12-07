@@ -561,6 +561,20 @@ export const vehicleExpenseLinkInputSchema = z
     { message: 'Exactly one vehicle entry is required', path: ['fuel_entry_id'] }
   );
 
+export const reminderInputSchema = z
+  .object({
+    title: z.string().trim().min(1).max(120),
+    notes: z.string().trim().max(1000).nullable().optional(),
+    due_at: timestamp,
+    completed_at: timestamp.nullable().optional(),
+    ...auditTimestamps,
+  })
+  .strict();
+
+export const reminderUpdateSchema = reminderInputSchema
+  .partial()
+  .extend(updateMeta);
+
 export const savingStatus = z.enum(['active', 'archived']);
 export const savingRecordsMode = z.enum(['separate', 'linked']);
 export const savingContributionRule = z.enum(['none', 'percent', 'fixed']);

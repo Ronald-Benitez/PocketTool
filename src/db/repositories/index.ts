@@ -996,4 +996,5 @@ export type {
 
 export { useBagsRepository } from './bags';
 export type { BagDetail, BagSummary, BagsRepository } from './bags';
+export { useRemindersRepository } from './reminders';
 

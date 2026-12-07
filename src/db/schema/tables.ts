@@ -1,6 +1,6 @@
 import type { TableDefinition, TableSchema } from '../types';
 
-export const SCHEMA_VERSION = 31;
+export const SCHEMA_VERSION = 32;
 
 export type TableName =
   | 'Groups'
@@ -39,6 +39,7 @@ export type TableName =
   | 'ShoppingListItems'
   | 'Bags'
   | 'BagItems'
+  | 'Reminders'
   | 'Migrations';
 
 const softDelete = { name: 'deleted_at', type: 'INTEGER', kind: 'timestamp', defaultValue: null } as const;
@@ -1295,6 +1296,27 @@ export const APP_SCHEMA: Record<TableName, TableDefinition> = {
         columns: ['maintenance_id'],
         unique: true,
         where: 'maintenance_id IS NOT NULL',
+      },
+    ],
+  },
+  Reminders: {
+    name: 'Reminders',
+    sqlName: 'reminders',
+    entity: 'Reminder',
+    columns: [
+      { name: 'id', type: 'INTEGER', primaryKey: true, autoIncrement: true },
+      { name: 'title', type: 'TEXT', notNull: true },
+      { name: 'notes', type: 'TEXT' },
+      { name: 'due_at', type: 'INTEGER', kind: 'timestamp', notNull: true },
+      { name: 'completed_at', type: 'INTEGER', kind: 'timestamp' },
+      ...timestamps,
+      softDelete,
+    ],
+    indexes: [
+      {
+        name: 'idx_reminders_due',
+        columns: ['due_at'],
+        where: 'deleted_at IS NULL AND completed_at IS NULL',
       },
     ],
   },

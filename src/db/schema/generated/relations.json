@@ -269,5 +269,6 @@
     "VehicleFuelEntries.Vehicles": "VehicleFuelEntries.Vehicles",
     "VehicleMaintenance": "VehicleMaintenance",
     "VehicleMaintenance.Vehicles": "VehicleMaintenance.Vehicles"
-  }
+  },
+  "Reminders": {}
 }

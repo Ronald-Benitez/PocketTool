@@ -50,7 +50,10 @@ No edites esos archivos a mano.
 4. Para cambios de código, prefiere `src/db/schema/metadata.ts` o
    `src/db/schema/generated/columns.json` antes que el documento completo.
 
-## Tablas clave
+## Tablas
+
+- `Reminders` (`reminders`): recordatorios manuales (`title`, `notes`,
+  `due_at`, `completed_at`) con soft delete; migración `0032`. clave
 
 El inventario completo de tablas, columnas, índices y relaciones está en
 [`schema.md`](schema.md). Estas son las tablas con semántica especial:
@@ -88,7 +91,9 @@ El historial completo (0001–0031) vive en `src/db/migrations/` y en
 `0030` normaliza unidades antiguas de Compras (`u` → `unit`); la `0031` crea
 `bags` y `bag_items` para las bolsas de valores copiados.
 
-Reglas: transacción exclusiva, registro tras el commit, `PRAGMA user_version`
+Reglas: transacción en la misma conexión al arrancar (una exclusiva en otra
+conexión puede dar `database is locked` con WAL), registro tras el commit y
+`PRAGMA user_version`
 como versión rápida, sin capturar errores y tabla `migrations` creada antes del
 runner. El detalle está en [`../src/db/AGENTS.md`](../src/db/AGENTS.md) y en la
 skill `pockettool-db`.

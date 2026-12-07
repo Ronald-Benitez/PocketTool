@@ -66,6 +66,7 @@ import type {
   ShoppingListItem,
   Insertable,
   UpdateEntity,
+  Reminder,
 } from '../interfaces/schema';
 
 export type BaseSchemaMap = {
@@ -105,6 +106,7 @@ export type BaseSchemaMap = {
   ShoppingListItems: ShoppingListItem;
   Bags: Bag;
   BagItems: BagItem;
+  Reminders: Reminder;
   Migrations: Migration;
 };
 
@@ -147,6 +149,7 @@ export type RelationsSchemaMap = {
   ShoppingListItems: ShoppingListItem;
   Bags: Bag;
   BagItems: BagItem;
+  Reminders: Reminder;
   Migrations: Migration;
 };
 
