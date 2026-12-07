@@ -12,12 +12,12 @@ Problemas.
 | Dato | Valor |
 | --- | --- |
 | Archivo | `docs/design/penpot/pockettool.penpot` |
-| Tamaño | 19 MB |
-| SHA-256 | `7f256b023a1dee7c733fa21aaeb005cd3e3f52acff7ba0932968689c462a3af3` |
+| Tamaño | 35 MB |
+| SHA-256 | `54dd88b7a1114059295864128b5b5ca13de84dc13abb7ec37adf2afa82d8b824` |
 | File ID | `36bdccea-6225-81d0-8009-05a5cba3683d` |
-| Revisión | 198 |
+| Revisión | 318 |
 | Penpot | 2.18.7 |
-| Contenido | `Bright` (94 tableros), `Dark` (94), `Propuestas` (8) |
+| Contenido | `Bright` (130 tableros), `Dark` (130), `Propuestas` (8), `Play Store` (56) |
 
 El `.penpot` es un ZIP con JSON y assets. Es el único artefacto que se versiona:
 conserva páginas, tableros, tokens, componentes, interacciones y flows.
@@ -63,9 +63,8 @@ tokens de acceso personales: el pipeline de exportación lee la cookie de sesió
    APK.
 2. En Penpot, crear un proyecto nuevo e **Import files** con el `.penpot`.
 3. Abrir el archivo importado y comprobar:
-   - páginas `Bright`, `Dark` y `Propuestas`;
-   - 94 tableros por página principal;
-   - 725 interacciones por página;
+   - páginas `Bright`, `Dark`, `Propuestas` y `Play Store`;
+   - 130 tableros por página principal y 1247 interacciones;
    - flows `PocketTool · Bright` y `PocketTool · Dark` desde `12 · Inicio`.
 4. Abrir el plugin de Penpot sobre el archivo importado para reconectar el MCP.
 5. Si el import crea un **File ID nuevo**, actualizar
