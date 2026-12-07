@@ -2,7 +2,6 @@ import { type SQLiteDatabase } from 'expo-sqlite';
 
 import { APP_SCHEMA, SCHEMA_VERSION } from './schema';
 import { migrations } from './migrations';
-import { withExclusiveTransaction } from './transaction';
 import { ensureIndexes, ensureSchema, ensureTimestampTriggers } from './schema/apply';
 import { seedDefaults } from './schema/seed';
 import { createTableSql, quoteIdent } from './schema/sql';
@@ -38,6 +37,24 @@ const getRecordedVersion = async (db: SQLiteDatabase): Promise<number> => {
   }
 };
 
+/**
+ * Startup migrations run on the provider's own connection. Using an exclusive
+ * transaction on a second connection can hit `database is locked` with WAL,
+ * because the main connection may hold a read lock from the previous query.
+ */
+const runInStartupTransaction = async (
+  db: SQLiteDatabase,
+  task: (txn: SQLiteDatabase) => Promise<void>
+) => {
+  if (typeof db.withTransactionAsync === 'function') {
+    await db.withTransactionAsync(async () => {
+      await task(db);
+    });
+    return;
+  }
+  await task(db);
+};
+
 export const runMigrations = async (db: SQLiteDatabase) => {
   const userVersion = await getUserVersion(db);
   const recordedVersion = await getRecordedVersion(db);
@@ -46,7 +63,7 @@ export const runMigrations = async (db: SQLiteDatabase) => {
   for (const migration of migrations) {
     if (migration.version <= version) continue;
 
-    await withExclusiveTransaction(db, async (txn) => {
+    await runInStartupTransaction(db, async (txn) => {
       await txn.execAsync('PRAGMA legacy_alter_table = ON;');
       try {
         await migration.up(txn);
@@ -56,7 +73,7 @@ export const runMigrations = async (db: SQLiteDatabase) => {
     });
 
     // Only record the migration after its transaction has committed.
-    await withExclusiveTransaction(db, async (txn) => {
+    await runInStartupTransaction(db, async (txn) => {
       await txn.runAsync(
         `INSERT OR IGNORE INTO ${quoteIdent(APP_SCHEMA.Migrations.sqlName)} (migration_name, applied_at) VALUES (?, ?)`,
         migration.name,
@@ -69,10 +86,21 @@ export const runMigrations = async (db: SQLiteDatabase) => {
   }
 };
 
-async function migrateDb(db: SQLiteDatabase) {
+const isLockedError = (cause: unknown) =>
+  String(cause instanceof Error ? cause.message : cause)
+    .toLowerCase()
+    .includes('locked');
+
+async function migrateOnce(db: SQLiteDatabase) {
   const latestMigration = migrations[migrations.length - 1]?.version ?? 0;
   if (latestMigration < SCHEMA_VERSION) {
     throw new Error('SCHEMA_VERSION_WITHOUT_MIGRATION');
+  }
+
+  try {
+    await db.execAsync('PRAGMA busy_timeout = 5000;');
+  } catch {
+    // Older SQLite builds may ignore busy_timeout.
   }
 
   try {
@@ -100,6 +128,20 @@ async function migrateDb(db: SQLiteDatabase) {
   const currentVersion = await getUserVersion(db);
   if (currentVersion < SCHEMA_VERSION) {
     await db.execAsync(`PRAGMA user_version = ${SCHEMA_VERSION};`);
+  }
+}
+
+/**
+ * A locked database is usually transient (a previous process releasing WAL).
+ * Retry once before failing startup; never leave the app on a blank screen.
+ */
+async function migrateDb(db: SQLiteDatabase) {
+  try {
+    await migrateOnce(db);
+  } catch (cause) {
+    if (!isLockedError(cause)) throw cause;
+    await new Promise((resolve) => setTimeout(resolve, 600));
+    await migrateOnce(db);
   }
 }
 

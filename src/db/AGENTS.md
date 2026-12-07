@@ -10,8 +10,9 @@ referencia en [`../../docs/database.md`](../../docs/database.md).
   `npm run db:generate`. **No los edites a mano.**
 - Al cambiar el esquema: edita `tables.ts`, sube `SCHEMA_VERSION`, crea la
   migración en `src/db/migrations/`, actualiza zod y regenera artefactos.
-- Migraciones: transacción exclusiva, registrar después del commit, propagar
-  errores. `ensureSchema` es la red de seguridad y nunca multiplica por 100 una
+- Migraciones: transacción en la misma conexión del arranque (`withTransactionAsync`),
+  `busy_timeout`, reintento si la base está bloqueada, registrar tras el commit
+  y propagar errores. `ensureSchema` es la red de seguridad y nunca multiplica por 100 una
   columna monetaria entera.
 - `src/db/schema/apply.ts` normaliza y reconstruye tablas; `migration.ts` hace
   bootstrap, pragmas y runner.
