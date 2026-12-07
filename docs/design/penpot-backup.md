@@ -41,21 +41,86 @@ No se exporta automáticamente en cada cambio: un snapshot por cierre de fase o
 antes de un cambio grande. El archivo pesa ~19 MB porque incluye todos los
 objetos; es normal. Solo se conserva el último en el árbol de trabajo.
 
-### Exportación por API
+### Exportación por API (procedimiento completo)
 
-Para automatizar hace falta una cookie `auth-token` de una sesión con acceso al
-archivo. El comando es:
+La API **solo acepta una cookie de sesión** `auth-token`; los tokens de acceso
+personales (`access_token`) y el `userToken` del MCP devuelven `401`. Cuando no
+haya una sesión de navegador a mano, se obtiene una así:
 
-```text
-POST /api/rpc/command/export-binfile
-Accept: text/event-stream
-Content-Type: application/json
+1. Requisitos: los flags `enable-prepl-server` y `login-with-password` del
+   compose (ya vienen activos) y el puerto interno **6063** del backend.
+2. Respalda el hash actual y crea una contraseña temporal con el REPL de Penpot
+   (deriva el hash con su propio algoritmo, no vale un argon2 externo):
 
-{"file-id":"...","include-libraries":false,"embed-assets":false}
-```
+   ```bash
+   docker exec penpot-penpot-postgres-1 psql -U penpot -d penpot -tA \
+     -c "select password from profile;" > /tmp/penpot-password.backup
 
-La respuesta es SSE y termina con `event: end` y la URL del archivo. No uses
-tokens de acceso personales: el pipeline de exportación lee la cookie de sesión.
+   # REPL JSON de una línea; la respuesta es {"tag":"ret","val":true,...}
+   docker exec penpot-penpot-backend-1 bash -lc 'exec 3<>/dev/tcp/127.0.0.1/6063; \
+     printf "%s\n" "{\"cmd\":\"update-profile\",\"params\":{\"email\":\"TU-EMAIL\",\"password\":\"TEMP-PASS\"}}" >&3; \
+     IFS= read -r -t 8 line <&3; echo "$line"'
+   ```
+
+   Comandos del REPL (`app/srepl/cli.clj`): `echo`, `create-profile`,
+   `update-profile`, `derive-password`, `delete-profile`, `search-profile` y
+   `authenticate`. El protocolo es **JSON por línea**, no EDN, y el puerto es
+   6063 (no 6060).
+
+3. Inicia sesión y guarda la cookie:
+
+   ```bash
+   curl -s -c /tmp/penpot.cookies -o /tmp/login.json \
+     -w 'http:%{http_code}\n' \
+     -X POST http://localhost:9001/api/rpc/command/login-with-password \
+     -H 'Content-Type: application/json' \
+     --data '{"email":"TU-EMAIL","password":"TEMP-PASS"}'
+   ```
+
+4. Exporta y descarga:
+
+   ```bash
+   curl -s -b /tmp/penpot.cookies -o /tmp/export.sse \
+     -X POST http://localhost:9001/api/rpc/command/export-binfile \
+     -H 'Accept: text/event-stream' -H 'Content-Type: application/json' \
+     --data '{"file-id":"36bdccea-6225-81d0-8009-05a5cba3683d","include-libraries":false,"embed-assets":false}'
+
+   URL=$(grep -A1 'event: end' /tmp/export.sse | grep '^data:' \
+     | sed -E 's/.*"~(uri|#uri)":"([^"]+)".*/\2/' | tail -1)
+   curl -s -b /tmp/penpot.cookies -o /tmp/pockettool.penpot "$URL"
+   ```
+
+   La respuesta SSE termina en `event: end` con `{"~#uri":"http://localhost:9001/assets/by-id/..."}`.
+
+5. Restaura la contraseña y limpia cualquier perfil temporal:
+
+   ```bash
+   OLD=$(cat /tmp/penpot-password.backup)
+   docker exec penpot-penpot-postgres-1 psql -U penpot -d penpot \
+     -c "update profile set password='$OLD' where email='TU-EMAIL';"
+   # Si creaste un perfil de prueba, bórralo (la protección de borrado exige esto):
+   docker exec penpot-penpot-postgres-1 psql -U penpot -d penpot \
+     -c "SET rules.deletion_protection TO off; delete from profile where email='BOT-EMAIL';"
+   rm -f /tmp/penpot.cookies /tmp/login.json /tmp/export.sse
+   ```
+
+6. Reemplaza el snapshot, valida y actualiza checksum y tabla:
+
+   ```bash
+   cp /tmp/pockettool.penpot docs/design/penpot/pockettool.penpot
+   cd docs/design/penpot
+   unzip -t pockettool.penpot | tail -1
+   sha256sum pockettool.penpot > pockettool.penpot.sha256
+   ```
+
+Notas:
+
+- El REPL y el login por contraseña son herramientas de desarrollo local; no se
+  usan en producción ni se documentan credenciales reales en el repositorio.
+- Un `argon2` generado fuera de Penpot **no** sirve para `login-with-password`;
+  usa siempre `update-profile` o `create-profile` del REPL.
+- Si el ZIP pesa más de ~40 MB es normal: incluye objetos y assets.
+- No dejes contraseñas temporales, cookies ni perfiles de prueba al terminar.
 
 ## Restaurar
 
