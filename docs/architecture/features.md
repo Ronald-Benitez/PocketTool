@@ -25,6 +25,7 @@ Pantallas · Escaneo de facturas · Captura · Agregar una feature · Pruebas.
 | `people` | modules | — | — | — | ✅ |
 | `shared` | modules | `people` | — | — | ✅ |
 | `ai` | modules | — | ✅ | ✅ | ✅ |
+| `reminders` | modules | — | ✅ | ✅ | ✅ |
 | `charts` | advanced | — | — | ✅ | ✅ |
 | `filters` | advanced | — | — | ✅ | ✅ |
 | `advancedCatalogs` | advanced | — | — | — | ✅ |
@@ -40,7 +41,8 @@ exporta. Apagarlo oculta la sección y conserva los datos y prompts guardados.
 
 ## Presets
 
-- **Esencial:** día a día. Registros, resumen, alta rápida y valores recordados.
+- **Esencial:** día a día. Registros, resumen, alta rápida, valores recordados y
+  recordatorios.
 - **Equilibrado:** añade compromisos, financiamientos, créditos, presupuestos,
   compras, gráficos, filtros y catálogos avanzados.
 - **Completo:** todos los módulos. `quickAdd` y `smartDefaults` quedan apagados
@@ -94,6 +96,9 @@ captura no cambian la etiqueta del preset.
   el grupo y los catálogos disponibles.
 - Alta de registro: compartidos y origen en ahorros según flags; al editar un
   registro existente se conservan los vínculos aunque el módulo esté oculto.
+- Recordatorios: lista manuales y próximos avisos; Ajustes → Notificaciones
+  controla permiso, maestro, fuentes y hora. Detalle en
+  [`reminders.md`](reminders.md).
 - Ayuda: el hub filtra temas por feature; los temas núcleo siempre se muestran.
 
 ## Escaneo de facturas

@@ -43,6 +43,7 @@ la arquitectura. Las reglas no viven aquí.
 | Fase 27 — Bolsas de valores a mano alzada | ✅ Finalizada | 2026-12-04 |
 | Fase 28 — Datos e IA: export/import y agente | ✅ Finalizada | 2026-12-05 |
 | Fase 29 — Widgets de Android con módulo nativo | ✅ Finalizada | 2026-12-06 |
+| Fase 30 — Recordatorios y notificaciones locales | ✅ Finalizada | 2026-12-07 |
 
 ## Fase activa
 
@@ -72,42 +73,42 @@ Arquitectura vigente: [`architecture/ui.md`](architecture/ui.md),
 
 ## Resultado Fase 27
 
-- Tablas `Bags`/`BagItems`, migración `0031` y repositorio transaccional.
-- Captura por pulsación larga en cualquier monto con `$`; valores copiados sin
-  dependencia del origen.
-- Selector de contexto, lista/detalle de bolsas, formularios y ayuda bilingüe.
-- Verificación: `typecheck`, 420 tests, `test:db`, lint sin errores, `doctor`
-  20/20 y `docs:audit` verde; APK local probado en el emulador.
-- Detalle: [`legacy/fase-27-bolsas-mano-alzada-plan.md`](legacy/fase-27-bolsas-mano-alzada-plan.md)
-  y [`legacy/fase-27-cobertura-captura.md`](legacy/fase-27-cobertura-captura.md).
+- Bolsas, captura universal y selector de contexto con ayuda bilingüe;
+  verificado y probado en emulador. Detalle:
+  [`legacy/fase-27-bolsas-mano-alzada-plan.md`](legacy/fase-27-bolsas-mano-alzada-plan.md).
 
 ## Resultado Fase 28
 
-- Sección 16 “Datos e IA” con Exportar, Importar y Agente; flag `ai` y ayuda
-  compartible completa o por bloques.
-- Contrato `pockettool-ai` v1, export de 13 bloques, import aditivo con backup,
-  prompts con estructura por bloque y agente.
-- QA en emulador, simulación de IA externa y hotfixes de Presupuestos y Ahorros;
-  APK probado por el usuario.
+- Sección 16 “Datos e IA” con Exportar, Importar y Agente; flag `ai`, contrato
+  `pockettool-ai` v1, export de 13 bloques e import aditivo con backup.
+- QA en emulador, simulación de IA externa y hotfixes; APK probado por el usuario.
 - Verificación: `typecheck`, 515 tests, `test:db`, lint 0 errores, `doctor`
   20/20, `docs:audit` verde y `expo export`.
-- Commit: `e8bfb29` (`feat(ai): datos e IA, prompts y cierre de fase 28`).
-- Detalle: [`legacy/fase-28-datos-ia-plan.md`](legacy/fase-28-datos-ia-plan.md),
-  [`legacy/fase-28-contrato-ia.md`](legacy/fase-28-contrato-ia.md),
-  [`legacy/fase-28-diseno-ia.md`](legacy/fase-28-diseno-ia.md) y
-  [`legacy/fase-28-verificacion.md`](legacy/fase-28-verificacion.md).
+- Detalle: [`legacy/fase-28-datos-ia-plan.md`](legacy/fase-28-datos-ia-plan.md).
 
 ## Resultado Fase 29
 
-- `pocket-widgets` con Glance: Resumen 4×2, Compras 2×1 y Gasolina 2×2;
-  snapshot, estados, escala de texto, refresco y deep links `/widgets`,
-  `/shopping`, `/fuel` y `/quick-record`.
-- Ajustes de resumen, compra y texto; respaldo Penpot rev318 con 130 tableros,
-  1247 interacciones y 4 páginas.
+- `pocket-widgets`: Resumen 4×2, Compras 2×1 y Gasolina 2×2;
+  snapshot, estados, escala de texto, refresco y deep links.
+- Ajustes de resumen, compra y texto; respaldo Penpot con 130 tableros.
 - Verificación: `typecheck`, 524 tests, `test:db`, lint 0, `doctor` 20/20,
   `docs:audit`, `expo export`; APK vc65 instalada.
-- Commits: `c48caa0`, `0d0c455`, `7c83120`, `74b2514`, `6b4e578`. Detalle:
-  [`legacy/fase-29-widgets-android-plan.md`](legacy/fase-29-widgets-android-plan.md).
+- Detalle: [`legacy/fase-29-widgets-android-plan.md`](legacy/fase-29-widgets-android-plan.md).
+
+## Resultado Fase 30
+
+- Recordatorios manuales y automáticos (compromisos, financiamientos y vehículo)
+  con notificaciones locales, permiso, maestro, fuentes y privacidad de montos.
+- Tabla `Reminders` (migración `0032`, `SCHEMA_VERSION 32`) y flag `reminders`;
+  ajustes y agenda en AsyncStorage.
+- Widget Android “Recordatorios” 4×2 localizado, con estados y recarga
+  `refresh=1`. Bloque Penpot 18 (`28`–`28p`, `27h`/`27i`).
+- QA en emulador y teléfono; corregidos bloqueo de base, bucle de renders,
+  validación al guardar y textos de widgets.
+- Verificación: `typecheck`, 556 tests, `test:db`, lint 0, `doctor` 20/20,
+  `docs:audit`; APK vc79 validado en teléfono.
+- Commits: `d3909db`, `06cd896`, `539fade`, `8866d40`, `0be8ba9`, `b8f5fe4`.
+  Detalle: [`legacy/fase-30-recordatorios-plan.md`](legacy/fase-30-recordatorios-plan.md).
 
 ## Decisiones
 

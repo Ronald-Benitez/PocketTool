@@ -30,6 +30,8 @@ vive en una sola capa. El procedimiento y los límites están en la skill
   presets, captura rápida y ayuda por módulo.
 - [`architecture/widgets.md`](architecture/widgets.md): widgets de Android,
   snapshot, módulo Glance, deep links, refresco y builds.
+- [`architecture/reminders.md`](architecture/reminders.md): fuentes, ajustes,
+  programación local, permisos, widget y cómo agregar una fuente.
 - [`architecture/dependencies.md`](architecture/dependencies.md): índice de
   dependencias y reglas de decisión. Detalle en
   [datos](architecture/dependencies/data.md), [pantallas](architecture/dependencies/screens.md),
@@ -100,6 +102,9 @@ vive en una sola capa. El procedimiento y los límites están en la skill
 - [`legacy/fase-28-verificacion.md`](legacy/fase-28-verificacion.md): QA, APK,
   hotfixes y pendientes de la Fase 28, archivado.
 
+- [`legacy/fase-30-recordatorios-plan.md`](legacy/fase-30-recordatorios-plan.md):
+  recordatorios manuales y automáticos, notificaciones locales, widget de
+  próximos avisos y correcciones de QA (Fase 30), finalizado y archivado.
 - [`legacy/fase-29-widgets-android-plan.md`](legacy/fase-29-widgets-android-plan.md):
   widgets de Android, módulo Glance, snapshot, deep links, ajustes y cierre
   (Fase 29), finalizado y archivado.

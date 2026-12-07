@@ -11,6 +11,7 @@
 | `usePendingFixeds` | `Fixed`, `Records`, participantes, `useConfigs` | `fixeds`; los montos compartidos dependen de `shared`/`people`. |
 | `useBudgetPlan` / `useBudgetProjection` / `useBudgetObligations` | `BudgetPlans`, `Financings`, `Savings`, `Vehicle*`, `PaidCredits` y `SummaryMode` | `budget`; obligaciones filtradas por `financings`, `savings`, `vehicle` y `credits`. |
 | `useRecordDefaults` | `recordDefaults` | `smartDefaults`. |
+| `useReminderSettings` / `useReminderPlan` | `remindersSettings` y `remindersSchedule` (AsyncStorage) | Programa, reconcilia y publica los próximos avisos; respeta `reminders`. |
 | `useDashboardLayout` | `dashboardLayout` (AsyncStorage) | Core; el orden y la visibilidad no dependen de flags. |
 | `useAutoGroup` | Grupos del periodo | Core. |
 | `ResumesStore` | `Records`, `PaidCredits`, `SavingsHistory`, `PersonSettlements` | `summaries`; las filas de ahorros/compartidos se ocultan por flag. |

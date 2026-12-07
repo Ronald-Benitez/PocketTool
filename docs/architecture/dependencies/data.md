@@ -20,4 +20,5 @@
 | `filters` | `Records` y campos de `src/domain/records/filterFields.ts`; `src/domain/filters/*`. |
 | `advancedCatalogs` | `PaymentTypes`, `RecordTypes` (gestión); `Categories` y `PaymentMethods` son catálogos base. |
 | `quickAdd` | `AddItem`, `RecordTypes`, `Categories`, `PaymentMethods`. |
+| `reminders` | `Reminders`, `Fixed`, `Financings`, `VehicleReminders` y `remindersSettings` (AsyncStorage). |
 | `smartDefaults` | `recordDefaults` (AsyncStorage), `AddItem`, catálogos anteriores. |

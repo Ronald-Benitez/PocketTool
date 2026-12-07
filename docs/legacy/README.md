@@ -98,6 +98,10 @@ detalle, usa `**Secciones:**` y busca el encabezado con
 - [`fase-29-widgets-android-plan.md`](fase-29-widgets-android-plan.md): widgets
   nativos Android con Glance, snapshot, refresco automático, deep links, ajustes
   y respaldo Penpot (Fase 29), implementado, verificado y archivado.
+- [`fase-30-recordatorios-plan.md`](fase-30-recordatorios-plan.md):
+  recordatorios manuales y automáticos, notificaciones locales, widget de
+  próximos avisos, migración `0032` y correcciones de QA (Fase 30),
+  implementado, verificado y archivado.
 - [`db-summary.md`](db-summary.md): resumen anterior de la base de datos,
   reemplazado por [`../database.md`](../database.md).
 - [`migration-history.md`](migration-history.md): tabla histórica de las

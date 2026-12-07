@@ -12,7 +12,7 @@ Ajustes · Builds · Pruebas · Límites.
 
 - Solo Android. `modules/pocket-widgets` declara `platforms: ["android"]`; iOS no
   lo enlaza.
-- Tres widgets: Resumen (4×2), Compras (2×1) y Gasolina (2×2).
+- Cuatro widgets: Resumen (4×2), Compras (2×1) y Gasolina (2×2).
 - El Resumen incluye el acceso **Nuevo registro**; no hay widget de registro
   rápido ni de presupuesto.
 - La app calcula textos y montos; el widget no calcula dinero ni conoce el
@@ -121,6 +121,20 @@ Kotlin y usa `expo-module-gradle-plugin`.
 - Cambios de Kotlin, manifest, recursos, dependencias o `app.json`: prebuild +
   build.
 - Release: validar R8; las reglas del módulo cubren WorkManager/Room.
+
+
+## Idioma y recarga
+
+- El snapshot incluye un bloque `text` con todas las etiquetas en el idioma de
+  la app. El módulo Glance lo lee antes que `strings.xml`, así que un teléfono
+  en español puede mostrar PocketTool en inglés. `strings.xml` queda solo como
+  respaldo si falta el snapshot.
+- El snapshot se guarda antes de avisar al widget nativo; así el widget nunca
+  lee el payload anterior. `Ajustes → Widgets → Actualizar ahora` espera a la
+  publicación antes de refrescar.
+- Cada widget muestra un objetivo de recarga (`↻`) que abre
+  `pockettool:///widgets?refresh=1`; la app republica el snapshot al recibirlo,
+  incluso en arranque en frío.
 
 ## Pruebas
 

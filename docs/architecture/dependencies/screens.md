@@ -27,3 +27,5 @@
 | `(ai)/*` | Exportar, Importar y Agente | `ai`; bloques y tareas filtrados por el resto de flags |
 | `(settings)/index` | Experiencia y ajustes por área | `experience`; secciones según flags |
 | `(help)/index` | Hub de ayuda y compartir ayuda | Filtra por `src/features/help.ts` |
+- **Recordatorios:** lista manuales y automáticos por cercanía; Ajustes →
+  Notificaciones controla permiso, maestro, fuentes y hora. Respeta `reminders`.
