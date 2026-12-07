@@ -141,6 +141,18 @@ export const whatsNewEn = {
       title: 'Clearer screens and details',
       body: 'Screens use solid surfaces and a cleaner hierarchy, with optional explanations in tooltips. Dates and units follow the app language, money fields are easier to edit, and people statements separate purchases from payments. Credit limits, savings history and several record, purchase and group details were corrected.',
     },
+    androidWidgets: {
+      title: 'Widgets on Android',
+      body: 'Add the Summary, Shopping, Fuel and Reminders widgets to your home screen. Choose the two figures in Summary and which purchase Shopping shows, hide amounts as ••••, pick Automatic, Normal or Large text, and update them from Settings → Widgets. Every action opens PocketTool so you confirm before saving; the widget never moves money on its own. Only Android has widgets.',
+    },
+    reminders: {
+      title: 'Reminders and local notices',
+      body: 'Create manual reminders with a title, optional note, date and time. Reminders also lists upcoming commitments, financings and vehicle deadlines by date. In Settings → Notifications allow the permission, turn notices on, choose the time, the days before and the sources, hide amounts and send a test. The phone schedules them with no server or account, timing is approximate, they refresh when you open the app, and nothing moves money or creates records.',
+    },
+    updateReliability: {
+      title: 'More reliable updates',
+      body: 'Schema updates now run on the same connection and retry once if the database is busy, so opening a new version no longer gets stuck on startup.',
+    },
   },
 } as const;
 
@@ -288,6 +300,18 @@ export const whatsNewEs = {
     polish: {
       title: 'Pantallas y detalles más claros',
       body: 'Las pantallas usan superficies sólidas y una jerarquía más limpia, con explicaciones opcionales en tooltips. Las fechas y unidades siguen el idioma de la app, los campos de dinero son más fáciles de editar y el estado de cuenta de personas separa compras de pagos. Se corrigieron límites de crédito, historial de ahorros y varios detalles de registros, compras y grupos.',
+    },
+    androidWidgets: {
+      title: 'Widgets en Android',
+      body: 'Agrega los widgets Resumen, Compras, Gasolina y Recordatorios a la pantalla de inicio. Elige las dos cifras del Resumen y qué compra muestra Compras, oculta montos como ••••, escoge texto Automático, Normal o Grande y actualízalos desde Ajustes → Widgets. Cada acción abre PocketTool para que confirmes antes de guardar; el widget nunca mueve dinero por su cuenta. Los widgets solo existen en Android.',
+    },
+    reminders: {
+      title: 'Recordatorios y avisos locales',
+      body: 'Crea recordatorios manuales con título, nota opcional, fecha y hora. Recordatorios también lista los próximos compromisos, financiamientos y vencimientos del vehículo por fecha. En Ajustes → Notificaciones permite el permiso, activa los avisos, elige la hora, los días antes y las fuentes, oculta montos y envía una prueba. El teléfono los programa sin servidor ni cuenta, la hora es aproximada, se actualizan al abrir la app y nada mueve dinero ni crea registros.',
+    },
+    updateReliability: {
+      title: 'Actualizaciones más confiables',
+      body: 'Las actualizaciones del esquema ahora usan la misma conexión y reintentan una vez si la base está ocupada, así que abrir una versión nueva ya no se queda trabado al iniciar.',
     },
   },
 } as const;

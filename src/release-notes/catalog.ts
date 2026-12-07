@@ -88,4 +88,13 @@ export const RELEASE_NOTES: ReleaseNote[] = [
       whatsNewItem('polish', 'fix'),
     ],
   },
+  {
+    version: '4.0.9',
+    date: '2026-12-06',
+    items: [
+      whatsNewItem('androidWidgets', 'feature'),
+      whatsNewItem('reminders', 'feature'),
+      whatsNewItem('updateReliability', 'fix'),
+    ],
+  },
 ];
