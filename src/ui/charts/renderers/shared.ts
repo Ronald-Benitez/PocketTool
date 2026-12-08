@@ -9,6 +9,8 @@ import {
   valuesForCategories,
 } from '@/src/domain/charts/scale';
 import { chartPlot, type ChartPlot } from '../ChartFrame';
+import { formatChartValue } from '../format';
+import { resolveLeftPadding } from '../layout';
 
 export type CategoryGeometry = {
   plot: ChartPlot;
@@ -27,19 +29,27 @@ export const prepareCategoryChart = (
   height: number,
   includeZero = true
 ): CategoryGeometry => {
-  const plot = chartPlot(width, height);
   const categories = categoryLabels(spec);
-  const band = bandScale(categories.length, plot.left, plot.right, 0.25, 0.08);
-  const values = spec.series.map((series) => ({
-    series,
-    values: valuesForCategories(series, categories),
-  }));
   const domain = chartValueDomain(spec.series, includeZero);
   const ticks = niceTicks(
     spec.yAxis?.min ?? domain[0],
     spec.yAxis?.max ?? domain[1],
     4
   );
+  const yLabels = ticks.ticks.map((tick) =>
+    formatChartValue(
+      tick,
+      spec.yAxis?.format ?? 'number',
+      spec.yAxis?.unit,
+      true
+    )
+  );
+  const plot = chartPlot(width, height, resolveLeftPadding(yLabels, width));
+  const band = bandScale(categories.length, plot.left, plot.right, 0.25, 0.08);
+  const values = spec.series.map((series) => ({
+    series,
+    values: valuesForCategories(series, categories),
+  }));
   return {
     plot,
     categories,
@@ -68,7 +78,6 @@ export const prepareTimeChart = (
   height: number,
   includeZero = true
 ): TimeGeometry => {
-  const plot = chartPlot(width, height);
   const xDomain = timeDomain(spec.series);
   const yDomainRaw = chartValueDomain(spec.series, includeZero);
   const ticks = niceTicks(
@@ -76,6 +85,15 @@ export const prepareTimeChart = (
     spec.yAxis?.max ?? yDomainRaw[1],
     4
   );
+  const yLabels = ticks.ticks.map((tick) =>
+    formatChartValue(
+      tick,
+      spec.yAxis?.format ?? 'number',
+      spec.yAxis?.unit,
+      true
+    )
+  );
+  const plot = chartPlot(width, height, resolveLeftPadding(yLabels, width));
   const tickCount = 5;
   const xLabels = Array.from({ length: tickCount }, (_, index) =>
     xDomain[0] + ((xDomain[1] - xDomain[0]) * index) / (tickCount - 1)
