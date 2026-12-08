@@ -1,115 +1,58 @@
 # Archivo histórico
 
 Aquí se conserva el detalle de trabajo ya completado para no cargar el contexto
-diario de `docs/phases.md`.
+diario de [`../phases.md`](../phases.md).
 
 **Cómo leer:** empieza por el `**Resumen:**` de cada documento. Si necesitas
 detalle, usa `**Secciones:**` y busca el encabezado con
 `rg -n "^## " archivo.md`; no leas el plan completo.
 
-- [`phase-history.md`](phase-history.md): historial detallado de las fases 0–3,
-  con checklists, commits y verificaciones.
-- [`ui-history.md`](ui-history.md): historial de ejecución de la Fase 4.
-- [`ui-plan.md`](ui-plan.md): plan original de UI archivado.
-- [`i18n-help-plan.md`](i18n-help-plan.md): plan de traducciones tipadas y
-  centro de ayuda (fases 5 y 6), implementado y archivado.
-- [`budget-plan.md`](budget-plan.md): plan de Presupuestos (Fase 7), implementado,
-  validado y archivado.
-- [`vehicle-plan.md`](vehicle-plan.md): plan de Vehículo (Fase 8), implementado,
-  validado y archivado; incluye los ajustes posteriores de la sección 19.
-- [`credits-fixed-plan.md`](credits-fixed-plan.md): plan de Gastos fijos y
-  Créditos (Fase 9), implementado, validado y archivado.
-- [`next-version-plan.md`](next-version-plan.md): plan de errores y ajustes de
-  la siguiente versión (Fase 10), implementado, validado y archivado. Incluye
-  personas, compartidos, modos de importe, pendientes en Registros y los ajustes
-  de Vehículo.
-- [`savings-plan.md`](savings-plan.md): plan de Ahorros compartidos y metas
-  (Fase 11), implementado, validado y archivado. Incluye migraciones, dominio,
-  movimientos tipados, metas, intereses, integración con `Records` y detalle de
-  movimientos de solo lectura.
-- [`shared-purchases-plan.md`](shared-purchases-plan.md): plan de compras
-  compartidas, estado de cuenta por persona, liquidaciones y doble balance
-  (Fase 12), implementado, validado y archivado.
-- [`pending-adjustments-plan.md`](pending-adjustments-plan.md): plan de
-  compartidos por monto y ajustes de Registros/Vehículo (Fase 13), implementado,
-  validado y archivado.
-- [`whats-new-plan.md`](whats-new-plan.md): plan de “Qué hay de nuevo”
-  acumulado (Fase 14), implementado, validado y archivado.
-- [`fase-15-pending-dates-plan.md`](fase-15-pending-dates-plan.md): plan de
-  fechas de pagos pendientes de tarjeta y fijos (Fase 15), implementado,
-  validado y archivado.
-- [`fase-16-group-closing-plan.md`](fase-16-group-closing-plan.md): plan del
-  cierre informativo de periodo configurable (Fase 16), implementado, validado
-  y archivado.
-- [`fase-17-group-periods-plan.md`](fase-17-group-periods-plan.md): plan de
-  grupos automáticos y periodos unificados (Fase 17), implementado, validado y
-  archivado.
-- [`fase-18-chart-engine-plan.md`](fase-18-chart-engine-plan.md): plan del motor
-  de gráficos nativo (Fase 18), implementado, validado y archivado.
-- [`fase-19-experience-plan.md`](fase-19-experience-plan.md): plan de niveles de
-  experiencia, flags, captura rápida y dependencias (Fase 19), implementado,
-  validado y archivado.
-- [`fase-20-budget-plan.md`](fase-20-budget-plan.md): plan de Presupuestos con
-  saldo esperado, obligaciones, ahorros, vehículo y orden manual (Fase 20),
-  implementado, validado y archivado.
-- [`fase-21-visual-dashboard-plan.md`](fase-21-visual-dashboard-plan.md): plan de
-  identidad visual, glass simulado, agrupadores, tooltips y dashboard
-  configurable de Inicio (Fase 21), implementado, validado y archivado.
-- [`fase-22-visual-coherence-plan.md`](fase-22-visual-coherence-plan.md): plan de
-  coherencia visual restante en catálogos, tablas, Presupuesto, Créditos,
-  Ahorros, Vehículo, Personas, Cierre, tooltips y validación (Fase 22),
-  implementado, validado y archivado.
-- [`fase-23-shopping-list-plan.md`](fase-23-shopping-list-plan.md): plan de
-  listas de compras globales, cierre inmutable, registro crear/vincular/omitir,
-  selector modal y origen de registros (Fase 23), implementado, validado y
-  archivado.
-- [`fase-25-diseno-penpot-plan.md`](fase-25-diseno-penpot-plan.md): diseño en
-  Penpot por bloques con Bright/Dark, interacciones y flows (Fase 25),
-  finalizado, verificado y archivado.
-- [`fase-25-continuacion.md`](fase-25-continuacion.md): estado, entorno, datos de
-  ejemplo y pasos para retomar la Fase 25, archivado con ella.
-- [`fixes-grupo-global-plan.md`](fixes-grupo-global-plan.md): fixes de grupo
-  global, registros sin validación de fecha, Compras y orden del ahorro inicial
-  (Fase 25.1), implementado, verificado y archivado.
-- [`fase-26-estetica-limpia-y-correcciones-plan.md`](fase-26-estetica-limpia-y-correcciones-plan.md):
-  eliminación del glass, superficies sólidas y correcciones FF-01 a FF-20 más
-  pendientes heredados (Fase 26), implementado, verificado y archivado.
-- [`fase-26-continuacion.md`](fase-26-continuacion.md): estado, emulador y
-  verificaciones de la Fase 26, archivado con ella.
-- [`fase-27-bolsas-mano-alzada-plan.md`](fase-27-bolsas-mano-alzada-plan.md):
-  bolsas de valores copiados, captura universal y selector de contexto (Fase 27),
-  implementado, verificado y archivado.
-- [`fase-27-cobertura-captura.md`](fase-27-cobertura-captura.md): cobertura de
-  captura por bloques del drawer, archivada con la Fase 27.
-- [`fase-28-datos-ia-plan.md`](fase-28-datos-ia-plan.md): Datos e IA,
-  export/import por bloques, importación aditiva, agente y ayuda compartible
-  (Fase 28), implementado, verificado y archivado.
-- [`fase-28-contrato-ia.md`](fase-28-contrato-ia.md): contrato `pockettool-ai`,
-  reglas por bloque, errores, prompts y matriz de pruebas, archivado con la
-  Fase 28.
-- [`fase-28-diseno-ia.md`](fase-28-diseno-ia.md): tableros `26`–`26o` y
-  `23`–`23h`, interacciones y ayuda compartible, archivado con la Fase 28.
-- [`fase-28-ajustes-alcance.md`](fase-28-ajustes-alcance.md): selector de grupos
-  por año, filtros por entidad, relaciones del contexto y ayuda completa,
-  archivado con la Fase 28.
-- [`fase-28-verificacion.md`](fase-28-verificacion.md): QA, APK, simulación de
-  IA externa, hotfixes de Presupuestos/Ahorros y pendientes no bloqueantes,
-  archivado con la Fase 28.
-- [`fase-29-widgets-android-plan.md`](fase-29-widgets-android-plan.md): widgets
-  nativos Android con Glance, snapshot, refresco automático, deep links, ajustes
-  y respaldo Penpot (Fase 29), implementado, verificado y archivado.
-- [`fase-30-recordatorios-plan.md`](fase-30-recordatorios-plan.md):
-  recordatorios manuales y automáticos, notificaciones locales, widget de
-  próximos avisos, migración `0032` y correcciones de QA (Fase 30),
-  implementado, verificado y archivado.
-- [`fase-31-vehiculo-combustible-comparativa-plan.md`](fase-31-vehiculo-combustible-comparativa-plan.md):
-  combustible con precisión configurable, filtros por grupo, comparativa y
-  simulación de segmentos, y pago con ahorros (Fase 31), implementado,
-  verificado y archivado.
-- [`db-summary.md`](db-summary.md): resumen anterior de la base de datos,
-  reemplazado por [`../database.md`](../database.md).
-- [`migration-history.md`](migration-history.md): tabla histórica de las
-  migraciones `0001`–`0029`; la fuente vigente es `src/db/migrations/`.
+**Nombres:** `fase-NN-tema.md` con el número de la fase (dos dígitos). Si un
+documento cubre varias fases, usa `fase-NN-MM-tema.md`. Si una fase tiene varias
+partes (plan y continuación, por ejemplo), va en un solo archivo con una sección
+por parte.
+
+**Navegación:** cada documento enlaza a su fase anterior y siguiente, a este
+índice y a [`../phases.md`](../phases.md). Con Obsidian, abre la carpeta
+`PocketTool` como bóveda y usa el grafo o los enlaces de cada documento.
+
+## Índice por fase
+
+| Fase | Documento | Contenido |
+| --- | --- | --- |
+| 0–3 | [`fase-00-03-historial.md`](fase-00-03-historial.md) | Base técnica: acceso a datos, esquema declarativo, ORM, pruebas, export/import y CI. |
+| 1 | [`fase-01-db-resumen.md`](fase-01-db-resumen.md) | Resumen anterior de la base de datos (obsoleto; reemplazado por `../database.md`). |
+| 1–31 | [`fase-01-31-migraciones.md`](fase-01-31-migraciones.md) | Tabla histórica de migraciones `0001`–`0030`; la fuente vigente es `src/db/migrations/`. |
+| 4 | [`fase-04-ui.md`](fase-04-ui.md) | Sistema de UI reutilizable: plan original e historial de ejecución UI-0 a UI-4. |
+| 5–6 | [`fase-05-06-i18n-ayuda.md`](fase-05-06-i18n-ayuda.md) | Traducciones tipadas y centro de ayuda. |
+| 7 | [`fase-07-presupuestos.md`](fase-07-presupuestos.md) | Presupuestos: plan mensual, plantillas, proyección y gráficos. |
+| 8 | [`fase-08-vehiculo.md`](fase-08-vehiculo.md) | Vehículo: combustible, mantenimiento, piezas, recordatorios y consumo. |
+| 9 | [`fase-09-fijos-creditos.md`](fase-09-fijos-creditos.md) | Gastos fijos y créditos: tarjetas, financiamientos, pagos y simulaciones. |
+| 10 | [`fase-10-siguiente-version.md`](fase-10-siguiente-version.md) | Errores y ajustes de la siguiente versión: personas, compartidos y modos de importe. |
+| 11 | [`fase-11-ahorros.md`](fase-11-ahorros.md) | Ahorros compartidos, metas, intereses e integración con Registros. |
+| 12 | [`fase-12-compras-compartidas.md`](fase-12-compras-compartidas.md) | Compras compartidas, saldo por persona, doble balance y liquidaciones. |
+| 13 | [`fase-13-pendientes.md`](fase-13-pendientes.md) | Pendientes de la Fase 12 y ajustes de Registros y Vehículo. |
+| 14 | [`fase-14-novedades.md`](fase-14-novedades.md) | “Qué hay de nuevo” acumulado. |
+| 15 | [`fase-15-fechas-pendientes.md`](fase-15-fechas-pendientes.md) | Fechas de pagos pendientes de tarjeta y fijos. |
+| 16 | [`fase-16-cierre-periodo.md`](fase-16-cierre-periodo.md) | Cierre informativo de periodo configurable. |
+| 17 | [`fase-17-periodos.md`](fase-17-periodos.md) | Grupos automáticos y periodos unificados. |
+| 18 | [`fase-18-graficos.md`](fase-18-graficos.md) | Motor de gráficos nativo. |
+| 19 | [`fase-19-experiencia.md`](fase-19-experiencia.md) | Experiencia configurable: niveles, flags y simplificación. |
+| 20 | [`fase-20-presupuestos-saldo.md`](fase-20-presupuestos-saldo.md) | Presupuestos con saldo esperado y obligaciones. |
+| 21 | [`fase-21-dashboard.md`](fase-21-dashboard.md) | Identidad visual y dashboard configurable de Inicio. |
+| 22 | [`fase-22-coherencia-visual.md`](fase-22-coherencia-visual.md) | Coherencia visual restante en pantallas y tablas internas. |
+| 23 | [`fase-23-lista-compras.md`](fase-23-lista-compras.md) | Lista de compras: listas globales, cierre y registro de la compra. |
+| 25 | [`fase-25-penpot.md`](fase-25-penpot.md) | Diseño en Penpot desde cero: plan y continuación. |
+| 25.1 | [`fase-25-1-grupo-global.md`](fase-25-1-grupo-global.md) | Fixes de grupo global, registros y orden del ahorro inicial. |
+| 26 | [`fase-26-estetica.md`](fase-26-estetica.md) | Estética limpia sin glass y correcciones FF-01 a FF-20: plan y continuación. |
+| 27 | [`fase-27-bolsas.md`](fase-27-bolsas.md) | Bolsas de valores a mano alzada y cobertura de captura por bloques. |
+| 28 | [`fase-28-datos-ia.md`](fase-28-datos-ia.md) | Datos e IA: plan, contrato, tableros, ajustes de alcance y verificación. |
+| 29 | [`fase-29-widgets.md`](fase-29-widgets.md) | Widgets nativos de Android con Glance. |
+| 30 | [`fase-30-recordatorios.md`](fase-30-recordatorios.md) | Recordatorios y notificaciones locales. |
+| 31 | [`fase-31-combustible.md`](fase-31-combustible.md) | Vehículo: combustible, filtros, comparativa y pago con ahorros. |
+
+Fase 24 (escaneo de facturas) está en espera y su plan vive en
+[`../plans/fase-24-escaneo-facturas-plan.md`](../plans/fase-24-escaneo-facturas-plan.md).
 
 Estos documentos son referencia histórica. La documentación vigente vive en
 `docs/` (fuera de `legacy/`).
