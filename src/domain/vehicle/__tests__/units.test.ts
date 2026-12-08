@@ -1,6 +1,7 @@
 import {
   buildFuelMetrics,
   calculateThirdValue,
+  consumptionDistanceUnit,
   convertDistance,
   convertVolume,
   selectConsumption,
@@ -26,5 +27,16 @@ describe('vehicle units', () => {
     expect(selectConsumption(metrics, 'km_l')).toBeCloseTo(10, 6);
     expect(selectConsumption(metrics, 'l_100km')).toBeCloseTo(10, 6);
     expect(selectConsumption(metrics, 'gal_60mi')).not.toBeNull();
+  });
+
+  it('derives the distance unit from the consumption format', () => {
+    expect(consumptionDistanceUnit('mi_gal')).toBe('mi');
+    expect(consumptionDistanceUnit('mi_l')).toBe('mi');
+    expect(consumptionDistanceUnit('l_60mi')).toBe('mi');
+    expect(consumptionDistanceUnit('gal_60mi')).toBe('mi');
+    expect(consumptionDistanceUnit('km_gal')).toBe('km');
+    expect(consumptionDistanceUnit('km_l')).toBe('km');
+    expect(consumptionDistanceUnit('l_100km')).toBe('km');
+    expect(consumptionDistanceUnit('gal_100km')).toBe('km');
   });
 });

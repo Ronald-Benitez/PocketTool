@@ -40,6 +40,36 @@ export const formatMoney = (cents: number | null | undefined): string => {
 export const formatMoneyWithSymbol = (cents: number | null | undefined): string =>
   `$${formatMoney(cents)}`;
 
+export const trimTrailingZeros = (value: string): string => {
+  if (!value.includes('.')) return value;
+  return value.replace(/0+$/, '').replace(/\.$/, '');
+};
+
+/**
+ * Formats a number with a configurable precision. Display only: callers keep
+ * full precision in the domain and pass the user's decimals here.
+ */
+export const formatDecimal = (
+  value: number | null | undefined,
+  decimals: number,
+  trimZeros = false
+): string => {
+  if (value == null || !Number.isFinite(value)) return '—';
+  const precision = Math.max(0, Math.min(10, Math.round(decimals)));
+  const fixed = value.toFixed(precision);
+  return trimZeros ? trimTrailingZeros(fixed) : fixed;
+};
+
+/** Money formatter in cents with the same configurable precision. */
+export const formatMoneyWithSymbolPrecision = (
+  cents: number | null | undefined,
+  decimals: number,
+  trimZeros = false
+): string => {
+  if (cents == null || !Number.isFinite(cents)) return '—';
+  return `$${formatDecimal(cents / 100, decimals, trimZeros)}`;
+};
+
 export const sumCents = (values: (number | null | undefined)[]): number =>
   values.reduce<number>((total, value) => total + (Number(value) || 0), 0);
 

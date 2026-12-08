@@ -1,10 +1,12 @@
 import {
   analyzeFuelEntries,
   buildFuelStats,
+  filterFuelSegments,
   fuelOdometerPoints,
   groupFuelSegments,
   resolveOdometerMode,
   resolvePartialOdometer,
+  segmentCostCents,
   segmentDistanceKm,
   selectPreviousFuelReading,
 } from '../fuel';
@@ -464,6 +466,105 @@ describe('vehicle fuel analysis', () => {
     );
   });
 
+  it('filters whole segments by the group of their linked expense', () => {
+    const entries = [
+      { ...base, id: 1, date: 1, odometer: 1000, volume: 10, record_group_id: 5 },
+      { ...base, id: 2, date: 2, odometer: 1300, volume: 10, record_group_id: 5 },
+      { ...base, id: 3, date: 3, odometer: 1600, volume: 10, record_group_id: 7 },
+    ];
+    const segments = groupFuelSegments(entries);
+
+    expect(filterFuelSegments(segments, { mode: 'all' })).toHaveLength(2);
+    expect(
+      filterFuelSegments(segments, { mode: 'active', activeGroupId: 7 })
+    ).toHaveLength(1);
+    expect(
+      filterFuelSegments(segments, { mode: 'groups', groupIds: [5] })
+    ).toHaveLength(1);
+    expect(
+      filterFuelSegments(segments, { mode: 'groups', groupIds: [] })
+    ).toHaveLength(0);
+    expect(
+      filterFuelSegments(segments, { mode: 'active', activeGroupId: null })
+    ).toHaveLength(0);
+  });
+
+  it('sums the money spent in a segment without the baseline', () => {
+    const entries = [
+      {
+        ...base,
+        id: 1,
+        date: 1,
+        odometer: 1000,
+        volume: null,
+        total_cost: null,
+        is_full_tank: 0,
+        is_baseline: 1,
+      },
+      { ...base, id: 2, date: 2, odometer: 1100, volume: 5, total_cost: 2000, is_full_tank: 0 },
+      { ...base, id: 3, date: 3, odometer: 1200, volume: 5, total_cost: 3000, is_full_tank: 1 },
+    ];
+
+    const [segment] = groupFuelSegments(entries);
+    expect(segmentCostCents(segment)).toBe(5000);
+  });
+
+  it('keeps completed segment costs as integer cents', () => {
+    const entries = [
+      {
+        ...base,
+        id: 1,
+        date: 1,
+        odometer: 1000,
+        volume: 10,
+        total_cost: 2000,
+        distance_unit: 'km',
+        volume_unit: 'L',
+      },
+      {
+        ...base,
+        id: 2,
+        date: 2,
+        odometer: 1146.5,
+        volume: 17.943,
+        total_cost: 2275,
+        distance_unit: 'km',
+        volume_unit: 'L',
+      },
+      {
+        ...base,
+        id: 3,
+        date: 3,
+        odometer: 1264,
+        volume: 13.06,
+        total_cost: 1656,
+        distance_unit: 'km',
+        volume_unit: 'L',
+      },
+    ];
+
+    const analyses = analyzeFuelEntries(entries);
+    const completed = analyses.filter((item) => item.segmentMetrics != null);
+    const segments = groupFuelSegments(entries).filter(
+      (segment) => segment.status === 'complete'
+    );
+
+    expect(completed.map((item) => item.segmentCostCents)).toEqual([2275, 1656]);
+    expect(completed.map((item) => item.segmentCostCents)).toEqual(
+      segments.map((segment) => segmentCostCents(segment))
+    );
+    expect(completed.every((item) => Number.isInteger(item.segmentCostCents))).toBe(
+      true
+    );
+
+    const stats = buildFuelStats(entries, 'km_l');
+    expect(
+      (stats.averageMetrics?.pricePerL ?? 0) *
+        (stats.averageMetrics?.volumeL ?? 0) *
+        100
+    ).toBeCloseTo(3931, 6);
+  });
+
   it('builds weighted stats', () => {
     const entries = [
       { ...base, id: 1, date: 1, odometer: 1000, volume: 10 },
@@ -473,6 +574,61 @@ describe('vehicle fuel analysis', () => {
     expect(stats.totalVolumeL).toBeCloseTo(75.70823568, 6);
     expect(stats.averageMetrics?.miPerGal).toBeCloseTo(30, 6);
     expect(stats.best).not.toBeNull();
+  });
+
+  it('finds an existing baseline recorded later the same day', () => {
+    const day = new Date(2026, 11, 7, 15, 0, 0).getTime();
+    const midnight = new Date(2026, 11, 7, 0, 0, 0).getTime();
+    const entries = [
+      {
+        ...base,
+        id: 1,
+        date: day,
+        odometer: 1000,
+        volume: null,
+        total_cost: null,
+        is_full_tank: 0,
+        is_baseline: 1,
+      },
+      {
+        ...base,
+        id: 2,
+        date: midnight,
+        odometer: null,
+        distance_traveled: null,
+        volume: 5,
+        is_full_tank: 0,
+      },
+    ];
+
+    expect(selectPreviousFuelReading(entries, midnight)?.odometer).toBeCloseTo(
+      1000,
+      6
+    );
+
+    const analysis = analyzeFuelEntries(entries);
+    // The baseline is processed first even though it has a later timestamp.
+    expect(analysis.map((item) => item.entry.id)).toEqual([1, 2]);
+    expect(analysis[1].distanceKm).toBe(0);
+  });
+
+  it('keeps day order when timestamps differ only by time', () => {
+    const first = new Date(2026, 11, 6, 21, 0, 0).getTime();
+    const second = new Date(2026, 11, 7, 1, 0, 0).getTime();
+    const entries = [
+      { ...base, id: 2, date: second, odometer: 1300, volume: 10 },
+      { ...base, id: 1, date: first, odometer: 1000, volume: 10 },
+    ];
+
+    expect(
+      selectPreviousFuelReading(
+        entries,
+        new Date(2026, 11, 8, 0, 0, 0).getTime()
+      )?.odometer
+    ).toBeCloseTo(1300, 6);
+    expect(analyzeFuelEntries(entries).map((item) => item.entry.id)).toEqual([
+      1, 2,
+    ]);
   });
 
   it('resolves the remembered odometer mode', () => {

@@ -165,6 +165,20 @@ export const consumptionUnits = (format: ConsumptionFormat) => {
   }
 };
 
+/**
+ * Distance unit implied by the selected consumption format, so segment cards
+ * and cost-per-distance follow the same unit the user is reading.
+ */
+export const consumptionDistanceUnit = (
+  format: ConsumptionFormat
+): DistanceUnit =>
+  format === 'mi_gal' ||
+  format === 'mi_l' ||
+  format === 'l_60mi' ||
+  format === 'gal_60mi'
+    ? 'mi'
+    : 'km';
+
 export const lowerIsBetter = (format: ConsumptionFormat) =>
   format === 'l_100km' ||
   format === 'gal_100km' ||

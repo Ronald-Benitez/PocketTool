@@ -1,5 +1,9 @@
 import { buildFuelMetrics } from './units';
-import { analyzeFuelEntries, groupFuelSegments } from './fuel';
+import {
+  analyzeFuelEntries,
+  groupFuelSegments,
+  segmentCostCents,
+} from './fuel';
 import type {
   FuelEntryLike,
   FuelMetrics,
@@ -200,9 +204,7 @@ export const buildFuelHistory = (
     );
     bucket.segmentDistanceKm += segment.metrics.distanceKm;
     bucket.segmentVolumeL += segment.metrics.volumeL;
-    bucket.segmentCostCents += segment.metrics.pricePerL
-      ? segment.metrics.pricePerL * segment.metrics.volumeL * 100
-      : 0;
+    bucket.segmentCostCents += segmentCostCents(segment);
     bucket.completedSegments += 1;
   }
 

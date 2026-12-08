@@ -27,6 +27,8 @@ export type FuelEntryLike = {
   is_baseline?: boolean | number | null;
   station?: string | null;
   notes?: string | null;
+  /** Group of the linked expense, when the fill-up created one. */
+  record_group_id?: number | null;
 };
 
 export type FuelMetrics = {
@@ -53,6 +55,8 @@ export type FuelEntryAnalysis = {
   volumeL: number;
   metrics: FuelMetrics | null;
   segmentMetrics: FuelMetrics | null;
+  /** Integer cents spent in the completed segment, excluding its opening fill. */
+  segmentCostCents?: number | null;
   segmentStatus: 'complete' | 'accumulating' | 'estimated';
   previousEntry?: FuelEntryLike;
 };
