@@ -34,4 +34,4 @@ description: Implementa o revisa lógica pura de PocketTool en src/domain para p
 
 - `src/domain/AGENTS.md`
 - `docs/architecture/domains.md` y `docs/architecture/domains/<área>.md`
-- `docs/legacy/*-plan.md` solo si necesitas el detalle histórico de una decisión.
+- `docs/legacy/fase-NN-*.md` solo si necesitas el detalle histórico de una decisión.

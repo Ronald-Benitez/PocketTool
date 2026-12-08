@@ -65,7 +65,8 @@ hace aquí, no como requisito de otras skills.
 2. `docs/README.md`: actualiza la tabla de estado y el índice si hay documentos
    nuevos.
 3. `AGENTS.md`: actualiza solo la línea de estado o una regla si cambió.
-4. Archiva el plan en `docs/legacy/<nombre>-plan.md` con:
+4. Archiva el plan en `docs/legacy/fase-NN-<tema>.md` (dos dígitos; si la fase
+   tiene plan y continuación, fusiónalos en un solo archivo por partes) con:
    - `**Resumen:**`, `**Estado:**`, `**Fecha:**`, `**Leer solo si:**`;
    - `## Secciones` con nombres y líneas;
    - el detalle de implementación.

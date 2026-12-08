@@ -9,6 +9,7 @@
  * - Advierte si un plan de docs/legacy no empieza con **Resumen:**.
  * - Advierte si un documento largo no tiene **Resumen:** o **Secciones:**.
  * - Advierte si falta un documento en docs/README.md o docs/legacy/README.md.
+ * - Advierte si un documento de docs/legacy no tiene número de fase en el nombre.
  * - Advierte si un enlace relativo o un ancla no resuelven.
  * - docs/schema.md está exento por ser generado.
  *
@@ -202,6 +203,9 @@ for (const file of [...targets].sort()) {
     note = 'generado';
   } else if (isLegacy) {
     status = 'exempt';
+    if (!isLegacyIndex && !/^fase-\d{2}(-\d{2})?-/.test(path.posix.basename(file))) {
+      warningsList.push(`nombre: ${file} sin número de fase (fase-NN-tema.md)`);
+    }
     if (!isLegacyIndex) {
       const head = content.split(/\r?\n/).slice(0, 45).join('\n');
       if (!head.includes('**Resumen:**')) {

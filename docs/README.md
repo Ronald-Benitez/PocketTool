@@ -1,5 +1,12 @@
 # Documentación de PocketTool
 
+**Cuándo leer:** al buscar un documento vigente, el mapa de `docs/` o el
+contrato de documentación.
+**Resumen:** índice de la documentación vigente, notas de versión e histórico,
+con reglas para mantenerla.
+**Secciones:** Índice (Documentación vigente · Notas de versión · Archivo
+histórico · Contexto para agentes) · Mantenimiento.
+
 Este directorio guarda el contexto de largo plazo: estado, decisiones,
 arquitectura y enlaces. La documentación se lee **por secciones**, no completa.
 

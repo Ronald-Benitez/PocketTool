@@ -63,4 +63,4 @@ description: Mantiene el espejo de diseño en Penpot, audita paridad con la app 
 - `docs/design/board-inventory.md`
 - `docs/design/parity-checklist.md`
 - `docs/design/penpot-backup.md`
-- `docs/legacy/fase-25-diseno-penpot-plan.md`
+- `docs/legacy/fase-25-penpot.md`
