@@ -33,6 +33,10 @@ import {
   resolvePartialOdometer,
   selectPreviousFuelReading,
 } from '@/src/domain/vehicle/fuel';
+import {
+  applySavingWithdrawal,
+  removeSavingMovementsForRecord,
+} from './savings';
 
 export type VehicleLinkMode = 'create' | 'link' | 'none';
 
@@ -75,6 +79,7 @@ export type VehicleEntryFinanceInput = {
   categoryId?: number | null;
   paymentMethodId?: number | null;
   recordTypeId?: number | null;
+  savingId?: number | null;
 };
 
 const resolveVehicle = async (
@@ -677,6 +682,19 @@ export const useVehicleMaintenanceRepository = () => {
           recordId,
           maintenanceId: entryId,
         });
+        if (finance.savingId) {
+          await new ORM(txn, 'Records').update(recordId, {
+            saving_id: finance.savingId,
+          });
+          await applySavingWithdrawal(txn, {
+            savingId: finance.savingId,
+            amountCents: saved.cost,
+            date: saved.date,
+            groupId: fields.groupId,
+            recordTypeId: fields.recordTypeId,
+            recordId,
+          });
+        }
       }
 
       if (saved.service_type === 'oil_change') {
@@ -715,6 +733,7 @@ export const useVehicleMaintenanceRepository = () => {
       await new ORM(txn, 'VehicleMaintenanceItems').deleteWhere('maintenance_id', id);
       await new ORM(txn, 'VehicleMaintenance').delete(id);
       if (deleteRecord && link?.record_id) {
+        await removeSavingMovementsForRecord(txn, link.record_id);
         await new ORM(txn, 'Records').delete(link.record_id);
       }
     });

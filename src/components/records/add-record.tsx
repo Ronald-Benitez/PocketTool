@@ -929,7 +929,7 @@ const AddItem = ({ item, children, open, onClose, onSaved, initialValues }: AddI
                     !item?.id &&
                     type?.effect === '-' &&
                     type.id !== paymentCreditType &&
-                    participants.length === 0 &&
+                    (participants.length === 0 || fixed_id != null) &&
                     savingOptions.length > 0 ? (
                         <>
                             <SelectField<number>

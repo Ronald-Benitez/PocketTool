@@ -261,6 +261,65 @@ export const syncSavingTotals = async (
   return snapshot;
 };
 
+/**
+ * Withdraws the payment amount from a saving and links the movement to its
+ * record. Idempotent per record so editing a payment does not duplicate it.
+ */
+export const applySavingWithdrawal = async (
+  txn: Parameters<typeof withExclusiveTransaction>[0],
+  input: {
+    savingId: number;
+    amountCents: number;
+    date: number;
+    groupId?: number | null;
+    recordTypeId?: number | null;
+    recordId: number;
+  }
+) => {
+  const saving = (await new ORM(txn, 'Savings').getById(
+    input.savingId
+  )) as Saving | null;
+  if (!saving) throw new Error('SAVING_NOT_FOUND');
+  const history = new ORM(txn, 'SavingsHistory');
+  const existing = (await history
+    .where('record_id', input.recordId)
+    .first()) as SavingsHistoryEntry | null;
+  if (existing) return existing.id ?? null;
+
+  const movementId = await insertSavingMovement(
+    txn,
+    {
+      savings_id: input.savingId,
+      kind: 'withdrawal',
+      amount_cents: input.amountCents,
+      change_date: input.date,
+      group_id: input.groupId ?? null,
+      record_type_id: input.recordTypeId ?? null,
+    },
+    saving,
+    input.recordId
+  );
+  await syncSavingTotals(txn, input.savingId);
+  return movementId;
+};
+
+/** Removes the movements of a record that is being deleted and resyncs. */
+export const removeSavingMovementsForRecord = async (
+  txn: Parameters<typeof withExclusiveTransaction>[0],
+  recordId: number
+) => {
+  const history = new ORM(txn, 'SavingsHistory');
+  const movements = (await history
+    .where('record_id', recordId)
+    .getAll()) as SavingsHistoryEntry[];
+  for (const movement of movements) {
+    if (movement.id !== undefined) await history.delete(movement.id);
+    if (movement.savings_id != null) {
+      await syncSavingTotals(txn, movement.savings_id);
+    }
+  }
+};
+
 export const useSavingsRepository = () => {
   const db = useSQLiteContext();
   const savingsOrm = useORM('Savings');

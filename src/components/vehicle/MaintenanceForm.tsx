@@ -33,6 +33,10 @@ import { ConfirmDialog } from '@/src/ui/overlays/Dialog';
 import { Modal } from '@/src/ui/overlays/Modal';
 import { AppText } from '@/src/ui/primitives/AppText';
 import { Stack } from '@/src/ui/primitives/Stack';
+import {
+  SavingSourceField,
+  useSavingOptions,
+} from '@/src/components/savings/SavingSourceField';
 import { MaintenanceItemForm, type MaintenanceItemDraft } from './MaintenanceItemForm';
 import type { ReminderInitialData } from './ReminderForm';
 import { VehicleExpensePicker } from './VehicleExpensePicker';
@@ -89,6 +93,8 @@ export const MaintenanceForm = ({
   const categoriesRepository = useCategories();
   const paymentsRepository = usePaymentMethods();
   const recordTypesRepository = useTableRepository('RecordTypes');
+  const savingOptions = useSavingOptions(visible);
+  const [savingId, setSavingId] = useState<number | null>(null);
   const [date, setDate] = useState(() => Date.now());
   const [odometer, setOdometer] = useState('');
   const [distanceUnit, setDistanceUnit] = useState<'mi' | 'km'>('mi');
@@ -138,6 +144,7 @@ export const MaintenanceForm = ({
       cost: item.cost,
     })) ?? []);
     setLinkMode(entry?.record_id ? 'link' : 'create');
+    setSavingId(null);
     setRecordTypeId(null);
     setLinkedRecord(
       entry?.record_id
@@ -305,6 +312,7 @@ export const MaintenanceForm = ({
           categoryId,
           paymentMethodId,
           recordTypeId,
+          savingId,
         },
       });
     } catch (cause) {
@@ -319,7 +327,11 @@ export const MaintenanceForm = ({
               ? t('vehicle.records.paymentRequired')
               : message === 'RECORD_TYPE_REQUIRED'
                 ? t('vehicle.records.recordTypeRequired')
-                : t('vehicle.toast.error')
+                : message === 'SAVING_INSUFFICIENT_FUNDS'
+                  ? t('savings.movement.insufficient')
+                  : message === 'CREDIT_CARD_SAVING_CONFLICT'
+                    ? t('savings.records.creditCardConflict')
+                    : t('vehicle.toast.error')
       );
       setSaving(false);
       return;
@@ -546,6 +558,16 @@ export const MaintenanceForm = ({
                 options={paymentOptions}
                 onChange={setPaymentMethodId}
               />
+              {!entry ? (
+                <SavingSourceField
+                  savings={savingOptions}
+                  value={savingId}
+                  onChange={setSavingId}
+                  paymentMethod={paymentMethods.find(
+                    (method) => method.id === paymentMethodId
+                  )}
+                />
+              ) : null}
               {group ? (
                 <AppText variant='caption' color='muted'>
                   {t('vehicle.records.group')}: {group.group_name}

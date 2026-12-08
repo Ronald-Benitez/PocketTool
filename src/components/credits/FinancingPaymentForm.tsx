@@ -38,6 +38,10 @@ import { Modal } from '@/src/ui/overlays/Modal';
 import { AppText } from '@/src/ui/primitives/AppText';
 import { Row, Stack } from '@/src/ui/primitives/Stack';
 import { Surface } from '@/src/ui/primitives/Surface';
+import {
+  SavingSourceField,
+  useSavingOptions,
+} from '@/src/components/savings/SavingSourceField';
 import { FinancingRecordPicker } from './FinancingRecordPicker';
 
 type FinancingPaymentFormProps = {
@@ -79,6 +83,8 @@ export const FinancingPaymentForm = ({
   const categoriesRepository = useCategories();
   const paymentMethodsRepository = usePaymentMethods();
   const recordTypesRepository = useTableRepository('RecordTypes');
+  const savingOptions = useSavingOptions(visible);
+  const [savingId, setSavingId] = useState<number | null>(null);
   const [date, setDate] = useState(() => Date.now());
   const [amount, setAmount] = useState(0);
   const [extraPrincipal, setExtraPrincipal] = useState(0);
@@ -123,6 +129,7 @@ export const FinancingPaymentForm = ({
     setCategoryId(financing?.category_id ?? null);
     setPaymentMethodId(financing?.payment_method_id ?? null);
     setRecordTypeId(financing?.record_type_id ?? null);
+    setSavingId(null);
     setNotes(payment?.notes ?? '');
     setError(null);
   }, [visible, summary, financing, payment, initialDate, defaultLinkMode]);
@@ -336,6 +343,7 @@ export const FinancingPaymentForm = ({
           categoryId,
           paymentMethodId,
           recordTypeId,
+          savingId,
         },
       });
       showToast({ message: t('financings.paymentSaved'), type: 'success' });
@@ -361,7 +369,11 @@ export const FinancingPaymentForm = ({
                       ? t('financings.records.dateMismatch')
                       : message === 'RECORD_TYPE_REQUIRED'
                         ? t('financings.records.typeRequired')
-                        : t('financings.invalidFields')
+                        : message === 'SAVING_INSUFFICIENT_FUNDS'
+                          ? t('savings.movement.insufficient')
+                          : message === 'CREDIT_CARD_SAVING_CONFLICT'
+                            ? t('savings.records.creditCardConflict')
+                            : t('financings.invalidFields')
       );
     } finally {
       setSaving(false);
@@ -596,6 +608,16 @@ export const FinancingPaymentForm = ({
                 options={paymentOptions}
                 onChange={setPaymentMethodId}
               />
+              {!payment ? (
+                <SavingSourceField
+                  savings={savingOptions}
+                  value={savingId}
+                  onChange={setSavingId}
+                  paymentMethod={paymentMethods.find(
+                    (method) => method.id === paymentMethodId
+                  )}
+                />
+              ) : null}
               {group ? (
                 <AppText variant='caption' color='muted'>
                   {t('financings.records.group')}: {group.group_name}

@@ -24,6 +24,7 @@ import {
   shoppingListInputSchema,
   shoppingListUpdateSchema,
 } from '@/src/validation/entities';
+import { applySavingWithdrawal } from './savings';
 
 export type ShoppingListFilter = 'open' | 'closed' | 'all';
 export type ShoppingPurchaseMode = 'create' | 'link' | 'none';
@@ -84,6 +85,7 @@ export type ShoppingPurchaseInput = {
   paymentMethodId?: number | null;
   recordId?: number | null;
   recordName?: string | null;
+  savingId?: number | null;
 };
 
 const SHOPPING_ERROR_PREFIX = 'SHOPPING_';
@@ -94,7 +96,9 @@ const shoppingError = (code: string) =>
 const rethrowShoppingError = (error: unknown, fallback: string): never => {
   if (
     error instanceof Error &&
-    error.message.startsWith(SHOPPING_ERROR_PREFIX)
+    (error.message.startsWith(SHOPPING_ERROR_PREFIX) ||
+      error.message.startsWith('SAVING_') ||
+      error.message === 'CREDIT_CARD_SAVING_CONFLICT')
   ) {
     throw error;
   }
@@ -668,6 +672,19 @@ export const useShoppingListsRepository = () => {
           recordId = await new ORM(txn, 'Records').insert(
             payload as Insertable<RecordEntry>
           );
+          if (input.savingId) {
+            await new ORM(txn, 'Records').update(recordId, {
+              saving_id: input.savingId,
+            });
+            await applySavingWithdrawal(txn, {
+              savingId: input.savingId,
+              amountCents: fields.amountCents,
+              date: fields.date,
+              groupId: fields.groupId,
+              recordTypeId: fields.recordTypeId,
+              recordId,
+            });
+          }
         } else {
           if (!input.recordId) throw shoppingError('RECORD_REQUIRED');
           const linkedRecordId = input.recordId;

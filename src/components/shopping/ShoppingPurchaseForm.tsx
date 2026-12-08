@@ -18,6 +18,10 @@ import { useLanguage } from '@/src/lang/LanguageContext';
 import useRecordsStore from '@/src/stores/RecordsStore';
 import type { RecordPickerOption } from '@/src/components/records/RecordPicker';
 import { RecordPicker } from '@/src/components/records/RecordPicker';
+import {
+  SavingSourceField,
+  useSavingOptions,
+} from '@/src/components/savings/SavingSourceField';
 import { formatMoneyWithSymbol } from '@/src/utils';
 import { Button } from '@/src/ui/actions/Button';
 import { InlineMessage } from '@/src/ui/feedback/InlineMessage';
@@ -62,8 +66,10 @@ export const ShoppingPurchaseForm = ({
   const categoriesRepository = useCategories();
   const paymentsRepository = usePaymentMethods();
   const recordTypesRepository = useTableRepository('RecordTypes');
+  const savingOptions = useSavingOptions(visible);
 
   const [mode, setMode] = useState<ShoppingPurchaseMode>('create');
+  const [savingId, setSavingId] = useState<number | null>(null);
   const [amount, setAmount] = useState(0);
   const [date, setDate] = useState(() => Date.now());
   const [recordTypeId, setRecordTypeId] = useState<number | null>(null);
@@ -90,6 +96,7 @@ export const ShoppingPurchaseForm = ({
     const startDate = initialDate ?? Date.now();
     setDate(startDate);
     setLinkedRecord(null);
+    setSavingId(null);
     setError(null);
     Promise.all([
       categoriesRepository.fetchCategories(),
@@ -193,6 +200,7 @@ export const ShoppingPurchaseForm = ({
         paymentMethodId,
         recordId: linkedRecord?.id ?? null,
         recordName: list.list_name,
+        savingId,
       });
       showToast({
         message: t('shopping.toast.purchaseRegistered'),
@@ -206,6 +214,10 @@ export const ShoppingPurchaseForm = ({
       const key = shoppingErrorKey(message);
       if (key) {
         setError(t(`shopping.errors.${key}` as never));
+      } else if (message === 'SAVING_INSUFFICIENT_FUNDS') {
+        setError(t('savings.movement.insufficient'));
+      } else if (message === 'CREDIT_CARD_SAVING_CONFLICT') {
+        setError(t('savings.records.creditCardConflict'));
       } else {
         const mapped = mapDatabaseError(cause, t('toast.error'));
         setError(t(`dbErrors.${mapped.code}` as never));
@@ -344,6 +356,14 @@ export const ShoppingPurchaseForm = ({
                 value={paymentMethodId}
                 options={paymentOptions}
                 onChange={setPaymentMethodId}
+              />
+              <SavingSourceField
+                savings={savingOptions}
+                value={savingId}
+                onChange={setSavingId}
+                paymentMethod={payments.find(
+                  (payment) => payment.id === paymentMethodId
+                )}
               />
             </>
           ) : null}
