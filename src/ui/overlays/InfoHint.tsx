@@ -66,6 +66,7 @@ export const InfoHint = ({
         title={title}
         placement='bottom'
         closeLabel={t('close')}
+        scrollable
       >
         <AppText>{body}</AppText>
       </Modal>
