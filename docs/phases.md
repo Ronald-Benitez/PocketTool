@@ -6,7 +6,7 @@ histórico de PocketTool.
 la arquitectura. Las reglas no viven aquí.
 **Secciones:** Estado · Fase activa · Histórico · Decisiones.
 
-**Última actualización:** 2026-12-06
+**Última actualización:** 2026-12-07
 
 ## Estado
 
@@ -44,10 +44,27 @@ la arquitectura. Las reglas no viven aquí.
 | Fase 28 — Datos e IA: export/import y agente | ✅ Finalizada | 2026-12-05 |
 | Fase 29 — Widgets de Android con módulo nativo | ✅ Finalizada | 2026-12-06 |
 | Fase 30 — Recordatorios y notificaciones locales | ✅ Finalizada | 2026-12-07 |
+| Fase 31 — Vehículo: combustible, filtros, comparativa y ahorros | ✅ Finalizada | 2026-12-07 |
 
 ## Fase activa
 
 No hay fase activa.
+
+## Resultado Fase 31
+
+- Gasolina: filtro por grupos, configuración colapsable, precisión 1–6 con
+  recorte de ceros, resumen en pills y comparativa con simulación, diferencia
+  equivalente y botón flotante.
+- Lectura previa por día calendario y costos de segmento en centavos enteros;
+  cálculos sin redondeo intermedio.
+- Pago con ahorro en fijos, financiamientos, compras y mantenimiento.
+- Eje Y de gráficos con padding dinámico según la etiqueta.
+- Verificación: `typecheck`, 577 tests, `test:db`, lint 0, `doctor` 20/20,
+  `docs:audit` y `expo export`; APK validado y QA visual en emulador.
+- Deuda: paridad final de Penpot para la última UI de gasolina.
+- Commits: `1c25922`, `d8c8fbf`, `b2aa7af`, `07a3efb`, `d2639ae`.
+- Detalle:
+  [`legacy/fase-31-vehiculo-combustible-comparativa-plan.md`](legacy/fase-31-vehiculo-combustible-comparativa-plan.md).
 
 ## Resumen histórico
 
@@ -66,49 +83,12 @@ Arquitectura vigente: [`architecture/ui.md`](architecture/ui.md),
 - **Fase 24:** escaneo de facturas para Compras, en espera.
 - **Fases 25–26:** espejo de Penpot, estética sólida sin glass y correcciones
   FF-01 a FF-20.
-- **Fase 27:** bolsas de valores copiados, captura universal con nombre y
-  descripción contextual, selector Grupo | Bolsa y cobertura de los bloques A–L
-  del drawer.
+- **Fase 27:** bolsas de valores copiados, captura universal y selector
+  Grupo | Bolsa.
+- **Fases 28–31:** datos e IA, widgets de Android, recordatorios locales y
+  gasolina/comparativa con ahorros.
 
-
-## Resultado Fase 27
-
-- Bolsas, captura universal y selector de contexto con ayuda bilingüe;
-  verificado y probado en emulador. Detalle:
-  [`legacy/fase-27-bolsas-mano-alzada-plan.md`](legacy/fase-27-bolsas-mano-alzada-plan.md).
-
-## Resultado Fase 28
-
-- Sección 16 “Datos e IA” con Exportar, Importar y Agente; flag `ai`, contrato
-  `pockettool-ai` v1, export de 13 bloques e import aditivo con backup.
-- QA en emulador, simulación de IA externa y hotfixes; APK probado por el usuario.
-- Verificación: `typecheck`, 515 tests, `test:db`, lint 0 errores, `doctor`
-  20/20, `docs:audit` verde y `expo export`.
-- Detalle: [`legacy/fase-28-datos-ia-plan.md`](legacy/fase-28-datos-ia-plan.md).
-
-## Resultado Fase 29
-
-- `pocket-widgets`: Resumen 4×2, Compras 2×1 y Gasolina 2×2;
-  snapshot, estados, escala de texto, refresco y deep links.
-- Ajustes de resumen, compra y texto; respaldo Penpot con 130 tableros.
-- Verificación: `typecheck`, 524 tests, `test:db`, lint 0, `doctor` 20/20,
-  `docs:audit`, `expo export`; APK vc65 instalada.
-- Detalle: [`legacy/fase-29-widgets-android-plan.md`](legacy/fase-29-widgets-android-plan.md).
-
-## Resultado Fase 30
-
-- Recordatorios manuales y automáticos (compromisos, financiamientos y vehículo)
-  con notificaciones locales, permiso, maestro, fuentes y privacidad de montos.
-- Tabla `Reminders` (migración `0032`, `SCHEMA_VERSION 32`) y flag `reminders`;
-  ajustes y agenda en AsyncStorage.
-- Widget Android “Recordatorios” 4×2 localizado, con estados y recarga
-  `refresh=1`. Bloque Penpot 18 (`28`–`28p`, `27h`/`27i`).
-- QA en emulador y teléfono; corregidos bloqueo de base, bucle de renders,
-  validación al guardar y textos de widgets.
-- Verificación: `typecheck`, 556 tests, `test:db`, lint 0, `doctor` 20/20,
-  `docs:audit`; APK vc79 validado en teléfono.
-- Commits: `d3909db`, `06cd896`, `539fade`, `8866d40`, `0be8ba9`, `b8f5fe4`.
-  Detalle: [`legacy/fase-30-recordatorios-plan.md`](legacy/fase-30-recordatorios-plan.md).
+El detalle de cada fase vive en [`legacy/README.md`](legacy/README.md).
 
 ## Decisiones
 

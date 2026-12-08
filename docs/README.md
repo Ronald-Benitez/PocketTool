@@ -109,6 +109,9 @@ vive en una sola capa. El procedimiento y los límites están en la skill
 - [`legacy/fase-29-widgets-android-plan.md`](legacy/fase-29-widgets-android-plan.md):
   widgets de Android, módulo Glance, snapshot, deep links, ajustes y cierre
   (Fase 29), finalizado y archivado.
+- [`legacy/fase-31-vehiculo-combustible-comparativa-plan.md`](legacy/fase-31-vehiculo-combustible-comparativa-plan.md):
+  combustible con precisión configurable, filtros por grupo, comparativa y
+  simulación de segmentos, y pago con ahorros (Fase 31), finalizado y archivado.
 
 ### Contexto para agentes
 

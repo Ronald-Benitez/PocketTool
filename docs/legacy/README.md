@@ -102,6 +102,10 @@ detalle, usa `**Secciones:**` y busca el encabezado con
   recordatorios manuales y automáticos, notificaciones locales, widget de
   próximos avisos, migración `0032` y correcciones de QA (Fase 30),
   implementado, verificado y archivado.
+- [`fase-31-vehiculo-combustible-comparativa-plan.md`](fase-31-vehiculo-combustible-comparativa-plan.md):
+  combustible con precisión configurable, filtros por grupo, comparativa y
+  simulación de segmentos, y pago con ahorros (Fase 31), implementado,
+  verificado y archivado.
 - [`db-summary.md`](db-summary.md): resumen anterior de la base de datos,
   reemplazado por [`../database.md`](../database.md).
 - [`migration-history.md`](migration-history.md): tabla histórica de las
