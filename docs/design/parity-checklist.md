@@ -61,7 +61,7 @@ Interacciones · Datos · Cierre.
 - [ ] `docs/design/board-inventory.md` y el plan de la fase vigente actualizados.
 - [ ] Hallazgos de app en la sección Hallazgos del plan de la fase vigente; si
   no hay fase activa, abre una con el hallazgo (la Fase 26 quedó
-  [archivada](../legacy/fase-26-estetica-limpia-y-correcciones-plan.md#hallazgos)).
+  [archivada](../legacy/fase-26-estetica.md#hallazgos)).
 - [ ] `npm run docs:audit` en verde.
 - [ ] El builder implementó el diseño aprobado y las pruebas pasan.
 

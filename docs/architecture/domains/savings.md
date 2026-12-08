@@ -12,4 +12,4 @@
   gráficos.
 - El aporte sugerido es proporcional a la parte propia o a la persona
   seleccionada; la regla se mantiene hasta que el usuario la cambie.
-- Detalle en `docs/legacy/savings-plan.md` (histórico).
+- Detalle en `docs/legacy/fase-11-ahorros.md` (histórico).

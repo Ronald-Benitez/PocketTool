@@ -17,4 +17,4 @@
 - Inicio muestra un fijo cuando la fecha resuelta es hoy.
 - `src/components/groups/group-selector.tsx`: una sola selección de grupo; las
   cargas asíncronas no deben pisar una selección del usuario.
-- Detalle en `docs/legacy/next-version-plan.md` (histórico).
+- Detalle en `docs/legacy/fase-10-siguiente-version.md` (histórico).

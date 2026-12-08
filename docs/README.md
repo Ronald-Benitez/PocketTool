@@ -73,46 +73,22 @@ vive en una sola capa. El procedimiento y los límites están en la skill
 
 ### Archivo histórico
 
-- [`legacy/README.md`](legacy/README.md): índice de planes archivados.
+- [`legacy/README.md`](legacy/README.md): índice de planes archivados por fase,
+  con navegación entre fases.
 - [`legacy/AGENTS.md`](legacy/AGENTS.md): cómo leer el histórico.
-- [`legacy/fase-25-diseno-penpot-plan.md`](legacy/fase-25-diseno-penpot-plan.md):
-  diseño en Penpot por bloques (Fase 25), finalizado y archivado.
-- [`legacy/fase-25-continuacion.md`](legacy/fase-25-continuacion.md): estado,
-  entorno y pasos para retomar la Fase 25, archivado.
-- [`legacy/fixes-grupo-global-plan.md`](legacy/fixes-grupo-global-plan.md):
-  fixes de grupo global, registros, Compras y orden del ahorro inicial
-  (Fase 25.1), implementados y archivados.
-- [`legacy/fase-26-estetica-limpia-y-correcciones-plan.md`](legacy/fase-26-estetica-limpia-y-correcciones-plan.md):
-  eliminación del glass, estética limpia y correcciones FF-01 a FF-20 (Fase 26),
-  implementadas, verificadas y archivadas.
-- [`legacy/fase-26-continuacion.md`](legacy/fase-26-continuacion.md): estado y
-  verificaciones con los que se retomó y cerró la Fase 26, archivado.
-- [`legacy/fase-27-bolsas-mano-alzada-plan.md`](legacy/fase-27-bolsas-mano-alzada-plan.md):
-  bolsas, captura universal y selector de contexto (Fase 27), finalizado y
-  archivado.
-- [`legacy/fase-27-cobertura-captura.md`](legacy/fase-27-cobertura-captura.md):
-  cobertura de captura por bloques, archivada con la Fase 27.
-- [`legacy/fase-28-datos-ia-plan.md`](legacy/fase-28-datos-ia-plan.md): Datos e
-  IA, export/import por bloques, agente y ayuda compartible (Fase 28),
-  finalizado y archivado.
-- [`legacy/fase-28-contrato-ia.md`](legacy/fase-28-contrato-ia.md): contrato
-  `pockettool-ai`, reglas y pruebas, archivado con la Fase 28.
-- [`legacy/fase-28-diseno-ia.md`](legacy/fase-28-diseno-ia.md): tableros e
-  interacciones de Datos e IA, archivado con la Fase 28.
-- [`legacy/fase-28-ajustes-alcance.md`](legacy/fase-28-ajustes-alcance.md):
-  filtros, relaciones del contexto y ayuda completa, archivado con la Fase 28.
-- [`legacy/fase-28-verificacion.md`](legacy/fase-28-verificacion.md): QA, APK,
-  hotfixes y pendientes de la Fase 28, archivado.
-
-- [`legacy/fase-30-recordatorios-plan.md`](legacy/fase-30-recordatorios-plan.md):
-  recordatorios manuales y automáticos, notificaciones locales, widget de
-  próximos avisos y correcciones de QA (Fase 30), finalizado y archivado.
-- [`legacy/fase-29-widgets-android-plan.md`](legacy/fase-29-widgets-android-plan.md):
-  widgets de Android, módulo Glance, snapshot, deep links, ajustes y cierre
-  (Fase 29), finalizado y archivado.
-- [`legacy/fase-31-vehiculo-combustible-comparativa-plan.md`](legacy/fase-31-vehiculo-combustible-comparativa-plan.md):
-  combustible con precisión configurable, filtros por grupo, comparativa y
-  simulación de segmentos, y pago con ahorros (Fase 31), finalizado y archivado.
+- [`legacy/fase-25-penpot.md`](legacy/fase-25-penpot.md): diseño en Penpot
+  desde cero (Fase 25), con su continuación.
+- [`legacy/fase-26-estetica.md`](legacy/fase-26-estetica.md): estética limpia y
+  correcciones FF-01 a FF-20 (Fase 26), con su continuación.
+- [`legacy/fase-27-bolsas.md`](legacy/fase-27-bolsas.md): bolsas de valores y
+  cobertura de captura por bloques (Fase 27).
+- [`legacy/fase-28-datos-ia.md`](legacy/fase-28-datos-ia.md): Datos e IA, con
+  contrato, tableros, ajustes de alcance y verificación (Fase 28).
+- [`legacy/fase-29-widgets.md`](legacy/fase-29-widgets.md): widgets de Android
+  (Fase 29) y [`legacy/fase-30-recordatorios.md`](legacy/fase-30-recordatorios.md):
+  recordatorios (Fase 30).
+- [`legacy/fase-31-combustible.md`](legacy/fase-31-combustible.md): combustible,
+  comparativa y pago con ahorros (Fase 31).
 
 ### Contexto para agentes
 

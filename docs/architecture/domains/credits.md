@@ -24,4 +24,4 @@
   hoy; `payment_date` usa el día de pago dentro del mes del grupo; y
   `next_payment_date` usa la próxima ocurrencia desde hoy, igual que Créditos.
   El helper compartido vive en `src/domain/shared/recurrence.ts`.
-- Detalle en `docs/legacy/credits-fixed-plan.md` (histórico).
+- Detalle en `docs/legacy/fase-09-fijos-creditos.md` (histórico).

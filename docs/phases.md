@@ -64,7 +64,7 @@ No hay fase activa.
 - Deuda: paridad final de Penpot para la última UI de gasolina.
 - Commits: `1c25922`, `d8c8fbf`, `b2aa7af`, `07a3efb`, `d2639ae`.
 - Detalle:
-  [`legacy/fase-31-vehiculo-combustible-comparativa-plan.md`](legacy/fase-31-vehiculo-combustible-comparativa-plan.md).
+  [`legacy/fase-31-combustible.md`](legacy/fase-31-combustible.md).
 
 ## Resumen histórico
 

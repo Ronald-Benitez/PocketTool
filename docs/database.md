@@ -87,7 +87,7 @@ y se documentan por tabla en [`schema.md`](schema.md).
 ## Migraciones
 
 El historial completo (0001–0031) vive en `src/db/migrations/` y en
-[`legacy/migration-history.md`](legacy/migration-history.md). La migración
+[`legacy/fase-01-31-migraciones.md`](legacy/fase-01-31-migraciones.md). La migración
 `0030` normaliza unidades antiguas de Compras (`u` → `unit`); la `0031` crea
 `bags` y `bag_items` para las bolsas de valores copiados.
 
@@ -133,7 +133,7 @@ El export es un dump SQL con cabecera opcional:
   solo fusiona líneas de presupuesto y rechaza cierres finales.
 - Antes de importar escribe un backup SQL completo y guarda
   `lastImportBackupUri` para “Restaurar respaldo previo”.
-- El contrato y las reglas viven en `docs/legacy/fase-28-contrato-ia.md`; el
+- El contrato y las reglas viven en `docs/legacy/fase-28-datos-ia.md`; el
   detalle de tablas y migraciones no cambia.
 
 ## Acceso a datos

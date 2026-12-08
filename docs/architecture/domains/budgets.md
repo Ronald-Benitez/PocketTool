@@ -22,4 +22,4 @@
   balances, insights y builders de gráficos (`ChartSpec`).
 - Repositorios en `src/db/repositories/budgets.ts`; entregan `BudgetPlanView`.
 - Sin migración: el saldo es derivado y no se guarda.
-- Detalle en `docs/legacy/budget-plan.md` (histórico).
+- Detalle en `docs/legacy/fase-07-presupuestos.md` (histórico).

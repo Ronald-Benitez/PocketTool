@@ -30,4 +30,4 @@
   refresco.
 - `app/(vehicle)/`: `StackBase` con tabs de resumen, combustible, mantenimiento
   y recordatorios.
-- Detalle en `docs/legacy/vehicle-plan.md` (histórico).
+- Detalle en `docs/legacy/fase-08-vehiculo.md` (histórico).
