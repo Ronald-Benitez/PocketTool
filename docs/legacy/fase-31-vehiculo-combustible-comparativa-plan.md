@@ -29,8 +29,8 @@ final de Penpot queda como deuda documentada.
 - Pruebas · línea 306
 - Criterios de aceptación · línea 317
 - Verificación · línea 335
-- Riesgos · línea 349
-- Decisiones abiertas · línea 360
+- Riesgos · línea 354
+- Decisiones abiertas · línea 365
 
 --- · **Inicio:** 2026-12-07 · **Cierre:** 2026-12-07
 
