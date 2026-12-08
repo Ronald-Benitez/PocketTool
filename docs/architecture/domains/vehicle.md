@@ -8,7 +8,13 @@
   (`models.ts`).
 - `src/domain/vehicle/fuel.ts`: odómetro efectivo que conserva la inferencia a
   través de entradas con solo distancia; se usa en consumo, recordatorios y
-  lecturas previas.
+  lecturas previas. Compara por día calendario (no por milisegundo) y filtra
+  segmentos completos por grupo del gasto vinculado.
+- Costos de segmento en centavos enteros (`segmentCostCents`); las métricas y
+  la simulación usan precisión completa y solo la UI redondea al mostrar.
+- `src/domain/vehicle/comparison.ts`: filas comparables por segmento,
+  destacados (mejor consumo, menor costo, menor precio) y simulación de misma
+  distancia, mismo consumo o mismo gasto.
 - `src/domain/vehicle/charts.ts`: builders de rendimiento, volumen, precio,
   total gastado y comparativa de movilidad por segmento de tanque lleno.
 - `app/(vehicle)/fuel.tsx`: segmentos, selector de unidad de volumen/precio y

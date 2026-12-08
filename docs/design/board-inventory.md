@@ -2,7 +2,7 @@
 
 **Cuándo leer:** al buscar un tablero, añadir un bloque, actualizar interacciones
 o comprobar qué existe en `Bright`/`Dark`.
-**Resumen:** mapa de los 148 tableros por página, bloques terminados, propuestas
+**Resumen:** mapa de los 153 tableros por página, bloques terminados, propuestas
 y pendientes. Las cifras y la fecha se actualizan al cerrar cada bloque.
 **Secciones:** Estado · Convención · Bloques · Hotfix · Pendientes · Propuestas.
 
@@ -10,8 +10,8 @@ y pendientes. Las cifras y la fecha se actualizan al cerrar cada bloque.
 
 - **Última actualización:** 2026-12-07.
 - **18 de 18 bloques** terminados.
-- **148 tableros por página** (296 en total en `Bright` + `Dark`).
-- **1337 interacciones por página**, sin destinos nulos ni duplicados.
+- **153 tableros por página** (306 en total en `Bright` + `Dark`).
+- **1368 interacciones por página**, sin destinos nulos ni duplicados.
 - Flujos: `PocketTool · Bright` y `PocketTool · Dark`, desde `12 · Inicio`.
 - Los flujos de producto cubren los bloques 1–17. Quedan fuera los tableros de
   fundamentos/kit (`01`–`10b`) y el estado de documentación `13l`; `19j` sí es
@@ -44,7 +44,7 @@ replica la estructura en ambas páginas.
 | 8 | Ahorros | `18`–`18c` | ✅ |
 | 9 | Compras | `19`–`19k` | ✅ |
 | 10 | Presupuestos | `20`–`20e` | ✅ |
-| 11 | Vehículo | `21`–`21h` | ✅ |
+| 11 | Vehículo | `21`–`21m` | ✅ |
 | 12 | Cierre | `22`–`22f` | ✅ |
 | 13 | Ayuda | `23`–`23h` | ✅ |
 | 14 | Ajustes | `24`–`24d` | ✅ |
@@ -72,8 +72,10 @@ replica la estructura en ambas páginas.
   revisión y confirmaciones.
 - **20–20e:** Presupuestos, plantillas, agregar categoría, editor y aplicar
   plantilla.
-- **21–21h:** Vehículo, combustible, mantenimiento, recordatorios y sus
-  formularios.
+- **21–21m:** Vehículo, combustible, mantenimiento, recordatorios y sus
+  formularios. `21i` combustible filtrado por grupos con acción Comparar,
+  `21j` comparativa de segmentos, `21k` simulación y `21m` mantenimiento con
+  origen de pago desde ahorro. `11b` documenta el selector de ahorro compartido.
 - **22–22f:** Cierre, editor, línea, finalizar, estado vacío y cierre final de
   solo lectura con “Reabrir”.
 - **23–23h:** Ayuda, tema, búsqueda sin resultados, novedades, compartir ayuda
@@ -138,6 +140,12 @@ replica la estructura en ambas páginas.
   `27h`/`27i` muestran el widget y su estado vacío; `27g` suma su tarjeta.
   Interruptores maestro y por fuente, privacidad de montos y overlay de hora.
   El código sigue siendo la fuente de verdad; el builder debe igualar tableros.
+- **Combustible (Fase 31):** `21i` suma el filtro de grupos (Todos, activo o
+  varios) sobre resumen, gráficos, historial y comparativa; `21j` compara
+  segmentos (distancia, consumo, precio, costo total y costo por distancia) y
+  `21k` simula misma distancia, mismo consumo o mismo gasto. `21m` y `11b`
+  muestran el origen de pago desde ahorro; el mismo campo aplica a fijo,
+  financiamiento y compra.
 
 ## Pendientes
 
@@ -153,6 +161,17 @@ replica la estructura en ambas páginas.
   respaldo previo”) no tiene tablero propio: `26i` vuelve a la tab Importar.
 - Recorrer el flow de Widgets en visualización: `24` → `27g` → ayuda y las
   acciones de `27b`–`27c`, `27e`–`27f` hacia Inicio, Registros, Compras y Combustible.
+- `11b` y `21m` representan el selector de ahorro una vez; los formularios de
+  fijo, financiamiento y compra lo reutilizan sin tablero propio por ahora.
+- El modo de selección múltiple de segmentos se documenta en `21j`; no hay
+  tablero separado para la barra de selección.
+- `21j`/`21k` deben reflejar el panel “Datos usados”, la etiqueta “Mejor”, el
+  selector de decimales, el derivado de gasto equivalente y los tooltips de
+  fórmula; hoy muestran solo el resultado.
+- `21i` debe reflejar el botón Comparar flotante cuando la selección está activa.
+- `21b`/`21i` deben reflejar la tarjeta única colapsable de configuración, el
+  selector global de 1–6 decimales con recorte de ceros, el resumen en pills y
+  el botón flotante con Cancelar selección.
 
 ## Play Store (marketing)
 

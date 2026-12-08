@@ -74,7 +74,7 @@ Hotfixes · Componentes · Flujo · Deuda · Enlaces.
 | 17 | Widgets | 27–27c, 27e–27i |
 | 18 | Recordatorios | 28–28p |
 
-- Estado actual: **18/18 bloques**, **148 tableros por página**, **1337
+- Estado actual: **18/18 bloques**, **153 tableros por página**, **1368
   interacciones por página**.
 - Cada página conserva un flujo: `PocketTool · Bright` y `PocketTool · Dark`,
   desde `12 · Inicio`.

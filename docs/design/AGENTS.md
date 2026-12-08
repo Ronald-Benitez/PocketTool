@@ -28,6 +28,9 @@ Penpot es navegable, editable y verificable, pero no cambia la app por sí solo.
   overlay; un estado especial es un tablero de estado, no una pantalla.
 - **Nombres:** `NN · Sección`, `NNb · Tab`, `NNc · Modal`, `NNd · Estado`; los
   flujos se llaman `PocketTool · Bright` y `PocketTool · Dark`.
+- **Sin solapes:** antes de mover o clonar un tablero, verifica los bounds de
+  todos los tableros de la página. Un bloque nunca debe tapar a otro; si no hay
+  espacio en la fila, usa la siguiente fila libre.
 - **Interacciones:** drawer, tabs, botones, formularios, cierres y “Ver todo”
   deben navegar. Un botón sin destino es deuda, no un adorno.
 - **Datos:** solo columnas existentes; si falta un estado, crear datos de ejemplo

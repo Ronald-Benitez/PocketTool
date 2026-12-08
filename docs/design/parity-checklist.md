@@ -121,3 +121,19 @@ Interacciones · Datos · Cierre.
 - [x] APK instalado y flujo exportar → copiar → importar → presupuesto probado.
 - [ ] Recorrido manual de todos los flows en modo visualización.
 - [ ] Tablero de resultado de importación (toast/acciones) en Penpot.
+
+## Registro Fase 31
+
+**2026-12-07 · Combustible, filtros, comparativa y ahorros**
+
+- [x] `21i`, `21j`, `21k`, `21m` y `11b` existen en Bright y Dark.
+- [x] Interacciones: Comparar → `21j`; Simular → `21k`; cierres de overlays.
+- [x] Datos de ejemplo con unidades de consumo, costos en centavos y grupos.
+- [x] Implementado en la app: configuración colapsable única, resumen en pills,
+      botón flotante con Cancelar selección, derivado equivalente y precisión
+      global 1–6 con recorte de ceros.
+- [x] QA visual en emulador: configuración, resumen, segmentos y barra flotante.
+- [x] Ayuda bilingüe, plan, arquitectura y paridad documentados.
+- [ ] Actualizar `21b`/`21i`–`21k` con la UI final y exportar PNG comparativos;
+      queda como deuda de espejo, no bloquea la app validada.
+- [ ] Recorrer el flow visual completo de Penpot sin enlaces muertos.
