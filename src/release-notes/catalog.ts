@@ -97,4 +97,14 @@ export const RELEASE_NOTES: ReleaseNote[] = [
       whatsNewItem('updateReliability', 'fix'),
     ],
   },
+  {
+    version: '4.1.0',
+    date: '2026-12-07',
+    items: [
+      whatsNewItem('fuelComparison', 'feature'),
+      whatsNewItem('fuelPrecision', 'improvement'),
+      whatsNewItem('savingsPayments', 'feature'),
+      whatsNewItem('fuelPartialFills', 'fix'),
+    ],
+  },
 ];

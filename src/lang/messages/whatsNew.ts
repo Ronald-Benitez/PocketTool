@@ -153,6 +153,22 @@ export const whatsNewEn = {
       title: 'More reliable updates',
       body: 'Schema updates now run on the same connection and retry once if the database is busy, so opening a new version no longer gets stuck on startup.',
     },
+    fuelComparison: {
+      title: 'Fuel comparison and simulation',
+      body: 'Select two or more fuel segments and compare distance, consumption, price, total cost and cost per distance side by side. Simulate the same distance, the same consumption or the same spend, review the values used and read the equivalent spend difference. The comparison uses full precision with a configurable display.',
+    },
+    fuelPrecision: {
+      title: 'Fuel settings, filters and summary',
+      body: 'The fuel section keeps all settings in one collapsible card: consumption format, volume unit, 1–6 decimals, trim trailing zeros and group filter. The general summary shows the same pills as each segment, the compare button floats with cancel selection, and chart labels no longer get cut off.',
+    },
+    savingsPayments: {
+      title: 'Pay with savings',
+      body: 'Fixed expenses, financings, shopping purchases and maintenance can use a savings account as the payment source. The withdrawal is linked to the record, updates the savings balance and is removed with the record.',
+    },
+    fuelPartialFills: {
+      title: 'Partial fills and baseline',
+      body: 'A partial fill without odometer or distance works when a baseline exists, even if it was recorded later the same day. Fuel costs use integer cents and full precision for averages.',
+    },
   },
 } as const;
 
@@ -312,6 +328,22 @@ export const whatsNewEs = {
     updateReliability: {
       title: 'Actualizaciones más confiables',
       body: 'Las actualizaciones del esquema ahora usan la misma conexión y reintentan una vez si la base está ocupada, así que abrir una versión nueva ya no se queda trabado al iniciar.',
+    },
+    fuelComparison: {
+      title: 'Comparación y simulación de gasolina',
+      body: 'Selecciona dos o más segmentos de gasolina y compara distancia, consumo, precio, costo total y costo por distancia lado a lado. Simula misma distancia, mismo consumo o mismo gasto, revisa los datos usados y consulta la diferencia de gasto equivalente. La comparación usa precisión completa con visualización configurable.',
+    },
+    fuelPrecision: {
+      title: 'Configuración, filtros y resumen de gasolina',
+      body: 'La sección de gasolina reúne su configuración en una tarjeta colapsable: formato de consumo, unidad de volumen, 1–6 decimales, recorte de ceros y filtro de grupos. El resumen general muestra las mismas pills que cada segmento, el botón comparar flota con cancelar selección y las etiquetas de los gráficos ya no se cortan.',
+    },
+    savingsPayments: {
+      title: 'Paga con ahorros',
+      body: 'Los gastos fijos, financiamientos, compras y mantenimiento pueden usar un ahorro como origen del pago. El retiro queda vinculado al registro, actualiza el saldo del ahorro y se elimina con el registro.',
+    },
+    fuelPartialFills: {
+      title: 'Cargas parciales y base',
+      body: 'Una carga parcial sin odómetro ni distancia funciona si existe una base, aunque se haya registrado más tarde el mismo día. Los costos de combustible usan centavos enteros y precisión completa en los promedios.',
     },
   },
 } as const;
