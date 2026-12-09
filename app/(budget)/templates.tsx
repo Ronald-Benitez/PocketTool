@@ -3,6 +3,7 @@ import { View } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 
 import { BudgetTemplateEditor } from '@/src/components/budgets/BudgetTemplateEditor';
+import { mapDatabaseError } from '@/src/db/errors';
 import { useBudgetTemplates } from '@/src/hooks/useBudgetPlan';
 import type { BudgetTemplateView } from '@/src/domain/budgets/types';
 import { useLanguage } from '@/src/lang/LanguageContext';
@@ -36,8 +37,10 @@ const Index = () => {
       await repository.duplicateTemplate(template.id);
       await refresh();
       showToast({ message: t('budget.toast.templateSaved'), type: 'success' });
-    } catch {
-      showToast({ message: t('budget.toast.error'), type: 'error' });
+    } catch (cause) {
+      if (__DEV__) console.warn('[budgets] duplicate template failed', cause);
+      const mapped = mapDatabaseError(cause, t('budget.toast.error'));
+      showToast({ message: t(`dbErrors.${mapped.code}` as never), type: 'error' });
     }
   };
 
@@ -45,8 +48,10 @@ const Index = () => {
     try {
       await repository.setDefault(template.id);
       await refresh();
-    } catch {
-      showToast({ message: t('budget.toast.error'), type: 'error' });
+    } catch (cause) {
+      if (__DEV__) console.warn('[budgets] set default template failed', cause);
+      const mapped = mapDatabaseError(cause, t('budget.toast.error'));
+      showToast({ message: t(`dbErrors.${mapped.code}` as never), type: 'error' });
     }
   };
 
@@ -58,8 +63,10 @@ const Index = () => {
       setSelected(null);
       await refresh();
       showToast({ message: t('budget.toast.templateDeleted'), type: 'success' });
-    } catch {
-      showToast({ message: t('budget.toast.error'), type: 'error' });
+    } catch (cause) {
+      if (__DEV__) console.warn('[budgets] delete template failed', cause);
+      const mapped = mapDatabaseError(cause, t('budget.toast.error'));
+      showToast({ message: t(`dbErrors.${mapped.code}` as never), type: 'error' });
     } finally {
       setDeleting(false);
     }

@@ -10,9 +10,9 @@ Agregar una fuente · Pruebas.
 
 ## Modelo
 
-- **Fuente (`ReminderSourceId`):** `fixed`, `financing`, `vehicle`, `manual`.
-  Cada una produce `ReminderItem` con clave estable, título, cuerpo, fecha,
-  enlace y canal.
+- **Fuente (`ReminderSourceId`):** `fixed`, `financing`, `cardCut`,
+  `cardPayment`, `vehicle`, `manual`. Cada una produce `ReminderItem` con clave
+  estable, título, cuerpo, fecha, enlace y canal.
 - **Ítem:** la unidad que se programa. La clave incluye fuente, entidad,
   variante (`primary`/`early`) y fecha.
 - **Plan:** lista ordenada y limitada por ventana y cupo.
@@ -25,11 +25,15 @@ Agregar una fuente · Pruebas.
 | --- | --- | --- |
 | `fixed` | Ocurrencia mensual de `fixed_day` a la hora configurada | Mes ya registrado con `fixed_id` |
 | `financing` | Cuota mensual no pagada (`first_payment_date` + pagos) | No aplica; avanza con pagos |
+| `cardCut` | Ocurrencia mensual de `closing_date` de tarjetas | No aplica |
+| `cardPayment` | Ocurrencia mensual de `payment_date` de tarjetas | No aplica; se apaga la fuente |
 | `vehicle` | `next_due_date` dentro de la ventana | No aplica; el servicio actualiza la fecha |
 | `manual` | `due_at` del recordatorio | El usuario completa o elimina |
 
 Días 29–31 se ajustan al último día del mes. Las fechas pasadas no se programan.
-Los avisos de vehículo usan fechas, no kilómetros.
+Las tarjetas se detectan con `isCreditCardPaymentMethod`; si no hay
+`payment_date`, solo se genera corte. Los avisos de vehículo usan fechas, no
+kilómetros.
 
 ## Ajustes
 
@@ -45,6 +49,8 @@ Los avisos de vehículo usan fechas, no kilómetros.
   sources: {
     fixed: { enabled: true, daysBefore: 0 },
     financing: { enabled: true, daysBefore: 0 },
+    cardCut: { enabled: true, daysBefore: 0 },
+    cardPayment: { enabled: true, daysBefore: 0 },
     vehicle: { enabled: true, daysBefore: 0 },
     manual: { enabled: true, daysBefore: 0 },
   },
@@ -65,8 +71,9 @@ Los avisos de vehículo usan fechas, no kilómetros.
   cercana.
 - Se sincroniza al arrancar, al volver a primer plano, tras escribir datos y al
   cambiar ajustes o idioma (con debounce).
-- Sin permiso o con el maestro apagado no se programa nada y se cancelan las
-  notificaciones propias.
+- Sin permiso, con el maestro apagado o con el flag `reminders` apagado no se
+  programa nada y se cancelan las notificaciones propias.
+- Editar una tarjeta emite `notifyDataChanged()` y reprograma sin reiniciar.
 - Alarmas inexactas (`bestEffort`): sin `SCHEDULE_EXACT_ALARM`.
 
 ## Datos
@@ -79,7 +86,8 @@ Los avisos de vehículo usan fechas, no kilómetros.
 
 - `app/(reminders)/index.tsx` y `app/reminders.tsx` (deep link del widget).
 - `src/components/reminders/RemindersScreen.tsx`: grupos Hoy/Mañana/Semana,
-  filtros por fuente, alta/edición manual.
+  filtros por fuente (incluye financiamientos, corte y pago de tarjeta),
+  alta/edición manual.
 - `src/components/reminders/ReminderForm.tsx`: título, nota, fecha y hora.
 - `app/(settings)/reminders.tsx`: permiso, maestro, hora, fuentes, montos,
   próximos y prueba.

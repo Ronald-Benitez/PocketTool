@@ -18,6 +18,8 @@ export const REMINDER_DAY_OPTIONS = [0, 1, 2, 3, 7] as const;
 export const REMINDER_SOURCE_IDS: ReminderSourceId[] = [
   'fixed',
   'financing',
+  'cardCut',
+  'cardPayment',
   'vehicle',
   'manual',
 ];
@@ -31,6 +33,8 @@ export const DEFAULT_REMINDER_SETTINGS: ReminderSettings = {
   sources: {
     fixed: { enabled: true, daysBefore: 0 },
     financing: { enabled: true, daysBefore: 0 },
+    cardCut: { enabled: true, daysBefore: 0 },
+    cardPayment: { enabled: true, daysBefore: 0 },
     vehicle: { enabled: true, daysBefore: 0 },
     manual: { enabled: true, daysBefore: 0 },
   },

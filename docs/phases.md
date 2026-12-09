@@ -6,7 +6,7 @@ histórico de PocketTool.
 la arquitectura. Las reglas no viven aquí.
 **Secciones:** Estado · Fase activa · Histórico · Decisiones.
 
-**Última actualización:** 2026-12-07
+**Última actualización:** 2026-12-08
 
 ## Estado
 
@@ -45,26 +45,31 @@ la arquitectura. Las reglas no viven aquí.
 | Fase 29 — Widgets de Android con módulo nativo | ✅ Finalizada | 2026-12-06 |
 | Fase 30 — Recordatorios y notificaciones locales | ✅ Finalizada | 2026-12-07 |
 | Fase 31 — Vehículo: combustible, filtros, comparativa y ahorros | ✅ Finalizada | 2026-12-07 |
+| Fase 32 — Errores, tarjetas y resumen visual | ✅ Finalizada | 2026-12-08 |
+| Fase 32.1 — Evolución por grupos, mapa de valor y calendario | ✅ Finalizada | 2026-12-08 |
+| Fase 32.2 — Widgets de mapa de valor y calendario | ✅ Finalizada | 2026-12-08 |
 
 ## Fase activa
 
 No hay fase activa.
 
-## Resultado Fase 31
+## Resultado Fase 32
 
-- Gasolina: filtro por grupos, configuración colapsable, precisión 1–6 con
-  recorte de ceros, resumen en pills y comparativa con simulación, diferencia
-  equivalente y botón flotante.
-- Lectura previa por día calendario y costos de segmento en centavos enteros;
-  cálculos sin redondeo intermedio.
-- Pago con ahorro en fijos, financiamientos, compras y mantenimiento.
-- Eje Y de gráficos con padding dinámico según la etiqueta.
-- Verificación: `typecheck`, 577 tests, `test:db`, lint 0, `doctor` 20/20,
-  `docs:audit` y `expo export`; APK validado y QA visual en emulador.
-- Deuda: paridad final de Penpot para la última UI de gasolina.
-- Commits: `1c25922`, `d8c8fbf`, `b2aa7af`, `07a3efb`, `d2639ae`.
-- Detalle:
-  [`legacy/fase-31-combustible.md`](legacy/fase-31-combustible.md).
+- Presupuestos: plantillas y categorías vuelven a crearse; los duplicados y
+  errores de base de datos muestran un mensaje específico.
+- Widgets: recarga táctil de 36/28 dp, recordatorios de corte/pago de tarjetas y
+  nuevos widgets Android de Mapa de valor y Calendario.
+- Financiamientos: desglose reconciliado, abono extra como dinero adicional en
+  subsección propia y estrategias reales de reducir plazo o cuota.
+- Resumen: pestaña Evolución por grupos, selectores de Resumen y
+  `configs.recordTypes`, balance por grupo, acumulado opcional, mapa de valor
+  por dimensiones y calendario por grupo/mes con intensidad diaria.
+- Verificación: `typecheck`, 601 tests, `test:db`, lint 0 errores,
+  `doctor` 20/20, `docs:audit` y `expo export`; APK arm64 `vc81` generado.
+- Deuda: Penpot no refleja aún la Evolución v2 ni los widgets nuevos; en el
+  teléfono el instalador no carga bien los datos, aunque los widgets aparecen.
+- Detalle: [`legacy/fase-32-errores-tarjetas-resumen.md`](legacy/fase-32-errores-tarjetas-resumen.md)
+  y [`legacy/fase-32-1-evolucion-grupos.md`](legacy/fase-32-1-evolucion-grupos.md).
 
 ## Resumen histórico
 
@@ -87,6 +92,8 @@ Arquitectura vigente: [`architecture/ui.md`](architecture/ui.md),
   Grupo | Bolsa.
 - **Fases 28–31:** datos e IA, widgets de Android, recordatorios locales y
   gasolina/comparativa con ahorros.
+- **Fases 32–32.2:** presupuestos y tarjetas, Evolución por grupos, mapa de
+  valor, calendario y widgets Android.
 
 El detalle de cada fase vive en [`legacy/README.md`](legacy/README.md).
 

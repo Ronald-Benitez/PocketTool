@@ -58,23 +58,23 @@ Hotfixes · Componentes · Flujo · Deuda · Enlaces.
 | 1 | Fundamentos y kit | 01–11, drawer y overlays del kit |
 | 2 | Inicio | 12–12j |
 | 3 | Registros | 13–13l |
-| 4 | Compromisos | 14–14h |
+| 4 | Compromisos | 14–14j |
 | 5 | Personas | 15–15e |
-| 6 | Resumen | 16–16d |
+| 6 | Resumen | 16–16g |
 | 7 | Créditos | 17 |
 | 8 | Ahorros | 18–18c |
 | 9 | Compras | 19–19k |
-| 10 | Presupuestos | 20–20e |
+| 10 | Presupuestos | 20–20f |
 | 11 | Vehículo | 21–21h |
 | 12 | Cierre | 22–22f |
 | 13 | Ayuda | 23–23h |
 | 14 | Ajustes | 24–24d |
 | 15 | Bolsas | 25–25k |
 | 16 | Datos e IA | 26–26o |
-| 17 | Widgets | 27–27c, 27e–27i |
-| 18 | Recordatorios | 28–28p |
+| 17 | Widgets | 27–27c, 27e–27j |
+| 18 | Recordatorios | 28–28r |
 
-- Estado actual: **18/18 bloques**, **153 tableros por página**, **1368
+- Estado actual: **18/18 bloques**, **162 tableros por página**, **1412
   interacciones por página**.
 - Cada página conserva un flujo: `PocketTool · Bright` y `PocketTool · Dark`,
   desde `12 · Inicio`.
@@ -119,10 +119,14 @@ Hotfixes · Componentes · Flujo · Deuda · Enlaces.
   con el flujo de ejemplo y `23g` con la ayuda completa/por bloques (`23h`).
 - **Widgets:** `27`–`27c` y `27e`–`27g` muestran las tres familias y sus estados;
   `27g` centraliza estado, privacidad, pasos y ayuda. `24 · Ajustes` enlaza `27g`.
-- **Recordatorios:** bloque `28`–`28p` con lista, filtros, vacío, vencidos, alta y
+- **Recordatorios:** bloque `28`–`28r` con lista, filtros, vacío, vencidos, alta y
   edición manual, confirmación, Notificaciones (permiso, maestro, fuentes, hora y
-  montos) y avisos. `24 · Ajustes` gana la fila `Recordatorios` y el drawer su
-  entrada; el widget vive en `27h`/`27i` y `27g` suma su tarjeta.
+  montos), avisos y las fuentes/avisos de tarjeta (`28h`, `28q`, `28r`). `24 ·
+  Ajustes` gana la fila `Recordatorios` y el drawer su entrada; el widget vive en
+  `27h`/`27i` y `27g` suma su tarjeta.
+- **Fase 32:** `16e`–`16g` agregan Evolución con rango 6/12; `14i`/`14j` el pago
+  de financiamiento y su error; `20f` el error de plantilla; `27j` el chip de
+  recarga; `28q`/`28r` los avisos de tarjeta.
 
 ## Componentes
 
@@ -133,7 +137,7 @@ Hotfixes · Componentes · Flujo · Deuda · Enlaces.
 | Badges, listas, tablas, resumen | `08 · Datos` y `10 · Listas` |
 | Overlays, diálogos, tooltips | `09–10b` y overlays de cada bloque |
 | Drawer, cabecera, tabs | `11 · Drawer` y cabeceras por sección |
-| Gráficos | `18` (ahorros), `21b` (combustible) y tarjetas de resumen |
+| Gráficos | `16e` (Evolución), `18` (ahorros), `21b` (combustible) y tarjetas de resumen |
 
 Si un componente cambia en `src/ui`, actualiza el kit y los usos afectados; si
 solo cambia una pantalla, actualiza su bloque.
@@ -162,6 +166,8 @@ solo cambia una pantalla, actualiza su bloque.
 - El resultado de importación (toast, “Ver sección afectada” y “Restaurar
   respaldo previo”) no tiene tablero propio: `26i` vuelve a la tab Importar.
 - El diseño de `Propuestas` no forma parte de los flows de producto.
+- Fase 32/32.1: Evolución v2, mapa de valor, calendario, pago extra y widgets
+  Mapa de valor/Calendario están en la app pero aún no en Penpot.
 
 ## Enlaces
 

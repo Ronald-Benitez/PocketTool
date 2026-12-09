@@ -5,7 +5,7 @@
 
 | Módulo / feature | Datos y dominio que consume |
 | --- | --- |
-| `summaries` | `Records`, `PaidCredits`, `SavingsHistory` (`savingsPaid`), `PersonSettlements`, `RecordTypes`, `Groups`; `src/domain/summaries/*`. |
+| `summaries` | `Records`, `PaidCredits`, `SavingsHistory` (`savingsPaid`), `PersonSettlements`, `RecordTypes`, `Groups`; `src/domain/summaries/*` y `src/domain/summaries/charts.ts`. |
 | `fixeds` | `Fixed`, `Records`, `SharedExpenseParticipants`, `People`, `Categories`, `PaymentMethods`, `RecordTypes`; `src/domain/records/fixedPending.ts`. |
 | `financings` | `Financings`, `FinancingPayments`, `FinancingAdjustments`, `SharedExpenseParticipants`, `People`, `Records`, `PaidCredits`; `src/domain/credits/*`. |
 | `credits` | `PaymentMethods` (tarjetas), `PaidCredits`, `Records`, `Groups`, `useConfigs` (`creditType`, `paymentCreditType`). |
@@ -20,5 +20,5 @@
 | `filters` | `Records` y campos de `src/domain/records/filterFields.ts`; `src/domain/filters/*`. |
 | `advancedCatalogs` | `PaymentTypes`, `RecordTypes` (gestión); `Categories` y `PaymentMethods` son catálogos base. |
 | `quickAdd` | `AddItem`, `RecordTypes`, `Categories`, `PaymentMethods`. |
-| `reminders` | `Reminders`, `Fixed`, `Financings`, `VehicleReminders` y `remindersSettings` (AsyncStorage). |
+| `reminders` | `Reminders`, `Fixed`, `Financings`, `PaymentMethods` (corte/pago), `VehicleReminders` y `remindersSettings` (AsyncStorage). |
 | `smartDefaults` | `recordDefaults` (AsyncStorage), `AddItem`, catálogos anteriores. |

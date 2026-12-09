@@ -35,6 +35,8 @@ const sourceIcon: Record<
 > = {
   fixed: 'repeat',
   financing: 'account-balance',
+  cardCut: 'credit-card',
+  cardPayment: 'credit-card',
   vehicle: 'directions-car',
   manual: 'notifications',
 };
@@ -42,6 +44,8 @@ const sourceIcon: Record<
 const sourceLabelKey: Record<ReminderSourceId, string> = {
   fixed: 'reminders.sourceFixed',
   financing: 'reminders.sourceFinancing',
+  cardCut: 'reminders.sourceCardCut',
+  cardPayment: 'reminders.sourceCardPayment',
   vehicle: 'reminders.sourceVehicle',
   manual: 'reminders.sourceManual',
 };
@@ -182,6 +186,9 @@ export const RemindersScreen = () => {
     { id: 'all', label: t('reminders.filterAll') },
     { id: 'manual', label: t('reminders.filterManual') },
     { id: 'fixed', label: t('reminders.filterFixed') },
+    { id: 'financing', label: t('reminders.filterFinancing') },
+    { id: 'cardCut', label: t('reminders.filterCardCut') },
+    { id: 'cardPayment', label: t('reminders.filterCardPayment') },
     { id: 'vehicle', label: t('reminders.filterVehicle') },
   ];
 

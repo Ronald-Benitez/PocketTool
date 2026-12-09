@@ -3,6 +3,7 @@ import type { MessageShape } from './types';
 export const headersEn = {
     "headers": {
         "financialsIndex": "Summary",
+        "evolution": "Evolution",
         "records": "Records",
         "paymentTypes": "Payment Types",
         "recordTypes": "Record Types",
@@ -35,6 +36,7 @@ export const headersEn = {
 export const headersEs: MessageShape<typeof headersEn> = {
     "headers": {
         "financialsIndex": "Resumen",
+        "evolution": "Evolución",
         "records": "Registros",
         "paymentTypes": "Tipos de pago",
         "recordTypes": "Tipos de registro",

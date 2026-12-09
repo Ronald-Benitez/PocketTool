@@ -22,6 +22,7 @@ import type { FinancingSummary } from '@/src/domain/credits/summary';
 import {
   buildPaymentBreakdown,
   type ExtraChargeType,
+  type FinancingExtraMode,
 } from '@/src/domain/credits/payments';
 import { computeParticipantShares } from '@/src/domain/shared/split';
 import { useLanguage } from '@/src/lang/LanguageContext';
@@ -87,8 +88,9 @@ export const FinancingPaymentForm = ({
   const [savingId, setSavingId] = useState<number | null>(null);
   const [date, setDate] = useState(() => Date.now());
   const [amount, setAmount] = useState(0);
-  const [extraPrincipal, setExtraPrincipal] = useState(0);
-  const [extraReducePayment, setExtraReducePayment] = useState(0);
+  const [extraAmount, setExtraAmount] = useState(0);
+  const [extraMode, setExtraMode] =
+    useState<FinancingExtraMode>('reduce_term');
   const [extraChargeType, setExtraChargeType] =
     useState<ExtraChargeType>('insurance');
   const [linkMode, setLinkMode] = useState<FinancingLinkMode>('none');
@@ -117,8 +119,10 @@ export const FinancingPaymentForm = ({
     if (!visible) return;
     setDate(payment?.date ?? initialDate ?? Date.now());
     setAmount(payment?.amount_cents ?? summary?.monthlyPaymentCents ?? 0);
-    setExtraPrincipal(payment?.extra_principal_cents ?? 0);
-    setExtraReducePayment(payment?.extra_reduce_payment_cents ?? 0);
+    const extraTerm = payment?.extra_principal_cents ?? 0;
+    const extraReduce = payment?.extra_reduce_payment_cents ?? 0;
+    setExtraAmount(extraTerm + extraReduce);
+    setExtraMode(extraReduce > 0 ? 'reduce_payment' : 'reduce_term');
     setExtraChargeType(
       payment?.fees_cents != null && payment.fees_cents > 0
         ? 'fees'
@@ -233,16 +237,16 @@ export const FinancingPaymentForm = ({
         amountCents: amount,
         expectedCents: scheduled,
         scheduledRow: summary?.schedule.rows[0] ?? null,
-        extraPrincipalCents: extraPrincipal,
-        extraReducePaymentCents: extraReducePayment,
+        extraCents: extraAmount,
+        extraMode,
         extraChargeType,
       }),
     [
       amount,
       scheduled,
       summary,
-      extraPrincipal,
-      extraReducePayment,
+      extraAmount,
+      extraMode,
       extraChargeType,
     ]
   );
@@ -282,6 +286,18 @@ export const FinancingPaymentForm = ({
   const save = async () => {
     if (!financing?.id || amount <= 0) {
       setError(t('financings.invalidFields'));
+      return;
+    }
+    if (breakdown.status === 'amount_below_interest') {
+      setError(t('financings.paymentBelowInterest'));
+      return;
+    }
+    if (breakdown.status === 'extra_exceeds_available') {
+      setError(
+        t('financings.paymentExtraExceeds', {
+          amount: formatMoneyWithSymbol(breakdown.availableForExtraCents),
+        })
+      );
       return;
     }
     if (linkMode === 'create') {
@@ -438,16 +454,138 @@ export const FinancingPaymentForm = ({
             value={amount}
             onChangeCents={setAmount}
           />
+          <Surface variant='muted' padding='md'>
+            <Stack gap='sm'>
+              <AppText weight='600'>{t('financings.extraSectionTitle')}</AppText>
+              <AppText variant='caption' color='muted'>
+                {t('financings.extraSectionHint')}
+              </AppText>
           <MoneyField
-            label={t('financings.extraPrincipal')}
-            value={extraPrincipal}
-            onChangeCents={setExtraPrincipal}
+            label={t('financings.extraAmount')}
+            value={extraAmount}
+            onChangeCents={setExtraAmount}
           />
-          <MoneyField
-            label={t('financings.extraReducePayment')}
-            value={extraReducePayment}
-            onChangeCents={setExtraReducePayment}
+          <AppText variant='caption' color='muted'>
+            {t('financings.extraAmountHint')}
+          </AppText>
+          <AppText variant='caption' color='muted'>
+            {t('financings.extraAmountAvailable', {
+              amount: formatMoneyWithSymbol(breakdown.availableForExtraCents),
+            })}
+          </AppText>
+          <SelectField<FinancingExtraMode>
+            label={t('financings.extraMode')}
+            value={extraMode}
+            options={[
+              {
+                label: t('financings.strategies.reduce_term'),
+                value: 'reduce_term',
+              },
+              {
+                label: t('financings.strategies.reduce_payment'),
+                value: 'reduce_payment',
+              },
+            ]}
+            onChange={setExtraMode}
           />
+          <AppText variant='caption' color='muted'>
+            {t('financings.extraModeHint')}
+          </AppText>
+          {breakdown.status === 'amount_below_interest' ? (
+            <InlineMessage
+              variant='error'
+              message={t('financings.paymentBelowInterest')}
+            />
+          ) : null}
+          {breakdown.status === 'extra_exceeds_available' ? (
+            <InlineMessage
+              variant='error'
+              message={t('financings.paymentExtraExceeds', {
+                amount: formatMoneyWithSymbol(breakdown.availableForExtraCents),
+              })}
+            />
+          ) : null}
+            </Stack>
+          </Surface>
+          <Surface variant='muted' padding='md'>
+            <Stack gap='xs'>
+              <AppText weight='600'>
+                {t('financings.paymentBreakdown')}
+              </AppText>
+              <Row justify='space-between'>
+                <AppText color='muted'>{t('financings.interest')}</AppText>
+                <AppText>
+                  {formatMoneyWithSymbol(breakdown.interestCents)}
+                </AppText>
+              </Row>
+              <Row justify='space-between'>
+                <AppText color='muted'>{t('financings.principalLabel')}</AppText>
+                <AppText>
+                  {formatMoneyWithSymbol(breakdown.principalCents)}
+                </AppText>
+              </Row>
+              {breakdown.extraPrincipalCents +
+                breakdown.extraReducePaymentCents >
+              0 ? (
+                <Row justify='space-between'>
+                  <AppText color='muted'>
+                    {t('financings.extraAmount')} ·{' '}
+                    {t(
+                      extraMode === 'reduce_term'
+                        ? 'financings.strategies.reduce_term'
+                        : 'financings.strategies.reduce_payment'
+                    )}
+                  </AppText>
+                  <AppText>
+                    {formatMoneyWithSymbol(
+                      breakdown.extraPrincipalCents +
+                        breakdown.extraReducePaymentCents
+                    )}
+                  </AppText>
+                </Row>
+              ) : null}
+              {breakdown.insuranceCents > 0 ? (
+                <Row justify='space-between'>
+                  <AppText color='muted'>{t('financings.insurance')}</AppText>
+                  <AppText>
+                    {formatMoneyWithSymbol(breakdown.insuranceCents)}
+                  </AppText>
+                </Row>
+              ) : null}
+              {breakdown.feesCents > 0 ? (
+                <Row justify='space-between'>
+                  <AppText color='muted'>{t('financings.fees')}</AppText>
+                  <AppText>
+                    {formatMoneyWithSymbol(breakdown.feesCents)}
+                  </AppText>
+                </Row>
+              ) : null}
+              <Row justify='space-between'>
+                <AppText weight='600'>{t('financings.paymentTotal')}</AppText>
+                <AppText weight='600'>
+                  {formatMoneyWithSymbol(breakdown.amountCents)}
+                </AppText>
+              </Row>
+              {sharedAmount > 0 ? (
+                <>
+                  <Row justify='space-between'>
+                    <AppText color='muted'>{t('shared.total')}</AppText>
+                    <AppText>
+                      {formatMoneyWithSymbol(breakdown.amountCents)}
+                    </AppText>
+                  </Row>
+                  <Row justify='space-between'>
+                    <AppText color='muted'>{t('shared.own')}</AppText>
+                    <AppText>{formatMoneyWithSymbol(ownAmount)}</AppText>
+                  </Row>
+                  <Row justify='space-between'>
+                    <AppText color='muted'>{t('shared.totalShared')}</AppText>
+                    <AppText>{formatMoneyWithSymbol(sharedAmount)}</AppText>
+                  </Row>
+                </>
+              ) : null}
+            </Stack>
+          </Surface>
           {breakdown.extraChargeCents > 0 ? (
             <>
               <InlineMessage
@@ -473,79 +611,6 @@ export const FinancingPaymentForm = ({
               />
             </>
           ) : null}
-          <Surface variant='muted' padding='md'>
-            <Stack gap='xs'>
-              <AppText weight='600'>
-                {t('financings.paymentBreakdown')}
-              </AppText>
-              <Row justify='space-between'>
-                <AppText color='muted'>{t('financings.interest')}</AppText>
-                <AppText>
-                  {formatMoneyWithSymbol(breakdown.interestCents)}
-                </AppText>
-              </Row>
-              <Row justify='space-between'>
-                <AppText color='muted'>{t('financings.principalLabel')}</AppText>
-                <AppText>
-                  {formatMoneyWithSymbol(breakdown.principalCents)}
-                </AppText>
-              </Row>
-              {breakdown.extraPrincipalCents > 0 ? (
-                <Row justify='space-between'>
-                  <AppText color='muted'>
-                    {t('financings.extraPrincipal')}
-                  </AppText>
-                  <AppText>
-                    {formatMoneyWithSymbol(breakdown.extraPrincipalCents)}
-                  </AppText>
-                </Row>
-              ) : null}
-              {breakdown.extraReducePaymentCents > 0 ? (
-                <Row justify='space-between'>
-                  <AppText color='muted'>
-                    {t('financings.extraReducePayment')}
-                  </AppText>
-                  <AppText>
-                    {formatMoneyWithSymbol(breakdown.extraReducePaymentCents)}
-                  </AppText>
-                </Row>
-              ) : null}
-              {breakdown.insuranceCents > 0 ? (
-                <Row justify='space-between'>
-                  <AppText color='muted'>{t('financings.insurance')}</AppText>
-                  <AppText>
-                    {formatMoneyWithSymbol(breakdown.insuranceCents)}
-                  </AppText>
-                </Row>
-              ) : null}
-              {breakdown.feesCents > 0 ? (
-                <Row justify='space-between'>
-                  <AppText color='muted'>{t('financings.fees')}</AppText>
-                  <AppText>
-                    {formatMoneyWithSymbol(breakdown.feesCents)}
-                  </AppText>
-                </Row>
-              ) : null}
-              {sharedAmount > 0 ? (
-                <>
-                  <Row justify='space-between'>
-                    <AppText color='muted'>{t('shared.total')}</AppText>
-                    <AppText>
-                      {formatMoneyWithSymbol(breakdown.amountCents)}
-                    </AppText>
-                  </Row>
-                  <Row justify='space-between'>
-                    <AppText color='muted'>{t('shared.own')}</AppText>
-                    <AppText>{formatMoneyWithSymbol(ownAmount)}</AppText>
-                  </Row>
-                  <Row justify='space-between'>
-                    <AppText color='muted'>{t('shared.totalShared')}</AppText>
-                    <AppText>{formatMoneyWithSymbol(sharedAmount)}</AppText>
-                  </Row>
-                </>
-              ) : null}
-            </Stack>
-          </Surface>
 
           <SelectField
             label={t('financings.records.mode')}

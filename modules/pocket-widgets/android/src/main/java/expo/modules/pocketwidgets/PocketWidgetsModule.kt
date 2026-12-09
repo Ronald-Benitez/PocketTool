@@ -48,6 +48,8 @@ class PocketWidgetsModule : Module() {
         SummaryWidget().updateAll(context)
         ShoppingWidget().updateAll(context)
         GasWidget().updateAll(context)
+        HeatmapWidget().updateAll(context)
+        CalendarWidget().updateAll(context)
         promise.resolve(null)
       } catch (cause: Exception) {
         promise.reject("E_WIDGET_UPDATE", cause.message, cause)

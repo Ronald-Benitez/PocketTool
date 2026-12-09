@@ -1,4 +1,5 @@
 import {
+  buildCardItems,
   buildFinancingItems,
   buildFixedItems,
   buildManualItems,
@@ -15,6 +16,8 @@ const labels: ReminderLabels = {
   overdue: 'Vencido',
   manualToday: (time) => `Hoy ${time}`,
   manualTomorrow: (time) => time,
+  cardCut: 'Corte',
+  cardPayment: 'Pago',
 };
 
 const options: ReminderBuildOptions = {
@@ -154,5 +157,54 @@ describe('reminder sources', () => {
         1
       )
     ).toEqual([2026 * 12 + 11]);
+  });
+
+  it('builds card cut and payment notices with stable keys', () => {
+    const card = {
+      id: 7,
+      name: 'Visa',
+      closingDay: 5,
+      paymentDay: 20,
+    };
+    const cut = buildCardItems([card], 'cut', options, labels);
+    const payment = buildCardItems([card], 'payment', options, labels);
+
+    expect(cut[0]).toMatchObject({
+      source: 'cardCut',
+      title: 'Visa · Corte',
+      body: 'Vence hoy',
+      url: '/(credits)',
+      channelId: 'commitments',
+      date: new Date(2026, 11, 5, 9, 0, 0).getTime(),
+    });
+    expect(payment[0]).toMatchObject({
+      source: 'cardPayment',
+      title: 'Visa · Pago',
+      date: new Date(2026, 11, 20, 9, 0, 0).getTime(),
+    });
+    expect(cut[0].key).not.toBe(payment[0].key);
+  });
+
+  it('skips a card event when its day is missing', () => {
+    expect(
+      buildCardItems(
+        [{ id: 8, name: 'Amex', closingDay: 10, paymentDay: null }],
+        'payment',
+        options,
+        labels
+      )
+    ).toHaveLength(0);
+  });
+
+  it('adds early card notices and clamps the day to the month', () => {
+    const items = buildCardItems(
+      [{ id: 9, name: 'Visa', closingDay: 31, paymentDay: null }],
+      'cut',
+      { ...options, daysBefore: 2 },
+      labels
+    );
+    const early = items.find((item) => item.key.includes(':early:'));
+    expect(early?.body).toBe('Vence en 2 días');
+    expect(new Date(early!.date).getDate()).toBe(29);
   });
 });

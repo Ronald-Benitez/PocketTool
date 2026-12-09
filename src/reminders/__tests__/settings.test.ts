@@ -36,6 +36,16 @@ describe('reminder settings', () => {
     expect(settings.enabled).toBe(false);
     expect(settings.sources.vehicle.daysBefore).toBe(3);
   });
+
+  it('adds card cut and payment sources by default', () => {
+    const settings = normalizeReminderSettings({
+      sources: { cardCut: { enabled: false, daysBefore: 7 } },
+    });
+    expect(settings.sources.cardCut.enabled).toBe(false);
+    expect(settings.sources.cardCut.daysBefore).toBe(7);
+    expect(settings.sources.cardPayment.enabled).toBe(true);
+    expect(settings.sources.cardPayment.daysBefore).toBe(0);
+  });
 });
 
 describe('reminder reconcile', () => {

@@ -90,15 +90,18 @@ captura no cambian la etiqueta del preset.
   ahorros, personas, recientes, créditos, vehículo y cierre; cada bloque y acción
   respeta su flag. El FAB ofrece alta de registro y acciones configuradas.
 - Resumen: presupuesto, ahorros y compartidos/liquidaciones según flags; el modo
-  “Compartido” se oculta si `shared` está apagado.
+  “Compartido” se oculta si `shared` está apagado. Con `charts`, la pestaña
+  Evolución trabaja por grupos (últimos 3/6/12 o selección manual), reutiliza los
+  selectores de Resumen y `configs.recordTypes`, muestra balance por grupo,
+  flujo, top de categorías, mapa de calor y calendario.
 - Registros: filtros/orden, créditos, fijos y financiamientos según flags.
 - Compras: listas globales; crear, vincular u omitir el registro de compra usa
   el grupo y los catálogos disponibles.
 - Alta de registro: compartidos y origen en ahorros según flags; al editar un
   registro existente se conservan los vínculos aunque el módulo esté oculto.
 - Recordatorios: lista manuales y próximos avisos; Ajustes → Notificaciones
-  controla permiso, maestro, fuentes y hora. Detalle en
-  [`reminders.md`](reminders.md).
+  controla permiso, maestro, fuentes (incluye corte y pago de tarjeta) y hora.
+  Detalle en [`reminders.md`](reminders.md).
 - Ayuda: el hub filtra temas por feature; los temas núcleo siempre se muestran.
 
 ## Escaneo de facturas
@@ -131,9 +134,10 @@ captura no cambian la etiqueta del preset.
 
 - Solo Android; el módulo local `pocket-widgets` usa Jetpack Glance y recibe un
   snapshot de la app. No abre SQLite ni escribe registros.
-- Tres widgets: Resumen, Compras y Gasolina. El Resumen abre un registro nuevo;
-  Compras resume la última compra y abre una nueva; Gasolina abre el formulario
-  de combustible.
+- Seis widgets: Resumen, Compras, Gasolina, Recordatorios, Mapa de valor y
+  Calendario. El Resumen abre un registro nuevo; Compras resume la última compra
+  y abre una nueva; Gasolina abre el formulario de combustible; Mapa de valor y
+  Calendario abren Evolución y no editan datos.
 - Se publican al arrancar, al volver a primer plano y tras guardar; no hay
   refresco en segundo plano.
 - Ajustes → Widgets controla privacidad y actualización manual. Detalle en

@@ -17,6 +17,31 @@ describe('financing summary', () => {
     expect(summary.monthsRemaining).toBe(12);
   });
 
+  it('shortens the term for extra principal and lowers the payment for extra to reduce payment', () => {
+    const reduceTerm = summarizeFinancing(base, [
+      {
+        principal_cents: 10000,
+        interest_cents: 0,
+        extra_principal_cents: 20000,
+      },
+    ]);
+    const reducePayment = summarizeFinancing(base, [
+      {
+        principal_cents: 10000,
+        interest_cents: 0,
+        extra_reduce_payment_cents: 20000,
+      },
+    ]);
+
+    expect(reduceTerm.balanceCents).toBe(90000);
+    expect(reduceTerm.monthlyPaymentCents).toBe(10000);
+    expect(reduceTerm.monthsRemaining).toBe(9);
+
+    expect(reducePayment.balanceCents).toBe(90000);
+    expect(reducePayment.monthlyPaymentCents).toBe(8182);
+    expect(reducePayment.monthsRemaining).toBe(11);
+  });
+
   it('accounts for prior installments, capital and shared percentage', () => {
     const summary = summarizeFinancing(
       {

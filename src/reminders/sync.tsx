@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useRef } from 'react';
 import {
   useFinancingsRepository,
   useFixeds,
+  usePaymentMethods,
   useRecords,
   useRemindersRepository,
   useVehiclesRepository,
@@ -10,8 +11,10 @@ import {
 } from '@/src/db';
 import { subscribeDataChanged } from '@/src/db/dataEvents';
 import { mapDatabaseError } from '@/src/db/errors';
+import { isCreditCardPaymentMethod } from '@/src/domain/credits/cards';
 import { buildReminderPlan } from '@/src/domain/reminders/plan';
 import {
+  buildCardItems,
   buildFinancingItems,
   buildFixedItems,
   buildManualItems,
@@ -56,6 +59,7 @@ export const ReminderSync = () => {
   const { fetchFixeds } = useFixeds();
   const recordsRepository = useRecords();
   const financingsRepository = useFinancingsRepository();
+  const paymentMethodsRepository = usePaymentMethods();
   const vehiclesRepository = useVehiclesRepository();
   const vehicleRemindersRepository = useVehicleRemindersRepository();
   const manualRepository = useRemindersRepository();
@@ -72,6 +76,8 @@ export const ReminderSync = () => {
       manualToday: (time) => t('reminders.notifications.manualToday', { time }),
       manualTomorrow: (time) =>
         t('reminders.notifications.manualTomorrow', { time }),
+      cardCut: t('reminders.notifications.cardCut'),
+      cardPayment: t('reminders.notifications.cardPayment'),
     }),
     [t]
   );
@@ -86,6 +92,7 @@ export const ReminderSync = () => {
       showAmounts: settings.showAmounts,
     };
     const items: ReminderItem[] = [];
+    if (!enabled.reminders) return items;
 
     if (enabled.fixeds && settings.sources.fixed.enabled) {
       const fixeds = (await fetchFixeds()) ?? [];
@@ -139,6 +146,47 @@ export const ReminderSync = () => {
           labels
         )
       );
+    }
+
+    if (
+      enabled.credits &&
+      (settings.sources.cardCut.enabled || settings.sources.cardPayment.enabled)
+    ) {
+      const methods = await paymentMethodsRepository.fetchPaymentMethods();
+      const cards = methods
+        .filter(isCreditCardPaymentMethod)
+        .flatMap((method) =>
+          typeof method.id === 'number'
+            ? [
+                {
+                  id: method.id,
+                  name: method.method_name,
+                  closingDay: method.closing_date ?? null,
+                  paymentDay: method.payment_date ?? null,
+                },
+              ]
+            : []
+        );
+      if (settings.sources.cardCut.enabled) {
+        items.push(
+          ...buildCardItems(
+            cards,
+            'cut',
+            { ...options, daysBefore: settings.sources.cardCut.daysBefore },
+            labels
+          )
+        );
+      }
+      if (settings.sources.cardPayment.enabled) {
+        items.push(
+          ...buildCardItems(
+            cards,
+            'payment',
+            { ...options, daysBefore: settings.sources.cardPayment.daysBefore },
+            labels
+          )
+        );
+      }
     }
 
     if (enabled.vehicle && settings.sources.vehicle.enabled) {
@@ -198,13 +246,16 @@ export const ReminderSync = () => {
       (item) => item.key.includes(':primary:')
     );
   }, [
+    enabled.credits,
     enabled.fixeds,
     enabled.financings,
+    enabled.reminders,
     enabled.vehicle,
     fetchFixeds,
     financingsRepository,
     labels,
     manualRepository,
+    paymentMethodsRepository,
     recordsRepository,
     settings,
     vehicleRemindersRepository,
@@ -221,8 +272,13 @@ export const ReminderSync = () => {
       await ensureChannels();
       const previous = await loadSchedule();
 
-      if (!settings.enabled || permission !== 'granted') {
-        setItems(await buildItems());
+      if (!settings.enabled || permission !== 'granted' || !enabled.reminders) {
+        setItems([]);
+        for (const scheduled of Object.values(previous)) {
+          await cancelScheduled(scheduled.id);
+        }
+        await saveSchedule({});
+        markSynced();
         return;
       }
 
@@ -265,6 +321,7 @@ export const ReminderSync = () => {
     }
   }, [
     buildItems,
+    enabled.reminders,
     loadSchedule,
     markSynced,
     saveSchedule,

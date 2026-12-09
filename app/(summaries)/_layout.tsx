@@ -2,10 +2,12 @@ import { Tabs } from "expo-router";
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 
 import StackBase from "@/src/components/navigation/stack-base";
+import { useFeatures } from "@/src/features";
 import { useLanguage } from "@/src/lang/LanguageContext";
 
 export default function Layout() {
     const { t } = useLanguage()
+    const enabled = useFeatures((state) => state.enabled)
 
     return (
         <StackBase>
@@ -39,6 +41,15 @@ export default function Layout() {
                     title: t("headers.byPaymentType"),
                     tabBarIcon: ({ color, size }) => (
                         <MaterialCommunityIcons name="cash-multiple" size={size} color={color as string | undefined} />
+                    )
+                }} />
+            <Tabs.Screen
+                name="EvolutionScreen"
+                options={{
+                    title: t("headers.evolution"),
+                    href: enabled.charts ? undefined : null,
+                    tabBarIcon: ({ color, size }) => (
+                        <Ionicons name="trending-up" size={size} color={color as string | undefined} />
                     )
                 }} />
         </StackBase>

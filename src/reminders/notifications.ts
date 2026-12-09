@@ -91,7 +91,7 @@ export const openNotificationSettings = async () => {
 };
 
 const channelLabels = {
-  commitments: { name: 'Compromisos', description: 'Gastos fijos y financiamientos' },
+  commitments: { name: 'Compromisos', description: 'Gastos fijos, financiamientos y tarjetas' },
   vehicle: { name: 'Vehículo', description: 'Mantenimiento y recordatorios del vehículo' },
   manual: { name: 'Recordatorios manuales', description: 'Recordatorios creados por ti' },
   general: { name: 'General', description: 'Avisos de PocketTool' },

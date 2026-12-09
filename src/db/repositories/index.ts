@@ -508,6 +508,25 @@ export const useRecordsRepository = () => {
     return rows.map(flattenRecord);
   };
 
+  const fetchRecordsBetween = async (
+    start: number,
+    end: number
+  ): Promise<RecordEntry[]> =>
+    recordsOrm
+      .where('date', [start, end], 'BETWEEN')
+      .order('date', 'ASC')
+      .getAll();
+
+  const fetchRecordsForGroups = async (
+    groupIds: readonly number[]
+  ): Promise<RecordEntry[]> => {
+    if (groupIds.length === 0) return [];
+    return recordsOrm
+      .where('group_id', [...groupIds], 'IN')
+      .order('date', 'ASC')
+      .getAll();
+  };
+
   /**
    * Returns the minimal data needed to detect whether a fixed transaction was
    * already recorded in another group. Used by pending fixed deduplication.
@@ -635,6 +654,8 @@ export const useRecordsRepository = () => {
     fetchRecordsPage,
     countRecords,
     fetchRecordsWithMultipleWhere,
+    fetchRecordsBetween,
+    fetchRecordsForGroups,
     fetchFixedRecords,
     fetchCredits,
     fetchPaidCredits,
@@ -914,11 +935,13 @@ export const usePaymentMethodsRepository = () => {
     method: z.infer<typeof paymentMethodInputSchema>
   ) => {
     const parsed = paymentMethodInputSchema.parse(method);
-    return methodsOrm.insert({
+    const id = await methodsOrm.insert({
       is_credit_card: 0,
       visual_kind: 'other',
       ...parsed,
     } as Insertable<PaymentMethod>);
+    notifyDataChanged();
+    return id;
   };
 
   const updatePaymentMethod = async (
@@ -926,9 +949,13 @@ export const usePaymentMethodsRepository = () => {
     method: z.infer<typeof paymentMethodUpdateSchema>
   ) => {
     await methodsOrm.update(id, paymentMethodUpdateSchema.parse(method));
+    notifyDataChanged();
   };
 
-  const deletePaymentMethod = async (id: number) => methodsOrm.delete(id);
+  const deletePaymentMethod = async (id: number) => {
+    await methodsOrm.delete(id);
+    notifyDataChanged();
+  };
 
   return {
     fetchPaymentMethods,

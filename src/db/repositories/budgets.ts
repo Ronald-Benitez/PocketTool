@@ -7,6 +7,7 @@ import {
   getRecordReceivableCents,
 } from '@/src/domain/summaries/cash';
 import { withExclusiveTransaction } from '@/src/db/transaction';
+import { withoutCreateId } from '@/src/db/utils/createPayload';
 import { useConfigs } from '@/src/hooks/useConfigs';
 import type {
   BudgetLine,
@@ -241,13 +242,15 @@ export const useBudgetPlansRepository = () => {
   const saveLine = async (
     input: BudgetLineInput & { id?: number }
   ): Promise<number> => {
-    if (input.id) {
-      const payload = budgetLineUpdateSchema.parse(input);
-      await linesOrm.update(input.id, payload);
-      return input.id;
+    const { id } = input;
+    const values = withoutCreateId(input);
+    if (id) {
+      const payload = budgetLineUpdateSchema.parse({ ...values, id });
+      await linesOrm.update(id, payload);
+      return id;
     }
 
-    const parsed = budgetLineInputSchema.parse(input);
+    const parsed = budgetLineInputSchema.parse(values);
     const scope = parsed.scope ?? 'category';
     let categoryId = parsed.category_id ?? null;
     let recordTypeId = parsed.record_type_id ?? null;
@@ -832,13 +835,15 @@ export const useBudgetTemplatesRepository = () => {
   const saveTemplate = async (
     input: BudgetTemplateInput & { id?: number }
   ): Promise<number> => {
-    if (input.id) {
-      const payload = budgetTemplateUpdateSchema.parse(input);
-      await templatesOrm.update(input.id, payload);
-      return input.id;
+    const { id } = input;
+    const values = withoutCreateId(input);
+    if (id) {
+      const payload = budgetTemplateUpdateSchema.parse({ ...values, id });
+      await templatesOrm.update(id, payload);
+      return id;
     }
     return templatesOrm.insert(
-      budgetTemplateInputSchema.parse(input) as Insertable<BudgetTemplate>
+      budgetTemplateInputSchema.parse(values) as Insertable<BudgetTemplate>
     );
   };
 
@@ -902,12 +907,17 @@ export const useBudgetTemplatesRepository = () => {
   const saveItem = async (
     input: BudgetTemplateItemInput & { id?: number }
   ): Promise<number> => {
-    if (input.id) {
-      await itemsOrm.update(input.id, budgetTemplateItemUpdateSchema.parse(input));
-      return input.id;
+    const { id } = input;
+    const values = withoutCreateId(input);
+    if (id) {
+      await itemsOrm.update(
+        id,
+        budgetTemplateItemUpdateSchema.parse({ ...values, id })
+      );
+      return id;
     }
     return itemsOrm.insert(
-      budgetTemplateItemInputSchema.parse(input) as Insertable<BudgetTemplateItem>
+      budgetTemplateItemInputSchema.parse(values) as Insertable<BudgetTemplateItem>
     );
   };
 

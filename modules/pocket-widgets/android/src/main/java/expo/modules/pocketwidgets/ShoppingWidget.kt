@@ -110,7 +110,7 @@ private fun ShoppingContent() {
           maxLines = 1
         )
         Spacer(GlanceModifier.width(4.dp))
-        WidgetRefresh(snapshot, palette, data.link("refresh"))
+        WidgetRefresh(snapshot, palette, data.link("refresh"), size = 28.dp)
         Spacer(GlanceModifier.width(4.dp))
         WText(
           data.text("statusLabel"),

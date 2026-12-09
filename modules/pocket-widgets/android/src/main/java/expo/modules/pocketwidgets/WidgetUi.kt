@@ -23,6 +23,8 @@ import androidx.glance.layout.fillMaxWidth
 import androidx.glance.layout.height
 import androidx.glance.layout.padding
 import androidx.glance.layout.width
+import androidx.glance.semantics.contentDescription
+import androidx.glance.semantics.semantics
 import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextAlign
@@ -78,19 +80,33 @@ internal fun WidgetRefresh(
   snapshot: JSONObject?,
   palette: WidgetPalette,
   link: String?,
+  size: Dp = 36.dp,
   modifier: GlanceModifier = GlanceModifier
 ) {
   val context = LocalContext.current
   val action = WidgetLinks.action(context, link)
-  val clickable = if (action != null) modifier.clickable(action) else modifier
-  WText(
-    "\u21bb",
-    palette.primary,
-    11,
-    FontWeight.Bold,
-    maxLines = 1,
-    modifier = clickable
-  )
+  val label = snapshot
+    ?.optJSONObject("text")
+    ?.optString("refresh")
+    ?.takeIf { it.isNotBlank() }
+    ?: context.getString(R.string.widget_refresh)
+  val base = modifier
+    .width(size)
+    .height(size)
+    .background(ColorProvider(palette.chipBg))
+    .cornerRadius(12.dp)
+    .semantics { contentDescription = label }
+  val clickable = if (action != null) base.clickable(action) else base
+  Box(modifier = clickable, contentAlignment = Alignment.Center) {
+    WText(
+      "\u21bb",
+      palette.primary,
+      if (size < 30.dp) 13 else 16,
+      FontWeight.Bold,
+      maxLines = 1,
+      align = TextAlign.Center
+    )
+  }
 }
 
 internal fun isStale(snapshot: JSONObject?): Boolean {

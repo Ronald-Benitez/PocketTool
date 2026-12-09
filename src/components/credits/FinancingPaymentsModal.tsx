@@ -122,6 +122,23 @@ export const FinancingPaymentsModal = ({
                           )}
                         </AppText>
                       ) : null}
+                      {(payment.extra_principal_cents ?? 0) +
+                        (payment.extra_reduce_payment_cents ?? 0) >
+                      0 ? (
+                        <AppText variant='caption' color='muted'>
+                          {t('financings.extraAmount')}:{' '}
+                          {formatMoneyWithSymbol(
+                            (payment.extra_principal_cents ?? 0) +
+                              (payment.extra_reduce_payment_cents ?? 0)
+                          )}{' '}
+                          ·{' '}
+                          {t(
+                            (payment.extra_reduce_payment_cents ?? 0) > 0
+                              ? 'financings.strategies.reduce_payment'
+                              : 'financings.strategies.reduce_term'
+                          )}
+                        </AppText>
+                      ) : null}
                     </Stack>
                     <Stack gap='xs' align='flex-end'>
                       <AppText weight='600'>

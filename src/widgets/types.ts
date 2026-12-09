@@ -97,6 +97,8 @@ export type WidgetTextBundle = {
     shopping: string;
     gas: string;
     reminders: string;
+    heatmap: string;
+    calendar: string;
   };
   states: {
     noGroupTitle: string;
@@ -137,7 +139,13 @@ export type ReminderWidgetState =
 export type ReminderWidgetItem = {
   date: string;
   title: string;
-  source: 'fixed' | 'financing' | 'vehicle' | 'manual';
+  source:
+    | 'fixed'
+    | 'financing'
+    | 'cardCut'
+    | 'cardPayment'
+    | 'vehicle'
+    | 'manual';
 };
 
 export type RemindersWidgetData = {
@@ -145,6 +153,39 @@ export type RemindersWidgetData = {
   items: ReminderWidgetItem[];
   notificationsEnabled: boolean;
   footer: string | null;
+  updated: string;
+  links: WidgetLinks;
+};
+
+export type HeatmapWidgetRow = {
+  label: string;
+  value: string;
+  color: string;
+  ratio: number;
+};
+
+export type HeatmapWidgetData = {
+  state: 'ready' | 'module_off' | 'no_group' | 'empty';
+  groupName: string | null;
+  rows: HeatmapWidgetRow[];
+  updated: string;
+  links: WidgetLinks;
+};
+
+export type CalendarWidgetDay = {
+  day: number;
+  ratio: number;
+  color: string;
+  hasRecords: boolean;
+};
+
+export type CalendarWidgetData = {
+  state: 'ready' | 'module_off' | 'no_group' | 'empty';
+  groupName: string | null;
+  monthLabel: string;
+  weekdays: string[];
+  startWeekday: number;
+  days: CalendarWidgetDay[];
   updated: string;
   links: WidgetLinks;
 };
@@ -165,6 +206,8 @@ export type WidgetSnapshot = {
     shopping: ShoppingWidgetData;
     gas: GasWidgetData;
     reminders: RemindersWidgetData;
+    heatmap: HeatmapWidgetData;
+    calendar: CalendarWidgetData;
   };
 };
 
@@ -216,6 +259,13 @@ export type WidgetSnapshotInput = {
     totalCostCents: number;
     averagePriceCents: number | null;
   } | null;
+  chartsEnabled: boolean;
+  heatmapRows: { label: string; cents: number; color: string }[];
+  calendar: {
+    monthLabel: string;
+    startWeekday: number;
+    days: { day: number; totalCents: number; color: string }[];
+  } | null;
   remindersEnabled: boolean;
   notificationsEnabled: boolean;
   reminders: {
@@ -235,5 +285,6 @@ export const WIDGET_LINKS = {
   settings: 'pockettool:///widgets',
   quickFuel: 'pockettool:///fuel?new=1',
   reminders: 'pockettool:///reminders',
+  evolution: 'pockettool:///EvolutionScreen',
   refresh: 'pockettool:///widgets?refresh=1',
 } as const;

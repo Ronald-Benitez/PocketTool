@@ -1,7 +1,9 @@
 import { formatDate } from '@/src/utils/date';
 
 import type {
+  CalendarWidgetData,
   GasWidgetData,
+  HeatmapWidgetData,
   RemindersWidgetData,
   ShoppingWidgetData,
   SummaryWidgetData,
@@ -176,6 +178,70 @@ export const buildWidgetSnapshot = (
     },
   };
 
+
+  const heatmapMax = Math.max(
+    1,
+    ...input.heatmapRows.map((row) => Math.abs(row.cents))
+  );
+  const heatmap: HeatmapWidgetData = {
+    state: !input.chartsEnabled
+      ? 'module_off'
+      : !groupName
+        ? 'no_group'
+        : input.heatmapRows.length === 0
+          ? 'empty'
+          : 'ready',
+    groupName,
+    rows: input.heatmapRows.slice(0, 5).map((row) => ({
+      label: row.label,
+      value: money(row.cents, hide),
+      color: row.color,
+      ratio: Math.max(0, Math.min(1, Math.abs(row.cents) / heatmapMax)),
+    })),
+    updated,
+    links: {
+      evolution: WIDGET_LINKS.evolution,
+      home: WIDGET_LINKS.home,
+      refresh: WIDGET_LINKS.refresh,
+      settings: WIDGET_LINKS.settings,
+    },
+  };
+
+  const calendarMax = Math.max(
+    1,
+    ...(input.calendar?.days ?? []).map((day) => day.totalCents)
+  );
+  const weekdays =
+    input.language === 'es'
+      ? ['L', 'M', 'M', 'J', 'V', 'S', 'D']
+      : ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+  const calendar: CalendarWidgetData = {
+    state: !input.chartsEnabled
+      ? 'module_off'
+      : !groupName
+        ? 'no_group'
+        : !input.calendar
+          ? 'empty'
+          : 'ready',
+    groupName,
+    monthLabel: input.calendar?.monthLabel ?? '',
+    weekdays,
+    startWeekday: input.calendar?.startWeekday ?? 0,
+    days: (input.calendar?.days ?? []).map((day) => ({
+      day: day.day,
+      color: day.color,
+      hasRecords: day.totalCents > 0,
+      ratio: Math.max(0, Math.min(1, day.totalCents / calendarMax)),
+    })),
+    updated,
+    links: {
+      evolution: WIDGET_LINKS.evolution,
+      home: WIDGET_LINKS.home,
+      refresh: WIDGET_LINKS.refresh,
+      settings: WIDGET_LINKS.settings,
+    },
+  };
+
   return {
     version: 1,
     generatedAt: input.now,
@@ -192,6 +258,8 @@ export const buildWidgetSnapshot = (
       shopping,
       gas,
       reminders,
+      heatmap,
+      calendar,
     },
   };
 };

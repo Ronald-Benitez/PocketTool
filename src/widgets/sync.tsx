@@ -14,7 +14,10 @@ import {
   selectConsumption,
   volumeUnitOf,
 } from '@/src/domain/vehicle/units';
+import { useBalanceMode } from '@/src/hooks/useBalanceMode';
+import { useConfigs } from '@/src/hooks/useConfigs';
 import { useGroupRefresh } from '@/src/hooks/useGroupRefresh';
+import { pickSummaryAmount, useSummaryMode } from '@/src/hooks/useSummaryMode';
 import { useBudgetProjection } from '@/src/hooks/useBudgetProjection';
 import { useVehicle } from '@/src/hooks/useVehicle';
 import { useFeatures } from '@/src/features';
@@ -63,7 +66,10 @@ export const WidgetSync = () => {
   } = useResumesStore();
   const { refreshGroupData } = useGroupRefresh();
   const { fetchFixeds } = useFixeds();
-  const { setFixeds } = useDataStore();
+  const { setFixeds, RecordTypes } = useDataStore();
+  const { configs } = useConfigs();
+  const { mode: summaryMode } = useSummaryMode();
+  const { mode: balanceMode } = useBalanceMode();
   const { vehicle, refresh: refreshVehicle } = useVehicle();
   const fuelRepository = useVehicleFuelRepository();
   const shoppingRepository = useShoppingListsRepository();
@@ -88,6 +94,7 @@ export const WidgetSync = () => {
     null
   );
   const groupId = group?.id;
+  const effectiveBalanceMode = enabled.savings ? balanceMode : 'consumption';
   const lastPublished = useRef<string | null>(null);
   const fuelRepositoryRef = useRef(fuelRepository);
   const shoppingRepositoryRef = useRef(shoppingRepository);
@@ -402,6 +409,8 @@ export const WidgetSync = () => {
         shopping: t('widgets.shopping.title'),
         gas: t('widgets.gas.title'),
         reminders: t('widgets.remindersTitle'),
+        heatmap: t('widgets.heatmapTitle'),
+        calendar: t('widgets.calendarTitle'),
       },
       states: {
         noGroupTitle: t('widgets.states.noGroupTitle'),
@@ -435,6 +444,91 @@ export const WidgetSync = () => {
     [t]
   );
 
+
+  const heatmapRows = useMemo(() => {
+    const allowed = new Set(configs?.recordTypes ?? []);
+    return balanceByRecordType
+      .filter(
+        (item) =>
+          item.id !== undefined &&
+          allowed.has(item.id) &&
+          (item.effect === '+' || item.effect === '-')
+      )
+      .map((item) => ({
+        label: item.type_name,
+        cents:
+          effectiveBalanceMode === 'cash'
+            ? item.cash
+            : pickSummaryAmount(summaryMode, item),
+        color: item.record_color ?? colors.primary,
+      }))
+      .filter((item) => item.cents !== 0)
+      .sort((left, right) => Math.abs(right.cents) - Math.abs(left.cents))
+      .slice(0, 5);
+  }, [
+    balanceByRecordType,
+    colors.primary,
+    configs?.recordTypes,
+    effectiveBalanceMode,
+    summaryMode,
+  ]);
+
+  const calendarData = useMemo(() => {
+    if (!group) return null;
+    const base = group.period_start
+      ? new Date(group.period_start)
+      : new Date();
+    const year = base.getFullYear();
+    const month = base.getMonth();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const typesById = new Map(
+      (RecordTypes ?? []).flatMap((type) =>
+        type.id === undefined
+          ? []
+          : [[type.id, type] as const]
+      )
+    );
+    const days = Array.from({ length: daysInMonth }, (_, index) => {
+      const day = index + 1;
+      const dayRecords = records.filter((record) => {
+        const date = new Date(record.date);
+        return (
+          date.getFullYear() === year &&
+          date.getMonth() === month &&
+          date.getDate() === day
+        );
+      });
+      const totalsByType = new Map<number, number>();
+      let totalCents = 0;
+      for (const record of dayRecords) {
+        const amount = Math.abs(record.amount ?? 0);
+        totalCents += amount;
+        if (record.record_type_id == null) continue;
+        totalsByType.set(
+          record.record_type_id,
+          (totalsByType.get(record.record_type_id) ?? 0) + amount
+        );
+      }
+      const dominant = [...totalsByType.entries()].sort(
+        (left, right) => right[1] - left[1]
+      )[0]?.[0];
+      const type = dominant != null ? typesById.get(dominant) : null;
+      return {
+        day,
+        totalCents,
+        color: type?.record_color ?? colors.primary,
+      };
+    });
+    return {
+      monthLabel: base.toLocaleDateString(language, {
+        month: 'long',
+        year: 'numeric',
+      }),
+      startWeekday: (new Date(year, month, 1).getDay() + 6) % 7,
+      days,
+    };
+  }, [RecordTypes, colors.primary, group, language, records]);
+
   const publish = useCallback(() => {
     const snapshot = buildWidgetSnapshot(
       {
@@ -461,6 +555,9 @@ export const WidgetSync = () => {
         budgetLimits,
         shoppingEnabled: enabled.shopping,
         shopping,
+        chartsEnabled: enabled.charts,
+        heatmapRows,
+        calendar: calendarData,
         vehicleEnabled: enabled.vehicle,
         vehicle: fuel,
         remindersEnabled: enabled.reminders,
@@ -485,9 +582,12 @@ export const WidgetSync = () => {
     balance,
     budgetLimits,
     cashBalance,
+    enabled.charts,
     enabled.shopping,
     enabled.summaries,
     enabled.vehicle,
+    heatmapRows,
+    calendarData,
     fuel,
     group?.group_name,
     hideAmounts,

@@ -11,8 +11,14 @@
   utilización de tarjeta y partes compartidas.
 - `src/domain/credits/summary.ts`: saldo y calendario vigente con ajustes
   acumulados y `payment_cents` como cuota pactada opcional.
-- `src/domain/credits/payments.ts`: separa interés, capital y diferencia a
-  seguro/otros cargos; esa diferencia nunca aumenta capital ni interés.
+  `extra_principal_cents` reduce plazo (conserva cuota y acorta calendario) y
+  `extra_reduce_payment_cents` reduce cuota (conserva plazo y baja la cuota).
+- `src/domain/credits/payments.ts`: separa interés, capital programado, un
+  abono extra y la diferencia a seguro/otros cargos. Interés y capital se
+  cubren primero; el abono es adicional y debe caber en el monto pagado. El
+  total del desglose reconcilia con el monto pagado y el abono se rechaza si
+  supera el disponible después de la cuota programada. El formulario agrupa el
+  abono en una subsección y deja el desglose debajo.
 - `src/domain/credits/charts.ts`: disminución del saldo y composición de pagos.
 - `src/domain/credits/simulations.ts`: comparación de escenarios; el formulario
   puede guardar simulaciones en AsyncStorage.

@@ -49,7 +49,14 @@ const base = (overrides: Partial<WidgetSnapshotInput> = {}): WidgetSnapshotInput
     noBudget: 'Sin presupuesto',
     limitConsumption: 'Consumo',
     limitCash: 'Caja',
-    titles: { summary: 'Resumen', shopping: 'Compras', gas: 'Gasolina', reminders: 'Recordatorios' },
+    titles: {
+      summary: 'Resumen',
+      shopping: 'Compras',
+      gas: 'Gasolina',
+      reminders: 'Recordatorios',
+      heatmap: 'Mapa de valor',
+      calendar: 'Calendario',
+    },
     states: {
       noGroupTitle: 'Elige un grupo',
       noGroupBody: 'Usa un grupo',
@@ -94,6 +101,13 @@ const base = (overrides: Partial<WidgetSnapshotInput> = {}): WidgetSnapshotInput
     paid: { incomeCents: 72900, expenseCents: 160000 },
     expenses: { incomeCents: 0, expenseCents: 79794 },
     income: { incomeCents: 72900, expenseCents: 0 },
+  },
+  chartsEnabled: true,
+  heatmapRows: [{ label: 'Gastos', cents: 79794, color: '#D22626' }],
+  calendar: {
+    monthLabel: 'diciembre de 2026',
+    startWeekday: 1,
+    days: [{ day: 6, totalCents: 1000, color: '#D22626' }],
   },
   remindersEnabled: true,
   notificationsEnabled: true,
@@ -191,6 +205,30 @@ describe('buildWidgetSnapshot', () => {
     );
     expect(snapshot.widgets.shopping.status).toBe('open');
     expect(snapshot.widgets.shopping.statusLabel).toBe('Abierta');
+  });
+
+  it('builds the heatmap and calendar widgets', () => {
+    const snapshot = buildWidgetSnapshot(base(), labels);
+    expect(snapshot.widgets.heatmap.state).toBe('ready');
+    expect(snapshot.widgets.heatmap.rows[0]).toMatchObject({
+      label: 'Gastos',
+      value: '$797.94',
+      ratio: 1,
+    });
+    expect(snapshot.widgets.calendar.state).toBe('ready');
+    expect(snapshot.widgets.calendar.monthLabel).toBe('diciembre de 2026');
+    expect(snapshot.widgets.calendar.days[0]).toMatchObject({
+      day: 6,
+      hasRecords: true,
+      ratio: 1,
+    });
+    expect(snapshot.widgets.calendar.links.evolution).toContain('EvolutionScreen');
+  });
+
+  it('marks the heatmap and calendar off when charts are off', () => {
+    const snapshot = buildWidgetSnapshot(base({ chartsEnabled: false }), labels);
+    expect(snapshot.widgets.heatmap.state).toBe('module_off');
+    expect(snapshot.widgets.calendar.state).toBe('module_off');
   });
 
   it('hides amounts without hiding labels', () => {

@@ -1,4 +1,10 @@
-export type ReminderSourceId = 'fixed' | 'financing' | 'vehicle' | 'manual';
+export type ReminderSourceId =
+  | 'fixed'
+  | 'financing'
+  | 'vehicle'
+  | 'manual'
+  | 'cardCut'
+  | 'cardPayment';
 
 export type ReminderItem = {
   /** Stable key: source + entity + variant + occurrence date. */
@@ -52,6 +58,15 @@ export type ManualReminderInput = {
   notes: string | null;
   dueAt: number;
 };
+
+export type CardReminderInput = {
+  id: number;
+  name: string;
+  closingDay: number | null;
+  paymentDay: number | null;
+};
+
+export type CardReminderEvent = 'cut' | 'payment';
 
 export type ReminderBuildOptions = {
   now: number;

@@ -273,21 +273,21 @@ export const helpEn = {
             },
             "how": {
                 "title": "How it works",
-                "body": "The app groups records and calculates totals. Use Consumption to see your share of every expense and Cash to see what you actually paid and received, including settlements. Credit and debit movements are separated so you can see the difference between consumption and credit usage. The amount selector changes the consumption view; cash is a single amount."
+                "body": "The app groups records and calculates totals. Use Consumption to see your share of every expense and Cash to see what you actually paid and received, including settlements. Credit and debit movements are separated so you can see the difference between consumption and credit usage. The amount selector changes the consumption view; cash is a single amount. The Evolution tab works with the groups you select —the last 3, 6 or 12, or specific groups— and reuses the Consumption/Cash and Your share/Shared/Total/Gross paid selectors plus the Resume record types from Settings. It shows balance by group, cash flow, top categories, a heatmap by record type, payment type, category or payment method, and a calendar by group or calendar month. The heatmap lists every type. In group mode the calendar shows a continuous range from the first to the last record, with month separators and group navigation; each day is shaded by its amount and shows income/expense bars. Accumulated flow is optional and is not your account balance."
             },
             "steps": {
                 "title": "Step by step",
                 "step1": "Select a group.",
-                "step2": "Open Summary or a specific summary tab.",
-                "step3": "Tap a row to see its records and refine with filters."
+                "step2": "Open Summary, Evolution or a specific summary tab.",
+                "step3": "In Evolution, choose the groups, the balance mode and the heatmap or calendar view; tap a row or day to inspect its records."
             },
             "example": {
                 "title": "Example",
-                "body": "If income is 5,000 and expenses are 1,250, the consumption balance is 3,750. If a 1,000 purchase was paid by another person, your consumption still includes your 500 share, but your cash balance does not subtract it. The category summary shows where the expenses came from."
+                "body": "If income is 5,000 and expenses are 1,250, the consumption balance is 3,750. If a 1,000 purchase was paid by another person, your consumption still includes your 500 share, but your cash balance does not subtract it. The category summary shows where the expenses came from. Evolution shows the same balance per group, so the last point matches the balance of that group; the accumulated flow is a separate cash-flow view."
             },
             "tips": {
                 "title": "Tips",
-                "body": "Use the record detail filters to inspect a specific range or category."
+                "body": "Use the record detail filters to inspect a specific range or category. In Evolution, choose the last groups when you want a trend and specific groups when you want to compare periods; the heatmap and calendar use the same selected groups."
             },
             "warning": {
                 "title": "Common mistake",
@@ -347,7 +347,7 @@ export const helpEn = {
             },
             "tips": {
                 "title": "Tips",
-                "body": "Add income lines when you want to project future income. Review the obligations breakdown to understand the cash number. The expected end balance is compared with the current balance, so you can see the projected gap. Use the group average when spending is stable and templates when you want a fixed structure."
+                "body": "Add income lines when you want to project future income. Review the obligations breakdown to understand the cash number. The expected end balance is compared with the current balance, so you can see the projected gap. Use the group average when spending is stable and templates when you want a fixed structure. Templates and their categories are created from Plantillas; if a template name already exists, the app says so instead of a generic error."
             },
             "warning": {
                 "title": "Common mistake",
@@ -543,25 +543,25 @@ export const helpEn = {
             },
             "how": {
                 "title": "How it works",
-                "body": "The balance is derived from the financed amount, prior installments, prior capital payments, registered payments and extra principal. You can enter the term in months or years. You can use the calculated payment or enter the agreed one; if a payment is higher, the difference is recorded as insurance or other charges, not as principal or interest. A 0% installment purchase linked to a credit card also reduces that card's available credit by its pending balance. Shared loans can be split among several people registered in the People section. Payments and extra capital reductions keep the full debt movement for the financing but record only your own part in Records, with the shared portion tracked per person."
+                "body": "The balance is derived from the financed amount, prior installments, prior capital payments and registered payments. Each payment is split into interest, principal, one optional extra payment and insurance or other charges. Interest and the scheduled principal are covered first; the extra is additional money that must fit in the amount paid, and the breakdown total must match it. Choose whether the extra reduces the term or the payment: reducing the term keeps the payment and shortens the schedule; reducing the payment keeps the term and lowers the next payment. The extra subsection only separates how much of the amount paid is extra; the breakdown below adds it back and shows the total. You can enter the term in months or years. You can use the calculated payment or enter the agreed one; if a payment is higher, the difference is recorded as insurance or other charges, not as principal or interest. A 0% installment purchase linked to a credit card also reduces that card's available credit by its pending balance. Shared loans can be split among several people registered in the People section. Payments and extra capital reductions keep the full debt movement for the financing but record only your own part in Records, with the shared portion tracked per person."
             },
             "steps": {
                 "title": "Step by step",
                 "step1": "Create the financing with its amount, rate, term in months or years, first payment date and payment method.",
-                "step2": "Register each payment, including extra principal or an extra amount to reduce the payment. You can create, link or skip a Record for that payment.",
+                "step2": "Register each payment: enter the amount paid, review the breakdown, add an optional extra payment and choose reduce term or reduce payment. You can create, link or skip a Record for that payment.",
                 "step3": "Review the payment history, balance and payment-composition charts, then use Refinance or Simulate to compare changes."
             },
             "example": {
                 "title": "Example",
-                "body": "A 1,200 purchase at 0% over 12 months starts with a 100 payment. After 4 payments the balance is 800 and, if the card financed it, that pending balance reduces the card's available credit."
+                "body": "A 1,200 purchase at 0% over 12 months starts with a 100 payment. If you pay 100 plus a 50 extra to reduce the term, the breakdown shows 0 interest, 50 principal and 50 extra, and the term shortens. With the same extra marked as reduce payment, the term stays and the next payment drops. After 4 payments the balance is 800 and, if the card financed it, that pending balance reduces the card's available credit."
             },
             "tips": {
                 "title": "Tips",
-                "body": "Record payments close to their real date so the balance, interest and payoff date stay accurate. Save important simulation scenarios to compare them later."
+                "body": "Record payments close to their real date so the balance, interest and payoff date stay accurate. Save important simulation scenarios to compare them later. Use the breakdown total to confirm the split before saving."
             },
             "warning": {
                 "title": "Common mistake",
-                "body": "An extra payment can reduce the term or the payment. Choose the strategy before saving, and do not record the same purchase twice as a card expense and as a financing."
+                "body": "An extra payment can reduce the term or the payment, not both. Choose the strategy before saving. The extra is part of the amount paid: do not add it on top of the amount. If the extra is larger than the money left after interest, the app blocks the payment and shows the maximum. Do not record the same purchase twice as a card expense and as a financing."
             }
         },
         "people": {
@@ -933,7 +933,7 @@ export const helpEn = {
             },
             "how": {
                 "title": "How it works",
-                "body": "The app sends the snapshot to the Android module, which draws four widgets: Summary, Shopping, Fuel and Reminders. Reminders lists the next notices ordered by date and opens the Reminders section; if notifications are off it shows that in the footer. Summary shows the primary and secondary balances, each with its own income and expenses, plus the available budget limit for consumption and cash. It also includes a New record shortcut that opens the record form. In Settings → Widgets you can choose the Summary widget's primary and secondary figures: consumption, cash, total, shared, paid, month expenses or income. Shopping is a compact 2×1 widget that shows the last purchase according to your filter —any purchase, the last open one or the last closed one— plus a New purchase shortcut. Fuel uses the active group period and shows average consumption, distance, volume, total and average price. Tapping an action opens PocketTool with the form prefilled; you confirm and save as usual. Amounts can be hidden and the widget text size can be set to Automatic, Normal or Large from the same screen. Widget labels follow the app language, not the phone language. Each widget has a refresh target that opens PocketTool with refresh=1 and republishes the snapshot. Widgets refresh when you open the app or save a change, including new or closed shopping lists; they do not run in the background."
+                "body": "The app sends the snapshot to the Android module, which draws six widgets: Summary, Shopping, Fuel, Reminders, Value heatmap and Calendar. The Value heatmap lists income and expenses by record type for the active group; the Calendar shows the active group month with daily intensity. Both open Evolution. Reminders lists the next notices ordered by date and opens the Reminders section; if notifications are off it shows that in the footer. Summary shows the primary and secondary balances, each with its own income and expenses, plus the available budget limit for consumption and cash. It also includes a New record shortcut that opens the record form. In Settings → Widgets you can choose the Summary widget's primary and secondary figures: consumption, cash, total, shared, paid, month expenses or income. Shopping is a compact 2×1 widget that shows the last purchase according to your filter —any purchase, the last open one or the last closed one— plus a New purchase shortcut. Fuel uses the active group period and shows average consumption, distance, volume, total and average price. Tapping an action opens PocketTool with the form prefilled; you confirm and save as usual. Amounts can be hidden and the widget text size can be set to Automatic, Normal or Large from the same screen. Widget labels follow the app language, not the phone language. Each widget has a refresh chip (36 dp, 28 dp on Shopping) that opens PocketTool with refresh=1 and republishes the snapshot. Widgets refresh when you open the app or save a change, including new or closed shopping lists; they do not run in the background."
             },
             "steps": {
                 "title": "Step by step",
@@ -956,14 +956,14 @@ export const helpEn = {
         },
         "reminders": {
             "title": "Reminders",
-            "summary": "Manual reminders and local notices for commitments, financings and vehicle.",
+            "summary": "Manual reminders and local notices for commitments, financings, cards and vehicle.",
             "what": {
                 "title": "What it is",
-                "body": "Reminders is a separate section with manual reminders and the upcoming notices of other modules. It uses local notifications: the phone schedules and shows them, with no server and no account. Manual reminders never move money and never create records."
+                "body": "Reminders is a separate section with manual reminders and the upcoming notices of other modules. It uses local notifications: the phone schedules and shows them, with no server and no account. Manual reminders never move money and never create records. Credit cards add two independent notices: cut-off date and payment date."
             },
             "how": {
                 "title": "How it works",
-                "body": "Create a manual reminder with a title, optional note, date and time. The section also lists automatic reminders for fixed expenses, financings and vehicle deadlines ordered by date. In Settings → Notifications you grant the permission and choose whether notices are on, the time for automatic ones and how many days before each source warns. The master switch turns everything off, each source has its own switch, and amounts can be hidden. Notifications are delivered with approximate timing because the system may delay background alarms."
+                "body": "Create a manual reminder with a title, optional note, date and time. The section also lists automatic reminders for fixed expenses, financings, credit card cut-off and payment dates, and vehicle deadlines ordered by date. In Settings → Notifications you grant the permission and choose whether notices are on, the time for automatic ones and how many days before each source warns. Cut-off and payment are separate card sources, so they can warn on different days. The master switch turns everything off, each source has its own switch, and amounts can be hidden. Notifications are delivered with approximate timing because the system may delay background alarms."
             },
             "steps": {
                 "title": "Step by step",
@@ -973,7 +973,7 @@ export const helpEn = {
             },
             "example": {
                 "title": "Example",
-                "body": "A manual reminder for “Call the bank” today at 16:30 rings at that time. A fixed rent on day 5 rings at 09:00 on the 5th, and with 3 days before it also warns on day 2."
+                "body": "A manual reminder for “Call the bank” today at 16:30 rings at that time. A fixed rent on day 5 rings at 09:00 on the 5th, and with 3 days before it also warns on day 2. A card with cut-off on the 20th and payment on the 5th can warn three days before the cut-off and on the payment day."
             },
             "tips": {
                 "title": "Tips",
@@ -1260,21 +1260,21 @@ export const helpEs: MessageShape<typeof helpEn> = {
             },
             "how": {
                 "title": "Cómo funciona",
-                "body": "La app agrupa los registros y calcula totales. Usa Consumo para ver tu parte de cada gasto y Caja para ver lo que realmente pagaste y recibiste, incluidas las liquidaciones. Los movimientos de crédito y débito se separan para ver la diferencia entre consumo y uso de crédito. El selector de importe cambia la vista de consumo; caja es un solo monto."
+                "body": "La app agrupa los registros y calcula totales. Usa Consumo para ver tu parte de cada gasto y Caja para ver lo que realmente pagaste y recibiste, incluidas las liquidaciones. Los movimientos de crédito y débito se separan para ver la diferencia entre consumo y uso de crédito. El selector de importe cambia la vista de consumo; caja es un solo monto. La pestaña Evolución trabaja con los grupos que elijas —los últimos 3, 6 o 12, o grupos específicos— y reutiliza los selectores Consumo/Caja y Tu parte/Compartido/Total/Propio bruto, además de los tipos de registro del resumen en Ajustes. Muestra balance por grupo, flujo de caja, top de categorías, un mapa de calor por tipo de registro, tipo de pago, categoría o método de pago, y un calendario por grupo o mes calendario. El mapa de calor muestra todos los tipos. En modo grupo el calendario muestra un rango continuo desde el primer hasta el último registro, con separadores de mes y navegación por grupo; cada día se sombrea según su monto y muestra barras de ingreso/gasto. El flujo acumulado es opcional y no es el saldo de tus cuentas."
             },
             "steps": {
                 "title": "Paso a paso",
                 "step1": "Selecciona un grupo.",
-                "step2": "Abre Resumen o una pestaña de resumen específica.",
-                "step3": "Toca una fila para ver sus registros y refinar con filtros."
+                "step2": "Abre Resumen, Evolución o una pestaña de resumen específica.",
+                "step3": "En Evolución elige los grupos, el modo de balance y la vista de mapa de calor o calendario; toca una fila o un día para ver sus registros."
             },
             "example": {
                 "title": "Ejemplo",
-                "body": "Si los ingresos son 5,000 y los gastos 1,250, el balance de consumo es 3,750. Si otra persona pagó una compra de 1,000, tu consumo sigue incluyendo tu parte de 500, pero tu balance de caja no la resta. El resumen por categoría muestra de dónde vienen los gastos."
+                "body": "Si los ingresos son 5,000 y los gastos 1,250, el balance de consumo es 3,750. Si otra persona pagó una compra de 1,000, tu consumo sigue incluyendo tu parte de 500, pero tu balance de caja no la resta. El resumen por categoría muestra de dónde vienen los gastos. Evolución muestra el mismo balance por grupo, así que el último punto coincide con el balance de ese grupo; el flujo acumulado es una vista de caja aparte."
             },
             "tips": {
                 "title": "Consejos",
-                "body": "Usa los filtros del detalle de registros para revisar un rango o una categoría específica."
+                "body": "Usa los filtros del detalle de registros para revisar un rango o una categoría específica. En Evolución elige los últimos grupos cuando quieras una tendencia y grupos concretos cuando quieras comparar periodos; el mapa de calor y el calendario usan los mismos grupos elegidos."
             },
             "warning": {
                 "title": "Error común",
@@ -1334,7 +1334,7 @@ export const helpEs: MessageShape<typeof helpEn> = {
             },
             "tips": {
                 "title": "Consejos",
-                "body": "Agrega líneas de ingreso cuando quieras proyectar ingresos futuros. Revisa el desglose de obligaciones para entender el número de caja. El saldo esperado al cierre se compara con el saldo actual para ver la diferencia proyectada. Usa la media de grupos cuando el gasto sea estable y plantillas cuando quieras una estructura fija."
+                "body": "Agrega líneas de ingreso cuando quieras proyectar ingresos futuros. Revisa el desglose de obligaciones para entender el número de caja. El saldo esperado al cierre se compara con el saldo actual para ver la diferencia proyectada. Usa la media de grupos cuando el gasto sea estable y plantillas cuando quieras una estructura fija. Las plantillas y sus categorías se crean desde Plantillas; si el nombre ya existe, la app lo dice en lugar de mostrar un error genérico."
             },
             "warning": {
                 "title": "Error común",
@@ -1530,25 +1530,25 @@ export const helpEs: MessageShape<typeof helpEn> = {
             },
             "how": {
                 "title": "Cómo funciona",
-                "body": "El saldo se deriva del monto financiado, las cuotas ya pagadas, el capital abonado antes de usar la app, los pagos registrados y los abonos a capital. Puedes ingresar el plazo en meses o años. Puedes usar la cuota calculada o ingresar la pactada; si un pago es mayor, la diferencia se registra como seguro u otros cargos, no como capital ni interés. Una compra a plazo al 0% vinculada a una tarjeta también reduce el crédito disponible de esa tarjeta por su saldo pendiente. Los préstamos compartidos pueden dividirse entre varias personas registradas en la sección Personas. Los pagos y abonos a capital mantienen el movimiento completo de la deuda en el financiamiento, pero en Registros guardan solo tu parte propia y rastrean la parte compartida por persona."
+                "body": "El saldo se deriva del monto financiado, las cuotas ya pagadas, el capital abonado antes de usar la app y los pagos registrados. Cada pago se separa en interés, capital, un abono extra opcional y seguro u otros cargos. El interés y el capital programado se cubren primero; el abono es dinero adicional que debe caber en el monto pagado, y el total del desglose debe coincidir con él. Elige si el abono reduce el plazo o la cuota: reducir plazo conserva la cuota y acorta el calendario; reducir cuota conserva el plazo y baja la próxima cuota. La subsección de pago extra solo separa qué parte del monto pagado es abono; el desglose de abajo lo vuelve a sumar y muestra el total. Puedes ingresar el plazo en meses o años. Puedes usar la cuota calculada o ingresar la pactada; si un pago es mayor, la diferencia se registra como seguro u otros cargos, no como capital ni interés. Una compra a plazo al 0% vinculada a una tarjeta también reduce el crédito disponible de esa tarjeta por su saldo pendiente. Los préstamos compartidos pueden dividirse entre varias personas registradas en la sección Personas. Los pagos y abonos mantienen el movimiento completo de la deuda en el financiamiento, pero en Registros guardan solo tu parte propia y rastrean la parte compartida por persona."
             },
             "steps": {
                 "title": "Paso a paso",
                 "step1": "Crea el financiamiento con monto, tasa, plazo en meses o años, primera cuota y método de pago.",
-                "step2": "Registra cada pago, incluyendo abonos a capital o un extra para reducir la cuota. Puedes crear, vincular u omitir un Registro para ese pago.",
+                "step2": "Registra cada pago: ingresa el monto pagado, revisa el desglose, agrega un abono extra opcional y elige reducir plazo o reducir cuota. Puedes crear, vincular u omitir un Registro para ese pago.",
                 "step3": "Revisa el historial de pagos y los gráficos de saldo y composición, y usa Refinanciar o Simular para comparar cambios."
             },
             "example": {
                 "title": "Ejemplo",
-                "body": "Una compra de 1,200 al 0% a 12 meses empieza con cuota de 100. Después de 4 pagos el saldo es 800 y, si la tarjeta la financió, ese saldo pendiente reduce el crédito disponible de la tarjeta."
+                "body": "Una compra de 1,200 al 0% a 12 meses empieza con cuota de 100. Si pagas 100 más un abono extra de 50 para reducir plazo, el desglose muestra 0 de interés, 50 de capital y 50 de abono, y el plazo se acorta. Con el mismo abono marcado como reducir cuota, el plazo se mantiene y baja la próxima cuota. Después de 4 pagos el saldo es 800 y, si la tarjeta la financió, ese saldo pendiente reduce el crédito disponible de la tarjeta."
             },
             "tips": {
                 "title": "Consejos",
-                "body": "Registra los pagos cerca de su fecha real para que el saldo, los intereses y la fecha de término se mantengan correctos. Guarda los escenarios de simulación importantes para compararlos después."
+                "body": "Registra los pagos cerca de su fecha real para que el saldo, los intereses y la fecha de término se mantengan correctos. Guarda los escenarios de simulación importantes para compararlos después. Usa el total del desglose para confirmar el reparto antes de guardar."
             },
             "warning": {
                 "title": "Error común",
-                "body": "Un pago extra puede reducir el plazo o la cuota. Elige la estrategia antes de guardar y no registres la misma compra dos veces como gasto de tarjeta y como financiamiento."
+                "body": "Un pago extra puede reducir el plazo o la cuota, no ambos. Elige la estrategia antes de guardar. El abono es parte del monto pagado: no lo sumes aparte. Si el abono supera el dinero disponible después del interés, la app bloquea el pago y muestra el máximo. No registres la misma compra dos veces como gasto de tarjeta y como financiamiento."
             }
         },
         "people": {
@@ -1920,7 +1920,7 @@ export const helpEs: MessageShape<typeof helpEn> = {
             },
             "how": {
                 "title": "Cómo funciona",
-                "body": "La app envía el snapshot al módulo Android, que dibuja cuatro widgets: Resumen, Compras, Gasolina y Recordatorios. Recordatorios lista los próximos avisos por fecha y abre la sección de Recordatorios; si las notificaciones están apagadas lo indica en el pie. Resumen muestra el balance principal y el secundario, cada uno con sus ingresos y gastos, además del presupuesto disponible de consumo y caja. También incluye un acceso Nuevo registro que abre el formulario de registro. En Ajustes → Widgets puedes elegir la cifra principal y la secundaria del widget Resumen: consumo, caja, total, compartido, pagado, gastos del mes o ingresos. Compras es un widget compacto 2×1 que muestra la última compra según tu filtro —cualquiera, la última sin cerrar o la última cerrada— y un acceso Nueva compra. Gasolina usa el periodo del grupo activo y muestra consumo medio, distancia, volumen, total y precio medio. Al tocar una acción se abre PocketTool con el formulario precargado; tú confirmas y guardas como siempre. Los montos se pueden ocultar y el tamaño de texto de los widgets se puede elegir entre Automático, Normal y Grande en la misma pantalla. Las etiquetas de los widgets siguen el idioma de la app, no el del teléfono. Cada widget tiene un objetivo de recarga que abre PocketTool con refresh=1 y republica el snapshot. Los widgets se actualizan al abrir la app o guardar un cambio, incluidas listas de compras nuevas o cerradas; no corren en segundo plano."
+                "body": "La app envía el snapshot al módulo Android, que dibuja seis widgets: Resumen, Compras, Gasolina, Recordatorios, Mapa de valor y Calendario. El Mapa de valor lista ingresos y gastos por tipo de registro del grupo activo; el Calendario muestra el mes del grupo activo con intensidad por día. Ambos abren Evolución. Recordatorios lista los próximos avisos por fecha y abre la sección de Recordatorios; si las notificaciones están apagadas lo indica en el pie. Resumen muestra el balance principal y el secundario, cada uno con sus ingresos y gastos, además del presupuesto disponible de consumo y caja. También incluye un acceso Nuevo registro que abre el formulario de registro. En Ajustes → Widgets puedes elegir la cifra principal y la secundaria del widget Resumen: consumo, caja, total, compartido, pagado, gastos del mes o ingresos. Compras es un widget compacto 2×1 que muestra la última compra según tu filtro —cualquiera, la última sin cerrar o la última cerrada— y un acceso Nueva compra. Gasolina usa el periodo del grupo activo y muestra consumo medio, distancia, volumen, total y precio medio. Al tocar una acción se abre PocketTool con el formulario precargado; tú confirmas y guardas como siempre. Los montos se pueden ocultar y el tamaño de texto de los widgets se puede elegir entre Automático, Normal y Grande en la misma pantalla. Las etiquetas de los widgets siguen el idioma de la app, no el del teléfono. Cada widget tiene un chip de recarga (36 dp; 28 dp en Compras) que abre PocketTool con refresh=1 y republica el snapshot. Los widgets se actualizan al abrir la app o guardar un cambio, incluidas listas de compras nuevas o cerradas; no corren en segundo plano."
             },
             "steps": {
                 "title": "Paso a paso",
@@ -1943,14 +1943,14 @@ export const helpEs: MessageShape<typeof helpEn> = {
         },
         "reminders": {
             "title": "Recordatorios",
-            "summary": "Recordatorios manuales y avisos locales de compromisos, financiamientos y vehículo.",
+            "summary": "Recordatorios manuales y avisos locales de compromisos, financiamientos, tarjetas y vehículo.",
             "what": {
                 "title": "Qué es",
-                "body": "Recordatorios es una sección aparte con recordatorios manuales y los próximos avisos de otros módulos. Usa notificaciones locales: el teléfono las programa y las muestra, sin servidor ni cuenta. Los recordatorios manuales nunca mueven dinero ni crean registros."
+                "body": "Recordatorios es una sección aparte con recordatorios manuales y los próximos avisos de otros módulos. Usa notificaciones locales: el teléfono las programa y las muestra, sin servidor ni cuenta. Los recordatorios manuales nunca mueven dinero ni crean registros. Las tarjetas de crédito agregan dos avisos independientes: fecha de corte y fecha de pago."
             },
             "how": {
                 "title": "Cómo funciona",
-                "body": "Crea un recordatorio manual con título, nota opcional, fecha y hora. La sección también lista los avisos automáticos de gastos fijos, financiamientos y plazos del vehículo, ordenados por fecha. En Ajustes → Notificaciones concedes el permiso y eliges si los avisos están activos, la hora de los automáticos y cuántos días antes avisa cada fuente. El interruptor maestro apaga todo, cada fuente tiene el suyo y los montos se pueden ocultar. El sistema puede entregar los avisos con unos minutos de retraso."
+                "body": "Crea un recordatorio manual con título, nota opcional, fecha y hora. La sección también lista los avisos automáticos de gastos fijos, financiamientos, fechas de corte y pago de tarjetas, y plazos del vehículo, ordenados por fecha. En Ajustes → Notificaciones concedes el permiso y eliges si los avisos están activos, la hora de los automáticos y cuántos días antes avisa cada fuente. Corte y pago son fuentes separadas, así que pueden avisar con días distintos. El interruptor maestro apaga todo, cada fuente tiene el suyo y los montos se pueden ocultar. El sistema puede entregar los avisos con unos minutos de retraso."
             },
             "steps": {
                 "title": "Paso a paso",
@@ -1960,7 +1960,7 @@ export const helpEs: MessageShape<typeof helpEn> = {
             },
             "example": {
                 "title": "Ejemplo",
-                "body": "Un recordatorio manual “Llamar al banco” hoy a las 16:30 suena a esa hora. Una renta fija del día 5 suena a las 09:00 del día 5 y, con 3 días antes, también avisa el día 2."
+                "body": "Un recordatorio manual “Llamar al banco” hoy a las 16:30 suena a esa hora. Una renta fija del día 5 suena a las 09:00 del día 5 y, con 3 días antes, también avisa el día 2. Una tarjeta con corte el 20 y pago el 5 puede avisar tres días antes del corte y el día del pago."
             },
             "tips": {
                 "title": "Consejos",

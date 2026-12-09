@@ -7,6 +7,7 @@
 | --- | --- | --- |
 | `app/index.tsx` | Dashboard de Inicio con bloques y FAB | Cada bloque y acción comprueba su flag |
 | `(summaries)/index` | Resumen, presupuesto, ahorros, compartidos | `summaries`, `budget`, `savings`, `shared` |
+| `(summaries)/EvolutionScreen` | Flujo de caja, acumulado y top de categorías 6/12 meses | `summaries`, `charts` |
 | `(summaries)/*Screen` | Vistas analíticas por categoría, pago y tipo | `summaries`; el toggle interno depende de `shared` |
 | `(financials)/RecordsScreen` | Registros, filtros, grupos, pendientes | `filters`, `credits`, `fixeds`, `financings`, `shared`, `savings` |
 | `(financials)/CategoriesScreen` | Gestión de categorías | Catálogo base |

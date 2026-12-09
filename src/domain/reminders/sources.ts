@@ -4,6 +4,8 @@ import {
   monthlyOccurrences,
 } from './occurrences';
 import type {
+  CardReminderEvent,
+  CardReminderInput,
   FinancingReminderInput,
   FixedReminderInput,
   ManualReminderInput,
@@ -19,6 +21,8 @@ export type ReminderLabels = {
   overdue: string;
   manualToday: (time: string) => string;
   manualTomorrow: (time: string) => string;
+  cardCut: string;
+  cardPayment: string;
 };
 
 const windowEnd = (now: number, days: number) =>
@@ -133,6 +137,51 @@ export const buildFinancingItems = (
         body,
         date: occurrence.date,
         url: '/(fixeds)/FinancingsScreen',
+        channelId: 'commitments',
+      };
+      items.push(item);
+      const early = earlyItem(item, options, labels);
+      if (early) items.push(early);
+    }
+  }
+
+  return items;
+};
+
+export const buildCardItems = (
+  rows: readonly CardReminderInput[],
+  event: CardReminderEvent,
+  options: ReminderBuildOptions,
+  labels: ReminderLabels
+): ReminderItem[] => {
+  const items: ReminderItem[] = [];
+  const end = windowEnd(options.now, options.windowDays);
+  const source = event === 'cut' ? 'cardCut' : 'cardPayment';
+  const eventLabel = event === 'cut' ? labels.cardCut : labels.cardPayment;
+
+  for (const row of rows) {
+    const day = event === 'cut' ? row.closingDay : row.paymentDay;
+    if (day == null || day <= 0) continue;
+
+    const occurrences = monthlyOccurrences({
+      now: options.now,
+      day,
+      hour: options.hour,
+      minute: options.minute,
+      count: 2,
+      from: options.now,
+    });
+
+    for (const occurrence of occurrences) {
+      if (occurrence.date > end) break;
+      if (occurrence.date < options.now) continue;
+      const item: ReminderItem = {
+        key: variantKey(source, row.id, 'primary', occurrence.date),
+        source,
+        title: `${row.name} · ${eventLabel}`,
+        body: labels.dueToday,
+        date: occurrence.date,
+        url: '/(credits)',
         channelId: 'commitments',
       };
       items.push(item);

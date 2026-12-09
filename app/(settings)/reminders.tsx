@@ -35,6 +35,8 @@ const TIME_OPTIONS = Array.from({ length: 48 }, (_, index) => {
 const sourceLabelKey: Record<ReminderSourceId, string> = {
   fixed: 'reminders.notifications.sourceFixed',
   financing: 'reminders.notifications.sourceFinancing',
+  cardCut: 'reminders.notifications.sourceCardCut',
+  cardPayment: 'reminders.notifications.sourceCardPayment',
   vehicle: 'reminders.notifications.sourceVehicle',
   manual: 'reminders.notifications.sourceManual',
 };
@@ -42,6 +44,8 @@ const sourceLabelKey: Record<ReminderSourceId, string> = {
 const sourceHintKey: Record<ReminderSourceId, string> = {
   fixed: 'reminders.notifications.sourceFixedHint',
   financing: 'reminders.notifications.sourceFinancingHint',
+  cardCut: 'reminders.notifications.sourceCardCutHint',
+  cardPayment: 'reminders.notifications.sourceCardPaymentHint',
   vehicle: 'reminders.notifications.sourceVehicleHint',
   manual: 'reminders.notifications.sourceManualHint',
 };

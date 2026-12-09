@@ -35,7 +35,8 @@ export const featuresEn = {
             },
             summaries: {
                 label: 'Summaries',
-                description: 'Breakdown by category, payment method and type.',
+                description:
+                    'Breakdown by category, method and type, plus the Evolution charts.',
             },
             fixeds: {
                 label: 'Commitments',
@@ -93,7 +94,7 @@ export const featuresEn = {
             reminders: {
                 label: 'Reminders',
                 description:
-                    'Manual reminders and local notices for commitments, financings and vehicle.',
+                    'Manual reminders and local notices for commitments, financings, cards and vehicle.',
             },
             advancedCatalogs: {
                 label: 'Advanced catalogs',
@@ -170,7 +171,8 @@ export const featuresEs: MessageShape<typeof featuresEn> = {
             },
             summaries: {
                 label: 'Resúmenes',
-                description: 'Desglose por categoría, método de pago y tipo.',
+                description:
+                    'Desglose por categoría, método y tipo, más los gráficos de Evolución.',
             },
             fixeds: {
                 label: 'Compromisos',
@@ -232,7 +234,7 @@ export const featuresEs: MessageShape<typeof featuresEn> = {
             reminders: {
                 label: 'Recordatorios',
                 description:
-                    'Recordatorios manuales y avisos locales de compromisos, financiamientos y vehículo.',
+                    'Recordatorios manuales y avisos locales de compromisos, financiamientos, tarjetas y vehículo.',
             },
             advancedCatalogs: {
                 label: 'Catálogos avanzados',

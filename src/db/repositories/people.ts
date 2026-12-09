@@ -350,6 +350,34 @@ export const usePersonSettlementsRepository = () => {
     }
   };
 
+  const fetchBetween = async (
+    start: number,
+    end: number
+  ): Promise<PersonSettlement[]> => {
+    try {
+      return await settlementsOrm
+        .where('date', [start, end], 'BETWEEN')
+        .order('date', 'ASC')
+        .getAll();
+    } catch (error) {
+      throw mapDatabaseError(error, 'Could not load settlements');
+    }
+  };
+
+  const fetchForGroups = async (
+    groupIds: readonly number[]
+  ): Promise<PersonSettlement[]> => {
+    if (groupIds.length === 0) return [];
+    try {
+      return await settlementsOrm
+        .where('group_id', [...groupIds], 'IN')
+        .order('date', 'ASC')
+        .getAll();
+    } catch (error) {
+      throw mapDatabaseError(error, 'Could not load settlements');
+    }
+  };
+
   const add = async (input: PersonSettlementInput): Promise<number> => {
     try {
       const payload = personSettlementInputSchema.parse(input);
@@ -384,5 +412,14 @@ export const usePersonSettlementsRepository = () => {
     }
   };
 
-  return { fetchAll, fetchByPerson, fetchByGroup, add, addMany, deleteById };
+  return {
+    fetchAll,
+    fetchByPerson,
+    fetchByGroup,
+    fetchBetween,
+    fetchForGroups,
+    add,
+    addMany,
+    deleteById,
+  };
 };

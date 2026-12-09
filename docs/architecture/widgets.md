@@ -12,7 +12,8 @@ Ajustes · Builds · Pruebas · Límites.
 
 - Solo Android. `modules/pocket-widgets` declara `platforms: ["android"]`; iOS no
   lo enlaza.
-- Cuatro widgets: Resumen (4×2), Compras (2×1) y Gasolina (2×2).
+- Seis widgets: Resumen (4×2), Compras (2×1), Gasolina (2×2),
+  Recordatorios (4×2), Mapa de valor (4×2) y Calendario (4×3).
 - El Resumen incluye el acceso **Nuevo registro**; no hay widget de registro
   rápido ni de presupuesto.
 - La app calcula textos y montos; el widget no calcula dinero ni conoce el
@@ -38,9 +39,10 @@ Ajustes · Builds · Pruebas · Límites.
 Payload por widget: `state`, textos ya formateados, `updated`, `links` y, según
 el tipo, resumen principal/secundario con sus ingresos y gastos, límites de
 presupuesto de consumo/caja, última compra (nombre, estado, total, artículos y
-fecha) o consumo, distancia, volumen, total y precio medio del periodo del
-grupo. Estados: `ready`, `no_group`, `module_off`, `no_shopping`, `no_vehicle`,
-`error`.
+fecha), consumo/distancia/volumen/precio, próximos recordatorios, filas del mapa
+de valor por tipo de registro o días del calendario con intensidad y color.
+Estados: `ready`, `no_group`, `module_off`, `no_shopping`, `no_vehicle`,
+`empty`, `error`.
 
 ## Módulo nativo
 
@@ -82,6 +84,9 @@ Kotlin y usa `expo-module-gradle-plugin`.
 - Reinicio del dispositivo: el receiver vuelve a pintar el último snapshot.
 
 ## Navegación
+
+- `pockettool:///EvolutionScreen` abre Evolución desde el mapa de valor y el
+  calendario.
 
 - Esquema `pockettool` (se conserva `myapp`).
 - `/quick-record`: alta nueva sin preselección; sigue aceptando `type` y
@@ -132,9 +137,11 @@ Kotlin y usa `expo-module-gradle-plugin`.
 - El snapshot se guarda antes de avisar al widget nativo; así el widget nunca
   lee el payload anterior. `Ajustes → Widgets → Actualizar ahora` espera a la
   publicación antes de refrescar.
-- Cada widget muestra un objetivo de recarga (`↻`) que abre
+- Cada widget muestra un chip de recarga (`↻`) con área táctil real: 36 dp en
+  Resumen, Gasolina y Recordatorios; 28 dp en Compras. Abre
   `pockettool:///widgets?refresh=1`; la app republica el snapshot al recibirlo,
-  incluso en arranque en frío.
+  incluso en arranque en frío. El chip tiene contenido accesible traducido y no
+  comparte el toque del frame.
 
 ## Pruebas
 

@@ -8,10 +8,10 @@ y pendientes. Las cifras y la fecha se actualizan al cerrar cada bloque.
 
 ## Estado
 
-- **Última actualización:** 2026-12-07.
+- **Última actualización:** 2026-12-08.
 - **18 de 18 bloques** terminados.
-- **153 tableros por página** (306 en total en `Bright` + `Dark`).
-- **1368 interacciones por página**, sin destinos nulos ni duplicados.
+- **162 tableros por página** (324 en total en `Bright` + `Dark`).
+- **1412 interacciones por página**, sin destinos nulos ni duplicados.
 - Flujos: `PocketTool · Bright` y `PocketTool · Dark`, desde `12 · Inicio`.
 - Los flujos de producto cubren los bloques 1–17. Quedan fuera los tableros de
   fundamentos/kit (`01`–`10b`) y el estado de documentación `13l`; `19j` sí es
@@ -37,21 +37,21 @@ replica la estructura en ambas páginas.
 | 1 | Fundamentos y kit | `01`–`11` | ✅ |
 | 2 | Inicio | `12`–`12j` | ✅ |
 | 3 | Registros | `13`–`13l` | ✅ |
-| 4 | Compromisos | `14`–`14h` | ✅ |
+| 4 | Compromisos | `14`–`14j` | ✅ |
 | 5 | Personas | `15`–`15e` | ✅ |
-| 6 | Resumen | `16`–`16d` | ✅ |
+| 6 | Resumen | `16`–`16g` | ✅ |
 | 7 | Créditos | `17` | ✅ |
 | 8 | Ahorros | `18`–`18c` | ✅ |
 | 9 | Compras | `19`–`19k` | ✅ |
-| 10 | Presupuestos | `20`–`20e` | ✅ |
+| 10 | Presupuestos | `20`–`20f` | ✅ |
 | 11 | Vehículo | `21`–`21m` | ✅ |
 | 12 | Cierre | `22`–`22f` | ✅ |
 | 13 | Ayuda | `23`–`23h` | ✅ |
 | 14 | Ajustes | `24`–`24d` | ✅ |
 | 15 | Bolsas | `25`–`25k` | ✅ |
 | 16 | Datos e IA | `26`–`26o` | ✅ |
-| 17 | Widgets | `27`–`27c`, `27e`–`27i` | ✅ |
-| 18 | Recordatorios | `28`–`28p` | ✅ |
+| 17 | Widgets | `27`–`27c`, `27e`–`27j` | ✅ |
+| 18 | Recordatorios | `28`–`28r` | ✅ |
 
 ### Detalle por bloque
 
@@ -61,17 +61,18 @@ replica la estructura en ambas páginas.
   tooltips.
 - **13–13l:** Registros, Métodos, Categorías, Tipos de pago, Tipos de registro,
   filtros, edición, formularios, swipe y confirmación.
-- **14–14h:** Compromisos, Financiamientos, desgloses, nuevo fijo y
-  financiamiento.
+- **14–14j:** Compromisos, Financiamientos, desgloses, nuevo fijo,
+  financiamiento, pago con desglose (`14i`) y pago con error de abono (`14j`).
 - **15–15e:** Personas, alta/edición, eliminación, estado de cuenta y registro
   de pago/liquidación.
-- **16–16d:** Resumen y desgloses por método, categoría y tipo de pago.
+- **16–16g:** Resumen, desgloses por método, categoría y tipo de pago, pestaña
+  Evolución (`16e`), su estado vacío (`16f`) y la variante de 6 meses (`16g`).
 - **17:** Créditos.
 - **18–18c:** Ahorros, movimiento y alta/edición.
 - **19–19k:** Compras abierta/cerrada, nueva lista, artículo, compra, escaneo,
   revisión y confirmaciones.
-- **20–20e:** Presupuestos, plantillas, agregar categoría, editor y aplicar
-  plantilla.
+- **20–20f:** Presupuestos, plantillas, agregar categoría, editor, aplicar
+  plantilla y error de nombre/validación (`20f`).
 - **21–21m:** Vehículo, combustible, mantenimiento, recordatorios y sus
   formularios. `21i` combustible filtrado por grupos con acción Comparar,
   `21j` comparativa de segmentos, `21k` simulación y `21m` mantenimiento con
@@ -92,22 +93,22 @@ replica la estructura en ambas páginas.
   confirmación; Agente, vista previa, prompt desactualizado, Compromisos y
   Vehículo. Incluye el switch “Datos e IA” en `24 · Ajustes` y la fila del
   drawer antes de Ajustes.
-- **27–27c, 27e–27i:** Widgets · portada con los cuatro widgets y cómo agregarlos;
+- **27–27c, 27e–27j:** Widgets · portada con los cuatro widgets y cómo agregarlos;
   Resumen 4×2 con balance principal/secundario, ingresos/gastos y límites de
   presupuesto; Compras 2×1 con última compra, estado, total, artículos, fecha y
   Nueva compra; Gasolina 2×2 con consumo, distancia, galones, total y precio
   medio del grupo; Recordatorios 4×2 (`27h`) y su estado vacío (`27i`); estados
-  (sin grupo, módulo apagado, montos ocultos, sin compras y datos viejos) y
-  Ajustes → Widgets con estado, selectores de resumen, compra, tamaño de texto,
-  tarjeta del widget de recordatorios, privacidad, pasos y ayuda. `24 · Ajustes`
-  incluye las filas `Recordatorios` y `Widgets`.
-- **28–28p:** Recordatorios · lista agrupada por cercanía (Hoy, Mañana, Esta
+  (sin grupo, módulo apagado, montos ocultos, sin compras y datos viejos),
+  Ajustes → Widgets y el chip de recarga con sus dos tamaños (`27j`). `24 ·
+  Ajustes` incluye las filas `Recordatorios` y `Widgets`.
+- **28–28r:** Recordatorios · lista agrupada por cercanía (Hoy, Mañana, Esta
   semana), filtros por fuente, vacío, vencidos, alta y edición manual, confirmar
-  eliminación, Notificaciones (permiso, maestro, hora, fuentes, montos y
-  próximos), sin permiso, permiso denegado, apagado, overlay de hora y cuatro
-  avisos (fijo, vehículo, manual y prueba). `24 · Ajustes` y el drawer enlazan
-  la sección. `27h`/`27i` se ubican debajo de `27f` para no tapar los widgets
-  existentes.
+  eliminación, Notificaciones (permiso, maestro, hora, fuentes de fijos,
+  financiamientos, corte y pago de tarjetas, vehículo y manuales, montos y
+  próximos), sin permiso, permiso denegado, apagado, overlay de hora, cuatro
+  avisos base y los avisos de corte (`28q`) y pago (`28r`) de tarjeta. `24 ·
+  Ajustes` y el drawer enlazan la sección. `27h`/`27i` se ubican debajo de `27f`
+  para no tapar los widgets existentes.
 
 ## Hotfix reflejado
 
@@ -146,6 +147,11 @@ replica la estructura en ambas páginas.
   `21k` simula misma distancia, mismo consumo o mismo gasto. `21m` y `11b`
   muestran el origen de pago desde ahorro; el mismo campo aplica a fijo,
   financiamiento y compra.
+- **Fase 32:** `16e`–`16g` agregan la pestaña Evolución con rango 6/12 y estado
+  vacío; `14i`/`14j` muestran el pago de financiamiento reconciliado y su error
+  de abono; `20f` cubre el error de plantilla; `27j` documenta el chip de
+  recarga de 36/28 dp; `28h` suma las fuentes de corte y pago de tarjeta y
+  `28q`/`28r` sus avisos.
 
 ## Pendientes
 
@@ -157,6 +163,9 @@ replica la estructura en ambas páginas.
 - El selector y los filtros de Compras son visuales; no hay tableros de lista
   filtrada ni selector.
 - El swipe se documenta con `13l`; no es un gesto reproducible en Penpot.
+- Fase 32/32.1: faltan en Penpot la Evolución v2 (`16e`), el mapa de valor
+  (`16h`), el calendario (`16i`), el pago extra de financiamientos (`14i`) y
+  los widgets Mapa de valor/Calendario. Deuda de paridad.
 - El resultado de importación (toast, “Ver sección afectada” y “Restaurar
   respaldo previo”) no tiene tablero propio: `26i` vuelve a la tab Importar.
 - Recorrer el flow de Widgets en visualización: `24` → `27g` → ayuda y las

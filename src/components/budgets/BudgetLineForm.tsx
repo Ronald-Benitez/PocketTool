@@ -8,6 +8,7 @@ import {
 import { useDataStore } from '@/src/stores';
 import { useConfigs } from '@/src/hooks/useConfigs';
 import { useBudgetPlansRepository } from '@/src/db';
+import { mapDatabaseError } from '@/src/db/errors';
 import type { BudgetLineComparison } from '@/src/domain/budgets/types';
 import { useLanguage } from '@/src/lang/LanguageContext';
 import { Button } from '@/src/ui/actions/Button';
@@ -144,8 +145,10 @@ export const BudgetLineForm = ({
       showToast({ message: t('budget.toast.lineSaved'), type: 'success' });
       onSaved();
       onClose();
-    } catch {
-      setError(t('budget.toast.error'));
+    } catch (cause) {
+      if (__DEV__) console.warn('[budgets] line save failed', cause);
+      const mapped = mapDatabaseError(cause, t('budget.toast.error'));
+      setError(t(`dbErrors.${mapped.code}` as never));
     } finally {
       setSaving(false);
     }

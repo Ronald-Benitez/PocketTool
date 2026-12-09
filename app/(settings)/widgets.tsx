@@ -205,6 +205,20 @@ const WidgetsSettingsScreen = () => {
 
         <Surface variant='outlined' padding='lg' radius='xl'>
           <Stack gap='sm'>
+            <AppText variant='label'>{t('widgets.heatmapTitle')}</AppText>
+            <AppText color='muted'>{t('widgets.heatmapDescription')}</AppText>
+          </Stack>
+        </Surface>
+
+        <Surface variant='outlined' padding='lg' radius='xl'>
+          <Stack gap='sm'>
+            <AppText variant='label'>{t('widgets.calendarTitle')}</AppText>
+            <AppText color='muted'>{t('widgets.calendarDescription')}</AppText>
+          </Stack>
+        </Surface>
+
+        <Surface variant='outlined' padding='lg' radius='xl'>
+          <Stack gap='sm'>
             <AppText variant='label'>{t('widgets.remindersTitle')}</AppText>
             <AppText color='muted'>{t('widgets.sectionDescription')}</AppText>
             <AppText variant='caption' color='muted'>

@@ -47,6 +47,10 @@ export const widgetsEn = {
     updated: 'Updated',
     refreshLabel: 'Refresh',
     remindersTitle: 'Reminders',
+    heatmapTitle: 'Value heatmap',
+    heatmapDescription: 'Income and expenses by record type for the active group.',
+    calendarTitle: 'Calendar',
+    calendarDescription: 'Month calendar with daily spending intensity.',
     remindersOff: 'Notifications are off',
     remindersEmpty: 'No upcoming reminders',
     summary: {
@@ -149,6 +153,10 @@ export const widgetsEs: MessageShape<typeof widgetsEn> = {
     updated: 'Actualizado',
     refreshLabel: 'Recargar',
     remindersTitle: 'Recordatorios',
+    heatmapTitle: 'Mapa de valor',
+    heatmapDescription: 'Ingresos y gastos por tipo de registro del grupo activo.',
+    calendarTitle: 'Calendario',
+    calendarDescription: 'Calendario del mes con intensidad de gasto por día.',
     remindersOff: 'Notificaciones apagadas',
     remindersEmpty: 'Sin avisos próximos',
     summary: {

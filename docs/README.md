@@ -96,6 +96,11 @@ vive en una sola capa. El procedimiento y los límites están en la skill
   recordatorios (Fase 30).
 - [`legacy/fase-31-combustible.md`](legacy/fase-31-combustible.md): combustible,
   comparativa y pago con ahorros (Fase 31).
+- [`legacy/fase-32-errores-tarjetas-resumen.md`](legacy/fase-32-errores-tarjetas-resumen.md):
+  presupuestos, widgets, tarjetas y resumen visual (Fase 32).
+- [`legacy/fase-32-1-evolucion-grupos.md`](legacy/fase-32-1-evolucion-grupos.md):
+  Evolución por grupos, mapa de valor, calendario y widgets Android (Fase 32.1
+  y 32.2).
 
 ### Contexto para agentes
 

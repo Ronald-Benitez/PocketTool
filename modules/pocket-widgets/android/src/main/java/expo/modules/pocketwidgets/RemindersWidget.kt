@@ -144,6 +144,7 @@ private fun RemindersContent() {
 private fun sourceSymbol(source: String): String = when (source) {
   "fixed" -> "repeat"
   "financing" -> "account_balance"
+  "cardCut", "cardPayment" -> "credit_card"
   "vehicle" -> "directions_car"
   else -> "notifications"
 }
