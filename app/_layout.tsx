@@ -1,9 +1,18 @@
-import { SQLiteProvider } from 'expo-sqlite';
+import { SQLiteProvider, type SQLiteDatabase } from 'expo-sqlite';
 import * as SplashScreen from 'expo-splash-screen';
 import * as SystemUI from 'expo-system-ui';
 import { StatusBar } from 'expo-status-bar';
-import React, { useEffect } from 'react';
-import { LogBox } from 'react-native';
+import React, { useCallback, useEffect, useState } from 'react';
+import {
+  ActivityIndicator,
+  BackHandler,
+  DevSettings,
+  LogBox,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 import 'react-native-reanimated';
 import { Ionicons, MaterialCommunityIcons, MaterialIcons } from '@expo/vector-icons';
 
@@ -31,8 +40,10 @@ import { ReminderSync } from '@/src/reminders/sync';
 import { ReminderDeepLinks } from '@/src/reminders/deepLinks';
 import { WidgetRefreshLink } from '@/src/widgets/deepLink';
 
-// Keep the native splash until React mounts, then hide it.
+// Keep the native splash until React mounts, then hide it from RootShell.
 SplashScreen.preventAutoHideAsync();
+
+const DB_STARTUP_TIMEOUT_MS = 20_000;
 
 // These warnings come from navigation/drawer dependencies using Reanimated's
 // web-only dependency argument internally; they do not affect native behavior.
@@ -41,25 +52,223 @@ LogBox.ignoreLogs([
   'A navigation action carried state without the internal __internal__routerActionState marker',
 ]);
 
-export default function RootLayout() {
-  useEffect(() => {
-    SplashScreen.hideAsync();
-  }, []);
+const styles = StyleSheet.create({
+  startupOverlay: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 24,
+    zIndex: 1000,
+    elevation: 1000,
+  },
+  startupTitle: {
+    marginTop: 16,
+    fontSize: 18,
+    fontWeight: '600',
+    textAlign: 'center',
+  },
+  startupSubtitle: {
+    marginTop: 4,
+    fontSize: 14,
+    textAlign: 'center',
+  },
+  startupMessage: {
+    marginTop: 24,
+    alignItems: 'center',
+  },
+  startupBody: {
+    fontSize: 15,
+    textAlign: 'center',
+    marginTop: 6,
+  },
+  startupDetail: {
+    fontSize: 12,
+    textAlign: 'center',
+    marginTop: 8,
+  },
+  startupActions: {
+    flexDirection: 'row',
+    gap: 12,
+    marginTop: 20,
+  },
+  startupButton: {
+    paddingHorizontal: 18,
+    paddingVertical: 10,
+    borderRadius: 10,
+    borderWidth: 1,
+  },
+  startupButtonText: {
+    fontSize: 14,
+    fontWeight: '600',
+  },
+});
 
+type StartupOverlayProps = {
+  colors: ReturnType<typeof useTheme>['colors'];
+  error: Error | null;
+  timedOut: boolean;
+  onRetry: () => void;
+  onClose: () => void;
+};
+
+const StartupOverlay = ({
+  colors,
+  error,
+  timedOut,
+  onRetry,
+  onClose,
+}: StartupOverlayProps) => (
+  <View style={[styles.startupOverlay, { backgroundColor: colors.background }]}>
+    <ActivityIndicator size='large' color={colors.primary} />
+    <Text style={[styles.startupTitle, { color: colors.text }]}>Preparando datos…</Text>
+    <Text style={[styles.startupSubtitle, { color: colors.textMuted }]}>Preparing data…</Text>
+    {(timedOut || error) && (
+      <View style={styles.startupMessage}>
+        <Text style={[styles.startupBody, { color: colors.text }]}>
+          {error
+            ? 'No se pudo iniciar la app.'
+            : 'La preparación está tardando más de lo normal.'}
+        </Text>
+        <Text style={[styles.startupBody, { color: colors.textMuted }]}>
+          {error
+            ? 'The app could not start.'
+            : 'Data preparation is taking longer than usual.'}
+        </Text>
+        {error?.message ? (
+          <Text style={[styles.startupDetail, { color: colors.textMuted }]}>
+            {error.message}
+          </Text>
+        ) : null}
+        <View style={styles.startupActions}>
+          <Pressable
+            onPress={onRetry}
+            style={({ pressed }) => [
+              styles.startupButton,
+              {
+                backgroundColor: colors.primary,
+                borderColor: colors.primary,
+                opacity: pressed ? 0.8 : 1,
+              },
+            ]}
+          >
+            <Text style={[styles.startupButtonText, { color: colors.onPrimary }]}>
+              Reintentar · Retry
+            </Text>
+          </Pressable>
+          <Pressable
+            onPress={onClose}
+            style={({ pressed }) => [
+              styles.startupButton,
+              { borderColor: colors.border, opacity: pressed ? 0.8 : 1 },
+            ]}
+          >
+            <Text style={[styles.startupButtonText, { color: colors.text }]}>
+              Cerrar · Close
+            </Text>
+          </Pressable>
+        </View>
+      </View>
+    )}
+  </View>
+);
+
+type StartupErrorBoundaryProps = {
+  children: React.ReactNode;
+  onError: (error: Error) => void;
+};
+
+class StartupErrorBoundary extends React.Component<
+  StartupErrorBoundaryProps,
+  { failed: boolean }
+> {
+  state = { failed: false };
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  componentDidCatch(error: Error, info: React.ErrorInfo) {
+    console.error('[startup] boundary', error, info);
+    this.props.onError(error);
+  }
+
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
+}
+
+export default function RootLayout() {
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <ThemeProvider>
-        <SQLiteProvider
-          databaseName='db.db'
-          onInit={async (db) => {
-            try {
-              await migrateDb(db);
-            } catch (cause) {
-              console.error('[migration] failed', cause);
-              throw cause;
-            }
-          }}
-        >
+        <RootShell />
+      </ThemeProvider>
+    </GestureHandlerRootView>
+  );
+}
+
+const RootShell = () => {
+  const { colors } = useTheme();
+  const [dbReady, setDbReady] = useState(false);
+  const [dbError, setDbError] = useState<Error | null>(null);
+  const [timedOut, setTimedOut] = useState(false);
+
+  useEffect(() => {
+    if (dbReady) {
+      SplashScreen.hideAsync().catch(() => {});
+    }
+  }, [dbReady]);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      if (!dbReady) SplashScreen.hideAsync().catch(() => {});
+    }, 2000);
+    return () => clearTimeout(timer);
+  }, [dbReady]);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      if (!dbReady) setTimedOut(true);
+    }, DB_STARTUP_TIMEOUT_MS);
+    return () => clearTimeout(timer);
+  }, [dbReady]);
+
+  useEffect(() => {
+    if (dbError) {
+      setTimedOut(true);
+      SplashScreen.hideAsync().catch(() => {});
+    }
+  }, [dbError]);
+
+  const retry = () => {
+    setTimedOut(false);
+    setDbError(null);
+    DevSettings.reload();
+  };
+
+  const close = () => {
+    BackHandler.exitApp();
+  };
+
+  const handleDbInit = useCallback(async (db: SQLiteDatabase) => {
+    try {
+      await migrateDb(db);
+      setDbReady(true);
+    } catch (cause) {
+      console.error('[migration] failed', cause);
+      setDbError(cause instanceof Error ? cause : new Error(String(cause)));
+      throw cause;
+    }
+  }, []);
+
+  return (
+    <>
+      <StartupErrorBoundary onError={setDbError}>
+        <SQLiteProvider databaseName='db.db' onInit={handleDbInit}>
           <LanguageProvider>
             <ToastProvider>
               <BagCaptureProvider>
@@ -69,10 +278,19 @@ export default function RootLayout() {
             </ToastProvider>
           </LanguageProvider>
         </SQLiteProvider>
-      </ThemeProvider>
-    </GestureHandlerRootView>
+      </StartupErrorBoundary>
+      {!dbReady && (
+        <StartupOverlay
+          colors={colors}
+          error={dbError}
+          timedOut={timedOut}
+          onRetry={retry}
+          onClose={close}
+        />
+      )}
+    </>
   );
-}
+};
 
 const AppShell = () => {
   const { colors, resolvedMode, isReady } = useTheme();

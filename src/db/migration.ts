@@ -129,6 +129,14 @@ async function migrateOnce(db: SQLiteDatabase) {
   if (currentVersion < SCHEMA_VERSION) {
     await db.execAsync(`PRAGMA user_version = ${SCHEMA_VERSION};`);
   }
+
+  try {
+    // A killed process can leave a large WAL. Truncate it after a successful
+    // startup so the next cold start does not have to recover it.
+    await db.execAsync('PRAGMA wal_checkpoint(TRUNCATE);');
+  } catch (error) {
+    console.warn('[migration] wal checkpoint failed', error);
+  }
 }
 
 /**
@@ -140,6 +148,7 @@ async function migrateDb(db: SQLiteDatabase) {
     await migrateOnce(db);
   } catch (cause) {
     if (!isLockedError(cause)) throw cause;
+    console.warn('[migration] database locked; retrying once in 600ms');
     await new Promise((resolve) => setTimeout(resolve, 600));
     await migrateOnce(db);
   }

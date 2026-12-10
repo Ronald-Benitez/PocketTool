@@ -51,6 +51,9 @@ El estado vigente, la fase activa y el histórico viven en
   (`board-inventory.md`/paridad) en el mismo cambio.
 - **Plataformas:** Android e iOS. Web no es objetivo de soporte; no agregues
   ramas, polyfills ni fallbacks para web.
+- **Parches:** `patches/` contiene el workaround de Expo Router para
+  `SafeAreaProvider`; `postinstall` aplica `patch-package`. No borres `patches/`
+  ni instales con scripts desactivados sin aplicarlo.
 - **Lectura:** lee por secciones. No leas `docs/legacy/*` completos ni
   `docs/schema.md` completo; usa resúmenes, índices y rangos.
 - **Reglas de área:** `src/db/AGENTS.md`, `src/ui/AGENTS.md`,

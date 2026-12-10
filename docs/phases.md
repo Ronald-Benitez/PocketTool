@@ -49,28 +49,30 @@ la arquitectura. Las reglas no viven aquí.
 | Fase 32.1 — Evolución por grupos, mapa de valor y calendario | ✅ Finalizada | 2026-12-08 |
 | Fase 32.2 — Widgets de mapa de valor y calendario | ✅ Finalizada | 2026-12-08 |
 | Fase 33 — Navegación y menú | ✅ Finalizada | 2026-12-09 |
+| Fase 34 — Estabilidad de arranque | ✅ Finalizada | 2026-12-09 |
 
 ## Fase activa
 
 No hay fase activa.
 
+## Resultado Fase 34
+
+- Corregida la pantalla blanca tras `adb install -r`/`force-stop` por
+  `SafeAreaProvider` sin `initialMetrics` en native.
+- Arreglo: parche `patches/expo-router+58.0.35.patch` con
+  `initialWindowMetrics` y fallback a cero, aplicado por `postinstall`.
+- Arranque endurecido: overlay con timeout, error boundary, features y SQLite.
+- Verificación: 10/10 `force-stop` con UI, 609 tests, typecheck y lint.
+- Detalle: [`legacy/fase-34-arranque.md`](legacy/fase-34-arranque.md).
+
 ## Resultado Fase 33
 
-- Drawer: tres secciones colapsables (Movimiento diario, Planificación y
-  control, Módulos especializados), una abierta por defecto, autoexpansión de la
-  sección activa y pie fijo con Ayuda, Datos e IA y Ajustes.
-- Ajustes → Menú: sección inicial y visibilidad de secciones, persistidas en
-  `drawerPreferences`; ocultar una sección no cambia los módulos de Experiencia.
-- Tabs: Finanzas 5→2 (Registros, Catálogos), Compromisos 6→3 y Resumen 5→3 con
-  hubs de análisis; las rutas antiguas quedan ocultas para deep links, widgets y
-  dashboard.
-- Ayuda ES/EN, inventario de diseño y dependencias de pantallas actualizados.
-- Verificación: `typecheck`, 609 tests, `test:db`, lint 0 errores, `doctor`
-  20/20, `docs:audit` y `expo export`; APK `vc84` arm64 y x86_64 con
-  `react-native 0.88.2`.
-- Commit: `6bfd76e`.
-- Deuda: Penpot no refleja `13b`, `14b`, `16b` ni `24`; el APK quedó en blanco
-  en el teléfono físico por estado de instalación de MIUI, no por el código.
+- Drawer: tres secciones colapsables, autoexpansión de la activa y pie fijo.
+- Ajustes → Menú: sección inicial y visibilidad persistidas en
+  `drawerPreferences`.
+- Tabs: Finanzas 5→2, Compromisos 6→3 y Resumen 5→3 con hubs de análisis.
+- Verificación: typecheck, 609 tests, `test:db`, lint, `doctor`, `docs:audit` y
+  `expo export`; APK vc84 arm64/x86_64.
 - Detalle: [`legacy/fase-33-navegacion-menu.md`](legacy/fase-33-navegacion-menu.md).
 
 ## Resumen histórico
@@ -96,6 +98,8 @@ Arquitectura vigente: [`architecture/ui.md`](architecture/ui.md),
   gasolina/comparativa con ahorros.
 - **Fases 32–32.2:** presupuestos y tarjetas, Evolución por grupos, mapa de
   valor, calendario y widgets Android.
+- **Fase 34:** estabilidad de arranque: `SafeAreaProvider`, splash, SQLite y
+  features; parche reproducible de Expo Router.
 - **Fase 33:** navegación y menú: drawer por secciones, configuración del menú y
   hubs de catálogos/análisis.
 

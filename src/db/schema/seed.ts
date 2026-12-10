@@ -2,7 +2,6 @@ import type { SQLiteDatabase } from 'expo-sqlite';
 
 import { APP_SCHEMA, type TableName } from './tables';
 import { quoteIdent } from './sql';
-import { withExclusiveTransaction } from '../transaction';
 
 export const seedReferenceData = async (db: SQLiteDatabase) => {
   const paymentTypes = [
@@ -161,8 +160,10 @@ export const seedSampleData = async (db: SQLiteDatabase) => {
 };
 
 export const seedDefaults = async (db: SQLiteDatabase) => {
-  await withExclusiveTransaction(db, async (txn) => {
-    await seedReferenceData(txn);
-    await seedSampleData(txn);
+  // Startup seeding runs on the provider's connection. `withExclusiveTransaction`
+  // opens a second connection and can collide with the startup WAL lock.
+  await db.withTransactionAsync(async () => {
+    await seedReferenceData(db);
+    await seedSampleData(db);
   });
 };

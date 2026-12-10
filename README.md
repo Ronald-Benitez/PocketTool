@@ -6,7 +6,7 @@ personas, compras y vehículo con **SQLite local**: no requiere cuenta ni nube.
 
 ## Estado del proyecto
 
-- **Fase 26 — Estética limpia y correcciones:** finalizada el 2026-12-04.
+- **Fase 34 — Estabilidad de arranque:** finalizada el 2026-12-09.
 - **Fase activa:** no hay.
 - **Fase 24 — Escaneo de facturas para Compras:** en espera.
 - Estado, historial y planes archivados: [`docs/phases.md`](docs/phases.md) y

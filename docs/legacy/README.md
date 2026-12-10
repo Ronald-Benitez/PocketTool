@@ -53,6 +53,7 @@ por parte.
 | 32 | [`fase-32-errores-tarjetas-resumen.md`](fase-32-errores-tarjetas-resumen.md) | Presupuestos, widgets, recordatorios de tarjetas, financiamientos y resumen visual. |
 | 32.1 | [`fase-32-1-evolucion-grupos.md`](fase-32-1-evolucion-grupos.md) | Evolución por grupos, mapa de valor, calendario y widgets 32.2. |
 | 33 | [`fase-33-navegacion-menu.md`](fase-33-navegacion-menu.md) | Drawer por secciones, configuración del menú y hubs de catálogos/análisis. |
+| 34 | [`fase-34-arranque.md`](fase-34-arranque.md) | Estabilidad de arranque: `SafeAreaProvider`, splash, SQLite y parche de Expo Router. |
 
 Fase 24 (escaneo de facturas) está en espera y su plan vive en
 [`../plans/fase-24-escaneo-facturas-plan.md`](../plans/fase-24-escaneo-facturas-plan.md).
