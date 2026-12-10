@@ -63,7 +63,7 @@ export const helpEn = {
             },
             "how": {
                 "title": "How it works",
-                "body": "A record belongs to a group and affects its balance according to its type: income adds, expense subtracts, and transfer moves money between accounts."
+                "body": "A record belongs to a group and affects its balance according to its type: income adds, expense subtracts, and transfer moves money between accounts. The drawer groups the app into Daily activity, Planning and control, and Specialized modules; Settings → Menu chooses the section that opens first and which sections stay hidden."
             },
             "steps": {
                 "title": "Step by step",
@@ -213,7 +213,7 @@ export const helpEn = {
             },
             "how": {
                 "title": "How it works",
-                "body": "On the configured day, PocketTool reminds you to confirm it. Confirming creates the corresponding record for the selected group. The proposed date can follow the group month or the next occurrence of the fixed day from today; Settings also decides whether a fixed is considered paid by the selected group or by the period of the proposed date. Home uses the same settings and shows the reminder when the resolved date is today. Pending credit and loan payments also appear in Records; opening one loads the payment form with its amount, date and expense data. A fixed expense can be split among several people registered in the People section. When it is shared, the record stores your own amount and the shared portion separately, and each person's share appears in their payment history."
+                "body": "On the configured day, PocketTool reminds you to confirm it. Confirming creates the corresponding record for the selected group. The proposed date can follow the group month or the next occurrence of the fixed day from today; Settings also decides whether a fixed is considered paid by the selected group or by the period of the proposed date. Home uses the same settings and shows the reminder when the resolved date is today. Pending credit and loan payments also appear in Records; opening one loads the payment form with its amount, date and expense data. A fixed expense can be split among several people registered in the People section. When it is shared, the record stores your own amount and the shared portion separately, and each person's share appears in their payment history. The Analysis tab groups totals by record type, category, payment method and payment type."
             },
             "steps": {
                 "title": "Step by step",
@@ -278,7 +278,7 @@ export const helpEn = {
             "steps": {
                 "title": "Step by step",
                 "step1": "Select a group.",
-                "step2": "Open Summary, Evolution or a specific summary tab.",
+                "step2": "Open Summary, Analysis or Evolution. Analysis switches between category, payment method and payment type.",
                 "step3": "In Evolution, choose the groups, the balance mode and the heatmap or calendar view; tap a row or day to inspect its records."
             },
             "example": {
@@ -843,7 +843,7 @@ export const helpEn = {
             },
             "how": {
                 "title": "How it works",
-                "body": "Essential shows the day-to-day basics. Balanced adds commitments, budget, and credits. Complete shows every module. You can also turn each module on or off, and the app adjusts dependencies automatically."
+                "body": "Essential shows the day-to-day basics. Balanced adds commitments, budget, and credits. Complete shows every module. You can also turn each module on or off, and the app adjusts dependencies automatically. The drawer sections are a separate setting: Settings → Menu chooses the section that opens first and which sections are hidden, without enabling or disabling modules."
             },
             "steps": {
                 "title": "Step by step",
@@ -1050,7 +1050,7 @@ export const helpEs: MessageShape<typeof helpEn> = {
             },
             "how": {
                 "title": "Cómo funciona",
-                "body": "Un registro pertenece a un grupo y afecta su balance según su tipo: ingreso suma, gasto resta y transferencia mueve dinero entre cuentas."
+                "body": "Un registro pertenece a un grupo y afecta su balance según su tipo: ingreso suma, gasto resta y transferencia mueve dinero entre cuentas. El drawer agrupa la app en Movimiento diario, Planificación y control y Módulos especializados; Ajustes → Menú elige la sección que se abre primero y cuáles quedan ocultas."
             },
             "steps": {
                 "title": "Paso a paso",
@@ -1200,7 +1200,7 @@ export const helpEs: MessageShape<typeof helpEn> = {
             },
             "how": {
                 "title": "Cómo funciona",
-                "body": "En el día configurado, PocketTool te recuerda confirmarla. Al confirmar se crea el registro correspondiente en el grupo seleccionado. La fecha propuesta puede seguir el mes del grupo o la próxima ocurrencia del día del fijo desde hoy; Configuraciones también decide si un fijo se considera pagado por el grupo seleccionado o por el periodo de la fecha propuesta. Inicio usa las mismas configuraciones y muestra el recordatorio cuando la fecha resuelta es hoy. Los pagos pendientes de créditos y préstamos también aparecen en Registros; al abrirlos se carga el formulario de pago con su monto, fecha y datos del gasto. Un gasto fijo puede dividirse entre varias personas registradas en la sección Personas. Cuando es compartido, el registro guarda tu monto propio y la parte compartida por separado, y la parte de cada persona aparece en su historial de pagos."
+                "body": "En el día configurado, PocketTool te recuerda confirmarla. Al confirmar se crea el registro correspondiente en el grupo seleccionado. La fecha propuesta puede seguir el mes del grupo o la próxima ocurrencia del día del fijo desde hoy; Configuraciones también decide si un fijo se considera pagado por el grupo seleccionado o por el periodo de la fecha propuesta. Inicio usa las mismas configuraciones y muestra el recordatorio cuando la fecha resuelta es hoy. Los pagos pendientes de créditos y préstamos también aparecen en Registros; al abrirlos se carga el formulario de pago con su monto, fecha y datos del gasto. Un gasto fijo puede dividirse entre varias personas registradas en la sección Personas. Cuando es compartido, el registro guarda tu monto propio y la parte compartida por separado, y la parte de cada persona aparece en su historial de pagos. La pestaña Análisis agrupa los totales por tipo de registro, categoría, método de pago y tipo de pago."
             },
             "steps": {
                 "title": "Paso a paso",
@@ -1265,7 +1265,7 @@ export const helpEs: MessageShape<typeof helpEn> = {
             "steps": {
                 "title": "Paso a paso",
                 "step1": "Selecciona un grupo.",
-                "step2": "Abre Resumen, Evolución o una pestaña de resumen específica.",
+                "step2": "Abre Resumen, Análisis o Evolución. Análisis alterna entre categoría, método de pago y tipo de pago.",
                 "step3": "En Evolución elige los grupos, el modo de balance y la vista de mapa de calor o calendario; toca una fila o un día para ver sus registros."
             },
             "example": {
@@ -1830,7 +1830,7 @@ export const helpEs: MessageShape<typeof helpEn> = {
             },
             "how": {
                 "title": "Cómo funciona",
-                "body": "Esencial muestra lo básico del día a día. Equilibrado añade compromisos, presupuestos y créditos. Completo muestra todos los módulos. También puedes activar o desactivar cada módulo, y la app ajusta las dependencias automáticamente."
+                "body": "Esencial muestra lo básico del día a día. Equilibrado añade compromisos, presupuestos y créditos. Completo muestra todos los módulos. También puedes activar o desactivar cada módulo, y la app ajusta las dependencias automáticamente. Las secciones del drawer son un ajuste aparte: Ajustes → Menú elige la sección que se abre primero y cuáles ocultar, sin activar ni desactivar módulos."
             },
             "steps": {
                 "title": "Paso a paso",

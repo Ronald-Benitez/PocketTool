@@ -20,8 +20,17 @@ export const settingsEn = {
             "vehicle": "Vehicle defaults",
             "vehicleDescription": "Default categories, payments and record types",
             "colors": "Colors and theme",
-            "colorsDescription": "Appearance, palettes and contrast"
+            "colorsDescription": "Appearance, palettes and contrast",
+            "menu": "Menu",
+            "menuDescription":
+                "Drawer sections, the section that opens first and which ones you want to see"
         },
+        "menuDefaultSection": "Section open by default",
+        "menuDefaultNone": "None",
+        "menuSections": "Visible sections",
+        "menuSectionsHint":
+            "Hiding a section only removes it from the menu; its modules stay enabled. Use Experience to turn modules on or off. Whatever section you are in always opens when you show the menu.",
+        "menuReset": "Reset menu",
         "selectLanguage": "Language",
         "selectRecordType": "Resume record types",
         "selectCreditExpenseType": "Credit expenses type",
@@ -176,8 +185,17 @@ export const settingsEs: MessageShape<typeof settingsEn> = {
             "vehicle": "Datos de vehículo",
             "vehicleDescription": "Categorías, pagos y tipos de registro por defecto",
             "colors": "Colores y tema",
-            "colorsDescription": "Apariencia, paletas y contraste"
+            "colorsDescription": "Apariencia, paletas y contraste",
+            "menu": "Menú",
+            "menuDescription":
+                "Secciones del drawer, cuál se abre primero y cuáles quieres ver"
         },
+        "menuDefaultSection": "Sección abierta por defecto",
+        "menuDefaultNone": "Ninguna",
+        "menuSections": "Secciones visibles",
+        "menuSectionsHint":
+            "Ocultar una sección solo la quita del menú; sus módulos siguen activos. Usa Experiencia para activar o desactivar módulos. La sección en la que estés siempre se abre al mostrar el menú.",
+        "menuReset": "Restablecer menú",
         "selectLanguage": "Idioma",
         "selectRecordType": "Tipos de registro del resumen",
         "selectCreditExpenseType": "Tipo de gastos a crédito",

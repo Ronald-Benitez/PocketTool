@@ -101,6 +101,9 @@ vive en una sola capa. El procedimiento y los límites están en la skill
 - [`legacy/fase-32-1-evolucion-grupos.md`](legacy/fase-32-1-evolucion-grupos.md):
   Evolución por grupos, mapa de valor, calendario y widgets Android (Fase 32.1
   y 32.2).
+- [`legacy/fase-33-navegacion-menu.md`](legacy/fase-33-navegacion-menu.md):
+  drawer por secciones, configuración del menú y hubs de catálogos/análisis
+  (Fase 33).
 
 ### Contexto para agentes
 

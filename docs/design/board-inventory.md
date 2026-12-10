@@ -181,6 +181,13 @@ replica la estructura en ambas páginas.
 - `21b`/`21i` deben reflejar la tarjeta única colapsable de configuración, el
   selector global de 1–6 decimales con recorte de ceros, el resumen en pills y
   el botón flotante con Cancelar selección.
+- **Drawer y tabs (2026-12-09):** el drawer pasa a secciones colapsables
+  (`Movimiento diario`, `Planificación y control`, `Módulos especializados`) con
+  pie fijo (`Ayuda`, `Datos e IA`, `Ajustes`) y configuración en
+  `24 · Ajustes → Menú`. Finanzas agrupa sus catálogos en la tab `Catálogos`
+  (`13b`), y Compromisos/Resumen usan una tab `Análisis` (`14b`, `16b`). Los
+  tableros `13b`, `14b`, `16b` y `24` deben redibujarse; hasta entonces es deuda
+  de paridad.
 
 ## Play Store (marketing)
 

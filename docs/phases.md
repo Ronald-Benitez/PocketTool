@@ -6,7 +6,7 @@ histórico de PocketTool.
 la arquitectura. Las reglas no viven aquí.
 **Secciones:** Estado · Fase activa · Histórico · Decisiones.
 
-**Última actualización:** 2026-12-08
+**Última actualización:** 2026-12-09
 
 ## Estado
 
@@ -48,28 +48,28 @@ la arquitectura. Las reglas no viven aquí.
 | Fase 32 — Errores, tarjetas y resumen visual | ✅ Finalizada | 2026-12-08 |
 | Fase 32.1 — Evolución por grupos, mapa de valor y calendario | ✅ Finalizada | 2026-12-08 |
 | Fase 32.2 — Widgets de mapa de valor y calendario | ✅ Finalizada | 2026-12-08 |
+| Fase 33 — Navegación y menú | ✅ Finalizada | 2026-12-09 |
 
 ## Fase activa
 
 No hay fase activa.
 
-## Resultado Fase 32
+## Resultado Fase 33
 
-- Presupuestos: plantillas y categorías vuelven a crearse; los duplicados y
-  errores de base de datos muestran un mensaje específico.
-- Widgets: recarga táctil de 36/28 dp, recordatorios de corte/pago de tarjetas y
-  nuevos widgets Android de Mapa de valor y Calendario.
-- Financiamientos: desglose reconciliado, abono extra como dinero adicional en
-  subsección propia y estrategias reales de reducir plazo o cuota.
-- Resumen: pestaña Evolución por grupos, selectores de Resumen y
-  `configs.recordTypes`, balance por grupo, acumulado opcional, mapa de valor
-  por dimensiones y calendario por grupo/mes con intensidad diaria.
-- Verificación: `typecheck`, 601 tests, `test:db`, lint 0 errores,
-  `doctor` 20/20, `docs:audit` y `expo export`; APK arm64 `vc81` generado.
-- Deuda: Penpot no refleja aún la Evolución v2 ni los widgets nuevos; en el
-  teléfono el instalador no carga bien los datos, aunque los widgets aparecen.
-- Detalle: [`legacy/fase-32-errores-tarjetas-resumen.md`](legacy/fase-32-errores-tarjetas-resumen.md)
-  y [`legacy/fase-32-1-evolucion-grupos.md`](legacy/fase-32-1-evolucion-grupos.md).
+- Drawer: tres secciones colapsables (Movimiento diario, Planificación y
+  control, Módulos especializados), una abierta por defecto, autoexpansión de la
+  sección activa y pie fijo con Ayuda, Datos e IA y Ajustes.
+- Ajustes → Menú: sección inicial y visibilidad de secciones, persistidas en
+  `drawerPreferences`; ocultar una sección no cambia los módulos de Experiencia.
+- Tabs: Finanzas 5→2 (Registros, Catálogos), Compromisos 6→3 y Resumen 5→3 con
+  hubs de análisis; las rutas antiguas quedan ocultas para deep links, widgets y
+  dashboard.
+- Ayuda ES/EN, inventario de diseño y dependencias de pantallas actualizados.
+- Verificación: `typecheck`, 609 tests, `test:db`, lint 0 errores, `doctor`
+  20/20, `docs:audit` y `expo export`; APK `vc83` arm64 y x86_64 generados.
+- Deuda: Penpot no refleja `13b`, `14b`, `16b` ni `24`; el APK quedó en blanco
+  en el teléfono físico por estado de instalación de MIUI, no por el código.
+- Detalle: [`legacy/fase-33-navegacion-menu.md`](legacy/fase-33-navegacion-menu.md).
 
 ## Resumen histórico
 
@@ -94,6 +94,8 @@ Arquitectura vigente: [`architecture/ui.md`](architecture/ui.md),
   gasolina/comparativa con ahorros.
 - **Fases 32–32.2:** presupuestos y tarjetas, Evolución por grupos, mapa de
   valor, calendario y widgets Android.
+- **Fase 33:** navegación y menú: drawer por secciones, configuración del menú y
+  hubs de catálogos/análisis.
 
 El detalle de cada fase vive en [`legacy/README.md`](legacy/README.md).
 

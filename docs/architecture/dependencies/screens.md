@@ -7,14 +7,17 @@
 | --- | --- | --- |
 | `app/index.tsx` | Dashboard de Inicio con bloques y FAB | Cada bloque y acción comprueba su flag |
 | `(summaries)/index` | Resumen, presupuesto, ahorros, compartidos | `summaries`, `budget`, `savings`, `shared` |
+| `(summaries)/AnalysisScreen` | Análisis por categoría, método y tipo de pago | `summaries`; el toggle interno depende de `shared` |
 | `(summaries)/EvolutionScreen` | Flujo de caja, acumulado y top de categorías 6/12 meses | `summaries`, `charts` |
-| `(summaries)/*Screen` | Vistas analíticas por categoría, pago y tipo | `summaries`; el toggle interno depende de `shared` |
+| `(summaries)/*Screen` | Rutas ocultas de cada análisis; se conservan para deep links | `summaries` |
 | `(financials)/RecordsScreen` | Registros, filtros, grupos, pendientes | `filters`, `credits`, `fixeds`, `financings`, `shared`, `savings` |
+| `(financials)/CatalogsScreen` | Hub de catálogos: métodos, categorías, tipos de pago y de registro | Catálogo base; los tipos exigen `advancedCatalogs` |
 | `(financials)/CategoriesScreen` | Gestión de categorías | Catálogo base |
 | `(financials)/PaymentMethodsScreen` | Gestión de métodos | Catálogo base |
 | `(financials)/PaymentTypesScreen` | Gestión de tipos de pago | `advancedCatalogs` |
 | `(financials)/RecordTypesScreen` | Gestión de tipos de registro | `advancedCatalogs` |
-| `(fixeds)/index` | Compromisos y tabs analíticas | `fixeds` |
+| `(fixeds)/index` | Compromisos y pendientes | `fixeds` |
+| `(fixeds)/AnalysisScreen` | Análisis por tipo de registro, categoría, método y tipo de pago | `fixeds`; el toggle depende de `shared` |
 | `(fixeds)/FinancingsScreen` | Financiamientos | `financings` |
 | `(credits)/index` | Tarjetas y pagos | `credits`; `SummaryModeToggle` → `shared` |
 | `(savings)/index` | Ahorros, metas y movimientos | `savings`; usa `people` para ahorros compartidos |

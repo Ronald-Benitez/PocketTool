@@ -117,7 +117,7 @@ export const isSqlDocument = (text: string): boolean => {
 };
 
 export const AI_BLOCK_ROUTES: Record<AiBlockId, string> = {
-  catalogs: '/(financials)/CategoriesScreen',
+  catalogs: '/(financials)/CatalogsScreen?tab=categories',
   groups: '/',
   people: '/(people)',
   budgets: '/(budget)',

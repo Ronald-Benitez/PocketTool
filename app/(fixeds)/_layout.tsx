@@ -29,36 +29,37 @@ export default function Layout() {
                     )
                 }} />
             <Tabs.Screen
+                name="AnalysisScreen"
+                options={{
+                    title: t("headers.analysis"),
+                    tabBarIcon: ({ color, size }) => (
+                        <Ionicons name="analytics-outline" size={size} color={color as string | undefined} />
+                    )
+                }} />
+            {/* The four analysis dimensions now live inside AnalysisScreen. */}
+            <Tabs.Screen
                 name="RecordTypeScreen"
                 options={{
                     title: t("headers.byRecordType"),
-                    tabBarIcon: ({ color, size }) => (
-                        <MaterialCommunityIcons name="format-list-bulleted" size={size} color={color as string | undefined} />
-                    )
+                    href: null,
                 }} />
             <Tabs.Screen
                 name="PaymentMethodsScreen"
                 options={{
                     title: t("headers.byPaymentMethod"),
-                    tabBarIcon: ({ color, size }) => (
-                        <Ionicons name="cash-outline" size={size} color={color as string | undefined} />
-                    )
+                    href: null,
                 }} />
             <Tabs.Screen
                 name="CategoriesScreen"
                 options={{
                     title: t("headers.byCategory"),
-                    tabBarIcon: ({ color, size }) => (
-                        <Ionicons name="options" size={size} color={color as string | undefined} />
-                    )
+                    href: null,
                 }} />
             <Tabs.Screen
                 name="PaymentTypesScreen"
                 options={{
                     title: t("headers.byPaymentType"),
-                    tabBarIcon: ({ color, size }) => (
-                        <MaterialCommunityIcons name="cash-multiple" size={size} color={color as string | undefined} />
-                    )
+                    href: null,
                 }} />
         </StackBase>
     );

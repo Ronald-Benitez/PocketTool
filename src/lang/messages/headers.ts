@@ -29,7 +29,14 @@ export const headersEn = {
         "reminders": "Reminders",
         "people": "People",
         "financings": "Financings",
-        "ai": "Data & AI"
+        "ai": "Data & AI",
+        "catalogs": "Catalogs",
+        "analysis": "Analysis",
+        "drawerSections": {
+            "daily": "Daily activity",
+            "planning": "Planning and control",
+            "modules": "Specialized modules"
+        }
     }
 } as const;
 
@@ -62,6 +69,13 @@ export const headersEs: MessageShape<typeof headersEn> = {
         "reminders": "Recordatorios",
         "people": "Personas",
         "financings": "Financiamientos",
-        "ai": "Datos e IA"
+        "ai": "Datos e IA",
+        "catalogs": "Catálogos",
+        "analysis": "Análisis",
+        "drawerSections": {
+            "daily": "Movimiento diario",
+            "planning": "Planificación y control",
+            "modules": "Módulos especializados"
+        }
     }
 };

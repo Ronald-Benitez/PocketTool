@@ -4,6 +4,7 @@ import { useRouter } from 'expo-router';
 
 import { useLanguage } from '@/src/lang/LanguageContext';
 import ColorSettings from "@/src/components/settings/colors-settings"
+import { DrawerSettingsPanel } from '@/src/components/settings/DrawerSettingsPanel';
 import { ExperienceSettings } from '@/src/components/settings/ExperienceSettings';
 import { VehicleSettingsPanel } from '@/src/components/vehicle/VehicleSettingsPanel';
 import { SavingsSettingsPanel } from '@/src/components/savings/SavingsSettingsPanel';
@@ -151,6 +152,15 @@ const SettingsScreen = () => {
                             onPress={onPressLanguage}
                         />
                     </Row>
+                </SettingsSection>
+
+                <SettingsSection
+                    title={t('settings.sections.menu')}
+                    description={t('settings.sections.menuDescription')}
+                    keywords={['menu', 'menú', 'drawer', 'navigation', 'navegación', 'sections', 'secciones']}
+                    search={search}
+                >
+                    <DrawerSettingsPanel />
                 </SettingsSection>
 
                 {enabled.advancedCatalogs || enabled.credits || enabled.fixeds ? (
