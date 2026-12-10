@@ -66,7 +66,8 @@ No hay fase activa.
   dashboard.
 - Ayuda ES/EN, inventario de diseño y dependencias de pantallas actualizados.
 - Verificación: `typecheck`, 609 tests, `test:db`, lint 0 errores, `doctor`
-  20/20, `docs:audit` y `expo export`; APK `vc83` arm64 y x86_64 generados.
+  20/20, `docs:audit` y `expo export`; APK `vc84` arm64 y x86_64 con
+  `react-native 0.88.2`.
 - Commit: `6bfd76e`.
 - Deuda: Penpot no refleja `13b`, `14b`, `16b` ni `24`; el APK quedó en blanco
   en el teléfono físico por estado de instalación de MIUI, no por el código.

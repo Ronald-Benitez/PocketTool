@@ -101,8 +101,9 @@ decisiones.
   58.1.2).
 - `npm run docs:audit`: presupuesto en verde.
 - `npx expo export --platform android`: bundle generado.
-- APK: `dist/apk-local/PocketTool-4.1.0-vc83-arm64-v8a.apk` (teléfono) y
-  `PocketTool-4.1.0-vc83-x86_64.apk` (emulador).
+- APK: `dist/apk-local/PocketTool-4.1.0-vc84-arm64-v8a.apk` (teléfono) y
+  `PocketTool-4.1.0-vc84-x86_64.apk` (emulador), compilados con
+  `react-native 0.88.2`.
 - Validación visual previa en emulador: drawer con secciones e inset correcto,
   acordeón, hub de Catálogos y panel Menú en Ajustes. El teléfono físico
   instaló el APK pero MIUI lo abrió en blanco; se registra como deuda de
