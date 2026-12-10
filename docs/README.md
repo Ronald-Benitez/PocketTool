@@ -67,6 +67,7 @@ vive en una sola capa. El procedimiento y los límites están en la skill
 ### Notas de versión
 
 - [`release-notes/`](release-notes/): notas de Google Play en inglés y español.
+  - [4.2.0](release-notes/4.2.0-google-play.md)
   - [4.1.0](release-notes/4.1.0-google-play.md)
   - [4.0.9](release-notes/4.0.9-google-play.md)
   - [4.0.8](release-notes/4.0.8-google-play.md)

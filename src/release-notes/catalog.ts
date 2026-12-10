@@ -107,4 +107,17 @@ export const RELEASE_NOTES: ReleaseNote[] = [
       whatsNewItem('fuelPartialFills', 'fix'),
     ],
   },
+  {
+    version: '4.2.0',
+    date: '2026-12-09',
+    items: [
+      whatsNewItem('drawerSections', 'feature'),
+      whatsNewItem('navigationHubs', 'improvement'),
+      whatsNewItem('groupEvolution', 'feature'),
+      whatsNewItem('cardReminders', 'feature'),
+      whatsNewItem('financingExtraPayment', 'improvement'),
+      whatsNewItem('budgetCreationError', 'fix'),
+      whatsNewItem('evolutionWidgets', 'feature'),
+    ],
+  },
 ];

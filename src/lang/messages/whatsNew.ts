@@ -169,6 +169,34 @@ export const whatsNewEn = {
       title: 'Partial fills and baseline',
       body: 'A partial fill without odometer or distance works when a baseline exists, even if it was recorded later the same day. Fuel costs use integer cents and full precision for averages.',
     },
+    drawerSections: {
+      title: 'A menu by sections',
+      body: 'The menu now groups the app into Daily activity, Planning and control, and Specialized modules. One section opens at a time, and the section you are in opens automatically when you show the menu. In Settings → Menu choose the first section, hide the ones you do not use and reset the menu. Hiding a section only removes it from the menu; it does not disable its modules.',
+    },
+    navigationHubs: {
+      title: 'Fewer tabs, same tools',
+      body: 'Finance now has Records and Catalogs; Commitments has Commitments, Financings and Analysis; and Summary has Summary, Analysis and Evolution. Catalogs brings together payment methods, categories, payment types and record types. Analysis groups totals by record type, category, payment method and payment type. Old screens still open from widgets, Home and deep links.',
+    },
+    groupEvolution: {
+      title: 'Evolution by groups',
+      body: 'Evolution compares the last 3, 6 or 12 groups, or the groups you select, using the same Consumption/Cash and Your share/Shared/Total/Gross paid selectors and the record types chosen in Settings. See balance by group, cash flow, accumulated flow, where the money went, a heatmap by record type, payment type, category or payment method, and a calendar by group or calendar month. Tap a cell, row or day to see its records. Accumulated flow is not your account balance.',
+    },
+    cardReminders: {
+      title: 'Card cut-off and payment reminders',
+      body: 'Credit cards now create two independent notices: cut-off date and payment date, each with its own switch and days before in Settings → Notifications. Reminders lists both and adds card and financing filters. Notices stay on your phone, never move money and never create records.',
+    },
+    financingExtraPayment: {
+      title: 'One extra payment',
+      body: 'Financing payments now include an optional extra payment inside the breakdown. Choose whether it reduces the term or the payment: reducing the term keeps the payment and shortens the schedule; reducing the payment keeps the term and lowers the next payment. The app checks that the extra fits in the amount paid, shows what is available and reconciles the breakdown total. Payment history shows the extra and the strategy.',
+    },
+    budgetCreationError: {
+      title: 'Budgets without generic errors',
+      body: 'Creating a template, adding a category to a template or adding a line to a budget no longer fails with a generic message. Duplicate names say the value already exists, and field errors appear next to the field or in the form message.',
+    },
+    evolutionWidgets: {
+      title: 'Heatmap and calendar widgets',
+      body: 'Android adds the Value heatmap and Calendar widgets. The heatmap shows income and expenses by record type for the active group; the calendar shows the active group month with daily intensity. Both open Evolution and refresh when you open the app or save a change. Refresh chips are now easier to tap (36 dp, 28 dp on Shopping).',
+    },
   },
 } as const;
 
@@ -344,6 +372,34 @@ export const whatsNewEs = {
     fuelPartialFills: {
       title: 'Cargas parciales y base',
       body: 'Una carga parcial sin odómetro ni distancia funciona si existe una base, aunque se haya registrado más tarde el mismo día. Los costos de combustible usan centavos enteros y precisión completa en los promedios.',
+    },
+    drawerSections: {
+      title: 'Un menú por secciones',
+      body: 'El menú ahora agrupa la app en Movimiento diario, Planificación y control y Módulos especializados. Se abre una sección a la vez, y la sección en la que estás se expande sola al mostrar el menú. En Ajustes → Menú elige la primera sección, oculta las que no uses y restablece el menú. Ocultar una sección solo la quita del menú; no desactiva sus módulos.',
+    },
+    navigationHubs: {
+      title: 'Menos pestañas, las mismas herramientas',
+      body: 'Finanzas ahora tiene Registros y Catálogos; Compromisos tiene Compromisos, Financiamientos y Análisis; y Resumen tiene Resumen, Análisis y Evolución. Catálogos reúne métodos de pago, categorías, tipos de pago y tipos de registro. Análisis agrupa totales por tipo de registro, categoría, método de pago y tipo de pago. Las pantallas anteriores siguen abriéndose desde widgets, Inicio y enlaces directos.',
+    },
+    groupEvolution: {
+      title: 'Evolución por grupos',
+      body: 'Evolución compara los últimos 3, 6 o 12 grupos, o los grupos que elijas, con los mismos selectores Consumo/Caja y Tu parte/Compartido/Total/Propio bruto, además de los tipos de registro elegidos en Ajustes. Consulta balance por grupo, flujo de caja, flujo acumulado, dónde se fue el dinero, un mapa de calor por tipo de registro, tipo de pago, categoría o método de pago, y un calendario por grupo o mes calendario. Toca una celda, fila o día para ver sus registros. El flujo acumulado no es el saldo de tus cuentas.',
+    },
+    cardReminders: {
+      title: 'Avisos de corte y pago de tarjetas',
+      body: 'Las tarjetas de crédito ahora crean dos avisos independientes: fecha de corte y fecha de pago, cada uno con su interruptor y días antes en Ajustes → Notificaciones. Recordatorios lista ambos y agrega filtros de tarjeta y financiamiento. Los avisos se quedan en tu teléfono, nunca mueven dinero ni crean registros.',
+    },
+    financingExtraPayment: {
+      title: 'Un solo abono extra',
+      body: 'Los pagos de financiamientos ahora incluyen un abono extra opcional dentro del desglose. Elige si reduce el plazo o la cuota: reducir plazo conserva la cuota y acorta el calendario; reducir cuota conserva el plazo y baja la próxima cuota. La app comprueba que el abono quepa en el monto pagado, muestra lo disponible y reconcilia el total del desglose. El historial de pagos muestra el abono y la estrategia.',
+    },
+    budgetCreationError: {
+      title: 'Presupuestos sin errores genéricos',
+      body: 'Crear una plantilla, agregar una categoría a una plantilla o agregar una línea a un presupuesto ya no falla con un mensaje genérico. Los nombres duplicados dicen que el valor ya existe, y los errores de campo aparecen junto al campo o en el mensaje del formulario.',
+    },
+    evolutionWidgets: {
+      title: 'Widgets de mapa de calor y calendario',
+      body: 'Android agrega los widgets Mapa de valor y Calendario. El mapa muestra ingresos y gastos por tipo de registro del grupo activo; el calendario muestra el mes del grupo activo con intensidad por día. Ambos abren Evolución y se actualizan al abrir la app o guardar un cambio. Los chips de recarga ahora son más fáciles de tocar (36 dp; 28 dp en Compras).',
     },
   },
 } as const;
