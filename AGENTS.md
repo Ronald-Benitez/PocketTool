@@ -28,9 +28,19 @@ El estado vigente, la fase activa y el histórico viven en
 | Notas de Play y novedades in-app | `src/release-notes/AGENTS.md` | `pockettool-release` |
 | Experiencia, flags y dependencias | `docs/architecture/features.md`, `docs/architecture/dependencies.md` | `pockettool-ui` |
 | Entorno, emulador, build y APK | `docs/design/penpot-backup.md` | `npm run design:env` |
+| Builds con PocketDeploy y diseño con BoardLab | `.devtools/project.json` | `dist/AGENTS.md` de cada tool |
 | Verificación y cierre | `docs/README.md` | `/verificar`, `/cerrar-fase` |
 | Auditar documentación | `docs/README.md` | `/docs-audit` |
 | Histórico de fases | `docs/legacy/AGENTS.md` | — |
+
+## Herramientas conectadas
+
+- `.devtools/project.json` conecta PocketTool con PocketDeploy (builds) y
+  BoardLab (diseño). Es el único archivo de herramientas versionado.
+- El estado local de ambas herramientas vive en `.devtools/local/` (ignorado
+  por Git). El diseño de BoardLab vive en `design/boardlab/`.
+- Un agente puede trabajar desde esta carpeta usando los CLI `pocketdeploy` y
+  `boardlab` con `--json`, sin entrar a los repos de las herramientas.
 
 ## Reglas globales
 

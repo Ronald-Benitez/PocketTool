@@ -1,0 +1,15 @@
+{
+  "color": {
+    "background": "#0f1419",
+    "surface": "#171d24",
+    "text": "#e6edf3",
+    "primary": "#45adbf"
+  },
+  "font": {
+    "body": {
+      "family": "Roboto",
+      "size": 16,
+      "weight": 400
+    }
+  }
+}
