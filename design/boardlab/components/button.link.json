@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "id": "button.link",
+  "description": "Acción tipo enlace con subrayado (24 px).",
+  "props": {
+    "label": {
+      "type": "string",
+      "default": "Ver detalle"
+    },
+    "tone": {
+      "type": "token",
+      "default": "c-45adbf"
+    }
+  },
+  "root": {
+    "id": "root",
+    "name": "button.link",
+    "type": "frame",
+    "x": 0,
+    "y": 0,
+    "w": 140,
+    "h": 28,
+    "style": {},
+    "children": [
+      {
+        "id": "label",
+        "name": "label",
+        "type": "text",
+        "x": 0,
+        "y": 0,
+        "w": 140,
+        "h": 25,
+        "text": "{{label}}",
+        "style": {
+          "color": "{{tone}}",
+          "font": "f-roboto-16-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "underline",
+        "name": "underline",
+        "type": "rect",
+        "x": 0,
+        "y": 25,
+        "w": 88,
+        "h": 1,
+        "style": {
+          "fill": "{{tone}}"
+        }
+      }
+    ]
+  }
+}

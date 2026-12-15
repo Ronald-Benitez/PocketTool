@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "id": "button.secondary",
+  "description": "Botón secundario/suave de PocketTool (48 px, radio 8).",
+  "props": {
+    "label": {
+      "type": "string",
+      "default": "Secundario"
+    },
+    "tone": {
+      "type": "token",
+      "default": "c-eff5f5"
+    },
+    "labelColor": {
+      "type": "token",
+      "default": "c-1f2933"
+    },
+    "border": {
+      "type": "token",
+      "default": "c-e5e7eb"
+    }
+  },
+  "root": {
+    "id": "root",
+    "name": "button.secondary",
+    "type": "frame",
+    "x": 0,
+    "y": 0,
+    "w": 160,
+    "h": 48,
+    "style": {
+      "fill": "{{tone}}",
+      "stroke": "{{border}}",
+      "strokeWidth": 1,
+      "radius": 8
+    },
+    "children": [
+      {
+        "id": "label",
+        "name": "label",
+        "type": "text",
+        "x": 12,
+        "y": 11,
+        "w": 136,
+        "h": 26,
+        "text": "{{label}}",
+        "style": {
+          "color": "{{labelColor}}",
+          "font": "f-roboto-16-600",
+          "align": "center"
+        }
+      }
+    ]
+  }
+}

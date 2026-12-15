@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "id": "card.summary",
+  "description": "Tarjeta de resumen con título, valor y detalle (120 px, radio 20).",
+  "props": {
+    "title": {
+      "type": "string",
+      "default": "Resumen"
+    },
+    "value": {
+      "type": "string",
+      "default": "$0.00"
+    },
+    "caption": {
+      "type": "string",
+      "default": "Saldo del periodo"
+    },
+    "valueColor": {
+      "type": "token",
+      "default": "c-1f2933"
+    }
+  },
+  "root": {
+    "id": "root",
+    "name": "card.summary",
+    "type": "frame",
+    "x": 0,
+    "y": 0,
+    "w": 379,
+    "h": 120,
+    "style": {
+      "fill": "c-ffffff",
+      "stroke": "c-e5e7eb",
+      "strokeWidth": 1,
+      "radius": 20
+    },
+    "children": [
+      {
+        "id": "title",
+        "name": "title",
+        "type": "text",
+        "x": 16,
+        "y": 14,
+        "w": 347,
+        "h": 22,
+        "text": "{{title}}",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-14-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "value",
+        "name": "value",
+        "type": "text",
+        "x": 16,
+        "y": 38,
+        "w": 347,
+        "h": 34,
+        "text": "{{value}}",
+        "style": {
+          "color": "{{valueColor}}",
+          "font": "f-roboto-24-700",
+          "align": "left"
+        }
+      },
+      {
+        "id": "caption",
+        "name": "caption",
+        "type": "text",
+        "x": 16,
+        "y": 84,
+        "w": 347,
+        "h": 20,
+        "text": "{{caption}}",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-12-400",
+          "align": "left"
+        }
+      }
+    ]
+  }
+}

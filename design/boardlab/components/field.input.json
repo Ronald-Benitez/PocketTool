@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "id": "field.input",
+  "description": "Campo de texto con etiqueta y contenedor (70 px).",
+  "props": {
+    "label": {
+      "type": "string",
+      "default": "Nombre"
+    },
+    "placeholder": {
+      "type": "string",
+      "default": "Escribe aquí…"
+    },
+    "border": {
+      "type": "token",
+      "default": "c-e5e7eb"
+    },
+    "placeholderColor": {
+      "type": "token",
+      "default": "c-9ca3af"
+    }
+  },
+  "root": {
+    "id": "root",
+    "name": "field.input",
+    "type": "frame",
+    "x": 0,
+    "y": 0,
+    "w": 342,
+    "h": 70,
+    "style": {},
+    "children": [
+      {
+        "id": "label",
+        "name": "label",
+        "type": "text",
+        "x": 0,
+        "y": 0,
+        "w": 330,
+        "h": 22,
+        "text": "{{label}}",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-14-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "control",
+        "name": "control",
+        "type": "frame",
+        "x": 0,
+        "y": 30,
+        "w": 342,
+        "h": 40,
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "{{border}}",
+          "strokeWidth": 1,
+          "radius": 8
+        },
+        "children": [
+          {
+            "id": "placeholder",
+            "name": "placeholder",
+            "type": "text",
+            "x": 14,
+            "y": 8,
+            "w": 314,
+            "h": 24,
+            "text": "{{placeholder}}",
+            "style": {
+              "color": "{{placeholderColor}}",
+              "font": "f-roboto-16-400",
+              "align": "left"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

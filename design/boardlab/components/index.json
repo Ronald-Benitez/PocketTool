@@ -1,4 +1,26 @@
 {
   "schema": 1,
-  "items": {}
+  "items": {
+    "button.primary": {
+      "template": "components/button.primary.json"
+    },
+    "button.secondary": {
+      "template": "components/button.secondary.json"
+    },
+    "button.link": {
+      "template": "components/button.link.json"
+    },
+    "field.input": {
+      "template": "components/field.input.json"
+    },
+    "card.summary": {
+      "template": "components/card.summary.json"
+    },
+    "badge.status": {
+      "template": "components/badge.status.json"
+    },
+    "list.row": {
+      "template": "components/list.row.json"
+    }
+  }
 }
