@@ -2087,375 +2087,748 @@
       "title": "25 · Bolsas",
       "kind": "view",
       "group": "bolsas",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "25-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Periodo/copy revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/copy revisados; auditoria 0."
     },
     "25b-bolsas-vacia": {
       "title": "25b · Bolsas · Vacía",
       "kind": "view",
       "group": "bolsas",
-      "status": "pending",
+      "status": "in-review",
       "parity": {
-        "light": null,
+        "light": 14.67,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "25b-001",
+          "type": "LAYOUT",
+          "severity": "P1",
+          "status": "open",
+          "summary": "Estado vacio de Bolsas: paridad 14.67% con captura recortada; revisar layout/espaciado y copy contra app.",
+          "evidence": "/tmp/opencode/parity-25b/report.json",
+          "resolution": null
+        }
+      ]
     },
     "25c-bolsa": {
       "title": "25c · Bolsa",
       "kind": "view",
       "group": "bolsas",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "25c-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Periodo/copy revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/copy revisados; auditoria 0."
     },
     "25d-bolsa-vacia": {
       "title": "25d · Bolsa · Vacía",
       "kind": "view",
       "group": "bolsas",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "25d-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Periodo/copy revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/copy revisados; auditoria 0."
     },
     "25e-selector-de-bolsa": {
       "title": "25e · Selector de bolsa",
       "kind": "modal",
       "group": "bolsas",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "25e-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Periodo/copy revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/copy revisados; auditoria 0."
     },
     "25f-selector-swipe": {
       "title": "25f · Selector · Swipe",
       "kind": "modal",
       "group": "bolsas",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "25f-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Fila deslizada fuera del borde es estado intencional de swipe; audit aceptado.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Fila deslizada fuera del borde es estado intencional de swipe; audit aceptado."
     },
     "25g-nueva-bolsa": {
       "title": "25g · Nueva bolsa",
       "kind": "modal",
       "group": "bolsas",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "25g-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Periodo/copy revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/copy revisados; auditoria 0."
     },
     "25h-agregar-a-bolsa": {
       "title": "25h · Agregar a bolsa",
       "kind": "view",
       "group": "bolsas",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "25h-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Periodo/copy revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/copy revisados; auditoria 0."
     },
     "25i-agregar-a-bolsa-varios": {
       "title": "25i · Agregar a bolsa · Varios",
       "kind": "view",
       "group": "bolsas",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "25i-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Periodo/copy revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/copy revisados; auditoria 0."
     },
     "25j-valor-agregar": {
       "title": "25j · Valor · Agregar",
       "kind": "view",
       "group": "bolsas",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "25j-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Labels Nombre/Monto ajustados para no solapar asteriscos; audit 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Labels Nombre/Monto ajustados para no solapar asteriscos; audit 0."
     },
     "25k-confirmar-eliminacion": {
       "title": "25k · Confirmar eliminación",
       "kind": "modal",
       "group": "bolsas",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "25k-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Periodo/copy revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/copy revisados; auditoria 0."
     },
     "26-datos-e-ia-exportar": {
       "title": "26 · Datos e IA · Exportar",
       "kind": "modal",
       "group": "datos-ia",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "26-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Periodo/copy revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/copy revisados; auditoria 0."
     },
     "26b-exportar-bloques": {
       "title": "26b · Exportar · Bloques",
       "kind": "modal",
       "group": "datos-ia",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "26b-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Periodo/copy revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/copy revisados; auditoria 0."
     },
     "26c-exportar-vista-previa": {
       "title": "26c · Exportar · Vista previa",
       "kind": "modal",
       "group": "datos-ia",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "26c-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Periodo/copy revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/copy revisados; auditoria 0."
     },
     "26d-exportar-compartir": {
       "title": "26d · Exportar · Compartir",
       "kind": "modal",
       "group": "datos-ia",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "26d-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Periodo/copy revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/copy revisados; auditoria 0."
     },
     "26e-importar": {
       "title": "26e · Importar",
       "kind": "modal",
       "group": "datos-ia",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "26e-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Periodo/copy revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/copy revisados; auditoria 0."
     },
     "26f-importar-validando": {
       "title": "26f · Importar · Validando",
       "kind": "modal",
       "group": "datos-ia",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "26f-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Periodo/copy revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/copy revisados; auditoria 0."
     },
     "26g-importar-errores": {
       "title": "26g · Importar · Errores",
       "kind": "modal",
       "group": "datos-ia",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "26g-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Periodo/copy revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/copy revisados; auditoria 0."
     },
     "26h-importar-previsualizacion": {
       "title": "26h · Importar · Previsualización",
       "kind": "modal",
       "group": "datos-ia",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "26h-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Periodo/copy revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/copy revisados; auditoria 0."
     },
     "26i-importar-confirmar": {
       "title": "26i · Importar · Confirmar",
       "kind": "modal",
       "group": "datos-ia",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "26i-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Periodo/copy revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/copy revisados; auditoria 0."
     },
     "26j-agente": {
       "title": "26j · Agente",
       "kind": "view",
       "group": "datos-ia",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "26j-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Periodo/copy revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/copy revisados; auditoria 0."
     },
     "26k-agente-vista-previa": {
       "title": "26k · Agente · Vista previa",
       "kind": "view",
       "group": "datos-ia",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "26k-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Periodo/copy revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/copy revisados; auditoria 0."
     },
     "26l-agente-desactualizado": {
       "title": "26l · Agente · Desactualizado",
       "kind": "view",
       "group": "datos-ia",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "26l-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Periodo/copy revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/copy revisados; auditoria 0."
     },
     "26m-agente-compromisos": {
       "title": "26m · Agente · Compromisos",
       "kind": "view",
       "group": "datos-ia",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "26m-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Periodo/copy revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/copy revisados; auditoria 0."
     },
     "26n-agente-vehiculo": {
       "title": "26n · Agente · Vehículo",
       "kind": "view",
       "group": "datos-ia",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "26n-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Periodo/copy revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/copy revisados; auditoria 0."
     },
     "26o-exportar-alcance": {
       "title": "26o · Exportar · Alcance",
       "kind": "modal",
       "group": "datos-ia",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "26o-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Periodo/copy revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/copy revisados; auditoria 0."
     },
     "27-widgets": {
       "title": "27 · Widgets",
       "kind": "widget",
       "group": "widgets",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "27-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Periodo/copy revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/copy revisados; auditoria 0."
     },
     "27b-resumen": {
       "title": "27b · Resumen",
       "kind": "view",
       "group": "widgets",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "27b-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Periodo/copy revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/copy revisados; auditoria 0."
     },
     "27c-compras": {
       "title": "27c · Compras",
       "kind": "view",
       "group": "widgets",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "27c-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Periodo/copy revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/copy revisados; auditoria 0."
     },
     "27e-gasolina": {
       "title": "27e · Gasolina",
       "kind": "view",
       "group": "widgets",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "27e-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Periodo/copy revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/copy revisados; auditoria 0."
     },
     "27f-estados": {
       "title": "27f · Estados",
       "kind": "view",
       "group": "widgets",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "27f-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Periodo/copy revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/copy revisados; auditoria 0."
     },
     "27g-ajustes-widgets": {
       "title": "27g · Ajustes · Widgets",
       "kind": "widget",
       "group": "widgets",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "27g-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Tarjeta privacy separada de rem.card, how/android reubicados; audit 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Tarjeta privacy separada de rem.card, how/android reubicados; audit 0."
     },
     "27h-widget-recordatorios": {
       "title": "27h · Widget · Recordatorios",
       "kind": "widget",
       "group": "widgets",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "27h-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Periodo/copy revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/copy revisados; auditoria 0."
     },
     "27i-widget-recordatorios-vacio": {
       "title": "27i · Widget · Recordatorios vacío",
       "kind": "widget",
       "group": "widgets",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "27i-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Periodo/copy revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/copy revisados; auditoria 0."
     },
     "28-recordatorios": {
       "title": "28 · Recordatorios",

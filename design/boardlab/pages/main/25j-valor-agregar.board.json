@@ -63,7 +63,7 @@
         "name": "value.name.label",
         "x": 20,
         "y": 76,
-        "w": 150,
+        "w": 50,
         "h": 22,
         "type": "text",
         "text": "Nombre",
@@ -170,7 +170,7 @@
         "name": "value.amount.label",
         "x": 20,
         "y": 244,
-        "w": 100,
+        "w": 40,
         "h": 22,
         "type": "text",
         "text": "Monto",
@@ -408,5 +408,5 @@
     ]
   },
   "interactions": [],
-  "rev": 1
+  "rev": 2
 }

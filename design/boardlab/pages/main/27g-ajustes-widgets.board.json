@@ -302,22 +302,54 @@
         "id": "n21",
         "name": "privacy.card",
         "x": 16,
-        "y": 518,
+        "y": 608,
         "w": 379,
-        "h": 104,
-        "type": "rect",
+        "h": 84,
+        "type": "frame",
         "style": {
           "fill": "c-ffffff",
           "stroke": "c-e5e7eb",
           "strokeWidth": 1,
           "radius": 20
-        }
+        },
+        "children": [
+          {
+            "id": "n22",
+            "name": "privacy.title",
+            "x": 16,
+            "y": 16,
+            "w": 260,
+            "h": 20,
+            "type": "text",
+            "text": "Mostrar montos",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-13-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n23",
+            "name": "privacy.desc",
+            "x": 16,
+            "y": 38,
+            "w": 280,
+            "h": 18,
+            "type": "text",
+            "text": "Si lo apagas, los widgets muestran ••••.",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-10-400",
+              "align": "left"
+            }
+          }
+        ]
       },
       {
         "id": "n26",
         "name": "how.card",
         "x": 16,
-        "y": 634,
+        "y": 704,
         "w": 379,
         "h": 158,
         "type": "frame",
@@ -409,7 +441,7 @@
         "id": "n32",
         "name": "android.card",
         "x": 16,
-        "y": 804,
+        "y": 874,
         "w": 379,
         "h": 64,
         "type": "frame",
@@ -698,36 +730,6 @@
         },
         "children": [
           {
-            "id": "n22",
-            "name": "privacy.title",
-            "x": 16,
-            "y": 34,
-            "w": 260,
-            "h": 20,
-            "type": "text",
-            "text": "Mostrar montos",
-            "style": {
-              "color": "c-1f2933",
-              "font": "f-roboto-13-600",
-              "align": "left"
-            }
-          },
-          {
-            "id": "n23",
-            "name": "privacy.desc",
-            "x": 16,
-            "y": 58,
-            "w": 280,
-            "h": 18,
-            "type": "text",
-            "text": "Si lo apagas, los widgets muestran ••••.",
-            "style": {
-              "color": "c-6b7280",
-              "font": "f-roboto-10-400",
-              "align": "left"
-            }
-          },
-          {
             "id": "n24",
             "name": "switch.track",
             "x": 314,
@@ -829,5 +831,5 @@
     ]
   },
   "interactions": [],
-  "rev": 1
+  "rev": 2
 }
