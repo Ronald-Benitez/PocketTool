@@ -110,7 +110,7 @@
         "type": "frame",
         "style": {
           "fill": "c-000000",
-          "opacity": 0.5
+          "fillOpacity": 0.5
         },
         "children": [
           {

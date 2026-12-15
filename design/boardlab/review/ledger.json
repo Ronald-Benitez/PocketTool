@@ -141,7 +141,7 @@
       "group": "navegacion",
       "status": "in-review",
       "parity": {
-        "light": 9.12,
+        "light": 9.36,
         "dark": null
       },
       "divergences": [
@@ -160,8 +160,35 @@
           "type": "LAYOUT",
           "severity": "P1",
           "status": "open",
-          "summary": "Paridad 9.12% con app en español: clasificar diferencias visuales (layout/iconos/colores) y corregir.",
-          "evidence": "/tmp/opencode/parity-11-es/report.json",
+          "summary": "Paridad 9.36% con app en espanol: diferencias restantes por estructura de secciones del drawer y colores/estado.",
+          "evidence": "/tmp/opencode/parity-11-es4/report.json",
+          "resolution": null
+        },
+        {
+          "id": "11-drawer-003",
+          "type": "LAYOUT",
+          "severity": "P1",
+          "status": "fixed",
+          "summary": "fillOpacity de Penpot se aplicaba como opacity de nodo completo y ocultaba hijos (pill activo).",
+          "resolution": "Migracion a style.fillOpacity solo de fondo en 28 tableros; render con color-mix.",
+          "fixedAt": "2026-12-14"
+        },
+        {
+          "id": "11-drawer-004",
+          "type": "EXTRA",
+          "severity": "P1",
+          "status": "fixed",
+          "summary": "Texto \"Tu balance\" superpuesto a Inicio, tarjeta Personas extra y titulo Inicio faltante en drawer.",
+          "resolution": "Eliminados Tu balance y screen.card1; agregado titulo Inicio; audit 0.",
+          "fixedAt": "2026-12-14"
+        },
+        {
+          "id": "11-drawer-005",
+          "type": "LAYOUT",
+          "severity": "P1",
+          "status": "open",
+          "summary": "Estructura del drawer desactualizada: la app agrupa en Movimiento diario / Planificacion y control / Modulos especializados con pie fijo; el tablero mantiene lista plana antigua.",
+          "evidence": "/tmp/opencode/parity-11-es4/report.json",
           "resolution": null
         }
       ]
@@ -191,6 +218,15 @@
           "severity": "P1",
           "status": "open",
           "summary": "Paridad 11.66% con app en español: clasificar diferencias visuales (layout/colores/tipografía).",
+          "evidence": "/tmp/opencode/parity-12-es/report.json",
+          "resolution": null
+        },
+        {
+          "id": "12-inicio-003",
+          "type": "DATA",
+          "severity": "P1",
+          "status": "open",
+          "summary": "El tablero muestra Pendientes/Presupuesto/Ahorros con datos de ejemplo; el grupo Default de la app esta vacio. Capturas incluyen barras de sistema. Repetir con grupo con datos o aceptar como ejemplo.",
           "evidence": "/tmp/opencode/parity-12-es/report.json",
           "resolution": null
         }

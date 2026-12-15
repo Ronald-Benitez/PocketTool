@@ -396,7 +396,7 @@
             "style": {
               "fill": "c-ffffff",
               "radius": 12,
-              "opacity": 0.01
+              "fillOpacity": 0.01
             }
           }
         ]
@@ -546,7 +546,7 @@
             "style": {
               "fill": "c-ffffff",
               "radius": 12,
-              "opacity": 0.01
+              "fillOpacity": 0.01
             }
           }
         ]
@@ -696,7 +696,7 @@
             "style": {
               "fill": "c-ffffff",
               "radius": 12,
-              "opacity": 0.01
+              "fillOpacity": 0.01
             }
           }
         ]

@@ -110,7 +110,7 @@
         "type": "rect",
         "style": {
           "fill": "c-000000",
-          "opacity": 0.45098039215686275
+          "fillOpacity": 0.45098039215686275
         }
       },
       {
@@ -125,6 +125,21 @@
           "fill": "c-ffffff"
         },
         "children": [
+          {
+            "id": "drawer.title",
+            "name": "Inicio",
+            "type": "text",
+            "x": 24,
+            "y": 18,
+            "w": 69,
+            "h": 28,
+            "text": "Inicio",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-18-700",
+              "align": "left"
+            }
+          },
           {
             "id": "n7",
             "name": "screen.card1",
@@ -192,24 +207,9 @@
             "style": {
               "fill": "c-45adbf",
               "radius": 27,
-              "opacity": 0.12
+              "fillOpacity": 0.12
             },
             "children": [
-              {
-                "id": "n5",
-                "name": "Tu balance",
-                "x": 20,
-                "y": 17,
-                "w": 76,
-                "h": 19,
-                "type": "text",
-                "text": "Tu balance",
-                "style": {
-                  "color": "c-6b7280",
-                  "font": "f-roboto-12-400",
-                  "align": "left"
-                }
-              },
               {
                 "id": "n13",
                 "name": "home",
@@ -595,5 +595,5 @@
     ]
   },
   "interactions": [],
-  "rev": 2
+  "rev": 4
 }

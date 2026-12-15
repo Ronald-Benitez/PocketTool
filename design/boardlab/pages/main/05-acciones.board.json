@@ -359,7 +359,7 @@
           "stroke": "c-45adbf",
           "strokeWidth": 1,
           "radius": 8,
-          "opacity": 0.5
+          "fillOpacity": 0.5
         },
         "children": [
           {
