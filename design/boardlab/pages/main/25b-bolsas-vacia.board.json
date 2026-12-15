@@ -144,7 +144,7 @@
                 "w": 115,
                 "h": 16,
                 "type": "text",
-                "text": "Viaje",
+                "text": "Bolsas",
                 "style": {
                   "color": "c-1f2933",
                   "font": "f-roboto-11-600",
@@ -195,156 +195,109 @@
         }
       },
       {
-        "id": "n14",
-        "name": "tpl.card",
+        "id": "25b.title",
+        "name": "Bolsas",
+        "type": "text",
         "x": 16,
-        "y": 96,
-        "w": 379,
-        "h": 480,
-        "type": "frame",
+        "y": 104,
+        "w": 300,
+        "h": 32,
+        "text": "Bolsas",
         "style": {
-          "fill": "c-ffffff",
-          "stroke": "c-e5e7eb",
-          "strokeWidth": 1,
-          "radius": 20
+          "color": "c-1f2933",
+          "font": "f-roboto-24-700",
+          "align": "left"
+        }
+      },
+      {
+        "id": "25b.subtitle",
+        "name": "Guarda montos",
+        "type": "text",
+        "x": 16,
+        "y": 140,
+        "w": 379,
+        "h": 22,
+        "text": "Guarda montos y combínalos con sumas y restas.",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-14-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "25b.create",
+        "name": "empty.btn",
+        "type": "frame",
+        "x": 16,
+        "y": 174,
+        "w": 128,
+        "h": 44,
+        "style": {
+          "fill": "c-45adbf",
+          "radius": 12
         },
         "children": [
           {
-            "id": "n15",
-            "name": "tpl.title",
-            "x": 16,
-            "y": 12,
-            "w": 280,
-            "h": 26,
+            "id": "25b.create.label",
+            "name": "Nueva bolsa",
             "type": "text",
-            "text": "Bolsas",
-            "style": {
-              "color": "c-1f2933",
-              "font": "f-roboto-18-600",
-              "align": "left"
-            }
-          },
-          {
-            "id": "n16",
-            "name": "tpl.subtitle",
-            "x": 16,
-            "y": 40,
-            "w": 260,
-            "h": 30,
-            "type": "text",
-            "text": "Tus bolsas y su total.",
-            "style": {
-              "color": "c-6b7280",
-              "font": "f-roboto-12-400",
-              "align": "left"
-            }
-          },
-          {
-            "id": "n17",
-            "name": "tpl.new",
-            "x": 274,
-            "y": 16,
+            "x": 22,
+            "y": 11,
             "w": 90,
-            "h": 20,
-            "type": "text",
+            "h": 22,
             "text": "Nueva bolsa",
             "style": {
-              "color": "c-45adbf",
-              "font": "f-roboto-11-600",
-              "align": "left"
-            }
-          },
-          {
-            "id": "n18",
-            "name": "tpl.create",
-            "x": 0,
-            "y": 264,
-            "w": 347,
-            "h": 44,
-            "type": "frame",
-            "style": {
-              "fill": "c-45adbf",
-              "radius": 12
-            },
-            "children": [
-              {
-                "id": "n19",
-                "name": "tpl.create.label",
-                "x": 0,
-                "y": 11,
-                "w": 347,
-                "h": 22,
-                "type": "text",
-                "text": "Nueva bolsa",
-                "style": {
-                  "color": "c-0f172a",
-                  "font": "f-roboto-14-600",
-                  "align": "left"
-                }
-              }
-            ]
-          },
-          {
-            "id": "n20",
-            "name": "tpl.note",
-            "x": 0,
-            "y": 324,
-            "w": 347,
-            "h": 34,
-            "type": "text",
-            "text": "Los valores son copias; el origen no se modifica.",
-            "style": {
-              "color": "c-6b7280",
-              "font": "f-roboto-11-400",
-              "align": "left"
-            }
-          },
-          {
-            "id": "n21",
-            "name": "inventory_2",
-            "type": "icon",
-            "x": 169,
-            "y": 104,
-            "w": 40,
-            "h": 40,
-            "style": {
-              "color": "c-45adbf"
-            }
-          },
-          {
-            "id": "n22",
-            "name": "empty.title",
-            "x": 44,
-            "y": 162,
-            "w": 291,
-            "h": 24,
-            "type": "text",
-            "text": "Aún no hay bolsas",
-            "style": {
-              "color": "c-1f2933",
-              "font": "f-roboto-16-600",
-              "align": "left"
-            }
-          },
-          {
-            "id": "n23",
-            "name": "empty.subtitle",
-            "x": 44,
-            "y": 188,
-            "w": 291,
-            "h": 34,
-            "type": "text",
-            "text": "Crea una bolsa y guarda montos con una pulsación larga.",
-            "style": {
-              "color": "c-6b7280",
-              "font": "f-roboto-12-400",
+              "color": "c-0f172a",
+              "font": "f-roboto-14-600",
               "align": "left"
             }
           }
         ]
+      },
+      {
+        "id": "25b.empty.icon",
+        "name": "inventory_2",
+        "type": "icon",
+        "x": 182,
+        "y": 298,
+        "w": 48,
+        "h": 48,
+        "style": {
+          "color": "c-6b7280"
+        }
+      },
+      {
+        "id": "25b.empty.title",
+        "name": "Aún no hay bolsas",
+        "type": "text",
+        "x": 36,
+        "y": 358,
+        "w": 339,
+        "h": 28,
+        "text": "Aún no hay bolsas",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-20-700",
+          "align": "center"
+        }
+      },
+      {
+        "id": "25b.empty.desc",
+        "name": "Crea una bolsa",
+        "type": "text",
+        "x": 24,
+        "y": 394,
+        "w": 363,
+        "h": 48,
+        "text": "Crea una bolsa y mantén presionado un monto en cualquier pantalla para guardarlo.",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-14-400",
+          "align": "center"
+        }
       }
     ]
   },
   "interactions": [],
-  "rev": 1
+  "rev": 2
 }

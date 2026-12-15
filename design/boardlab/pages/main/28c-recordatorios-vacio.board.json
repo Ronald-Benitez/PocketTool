@@ -5,7 +5,7 @@
   "page": "main",
   "size": {
     "w": 411,
-    "h": 520
+    "h": 913
   },
   "root": {
     "id": "root",
@@ -14,7 +14,7 @@
     "x": 0,
     "y": 0,
     "w": 411,
-    "h": 520,
+    "h": 913,
     "style": {
       "fill": "c-ffffff"
     },
@@ -195,258 +195,362 @@
         }
       },
       {
-        "id": "n14",
-        "name": "chip.all",
+        "id": "28c.intro",
+        "name": "Recordatorios manuales",
+        "type": "text",
         "x": 16,
-        "y": 96,
-        "w": 62,
-        "h": 32,
+        "y": 118,
+        "w": 379,
+        "h": 50,
+        "text": "Recordatorios manuales y próximos avisos en un solo lugar.",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "chip.all",
+        "name": "chip.all",
         "type": "frame",
+        "x": 16,
+        "y": 181,
+        "w": 69,
+        "h": 42,
         "style": {
           "fill": "c-45adbf",
           "radius": 16
         },
         "children": [
           {
-            "id": "n15",
-            "name": "chip.all.label",
-            "x": 12,
-            "y": 7,
-            "w": 34,
-            "h": 15,
+            "id": "chip.all.label",
+            "name": "Todos",
             "type": "text",
+            "x": 0,
+            "y": 10,
+            "w": 69,
+            "h": 22,
             "text": "Todos",
             "style": {
-              "color": "c-ffffff",
-              "font": "f-roboto-12-400",
-              "align": "left"
+              "color": "c-0f172a",
+              "font": "f-roboto-14-600",
+              "align": "center"
             }
           }
         ]
       },
       {
-        "id": "n16",
+        "id": "chip.manual",
         "name": "chip.manual",
-        "x": 86,
-        "y": 96,
-        "w": 78,
-        "h": 32,
         "type": "frame",
+        "x": 94,
+        "y": 181,
+        "w": 92,
+        "h": 42,
         "style": {
-          "stroke": "c-e5e7eb",
+          "stroke": "c-45adbf",
           "strokeWidth": 1,
           "radius": 16
         },
         "children": [
           {
-            "id": "n17",
-            "name": "chip.manual.label",
-            "x": 12,
-            "y": 7,
-            "w": 53,
-            "h": 15,
+            "id": "chip.manual.label",
+            "name": "Manuales",
             "type": "text",
+            "x": 0,
+            "y": 10,
+            "w": 92,
+            "h": 22,
             "text": "Manuales",
             "style": {
-              "color": "c-1f2933",
-              "font": "f-roboto-12-400",
-              "align": "left"
+              "color": "c-45adbf",
+              "font": "f-roboto-14-600",
+              "align": "center"
             }
           }
         ]
       },
       {
-        "id": "n18",
+        "id": "chip.fixed",
         "name": "chip.fixed",
-        "x": 172,
-        "y": 96,
-        "w": 104,
-        "h": 32,
         "type": "frame",
+        "x": 194,
+        "y": 181,
+        "w": 121,
+        "h": 42,
         "style": {
-          "stroke": "c-e5e7eb",
+          "stroke": "c-45adbf",
           "strokeWidth": 1,
           "radius": 16
         },
         "children": [
           {
-            "id": "n19",
-            "name": "chip.fixed.label",
-            "x": 12,
-            "y": 7,
-            "w": 76,
-            "h": 15,
+            "id": "chip.fixed.label",
+            "name": "Compromisos",
             "type": "text",
+            "x": 0,
+            "y": 10,
+            "w": 121,
+            "h": 22,
             "text": "Compromisos",
             "style": {
-              "color": "c-1f2933",
-              "font": "f-roboto-12-400",
-              "align": "left"
+              "color": "c-45adbf",
+              "font": "f-roboto-14-600",
+              "align": "center"
             }
           }
         ]
       },
       {
-        "id": "n20",
-        "name": "chip.vehicle",
-        "x": 284,
-        "y": 96,
-        "w": 82,
-        "h": 32,
+        "id": "chip.financing",
+        "name": "chip.financing",
         "type": "frame",
+        "x": 16,
+        "y": 231,
+        "w": 138,
+        "h": 42,
         "style": {
-          "stroke": "c-e5e7eb",
+          "stroke": "c-45adbf",
           "strokeWidth": 1,
           "radius": 16
         },
         "children": [
           {
-            "id": "n21",
-            "name": "chip.vehicle.label",
-            "x": 12,
-            "y": 7,
-            "w": 46,
-            "h": 15,
+            "id": "chip.financing.label",
+            "name": "Financiamientos",
             "type": "text",
-            "text": "Vehículo",
+            "x": 0,
+            "y": 10,
+            "w": 138,
+            "h": 22,
+            "text": "Financiamientos",
             "style": {
-              "color": "c-1f2933",
-              "font": "f-roboto-12-400",
-              "align": "left"
+              "color": "c-45adbf",
+              "font": "f-roboto-14-600",
+              "align": "center"
             }
           }
         ]
       },
       {
-        "id": "n22",
-        "name": "empty.card",
-        "x": 16,
-        "y": 148,
-        "w": 379,
-        "h": 260,
+        "id": "chip.card",
+        "name": "chip.card",
         "type": "frame",
+        "x": 163,
+        "y": 231,
+        "w": 131,
+        "h": 42,
         "style": {
-          "fill": "c-ffffff",
-          "stroke": "c-e5e7eb",
+          "stroke": "c-45adbf",
           "strokeWidth": 1,
-          "radius": 20
+          "radius": 16
         },
         "children": [
           {
-            "id": "n23",
-            "name": "notifications_off",
-            "type": "icon",
-            "x": 162,
-            "y": 42,
-            "w": 50,
-            "h": 50,
-            "style": {
-              "color": "c-6b7280"
-            }
-          },
-          {
-            "id": "n24",
-            "name": "empty.title",
-            "x": 72,
-            "y": 108,
-            "w": 192,
-            "h": 20,
+            "id": "chip.card.label",
+            "name": "Corte de tarjeta",
             "type": "text",
-            "text": "Sin recordatorios próximos",
+            "x": 0,
+            "y": 10,
+            "w": 131,
+            "h": 22,
+            "text": "Corte de tarjeta",
             "style": {
-              "color": "c-1f2933",
-              "font": "f-roboto-16-400",
-              "align": "left"
+              "color": "c-45adbf",
+              "font": "f-roboto-14-600",
+              "align": "center"
             }
-          },
-          {
-            "id": "n25",
-            "name": "empty.desc",
-            "x": 36,
-            "y": 136,
-            "w": 297,
-            "h": 15,
-            "type": "text",
-            "text": "Crea uno manual o espera el próximo aviso automático.",
-            "style": {
-              "color": "c-6b7280",
-              "font": "f-roboto-12-400",
-              "align": "left"
-            }
-          },
-          {
-            "id": "n26",
-            "name": "empty.btn",
-            "x": 90,
-            "y": 176,
-            "w": 200,
-            "h": 44,
-            "type": "frame",
-            "style": {
-              "fill": "c-45adbf",
-              "radius": 12
-            },
-            "children": [
-              {
-                "id": "n27",
-                "name": "empty.btn.label",
-                "x": 26,
-                "y": 12,
-                "w": 111,
-                "h": 16,
-                "type": "text",
-                "text": "Nuevo recordatorio",
-                "style": {
-                  "color": "c-ffffff",
-                  "font": "f-roboto-13-400",
-                  "align": "left"
-                }
-              }
-            ]
           }
         ]
       },
       {
-        "id": "n28",
-        "name": "settings",
-        "type": "icon",
+        "id": "chip.cardpay",
+        "name": "chip.cardpay",
+        "type": "frame",
         "x": 16,
-        "y": 440,
-        "w": 24,
-        "h": 24,
+        "y": 282,
+        "w": 129,
+        "h": 42,
+        "style": {
+          "stroke": "c-45adbf",
+          "strokeWidth": 1,
+          "radius": 16
+        },
+        "children": [
+          {
+            "id": "chip.cardpay.label",
+            "name": "Pago de tarjeta",
+            "type": "text",
+            "x": 0,
+            "y": 10,
+            "w": 129,
+            "h": 22,
+            "text": "Pago de tarjeta",
+            "style": {
+              "color": "c-45adbf",
+              "font": "f-roboto-14-600",
+              "align": "center"
+            }
+          }
+        ]
+      },
+      {
+        "id": "chip.vehicle",
+        "name": "chip.vehicle",
+        "type": "frame",
+        "x": 154,
+        "y": 282,
+        "w": 85,
+        "h": 42,
+        "style": {
+          "stroke": "c-45adbf",
+          "strokeWidth": 1,
+          "radius": 16
+        },
+        "children": [
+          {
+            "id": "chip.vehicle.label",
+            "name": "Vehículo",
+            "type": "text",
+            "x": 0,
+            "y": 10,
+            "w": 85,
+            "h": 22,
+            "text": "Vehículo",
+            "style": {
+              "color": "c-45adbf",
+              "font": "f-roboto-14-600",
+              "align": "center"
+            }
+          }
+        ]
+      },
+      {
+        "id": "28c.empty.circle",
+        "name": "empty.circle",
+        "type": "rect",
+        "x": 164,
+        "y": 326,
+        "w": 64,
+        "h": 64,
+        "style": {
+          "fill": "c-f9f9f9",
+          "radius": 32
+        }
+      },
+      {
+        "id": "28c.empty.icon",
+        "name": "inbox",
+        "type": "icon",
+        "x": 179,
+        "y": 341,
+        "w": 34,
+        "h": 34,
         "style": {
           "color": "c-6b7280"
         }
       },
       {
-        "id": "n29",
-        "name": "settings.link.label",
-        "x": 42,
-        "y": 440,
-        "w": 145,
-        "h": 16,
+        "id": "28c.empty.title",
+        "name": "Sin recordatorios próximos",
         "type": "text",
-        "text": "Configurar notificaciones",
+        "x": 16,
+        "y": 415,
+        "w": 379,
+        "h": 28,
+        "text": "Sin recordatorios próximos",
         "style": {
           "color": "c-1f2933",
-          "font": "f-roboto-13-400",
+          "font": "f-roboto-20-700",
+          "align": "center"
+        }
+      },
+      {
+        "id": "28c.empty.desc",
+        "name": "Crea uno manual",
+        "type": "text",
+        "x": 16,
+        "y": 450,
+        "w": 379,
+        "h": 48,
+        "text": "Crea uno manual o espera el próximo aviso automático.",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-16-400",
+          "align": "center"
+        }
+      },
+      {
+        "id": "28c.create",
+        "name": "empty.btn",
+        "type": "frame",
+        "x": 16,
+        "y": 530,
+        "w": 180,
+        "h": 44,
+        "style": {
+          "fill": "c-45adbf",
+          "radius": 12
+        },
+        "children": [
+          {
+            "id": "28c.create.label",
+            "name": "Nuevo recordatorio",
+            "type": "text",
+            "x": 0,
+            "y": 11,
+            "w": 180,
+            "h": 22,
+            "text": "Nuevo recordatorio",
+            "style": {
+              "color": "c-0f172a",
+              "font": "f-roboto-14-600",
+              "align": "center"
+            }
+          }
+        ]
+      },
+      {
+        "id": "28c.settings",
+        "name": "Configurar notificaciones",
+        "type": "text",
+        "x": 16,
+        "y": 602,
+        "w": 300,
+        "h": 22,
+        "text": "Configurar notificaciones ›",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-roboto-14-600",
           "align": "left"
         }
       },
       {
-        "id": "n30",
-        "name": "chevron_right",
+        "id": "28c.tabbar.border",
+        "name": "tabbar.border",
+        "type": "rect",
+        "x": 0,
+        "y": 792,
+        "w": 411,
+        "h": 1,
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "28c.tab.icon",
+        "name": "notifications",
         "type": "icon",
-        "x": 379,
-        "y": 440,
+        "x": 193,
+        "y": 824,
         "w": 24,
         "h": 24,
         "style": {
-          "color": "c-6b7280"
+          "color": "c-45adbf"
         }
       }
     ]
   },
   "interactions": [],
-  "rev": 2
+  "rev": 3
 }
