@@ -99,6 +99,38 @@ Penpot está retirado del flujo activo. El snapshot versionado
 migración; los documentos de `docs/design/penpot-*.md` y los scripts
 `npm run design:env` quedan como referencia histórica.
 
+## Builds y dispositivos con PocketDeploy
+
+Los builds locales y la instalación por USB/LAN se gestionan con **PocketDeploy**,
+conectado a este repo mediante `.devtools/project.json`. Indexa los APK de
+`dist/apk-local/`, los publica por LAN con QR/PWA y opera el teléfono por ADB.
+
+- **Registrar un build:** `pocketdeploy add dist/apk-local/<apk> --notes "..."`
+- **Listar/depurar:** `pocketdeploy list`, `pocketdeploy prune`
+- **Gateway LAN, QR y PWA móvil:** `pocketdeploy serve --port 8787`
+- **Dispositivos:** `pocketdeploy devices`
+- **Instalar/lanzar:** `pocketdeploy install --latest --serial <serial>`,
+  `pocketdeploy launch --serial <serial>`
+- **Captura y logs:** `pocketdeploy shot --serial <serial>`,
+  `pocketdeploy logs --serial <serial> --lines 200`
+- **Diagnóstico MIUI/ADB:** `pocketdeploy doctor --serial <serial>`
+- **MCP para agentes:** `pocketdeploy mcp` o `pocketdeploy-mcp`
+
+### Descargar e instalar PocketDeploy
+
+```bash
+git clone https://github.com/Ronald-Benitez/pocketdeploy.git ~/pocketdeploy
+cd ~/pocketdeploy
+npm install
+npm link                 # deja pocketdeploy y pocketdeploy-mcp en PATH
+# o sin npm link:
+npm run dist
+node dist/pocketdeploy/bin/pocketdeploy.js --version
+```
+
+Repositorio: <https://github.com/Ronald-Benitez/pocketdeploy> ·
+Documentación completa: <https://github.com/Ronald-Benitez/pocketdeploy/blob/main/README.md>.
+
 ## Documentación
 
 - Índice y contrato documental: [`docs/README.md`](docs/README.md)

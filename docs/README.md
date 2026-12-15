@@ -62,6 +62,10 @@ vive en una sola capa. El procedimiento y los límites están en la skill
   [`design/boardlab/components/README.md`](../design/boardlab/components/README.md)
   y [`design/boardlab/review/inventory.md`](../design/boardlab/review/inventory.md).
   Los documentos `design/penpot-*.md` quedan como archivo histórico.
+- **Builds activos:** PocketDeploy indexa `dist/apk-local/`, sirve APK por LAN
+  con QR/PWA y opera ADB. Repositorio:
+  <https://github.com/Ronald-Benitez/pocketdeploy> · contrato para agentes en
+  `.devtools/project.json` y `dist/pocketdeploy/AGENTS.md`.
 - [`design/playstore/README.md`](design/playstore/README.md): capturas y banner
   de Google Play en inglés y español, con datos inventados y foco en privacidad.
 - [`design/tiktok-video.md`](design/tiktok-video.md): estándares 2026, zona
