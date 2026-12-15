@@ -271,7 +271,7 @@
         "name": "Método de pago",
         "x": 20,
         "y": 310,
-        "w": 120,
+        "w": 106,
         "h": 22,
         "type": "text",
         "text": "Método de pago",
@@ -591,5 +591,5 @@
       "action": "close-overlay"
     }
   ],
-  "rev": 3
+  "rev": 4
 }

@@ -39,7 +39,7 @@
         "name": "TextField · FormField · estados",
         "x": 24,
         "y": 56,
-        "w": 434,
+        "w": 342,
         "h": 18,
         "type": "text",
         "text": "TextField · FormField · estados normal, foco, error y deshabilitado",
@@ -374,7 +374,7 @@
         "name": "Texto largo que crece verticalme",
         "x": 38,
         "y": 550,
-        "w": 359,
+        "w": 338,
         "h": 25,
         "type": "text",
         "text": "Texto largo que crece verticalmente...",
@@ -402,5 +402,5 @@
     ]
   },
   "interactions": [],
-  "rev": 1
+  "rev": 2
 }

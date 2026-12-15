@@ -101,7 +101,7 @@
         "name": "Desliza a la izquierda para elim",
         "x": 40,
         "y": 150,
-        "w": 438,
+        "w": 310,
         "h": 19,
         "type": "text",
         "text": "Desliza para editar o eliminar",
@@ -478,5 +478,5 @@
       "to": "10b-confirmar-eliminacion"
     }
   ],
-  "rev": 2
+  "rev": 3
 }

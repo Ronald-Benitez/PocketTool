@@ -352,7 +352,7 @@
         "name": "La tarjeta compone Surface, AppT",
         "x": 40,
         "y": 292,
-        "w": 415,
+        "w": 326,
         "h": 25,
         "type": "text",
         "text": "La tarjeta compone Surface, AppText y Badge.",
@@ -917,5 +917,5 @@
     ]
   },
   "interactions": [],
-  "rev": 1
+  "rev": 2
 }

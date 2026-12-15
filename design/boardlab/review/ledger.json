@@ -12,7 +12,8 @@
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [],
+      "notes": "Referencia del sistema de diseño; auditoria 0 tras retirar nodo fuera de tablero sin nombre."
     },
     "02-tipografia": {
       "title": "02 · Tipografía",
@@ -23,7 +24,8 @@
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [],
+      "notes": "Referencia del sistema de diseño; auditoria 0 tras separar la leyenda Display y la fila siguiente."
     },
     "03-espaciado-y-radios": {
       "title": "03 · Espaciado y radios",
@@ -67,7 +69,8 @@
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [],
+      "notes": "Referencia del sistema de diseño; auditoria 0 tras ajustar cajas de texto al ancho del tablero."
     },
     "07-campos-especializados": {
       "title": "07 · Campos especializados",
@@ -89,7 +92,8 @@
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [],
+      "notes": "Referencia del sistema de diseño; auditoria 0 tras ajustar caja de texto al ancho del tablero."
     },
     "09-feedback": {
       "title": "09 · Feedback",
@@ -122,7 +126,8 @@
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [],
+      "notes": "Referencia del sistema de diseño; auditoria 0 tras ajustar caja de texto al ancho del tablero."
     },
     "10b-confirmar-eliminacion": {
       "title": "10b · Confirmar eliminación",
@@ -339,7 +344,8 @@
           "resolution": "Copy y fecha corregidos; diferencias residuales de espaciado/medidas del modal aceptadas; audit 0.",
           "fixedAt": "2026-12-14"
         }
-      ]
+      ],
+      "notes": "Modal Crear registro revisado; auditoria 0 tras ajustar el ancho de la etiqueta Método de pago."
     },
     "12e-reiniciar-panel": {
       "title": "12e · Reiniciar panel",
@@ -483,7 +489,7 @@
           "fixedAt": "2026-12-14"
         }
       ],
-      "notes": "Barra inferior de 2 pestañas (Registros y Catálogos) con interacciones; Catálogos agrupa los 4 catálogos internos."
+      "notes": "Barra inferior de 2 pestañas (Registros y Catálogos) con interacciones; Catálogos agrupa los 4 catálogos internos. Hallazgos out-of-bounds del chip de créditos en scroll horizontal aceptados y documentados."
     },
     "13b-metodos": {
       "title": "13b · Métodos",
@@ -2225,7 +2231,7 @@
           "fixedAt": "2026-12-14"
         }
       ],
-      "notes": "Fila deslizada fuera del borde es estado intencional de swipe; audit aceptado."
+      "notes": "Fila deslizada fuera del borde es estado intencional de swipe; hallazgo out-of-bounds aceptado en auditoria."
     },
     "25g-nueva-bolsa": {
       "title": "25g · Nueva bolsa",
