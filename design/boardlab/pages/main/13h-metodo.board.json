@@ -1,0 +1,565 @@
+{
+  "schema": 2,
+  "id": "13h-metodo",
+  "title": "13h · Método",
+  "page": "main",
+  "size": {
+    "w": 360,
+    "h": 700
+  },
+  "root": {
+    "id": "root",
+    "name": "13h · Método",
+    "type": "frame",
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 700,
+    "style": {
+      "fill": "c-ffffff"
+    },
+    "children": [
+      {
+        "id": "n1",
+        "name": "Agregar Método de Pago",
+        "x": 20,
+        "y": 16,
+        "w": 262,
+        "h": 30,
+        "type": "text",
+        "text": "Agregar Método de Pago",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-20-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n2",
+        "name": "icon.close",
+        "x": 320,
+        "y": 18,
+        "w": 22,
+        "h": 22,
+        "type": "text",
+        "text": "close",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-20-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n3",
+        "name": "m.divider",
+        "x": 0,
+        "y": 56,
+        "w": 360,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "n4",
+        "name": "m.preview",
+        "x": 100,
+        "y": 76,
+        "w": 160,
+        "h": 96,
+        "type": "rect",
+        "style": {
+          "fill": "c-007a9e",
+          "radius": 10
+        }
+      },
+      {
+        "id": "n5",
+        "name": "m.chip",
+        "x": 120,
+        "y": 104,
+        "w": 34,
+        "h": 24,
+        "type": "rect",
+        "style": {
+          "fill": "c-f59e0b",
+          "radius": 4
+        }
+      },
+      {
+        "id": "n6",
+        "name": "icon.contactless",
+        "x": 210,
+        "y": 104,
+        "w": 26.4,
+        "h": 26.4,
+        "type": "text",
+        "text": "contactless",
+        "style": {
+          "color": "c-ffffff",
+          "font": "f-material-symbols-outlined-24-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n7",
+        "name": "••••  ••••  ••••  4242",
+        "x": 120,
+        "y": 142,
+        "w": 160,
+        "h": 19,
+        "type": "text",
+        "text": "••••  ••••  ••••  4242",
+        "style": {
+          "color": "c-ffffff",
+          "font": "f-roboto-12-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n8",
+        "name": "Nombre",
+        "x": 20,
+        "y": 196,
+        "w": 55,
+        "h": 22,
+        "type": "text",
+        "text": "Nombre",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-14-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n9",
+        "name": "*",
+        "x": 84,
+        "y": 196,
+        "w": 15,
+        "h": 22,
+        "type": "text",
+        "text": "*",
+        "style": {
+          "color": "c-d22626",
+          "font": "f-roboto-14-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n10",
+        "name": "m.name",
+        "x": 20,
+        "y": 218,
+        "w": 320,
+        "h": 48,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 8
+        }
+      },
+      {
+        "id": "n11",
+        "name": "Nombre",
+        "x": 34,
+        "y": 232,
+        "w": 62,
+        "h": 25,
+        "type": "text",
+        "text": "Nombre",
+        "style": {
+          "color": "c-9ca3af",
+          "font": "f-roboto-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n12",
+        "name": "Tipo",
+        "x": 20,
+        "y": 286,
+        "w": 39,
+        "h": 22,
+        "type": "text",
+        "text": "Tipo",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-14-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n13",
+        "name": "*",
+        "x": 64,
+        "y": 286,
+        "w": 15,
+        "h": 22,
+        "type": "text",
+        "text": "*",
+        "style": {
+          "color": "c-d22626",
+          "font": "f-roboto-14-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n14",
+        "name": "m.type",
+        "x": 20,
+        "y": 308,
+        "w": 320,
+        "h": 48,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 8
+        }
+      },
+      {
+        "id": "n15",
+        "name": "Tipo",
+        "x": 34,
+        "y": 322,
+        "w": 44,
+        "h": 25,
+        "type": "text",
+        "text": "Tipo",
+        "style": {
+          "color": "c-9ca3af",
+          "font": "f-roboto-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n16",
+        "name": "icon.expand_more",
+        "x": 314,
+        "y": 322,
+        "w": 22,
+        "h": 22,
+        "type": "text",
+        "text": "expand_more",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-20-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n17",
+        "name": "¿Es tarjeta de crédito?",
+        "x": 20,
+        "y": 376,
+        "w": 220,
+        "h": 25,
+        "type": "text",
+        "text": "¿Es tarjeta de crédito?",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n18",
+        "name": "m.switch",
+        "x": 300,
+        "y": 370,
+        "w": 40,
+        "h": 22,
+        "type": "rect",
+        "style": {
+          "fill": "c-b6b6b6",
+          "radius": 11
+        }
+      },
+      {
+        "id": "n19",
+        "name": "m.knob",
+        "x": 302,
+        "y": 373,
+        "w": 16,
+        "h": 16,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff",
+          "radius": 8
+        }
+      },
+      {
+        "id": "n20",
+        "name": "Representación",
+        "x": 20,
+        "y": 426,
+        "w": 120,
+        "h": 22,
+        "type": "text",
+        "text": "Representación",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-14-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n21",
+        "name": "m.rep",
+        "x": 20,
+        "y": 448,
+        "w": 320,
+        "h": 48,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 8
+        }
+      },
+      {
+        "id": "n22",
+        "name": "Otro",
+        "x": 34,
+        "y": 462,
+        "w": 44,
+        "h": 25,
+        "type": "text",
+        "text": "Otro",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n23",
+        "name": "icon.expand_more",
+        "x": 314,
+        "y": 462,
+        "w": 22,
+        "h": 22,
+        "type": "text",
+        "text": "expand_more",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-20-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n24",
+        "name": "Color de la tarjeta",
+        "x": 20,
+        "y": 516,
+        "w": 161,
+        "h": 22,
+        "type": "text",
+        "text": "Color de la tarjeta",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-14-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n25",
+        "name": "m.color",
+        "x": 20,
+        "y": 538,
+        "w": 320,
+        "h": 48,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 8
+        }
+      },
+      {
+        "id": "n26",
+        "name": "#2563EB",
+        "x": 34,
+        "y": 552,
+        "w": 71,
+        "h": 25,
+        "type": "text",
+        "text": "#2563EB",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n27",
+        "name": "m.swatch0",
+        "x": 24,
+        "y": 598,
+        "w": 20,
+        "h": 20,
+        "type": "rect",
+        "style": {
+          "fill": "c-d22626",
+          "radius": 10
+        }
+      },
+      {
+        "id": "n28",
+        "name": "m.swatch1",
+        "x": 52,
+        "y": 598,
+        "w": 20,
+        "h": 20,
+        "type": "rect",
+        "style": {
+          "fill": "c-f59e0b",
+          "radius": 10
+        }
+      },
+      {
+        "id": "n29",
+        "name": "m.swatch2",
+        "x": 80,
+        "y": 598,
+        "w": 20,
+        "h": 20,
+        "type": "rect",
+        "style": {
+          "fill": "c-2bc281",
+          "radius": 10
+        }
+      },
+      {
+        "id": "n30",
+        "name": "m.swatch3",
+        "x": 108,
+        "y": 598,
+        "w": 20,
+        "h": 20,
+        "type": "rect",
+        "style": {
+          "fill": "c-007a9e",
+          "radius": 10
+        }
+      },
+      {
+        "id": "n31",
+        "name": "m.swatch4",
+        "x": 136,
+        "y": 598,
+        "w": 20,
+        "h": 20,
+        "type": "rect",
+        "style": {
+          "fill": "c-45adbf",
+          "radius": 10
+        }
+      },
+      {
+        "id": "n32",
+        "name": "m.swatch5",
+        "x": 164,
+        "y": 598,
+        "w": 20,
+        "h": 20,
+        "type": "rect",
+        "style": {
+          "fill": "c-9b51e0",
+          "radius": 10
+        }
+      },
+      {
+        "id": "n33",
+        "name": "m.swatch6",
+        "x": 192,
+        "y": 598,
+        "w": 20,
+        "h": 20,
+        "type": "rect",
+        "style": {
+          "fill": "c-eb5757",
+          "radius": 10
+        }
+      },
+      {
+        "id": "n34",
+        "name": "m.footer.div",
+        "x": 0,
+        "y": 632,
+        "w": 360,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "n35",
+        "name": "m.cancel",
+        "x": 20,
+        "y": 648,
+        "w": 152,
+        "h": 40,
+        "type": "rect",
+        "style": {
+          "stroke": "c-45adbf",
+          "strokeWidth": 1,
+          "radius": 8
+        }
+      },
+      {
+        "id": "n36",
+        "name": "Cancelar",
+        "x": 61,
+        "y": 657.5,
+        "w": 76,
+        "h": 23,
+        "type": "text",
+        "text": "Cancelar",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-roboto-15-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n37",
+        "name": "m.accept",
+        "x": 188,
+        "y": 648,
+        "w": 152,
+        "h": 40,
+        "type": "rect",
+        "style": {
+          "fill": "c-45adbf",
+          "radius": 8
+        }
+      },
+      {
+        "id": "n38",
+        "name": "Aceptar",
+        "x": 233.5,
+        "y": 657.5,
+        "w": 67,
+        "h": 23,
+        "type": "text",
+        "text": "Aceptar",
+        "style": {
+          "color": "c-0f172a",
+          "font": "f-roboto-15-600",
+          "align": "left"
+        }
+      }
+    ]
+  },
+  "interactions": [],
+  "rev": 1
+}

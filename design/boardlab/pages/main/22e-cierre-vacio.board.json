@@ -1,0 +1,445 @@
+{
+  "schema": 2,
+  "id": "22e-cierre-vacio",
+  "title": "22e · Cierre · Vacío",
+  "page": "main",
+  "size": {
+    "w": 411,
+    "h": 600
+  },
+  "root": {
+    "id": "root",
+    "name": "22e · Cierre · Vacío",
+    "type": "frame",
+    "x": 0,
+    "y": 0,
+    "w": 411,
+    "h": 600,
+    "style": {
+      "fill": "c-ffffff"
+    },
+    "children": [
+      {
+        "id": "n1",
+        "name": "status.time",
+        "x": 18,
+        "y": 6,
+        "w": 34,
+        "h": 16,
+        "type": "text",
+        "text": "7:40",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-11-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n2",
+        "name": "status.signal",
+        "x": 307,
+        "y": 5,
+        "w": 16,
+        "h": 16,
+        "type": "text",
+        "text": "signal_cellular_alt",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-material-symbols-outlined-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n3",
+        "name": "status.wifi",
+        "x": 327,
+        "y": 5,
+        "w": 16,
+        "h": 16,
+        "type": "text",
+        "text": "wifi",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-material-symbols-outlined-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n4",
+        "name": "status.battery",
+        "x": 347,
+        "y": 5,
+        "w": 16,
+        "h": 16,
+        "type": "text",
+        "text": "battery_full",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-material-symbols-outlined-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n5",
+        "name": "header.bg",
+        "x": 0,
+        "y": 24,
+        "w": 411,
+        "h": 56,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff"
+        }
+      },
+      {
+        "id": "n6",
+        "name": "header.menu",
+        "x": 16,
+        "y": 40,
+        "w": 24,
+        "h": 24,
+        "type": "text",
+        "text": "menu",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-material-symbols-outlined-24-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n7",
+        "name": "header.title",
+        "x": 60,
+        "y": 39,
+        "w": 150,
+        "h": 30,
+        "type": "text",
+        "text": "Cierre",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-20-700",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n8",
+        "name": "header.divider",
+        "x": 0,
+        "y": 80,
+        "w": 411,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "n9",
+        "name": "group.pill",
+        "x": 222,
+        "y": 40,
+        "w": 173,
+        "h": 40,
+        "type": "rect",
+        "style": {
+          "fill": "c-f9f9f9",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 20
+        }
+      },
+      {
+        "id": "n10",
+        "name": "group.folder",
+        "x": 232,
+        "y": 51,
+        "w": 18,
+        "h": 18,
+        "type": "text",
+        "text": "folder",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-material-symbols-outlined-18-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n11",
+        "name": "group.name",
+        "x": 256,
+        "y": 45,
+        "w": 115,
+        "h": 16,
+        "type": "text",
+        "text": "Default Group",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-11-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n12",
+        "name": "group.period",
+        "x": 256,
+        "y": 61,
+        "w": 115,
+        "h": 14,
+        "type": "text",
+        "text": "Noviembre 2026",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-9-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n13",
+        "name": "group.chevron",
+        "x": 373,
+        "y": 51,
+        "w": 16,
+        "h": 16,
+        "type": "text",
+        "text": "expand_more",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n14",
+        "name": "empty.notice",
+        "x": 16,
+        "y": 96,
+        "w": 379,
+        "h": 80,
+        "type": "rect",
+        "style": {
+          "fill": "c-f9f9f9",
+          "radius": 16
+        }
+      },
+      {
+        "id": "n15",
+        "name": "empty.notice.icon",
+        "x": 32,
+        "y": 112,
+        "w": 18,
+        "h": 18,
+        "type": "text",
+        "text": "info",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-material-symbols-outlined-18-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n16",
+        "name": "empty.notice.text",
+        "x": 58,
+        "y": 112,
+        "w": 320,
+        "h": 40,
+        "type": "text",
+        "text": "Este cierre es solo un cálculo. No modifica registros, deudas, ahorros ni saldos.",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-12-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n17",
+        "name": "empty.card",
+        "x": 16,
+        "y": 192,
+        "w": 379,
+        "h": 320,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 20
+        }
+      },
+      {
+        "id": "n18",
+        "name": "empty.title",
+        "x": 32,
+        "y": 206,
+        "w": 260,
+        "h": 26,
+        "type": "text",
+        "text": "Historial de cierres",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-18-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n19",
+        "name": "empty.group",
+        "x": 32,
+        "y": 234,
+        "w": 200,
+        "h": 18,
+        "type": "text",
+        "text": "Default Group",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-11-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n20",
+        "name": "empty.new",
+        "x": 300,
+        "y": 208,
+        "w": 90,
+        "h": 20,
+        "type": "text",
+        "text": "Nuevo cierre",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-roboto-11-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n21",
+        "name": "empty.icon",
+        "x": 176,
+        "y": 286,
+        "w": 48,
+        "h": 48,
+        "type": "text",
+        "text": "event_note",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-48-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n22",
+        "name": "empty.title2",
+        "x": 54,
+        "y": 348,
+        "w": 300,
+        "h": 30,
+        "type": "text",
+        "text": "Aún no hay cierres para este grupo.",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-16-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n23",
+        "name": "empty.body",
+        "x": 48,
+        "y": 390,
+        "w": 315,
+        "h": 50,
+        "type": "text",
+        "text": "Crea un cierre para comparar tarjetas, dinero disponible y pagos.",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-12-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n24",
+        "name": "empty.create",
+        "x": 120,
+        "y": 462,
+        "w": 170,
+        "h": 44,
+        "type": "rect",
+        "style": {
+          "fill": "c-45adbf",
+          "radius": 12
+        }
+      },
+      {
+        "id": "n25",
+        "name": "empty.create.label",
+        "x": 120,
+        "y": 473,
+        "w": 170,
+        "h": 22,
+        "type": "text",
+        "text": "Nuevo cierre",
+        "style": {
+          "color": "c-0f172a",
+          "font": "f-roboto-14-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n26",
+        "name": "tabs.bg",
+        "x": 0,
+        "y": 520,
+        "w": 411,
+        "h": 80,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff"
+        }
+      },
+      {
+        "id": "n27",
+        "name": "tabs.div",
+        "x": 0,
+        "y": 520,
+        "w": 411,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "n28",
+        "name": "tab.0",
+        "x": 193,
+        "y": 542,
+        "w": 24,
+        "h": 24,
+        "type": "text",
+        "text": "calculate",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-material-symbols-outlined-24-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n29",
+        "name": "tab.label.0",
+        "x": 165,
+        "y": 570,
+        "w": 80,
+        "h": 14,
+        "type": "text",
+        "text": "Cierre",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-roboto-8-400",
+          "align": "left"
+        }
+      }
+    ]
+  },
+  "interactions": [],
+  "rev": 1
+}

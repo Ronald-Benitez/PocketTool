@@ -1,0 +1,266 @@
+{
+  "schema": 2,
+  "id": "27e-gasolina",
+  "title": "27e · Gasolina",
+  "page": "main",
+  "size": {
+    "w": 180,
+    "h": 180
+  },
+  "root": {
+    "id": "root",
+    "name": "27e · Gasolina",
+    "type": "frame",
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 180,
+    "style": {
+      "fill": "c-ffffff",
+      "stroke": "c-e5e7eb",
+      "strokeWidth": 1
+    },
+    "children": [
+      {
+        "id": "n1",
+        "name": "title",
+        "x": 12,
+        "y": 8,
+        "w": 120,
+        "h": 18,
+        "type": "text",
+        "text": "Gasolina",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-11-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n2",
+        "name": "icon",
+        "x": 150,
+        "y": 10,
+        "w": 18,
+        "h": 18,
+        "type": "text",
+        "text": "local_gas_station",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-material-symbols-outlined-15-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n3",
+        "name": "vehicle",
+        "x": 12,
+        "y": 24,
+        "w": 120,
+        "h": 14,
+        "type": "text",
+        "text": "Corolla",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-9-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n4",
+        "name": "value",
+        "x": 12,
+        "y": 50,
+        "w": 78,
+        "h": 30,
+        "type": "text",
+        "text": "32.4",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-20-700",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n5",
+        "name": "unit",
+        "x": 64,
+        "y": 58,
+        "w": 70,
+        "h": 16,
+        "type": "text",
+        "text": "km/L",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-9-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n6",
+        "name": "price",
+        "x": 12,
+        "y": 86,
+        "w": 72,
+        "h": 12,
+        "type": "text",
+        "text": "Distancia",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-7-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n7",
+        "name": "month",
+        "x": 92,
+        "y": 86,
+        "w": 76,
+        "h": 12,
+        "type": "text",
+        "text": "Galones",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-7-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n8",
+        "name": "button",
+        "x": 12,
+        "y": 142,
+        "w": 156,
+        "h": 30,
+        "type": "rect",
+        "style": {
+          "fill": "c-45adbf",
+          "radius": 10
+        }
+      },
+      {
+        "id": "n9",
+        "name": "button.label",
+        "x": 22,
+        "y": 149,
+        "w": 136,
+        "h": 16,
+        "type": "text",
+        "text": "Registrar gasolina",
+        "style": {
+          "color": "c-0f172a",
+          "font": "f-roboto-9-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n10",
+        "name": "consumption.label",
+        "x": 12,
+        "y": 40,
+        "w": 120,
+        "h": 12,
+        "type": "text",
+        "text": "Consumo medio",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-7-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n11",
+        "name": "distance.value",
+        "x": 12,
+        "y": 96,
+        "w": 72,
+        "h": 12,
+        "type": "text",
+        "text": "320.5 km",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-9-700",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n12",
+        "name": "volume.value",
+        "x": 92,
+        "y": 96,
+        "w": 76,
+        "h": 12,
+        "type": "text",
+        "text": "10.2 gal",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-9-700",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n13",
+        "name": "total.label",
+        "x": 12,
+        "y": 112,
+        "w": 72,
+        "h": 12,
+        "type": "text",
+        "text": "Total del grupo",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-7-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n14",
+        "name": "total.value",
+        "x": 12,
+        "y": 122,
+        "w": 72,
+        "h": 12,
+        "type": "text",
+        "text": "$86.00",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-9-700",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n15",
+        "name": "avg.label",
+        "x": 92,
+        "y": 112,
+        "w": 76,
+        "h": 12,
+        "type": "text",
+        "text": "Precio medio",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-7-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n16",
+        "name": "avg.value",
+        "x": 92,
+        "y": 122,
+        "w": 76,
+        "h": 12,
+        "type": "text",
+        "text": "$8.43/L",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-9-700",
+          "align": "left"
+        }
+      }
+    ]
+  },
+  "interactions": [],
+  "rev": 1
+}

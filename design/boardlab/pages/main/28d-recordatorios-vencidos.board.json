@@ -1,0 +1,692 @@
+{
+  "schema": 2,
+  "id": "28d-recordatorios-vencidos",
+  "title": "28d · Recordatorios · Vencidos",
+  "page": "main",
+  "size": {
+    "w": 411,
+    "h": 560
+  },
+  "root": {
+    "id": "root",
+    "name": "28d · Recordatorios · Vencidos",
+    "type": "frame",
+    "x": 0,
+    "y": 0,
+    "w": 411,
+    "h": 560,
+    "style": {
+      "fill": "c-ffffff"
+    },
+    "children": [
+      {
+        "id": "n1",
+        "name": "banner.bg",
+        "x": 16,
+        "y": 138,
+        "w": 379,
+        "h": 30,
+        "type": "rect",
+        "style": {
+          "fill": "c-fff4e5",
+          "radius": 13
+        }
+      },
+      {
+        "id": "n2",
+        "name": "7:40",
+        "x": 18,
+        "y": 6,
+        "w": 34,
+        "h": 19,
+        "type": "text",
+        "text": "7:40",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-12-500",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n3",
+        "name": "icon.signal_cellular_alt",
+        "x": 307,
+        "y": 5,
+        "w": 17.6,
+        "h": 17.6,
+        "type": "text",
+        "text": "signal_cellular_alt",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-material-symbols-outlined-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n4",
+        "name": "icon.wifi",
+        "x": 327,
+        "y": 5,
+        "w": 17.6,
+        "h": 17.6,
+        "type": "text",
+        "text": "wifi",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-material-symbols-outlined-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n5",
+        "name": "icon.battery_full",
+        "x": 347,
+        "y": 5,
+        "w": 17.6,
+        "h": 17.6,
+        "type": "text",
+        "text": "battery_full",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-material-symbols-outlined-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n6",
+        "name": "header.bg",
+        "x": 0,
+        "y": 24,
+        "w": 411,
+        "h": 56,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff"
+        }
+      },
+      {
+        "id": "n7",
+        "name": "icon.menu",
+        "x": 16,
+        "y": 40,
+        "w": 26.4,
+        "h": 26.4,
+        "type": "text",
+        "text": "menu",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-material-symbols-outlined-24-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n8",
+        "name": "header.divider",
+        "x": 0,
+        "y": 80,
+        "w": 411,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "n9",
+        "name": "group.pill",
+        "x": 222,
+        "y": 40,
+        "w": 173,
+        "h": 40,
+        "type": "rect",
+        "style": {
+          "fill": "c-eff5f5",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 20
+        }
+      },
+      {
+        "id": "n10",
+        "name": "group.folder",
+        "x": 232,
+        "y": 51,
+        "w": 18,
+        "h": 18,
+        "type": "text",
+        "text": "folder",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-material-symbols-outlined-18-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n11",
+        "name": "group.name",
+        "x": 256,
+        "y": 46,
+        "w": 115,
+        "h": 16,
+        "type": "text",
+        "text": "Default Group",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-11-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n12",
+        "name": "group.period",
+        "x": 256,
+        "y": 62,
+        "w": 115,
+        "h": 14,
+        "type": "text",
+        "text": "Noviembre 2026",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-9-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n13",
+        "name": "group.chevron",
+        "x": 373,
+        "y": 51,
+        "w": 16,
+        "h": 16,
+        "type": "text",
+        "text": "expand_more",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n14",
+        "name": "header.title",
+        "x": 60,
+        "y": 39,
+        "w": 138,
+        "h": 27,
+        "type": "text",
+        "text": "Recordatorios",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-22-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n15",
+        "name": "chip.all",
+        "x": 16,
+        "y": 96,
+        "w": 62,
+        "h": 32,
+        "type": "rect",
+        "style": {
+          "fill": "c-45adbf",
+          "radius": 16
+        }
+      },
+      {
+        "id": "n16",
+        "name": "chip.all.label",
+        "x": 28,
+        "y": 103,
+        "w": 34,
+        "h": 15,
+        "type": "text",
+        "text": "Todos",
+        "style": {
+          "color": "c-ffffff",
+          "font": "f-roboto-12-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n17",
+        "name": "chip.manual",
+        "x": 86,
+        "y": 96,
+        "w": 78,
+        "h": 32,
+        "type": "rect",
+        "style": {
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 16
+        }
+      },
+      {
+        "id": "n18",
+        "name": "chip.manual.label",
+        "x": 98,
+        "y": 103,
+        "w": 53,
+        "h": 15,
+        "type": "text",
+        "text": "Manuales",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-12-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n19",
+        "name": "chip.fixed",
+        "x": 172,
+        "y": 96,
+        "w": 104,
+        "h": 32,
+        "type": "rect",
+        "style": {
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 16
+        }
+      },
+      {
+        "id": "n20",
+        "name": "chip.fixed.label",
+        "x": 184,
+        "y": 103,
+        "w": 76,
+        "h": 15,
+        "type": "text",
+        "text": "Compromisos",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-12-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n21",
+        "name": "chip.vehicle",
+        "x": 284,
+        "y": 96,
+        "w": 82,
+        "h": 32,
+        "type": "rect",
+        "style": {
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 16
+        }
+      },
+      {
+        "id": "n22",
+        "name": "chip.vehicle.label",
+        "x": 296,
+        "y": 103,
+        "w": 46,
+        "h": 15,
+        "type": "text",
+        "text": "Vehículo",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-12-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n23",
+        "name": "section.over",
+        "x": 16,
+        "y": 184,
+        "w": 53,
+        "h": 14,
+        "type": "text",
+        "text": "VENCIDOS",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-11-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n24",
+        "name": "card.over",
+        "x": 16,
+        "y": 204,
+        "w": 379,
+        "h": 160,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 20
+        }
+      },
+      {
+        "id": "n25",
+        "name": "row.o0.icon",
+        "x": 32,
+        "y": 232,
+        "w": 26,
+        "h": 26,
+        "type": "text",
+        "text": "directions_car",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-20-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n26",
+        "name": "row.o0.title",
+        "x": 64,
+        "y": 224,
+        "w": 117,
+        "h": 18,
+        "type": "text",
+        "text": "Cambio de aceite",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-15-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n27",
+        "name": "row.o0.meta",
+        "x": 64,
+        "y": 248,
+        "w": 143,
+        "h": 14,
+        "type": "text",
+        "text": "Vehículo · Venció hace 2 días",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-11-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n28",
+        "name": "row.o0.badge",
+        "x": 326,
+        "y": 236,
+        "w": 69,
+        "h": 26,
+        "type": "rect",
+        "style": {
+          "fill": "c-fdecec",
+          "radius": 13
+        }
+      },
+      {
+        "id": "n29",
+        "name": "row.o0.badge.label",
+        "x": 336,
+        "y": 241,
+        "w": 40,
+        "h": 14,
+        "type": "text",
+        "text": "Vencido",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-11-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n30",
+        "name": "row.o1.icon",
+        "x": 32,
+        "y": 304,
+        "w": 26,
+        "h": 26,
+        "type": "text",
+        "text": "sticky_note_2",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-20-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n31",
+        "name": "row.o1.title",
+        "x": 64,
+        "y": 296,
+        "w": 104,
+        "h": 18,
+        "type": "text",
+        "text": "Renovar seguro",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-15-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n32",
+        "name": "row.o1.meta",
+        "x": 64,
+        "y": 320,
+        "w": 102,
+        "h": 14,
+        "type": "text",
+        "text": "Manual · Venció ayer",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-11-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n33",
+        "name": "row.o1.badge",
+        "x": 326,
+        "y": 308,
+        "w": 69,
+        "h": 26,
+        "type": "rect",
+        "style": {
+          "fill": "c-fdecec",
+          "radius": 13
+        }
+      },
+      {
+        "id": "n34",
+        "name": "row.o1.badge.label",
+        "x": 336,
+        "y": 313,
+        "w": 40,
+        "h": 14,
+        "type": "text",
+        "text": "Vencido",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-11-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n35",
+        "name": "row.o1.div",
+        "x": 64,
+        "y": 288,
+        "w": 331,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "n36",
+        "name": "section.today",
+        "x": 16,
+        "y": 388,
+        "w": 22,
+        "h": 14,
+        "type": "text",
+        "text": "HOY",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-11-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n37",
+        "name": "card.today",
+        "x": 16,
+        "y": 408,
+        "w": 379,
+        "h": 88,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 20
+        }
+      },
+      {
+        "id": "n38",
+        "name": "row.t0.icon",
+        "x": 32,
+        "y": 436,
+        "w": 26,
+        "h": 26,
+        "type": "text",
+        "text": "event_repeat",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-material-symbols-outlined-20-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n39",
+        "name": "row.t0.title",
+        "x": 64,
+        "y": 428,
+        "w": 39,
+        "h": 18,
+        "type": "text",
+        "text": "Renta",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-15-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n40",
+        "name": "row.t0.meta",
+        "x": 64,
+        "y": 452,
+        "w": 105,
+        "h": 14,
+        "type": "text",
+        "text": "Compromisos · 09:00",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-11-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n41",
+        "name": "row.t0.badge",
+        "x": 326,
+        "y": 440,
+        "w": 69,
+        "h": 26,
+        "type": "rect",
+        "style": {
+          "fill": "c-e8f5f7",
+          "radius": 13
+        }
+      },
+      {
+        "id": "n42",
+        "name": "row.t0.badge.label",
+        "x": 336,
+        "y": 445,
+        "w": 40,
+        "h": 14,
+        "type": "text",
+        "text": "$850.00",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-11-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n43",
+        "name": "fab",
+        "x": 303,
+        "y": 476,
+        "w": 92,
+        "h": 48,
+        "type": "rect",
+        "style": {
+          "fill": "c-45adbf",
+          "radius": 16
+        }
+      },
+      {
+        "id": "n44",
+        "name": "fab.icon",
+        "x": 315,
+        "y": 489,
+        "w": 26,
+        "h": 26,
+        "type": "text",
+        "text": "add",
+        "style": {
+          "color": "c-ffffff",
+          "font": "f-material-symbols-outlined-20-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n45",
+        "name": "fab.label",
+        "x": 339,
+        "y": 491,
+        "w": 37,
+        "h": 16,
+        "type": "text",
+        "text": "Nuevo",
+        "style": {
+          "color": "c-ffffff",
+          "font": "f-roboto-13-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n46",
+        "name": "banner",
+        "x": 16,
+        "y": 147,
+        "w": 171,
+        "h": 15,
+        "type": "text",
+        "text": "Tienes 2 recordatorios vencidos",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-12-400",
+          "align": "left"
+        }
+      }
+    ]
+  },
+  "interactions": [],
+  "rev": 1
+}

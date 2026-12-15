@@ -1,0 +1,656 @@
+{
+  "schema": 2,
+  "id": "24b-ajustes-grupos",
+  "title": "24b · Ajustes · Grupos",
+  "page": "main",
+  "size": {
+    "w": 411,
+    "h": 720
+  },
+  "root": {
+    "id": "root",
+    "name": "24b · Ajustes · Grupos",
+    "type": "frame",
+    "x": 0,
+    "y": 0,
+    "w": 411,
+    "h": 720,
+    "style": {
+      "fill": "c-ffffff"
+    },
+    "children": [
+      {
+        "id": "n1",
+        "name": "status.time",
+        "x": 18,
+        "y": 6,
+        "w": 34,
+        "h": 16,
+        "type": "text",
+        "text": "7:40",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-11-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n2",
+        "name": "status.signal",
+        "x": 307,
+        "y": 5,
+        "w": 16,
+        "h": 16,
+        "type": "text",
+        "text": "signal_cellular_alt",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-material-symbols-outlined-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n3",
+        "name": "status.wifi",
+        "x": 327,
+        "y": 5,
+        "w": 16,
+        "h": 16,
+        "type": "text",
+        "text": "wifi",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-material-symbols-outlined-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n4",
+        "name": "status.battery",
+        "x": 347,
+        "y": 5,
+        "w": 16,
+        "h": 16,
+        "type": "text",
+        "text": "battery_full",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-material-symbols-outlined-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n5",
+        "name": "header.bg",
+        "x": 0,
+        "y": 24,
+        "w": 411,
+        "h": 56,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff"
+        }
+      },
+      {
+        "id": "n6",
+        "name": "header.menu",
+        "x": 16,
+        "y": 40,
+        "w": 24,
+        "h": 24,
+        "type": "text",
+        "text": "menu",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-material-symbols-outlined-24-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n7",
+        "name": "header.title",
+        "x": 60,
+        "y": 39,
+        "w": 150,
+        "h": 30,
+        "type": "text",
+        "text": "Configuraciones",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-20-700",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n8",
+        "name": "header.divider",
+        "x": 0,
+        "y": 80,
+        "w": 411,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "n9",
+        "name": "group.pill",
+        "x": 222,
+        "y": 40,
+        "w": 173,
+        "h": 40,
+        "type": "rect",
+        "style": {
+          "fill": "c-f9f9f9",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 20
+        }
+      },
+      {
+        "id": "n10",
+        "name": "group.folder",
+        "x": 232,
+        "y": 51,
+        "w": 18,
+        "h": 18,
+        "type": "text",
+        "text": "folder",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-material-symbols-outlined-18-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n11",
+        "name": "group.name",
+        "x": 256,
+        "y": 45,
+        "w": 115,
+        "h": 16,
+        "type": "text",
+        "text": "Default Group",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-11-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n12",
+        "name": "group.period",
+        "x": 256,
+        "y": 61,
+        "w": 115,
+        "h": 14,
+        "type": "text",
+        "text": "Noviembre 2026",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-9-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n13",
+        "name": "group.chevron",
+        "x": 373,
+        "y": 51,
+        "w": 16,
+        "h": 16,
+        "type": "text",
+        "text": "expand_more",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n14",
+        "name": "groups.screen.title",
+        "x": 16,
+        "y": 96,
+        "w": 379,
+        "h": 28,
+        "type": "text",
+        "text": "Grupos y periodos",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-20-700",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n15",
+        "name": "sec.above.card",
+        "x": 16,
+        "y": 136,
+        "w": 379,
+        "h": 64,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 20
+        }
+      },
+      {
+        "id": "n16",
+        "name": "sec.above.title",
+        "x": 32,
+        "y": 156,
+        "w": 291,
+        "h": 24,
+        "type": "text",
+        "text": "Resúmenes y registros",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-17-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n17",
+        "name": "sec.above.chev",
+        "x": 323,
+        "y": 158,
+        "w": 22,
+        "h": 22,
+        "type": "text",
+        "text": "expand_more",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-22-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n18",
+        "name": "sec.above.info",
+        "x": 349,
+        "y": 158,
+        "w": 20,
+        "h": 20,
+        "type": "text",
+        "text": "info",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-20-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n19",
+        "name": "groups.card",
+        "x": 16,
+        "y": 216,
+        "w": 379,
+        "h": 320,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 20
+        }
+      },
+      {
+        "id": "n20",
+        "name": "sec.groups.title",
+        "x": 32,
+        "y": 236,
+        "w": 291,
+        "h": 24,
+        "type": "text",
+        "text": "Grupos y periodos",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-17-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n21",
+        "name": "sec.groups.chev",
+        "x": 323,
+        "y": 238,
+        "w": 22,
+        "h": 22,
+        "type": "text",
+        "text": "expand_less",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-22-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n22",
+        "name": "sec.groups.info",
+        "x": 349,
+        "y": 238,
+        "w": 20,
+        "h": 20,
+        "type": "text",
+        "text": "info",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-20-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n23",
+        "name": "groups.div",
+        "x": 16,
+        "y": 280,
+        "w": 379,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "n24",
+        "name": "groups.auto",
+        "x": 32,
+        "y": 300,
+        "w": 240,
+        "h": 20,
+        "type": "text",
+        "text": "Crear grupos automáticamente",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-12-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n25",
+        "name": "groups.auto.info",
+        "x": 278,
+        "y": 301,
+        "w": 16,
+        "h": 16,
+        "type": "text",
+        "text": "info",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n26",
+        "name": "sw.groups.auto.track",
+        "x": 323,
+        "y": 300,
+        "w": 40,
+        "h": 22,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb",
+          "radius": 11
+        }
+      },
+      {
+        "id": "n27",
+        "name": "sw.groups.auto.knob",
+        "x": 326,
+        "y": 303,
+        "w": 16,
+        "h": 16,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff",
+          "radius": 8
+        }
+      },
+      {
+        "id": "n28",
+        "name": "groups.auto.sub",
+        "x": 32,
+        "y": 324,
+        "w": 280,
+        "h": 18,
+        "type": "text",
+        "text": "Crea el grupo del periodo al abrir la app.",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-10-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n29",
+        "name": "groups.period",
+        "x": 32,
+        "y": 366,
+        "w": 230,
+        "h": 20,
+        "type": "text",
+        "text": "Periodo de grupos y cierres",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-12-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n30",
+        "name": "groups.period.info",
+        "x": 270,
+        "y": 367,
+        "w": 16,
+        "h": 16,
+        "type": "text",
+        "text": "info",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n31",
+        "name": "groups.period.field",
+        "x": 32,
+        "y": 390,
+        "w": 347,
+        "h": 44,
+        "type": "rect",
+        "style": {
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 10
+        }
+      },
+      {
+        "id": "n32",
+        "name": "groups.period.value",
+        "x": 48,
+        "y": 401,
+        "w": 280,
+        "h": 20,
+        "type": "text",
+        "text": "Mes calendario",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-13-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n33",
+        "name": "groups.period.chev",
+        "x": 352,
+        "y": 401,
+        "w": 18,
+        "h": 18,
+        "type": "text",
+        "text": "expand_more",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-18-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n34",
+        "name": "groups.now",
+        "x": 32,
+        "y": 454,
+        "w": 347,
+        "h": 44,
+        "type": "rect",
+        "style": {
+          "stroke": "c-45adbf",
+          "strokeWidth": 1,
+          "radius": 10
+        }
+      },
+      {
+        "id": "n35",
+        "name": "groups.now.label",
+        "x": 32,
+        "y": 466,
+        "w": 347,
+        "h": 20,
+        "type": "text",
+        "text": "Crear el grupo actual ahora",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-roboto-12-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n36",
+        "name": "sec.closing.card",
+        "x": 16,
+        "y": 560,
+        "w": 379,
+        "h": 64,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 20
+        }
+      },
+      {
+        "id": "n37",
+        "name": "sec.closing.title",
+        "x": 32,
+        "y": 580,
+        "w": 291,
+        "h": 24,
+        "type": "text",
+        "text": "Reglas de cierre",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-17-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n38",
+        "name": "sec.closing.chev",
+        "x": 323,
+        "y": 582,
+        "w": 22,
+        "h": 22,
+        "type": "text",
+        "text": "expand_more",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-22-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n39",
+        "name": "sec.closing.info",
+        "x": 349,
+        "y": 582,
+        "w": 20,
+        "h": 20,
+        "type": "text",
+        "text": "info",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-20-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n40",
+        "name": "sec.backup.card",
+        "x": 16,
+        "y": 640,
+        "w": 379,
+        "h": 64,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 20
+        }
+      },
+      {
+        "id": "n41",
+        "name": "sec.backup.title",
+        "x": 32,
+        "y": 660,
+        "w": 291,
+        "h": 24,
+        "type": "text",
+        "text": "Respaldo",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-17-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n42",
+        "name": "sec.backup.chev",
+        "x": 323,
+        "y": 662,
+        "w": 22,
+        "h": 22,
+        "type": "text",
+        "text": "expand_more",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-22-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n43",
+        "name": "sec.backup.info",
+        "x": 349,
+        "y": 662,
+        "w": 20,
+        "h": 20,
+        "type": "text",
+        "text": "info",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-20-400",
+          "align": "left"
+        }
+      }
+    ]
+  },
+  "interactions": [],
+  "rev": 1
+}

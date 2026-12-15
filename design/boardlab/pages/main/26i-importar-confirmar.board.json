@@ -1,0 +1,278 @@
+{
+  "schema": 2,
+  "id": "26i-importar-confirmar",
+  "title": "26i · Importar · Confirmar",
+  "page": "main",
+  "size": {
+    "w": 380,
+    "h": 380
+  },
+  "root": {
+    "id": "root",
+    "name": "26i · Importar · Confirmar",
+    "type": "frame",
+    "x": 0,
+    "y": 0,
+    "w": 380,
+    "h": 380,
+    "style": {
+      "fill": "c-ffffff",
+      "stroke": "c-e5e7eb",
+      "strokeWidth": 1
+    },
+    "children": [
+      {
+        "id": "n1",
+        "name": "confirm.title",
+        "x": 24,
+        "y": 24,
+        "w": 270,
+        "h": 26,
+        "type": "text",
+        "text": "Confirmar importación",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-18-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n2",
+        "name": "confirm.close",
+        "x": 340,
+        "y": 26,
+        "w": 20,
+        "h": 20,
+        "type": "text",
+        "text": "close",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-20-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n3",
+        "name": "confirm.subtitle",
+        "x": 24,
+        "y": 54,
+        "w": 300,
+        "h": 16,
+        "type": "text",
+        "text": "Se aplicará todo o nada.",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-11-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n4",
+        "name": "confirm.backup.bg",
+        "x": 24,
+        "y": 84,
+        "w": 332,
+        "h": 80,
+        "type": "rect",
+        "style": {
+          "fill": "c-e8f7ef",
+          "stroke": "c-2bc281",
+          "strokeWidth": 1,
+          "radius": 12
+        }
+      },
+      {
+        "id": "n5",
+        "name": "confirm.backup.icon",
+        "x": 36,
+        "y": 100,
+        "w": 22,
+        "h": 22,
+        "type": "text",
+        "text": "backup",
+        "style": {
+          "color": "c-2bc281",
+          "font": "f-material-symbols-outlined-22-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n6",
+        "name": "confirm.backup.title",
+        "x": 66,
+        "y": 96,
+        "w": 240,
+        "h": 18,
+        "type": "text",
+        "text": "Backup previo",
+        "style": {
+          "color": "c-146c43",
+          "font": "f-roboto-12-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n7",
+        "name": "confirm.backup.text",
+        "x": 66,
+        "y": 116,
+        "w": 270,
+        "h": 40,
+        "type": "text",
+        "text": "Se guardó un respaldo completo antes de importar.",
+        "style": {
+          "color": "c-146c43",
+          "font": "f-roboto-10-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n8",
+        "name": "confirm.summary",
+        "x": 24,
+        "y": 176,
+        "w": 332,
+        "h": 18,
+        "type": "text",
+        "text": "3 catálogos · 2 presupuestos · 12 líneas · 4 ítems",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-10-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n9",
+        "name": "confirm.note.bg",
+        "x": 24,
+        "y": 204,
+        "w": 332,
+        "h": 70,
+        "type": "rect",
+        "style": {
+          "fill": "c-fff7e6",
+          "stroke": "c-f59e0b",
+          "strokeWidth": 1,
+          "radius": 12
+        }
+      },
+      {
+        "id": "n10",
+        "name": "confirm.note.icon",
+        "x": 36,
+        "y": 216,
+        "w": 18,
+        "h": 18,
+        "type": "text",
+        "text": "warning",
+        "style": {
+          "color": "c-f59e0b",
+          "font": "f-material-symbols-outlined-18-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n11",
+        "name": "confirm.note.text",
+        "x": 62,
+        "y": 214,
+        "w": 282,
+        "h": 54,
+        "type": "text",
+        "text": "Si algo falla, no se escribirá nada. No se puede deshacer sin restaurar el respaldo.",
+        "style": {
+          "color": "c-8a5a00",
+          "font": "f-roboto-10-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n12",
+        "name": "confirm.cancel.bg",
+        "x": 24,
+        "y": 310,
+        "w": 150,
+        "h": 44,
+        "type": "rect",
+        "style": {
+          "stroke": "c-45adbf",
+          "strokeWidth": 1,
+          "radius": 12
+        }
+      },
+      {
+        "id": "n13",
+        "name": "confirm.cancel.label",
+        "x": 32,
+        "y": 323,
+        "w": 134,
+        "h": 18,
+        "type": "text",
+        "text": "Cancelar",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-roboto-14-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n14",
+        "name": "confirm.cancel.hit",
+        "x": 24,
+        "y": 310,
+        "w": 150,
+        "h": 44,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff",
+          "radius": 12,
+          "opacity": 0.01
+        }
+      },
+      {
+        "id": "n15",
+        "name": "confirm.import.bg",
+        "x": 194,
+        "y": 310,
+        "w": 162,
+        "h": 44,
+        "type": "rect",
+        "style": {
+          "fill": "c-45adbf",
+          "radius": 12
+        }
+      },
+      {
+        "id": "n16",
+        "name": "confirm.import.label",
+        "x": 202,
+        "y": 323,
+        "w": 146,
+        "h": 18,
+        "type": "text",
+        "text": "Importar",
+        "style": {
+          "color": "c-0f172a",
+          "font": "f-roboto-14-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n17",
+        "name": "confirm.import.hit",
+        "x": 194,
+        "y": 310,
+        "w": 162,
+        "h": 44,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff",
+          "radius": 12,
+          "opacity": 0.01
+        }
+      }
+    ]
+  },
+  "interactions": [],
+  "rev": 1
+}

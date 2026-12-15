@@ -1,0 +1,466 @@
+{
+  "schema": 2,
+  "id": "10-listas-y-swipe",
+  "title": "10 · Listas y swipe",
+  "page": "main",
+  "size": {
+    "w": 390,
+    "h": 800
+  },
+  "root": {
+    "id": "root",
+    "name": "10 · Listas y swipe",
+    "type": "frame",
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 800,
+    "style": {
+      "fill": "c-ffffff"
+    },
+    "children": [
+      {
+        "id": "n1",
+        "name": "10 · Listas y swipe",
+        "x": 24,
+        "y": 24,
+        "w": 249,
+        "h": 33,
+        "type": "text",
+        "text": "10 · Listas y swipe",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-22-700",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n2",
+        "name": "SwipeAction · estados normal, ed",
+        "x": 24,
+        "y": 56,
+        "w": 306,
+        "h": 18,
+        "type": "text",
+        "text": "SwipeAction · estados normal, editar y eliminar",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-11-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n3",
+        "name": "Estado normal",
+        "x": 24,
+        "y": 96,
+        "w": 105,
+        "h": 21,
+        "type": "text",
+        "text": "Estado normal",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-13-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n4",
+        "name": "row.normal",
+        "x": 24,
+        "y": 118,
+        "w": 342,
+        "h": 60,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 8
+        }
+      },
+      {
+        "id": "n5",
+        "name": "Fila con swipe",
+        "x": 40,
+        "y": 126,
+        "w": 136,
+        "h": 25,
+        "type": "text",
+        "text": "Fila con swipe",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n6",
+        "name": "Desliza a la izquierda para elim",
+        "x": 40,
+        "y": 150,
+        "w": 438,
+        "h": 19,
+        "type": "text",
+        "text": "Desliza para editar o eliminar",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-12-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n7",
+        "name": "Swipe → editar",
+        "x": 24,
+        "y": 204,
+        "w": 112,
+        "h": 21,
+        "type": "text",
+        "text": "Swipe → editar",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-13-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n8",
+        "name": "swipe.edit.panel",
+        "x": 24,
+        "y": 226,
+        "w": 52,
+        "h": 60,
+        "type": "rect",
+        "style": {
+          "fill": "c-f59e0b",
+          "radius": 10
+        }
+      },
+      {
+        "id": "n9",
+        "name": "icon.edit",
+        "x": 38,
+        "y": 242,
+        "w": 24.2,
+        "h": 24.2,
+        "type": "text",
+        "text": "edit",
+        "style": {
+          "color": "c-111827",
+          "font": "f-material-symbols-outlined-22-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n10",
+        "name": "row.edit",
+        "x": 76,
+        "y": 226,
+        "w": 290,
+        "h": 60,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 8
+        }
+      },
+      {
+        "id": "n11",
+        "name": "Fila con swipe",
+        "x": 92,
+        "y": 234,
+        "w": 136,
+        "h": 25,
+        "type": "text",
+        "text": "Fila con swipe",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n12",
+        "name": "Acción editar visible",
+        "x": 92,
+        "y": 258,
+        "w": 153,
+        "h": 19,
+        "type": "text",
+        "text": "Acción editar visible",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-12-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n13",
+        "name": "Swipe ← eliminar",
+        "x": 24,
+        "y": 310,
+        "w": 127,
+        "h": 21,
+        "type": "text",
+        "text": "Swipe ← eliminar",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-13-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n14",
+        "name": "swipe.delete.panel",
+        "x": 314,
+        "y": 332,
+        "w": 52,
+        "h": 60,
+        "type": "rect",
+        "style": {
+          "fill": "c-d22626",
+          "radius": 10
+        }
+      },
+      {
+        "id": "n15",
+        "name": "icon.delete",
+        "x": 328,
+        "y": 348,
+        "w": 24.2,
+        "h": 24.2,
+        "type": "text",
+        "text": "delete",
+        "style": {
+          "color": "c-ffffff",
+          "font": "f-material-symbols-outlined-22-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n16",
+        "name": "row.delete",
+        "x": 24,
+        "y": 332,
+        "w": 290,
+        "h": 60,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 8
+        }
+      },
+      {
+        "id": "n17",
+        "name": "Fila con swipe",
+        "x": 40,
+        "y": 340,
+        "w": 136,
+        "h": 25,
+        "type": "text",
+        "text": "Fila con swipe",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n18",
+        "name": "Acción eliminar visible",
+        "x": 40,
+        "y": 364,
+        "w": 167,
+        "h": 19,
+        "type": "text",
+        "text": "Acción eliminar visible",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-12-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n19",
+        "name": "El gesto vuelve a su posición; s",
+        "x": 24,
+        "y": 408,
+        "w": 342,
+        "h": 36,
+        "type": "text",
+        "text": "El gesto vuelve a su posición; si se completa, abre la confirmación.",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-12-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n20",
+        "name": "Listas reordenables",
+        "x": 24,
+        "y": 452,
+        "w": 150,
+        "h": 21,
+        "type": "text",
+        "text": "Listas reordenables",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-13-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n21",
+        "name": "sortable",
+        "x": 24,
+        "y": 474,
+        "w": 342,
+        "h": 168,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 10
+        }
+      },
+      {
+        "id": "n22",
+        "name": "Balance",
+        "x": 40,
+        "y": 490,
+        "w": 71,
+        "h": 25,
+        "type": "text",
+        "text": "Balance",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n23",
+        "name": "icon.drag_indicator",
+        "x": 330,
+        "y": 486,
+        "w": 22,
+        "h": 22,
+        "type": "text",
+        "text": "drag_indicator",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-20-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n24",
+        "name": "sortable.div1",
+        "x": 40,
+        "y": 528,
+        "w": 310,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "n25",
+        "name": "Budget",
+        "x": 40,
+        "y": 540,
+        "w": 62,
+        "h": 25,
+        "type": "text",
+        "text": "Budget",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n26",
+        "name": "icon.drag_indicator",
+        "x": 330,
+        "y": 536,
+        "w": 22,
+        "h": 22,
+        "type": "text",
+        "text": "drag_indicator",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-20-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n27",
+        "name": "sortable.div2",
+        "x": 40,
+        "y": 578,
+        "w": 310,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "n28",
+        "name": "Savings",
+        "x": 40,
+        "y": 590,
+        "w": 71,
+        "h": 25,
+        "type": "text",
+        "text": "Savings",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n29",
+        "name": "icon.drag_indicator",
+        "x": 330,
+        "y": 586,
+        "w": 22,
+        "h": 22,
+        "type": "text",
+        "text": "drag_indicator",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-20-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n30",
+        "name": "Accesible: arrastrar o usar los",
+        "x": 24,
+        "y": 660,
+        "w": 342,
+        "h": 36,
+        "type": "text",
+        "text": "Accesible: arrastrar o usar los ayudantes de movimiento.",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-12-400",
+          "align": "left"
+        }
+      }
+    ]
+  },
+  "interactions": [],
+  "rev": 1
+}

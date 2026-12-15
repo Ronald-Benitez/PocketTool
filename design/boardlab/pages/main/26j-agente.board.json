@@ -1,0 +1,1607 @@
+{
+  "schema": 2,
+  "id": "26j-agente",
+  "title": "26j · Agente",
+  "page": "main",
+  "size": {
+    "w": 411,
+    "h": 1320
+  },
+  "root": {
+    "id": "root",
+    "name": "26j · Agente",
+    "type": "frame",
+    "x": 0,
+    "y": 0,
+    "w": 411,
+    "h": 1320,
+    "style": {
+      "fill": "c-ffffff"
+    },
+    "children": [
+      {
+        "id": "n1",
+        "name": "status.time",
+        "x": 18,
+        "y": 6,
+        "w": 40,
+        "h": 16,
+        "type": "text",
+        "text": "7:40",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-11-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n2",
+        "name": "status.signal",
+        "x": 307,
+        "y": 5,
+        "w": 16,
+        "h": 16,
+        "type": "text",
+        "text": "signal_cellular_alt",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-material-symbols-outlined-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n3",
+        "name": "status.wifi",
+        "x": 327,
+        "y": 5,
+        "w": 16,
+        "h": 16,
+        "type": "text",
+        "text": "wifi",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-material-symbols-outlined-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n4",
+        "name": "status.battery",
+        "x": 347,
+        "y": 5,
+        "w": 16,
+        "h": 16,
+        "type": "text",
+        "text": "battery_full",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-material-symbols-outlined-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n5",
+        "name": "header.bg",
+        "x": 0,
+        "y": 24,
+        "w": 411,
+        "h": 56,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff"
+        }
+      },
+      {
+        "id": "n6",
+        "name": "header.menu",
+        "x": 16,
+        "y": 40,
+        "w": 24,
+        "h": 24,
+        "type": "text",
+        "text": "menu",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-material-symbols-outlined-24-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n7",
+        "name": "header.title",
+        "x": 60,
+        "y": 38,
+        "w": 150,
+        "h": 30,
+        "type": "text",
+        "text": "Agente",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-20-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n8",
+        "name": "header.divider",
+        "x": 0,
+        "y": 80,
+        "w": 411,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "n9",
+        "name": "group.pill",
+        "x": 222,
+        "y": 40,
+        "w": 173,
+        "h": 40,
+        "type": "rect",
+        "style": {
+          "fill": "c-f9f9f9",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 20
+        }
+      },
+      {
+        "id": "n10",
+        "name": "group.folder",
+        "x": 232,
+        "y": 51,
+        "w": 18,
+        "h": 18,
+        "type": "text",
+        "text": "folder",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-material-symbols-outlined-18-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n11",
+        "name": "group.name",
+        "x": 254,
+        "y": 45,
+        "w": 115,
+        "h": 16,
+        "type": "text",
+        "text": "Diciembre 2026",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-11-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n12",
+        "name": "group.period",
+        "x": 254,
+        "y": 61,
+        "w": 115,
+        "h": 14,
+        "type": "text",
+        "text": "12 · 2026",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-9-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n13",
+        "name": "group.chevron",
+        "x": 373,
+        "y": 51,
+        "w": 16,
+        "h": 16,
+        "type": "text",
+        "text": "expand_more",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n14",
+        "name": "agent.prompt.card",
+        "x": 16,
+        "y": 110,
+        "w": 379,
+        "h": 210,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 20
+        }
+      },
+      {
+        "id": "n15",
+        "name": "agent.prompt.badge.bg",
+        "x": 270,
+        "y": 126,
+        "w": 95,
+        "h": 22,
+        "type": "rect",
+        "style": {
+          "fill": "c-e8f7ef",
+          "stroke": "c-2bc281",
+          "strokeWidth": 1,
+          "radius": 11
+        }
+      },
+      {
+        "id": "n16",
+        "name": "agent.prompt.badge",
+        "x": 270,
+        "y": 131,
+        "w": 95,
+        "h": 14,
+        "type": "text",
+        "text": "Actualizado",
+        "style": {
+          "color": "c-146c43",
+          "font": "f-roboto-9-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n17",
+        "name": "agent.prompt.icon",
+        "x": 32,
+        "y": 126,
+        "w": 36,
+        "h": 36,
+        "type": "text",
+        "text": "auto_awesome",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-material-symbols-outlined-36-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n18",
+        "name": "agent.prompt.title",
+        "x": 78,
+        "y": 126,
+        "w": 180,
+        "h": 22,
+        "type": "text",
+        "text": "System prompt",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-15-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n19",
+        "name": "agent.prompt.token",
+        "x": 78,
+        "y": 166,
+        "w": 220,
+        "h": 16,
+        "type": "text",
+        "text": "ai1-8f3c2a19",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-roboto-10-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n20",
+        "name": "agent.prompt.body",
+        "x": 32,
+        "y": 190,
+        "w": 347,
+        "h": 30,
+        "type": "text",
+        "text": "Incluye tus catálogos, grupos y personas actuales.",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-10-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n21",
+        "name": "agent.copy.bg",
+        "x": 32,
+        "y": 226,
+        "w": 78,
+        "h": 36,
+        "type": "rect",
+        "style": {
+          "fill": "c-45adbf",
+          "radius": 12
+        }
+      },
+      {
+        "id": "n22",
+        "name": "agent.copy.label",
+        "x": 40,
+        "y": 235,
+        "w": 62,
+        "h": 18,
+        "type": "text",
+        "text": "Copiar",
+        "style": {
+          "color": "c-0f172a",
+          "font": "f-roboto-11-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n23",
+        "name": "agent.copy.hit",
+        "x": 32,
+        "y": 226,
+        "w": 78,
+        "h": 36,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff",
+          "radius": 12,
+          "opacity": 0.01
+        }
+      },
+      {
+        "id": "n24",
+        "name": "agent.share.bg",
+        "x": 118,
+        "y": 226,
+        "w": 86,
+        "h": 36,
+        "type": "rect",
+        "style": {
+          "stroke": "c-45adbf",
+          "strokeWidth": 1,
+          "radius": 12
+        }
+      },
+      {
+        "id": "n25",
+        "name": "agent.share.label",
+        "x": 126,
+        "y": 235,
+        "w": 70,
+        "h": 18,
+        "type": "text",
+        "text": "Compartir",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-roboto-11-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n26",
+        "name": "agent.share.hit",
+        "x": 118,
+        "y": 226,
+        "w": 86,
+        "h": 36,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff",
+          "radius": 12,
+          "opacity": 0.01
+        }
+      },
+      {
+        "id": "n27",
+        "name": "agent.view.bg",
+        "x": 212,
+        "y": 226,
+        "w": 60,
+        "h": 36,
+        "type": "rect",
+        "style": {
+          "stroke": "c-45adbf",
+          "strokeWidth": 1,
+          "radius": 12
+        }
+      },
+      {
+        "id": "n28",
+        "name": "agent.view.label",
+        "x": 220,
+        "y": 235,
+        "w": 44,
+        "h": 18,
+        "type": "text",
+        "text": "Ver",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-roboto-11-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n29",
+        "name": "agent.view.hit",
+        "x": 212,
+        "y": 226,
+        "w": 60,
+        "h": 36,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff",
+          "radius": 12,
+          "opacity": 0.01
+        }
+      },
+      {
+        "id": "n30",
+        "name": "agent.refresh.bg",
+        "x": 280,
+        "y": 226,
+        "w": 88,
+        "h": 36,
+        "type": "rect",
+        "style": {
+          "stroke": "c-45adbf",
+          "strokeWidth": 1,
+          "radius": 12
+        }
+      },
+      {
+        "id": "n31",
+        "name": "agent.refresh.label",
+        "x": 288,
+        "y": 235,
+        "w": 72,
+        "h": 18,
+        "type": "text",
+        "text": "Actualizar",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-roboto-11-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n32",
+        "name": "agent.refresh.hit",
+        "x": 280,
+        "y": 226,
+        "w": 88,
+        "h": 36,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff",
+          "radius": 12,
+          "opacity": 0.01
+        }
+      },
+      {
+        "id": "n33",
+        "name": "agent.catalog.warning.bg",
+        "x": 16,
+        "y": 326,
+        "w": 379,
+        "h": 58,
+        "type": "rect",
+        "style": {
+          "fill": "c-fff7e6",
+          "stroke": "c-f59e0b",
+          "strokeWidth": 1,
+          "radius": 12
+        }
+      },
+      {
+        "id": "n34",
+        "name": "agent.catalog.warning.icon",
+        "x": 28,
+        "y": 338,
+        "w": 18,
+        "h": 18,
+        "type": "text",
+        "text": "sync_problem",
+        "style": {
+          "color": "c-f59e0b",
+          "font": "f-material-symbols-outlined-18-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n35",
+        "name": "agent.catalog.warning.text",
+        "x": 54,
+        "y": 336,
+        "w": 329,
+        "h": 42,
+        "type": "text",
+        "text": "Si cambias catálogos, grupos o personas, vuelve a copiar el prompt.",
+        "style": {
+          "color": "c-8a5a00",
+          "font": "f-roboto-10-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n36",
+        "name": "agent.privacy.bg",
+        "x": 16,
+        "y": 392,
+        "w": 379,
+        "h": 70,
+        "type": "rect",
+        "style": {
+          "fill": "c-e6f4f8",
+          "stroke": "c-007a9e",
+          "strokeWidth": 1,
+          "radius": 12
+        }
+      },
+      {
+        "id": "n37",
+        "name": "agent.privacy.icon",
+        "x": 28,
+        "y": 404,
+        "w": 18,
+        "h": 18,
+        "type": "text",
+        "text": "privacy_tip",
+        "style": {
+          "color": "c-007a9e",
+          "font": "f-material-symbols-outlined-18-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n38",
+        "name": "agent.privacy.text",
+        "x": 54,
+        "y": 402,
+        "w": 329,
+        "h": 54,
+        "type": "text",
+        "text": "La app no envía nada. Lo que compartas es tu responsabilidad; la salida puede ser incorrecta y no es asesoría financiera.",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-10-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n39",
+        "name": "agent.tasks.title",
+        "x": 16,
+        "y": 476,
+        "w": 240,
+        "h": 20,
+        "type": "text",
+        "text": "Tareas",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-14-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n40",
+        "name": "agent.tasks.sub",
+        "x": 16,
+        "y": 500,
+        "w": 300,
+        "h": 16,
+        "type": "text",
+        "text": "Solo de módulos activos.",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-10-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n41",
+        "name": "agent.tasks.card",
+        "x": 16,
+        "y": 520,
+        "w": 379,
+        "h": 688,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 20
+        }
+      },
+      {
+        "id": "n42",
+        "name": "agent.task0.icon",
+        "x": 32,
+        "y": 550,
+        "w": 20,
+        "h": 20,
+        "type": "text",
+        "text": "pie_chart",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-material-symbols-outlined-20-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n43",
+        "name": "agent.task0.title",
+        "x": 62,
+        "y": 540,
+        "w": 240,
+        "h": 18,
+        "type": "text",
+        "text": "Presupuesto del grupo",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-12-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n44",
+        "name": "agent.task0.meta",
+        "x": 62,
+        "y": 560,
+        "w": 260,
+        "h": 14,
+        "type": "text",
+        "text": "Grupos · Catálogos · Presupuestos",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-9-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n45",
+        "name": "agent.task0.chev",
+        "x": 364,
+        "y": 552,
+        "w": 16,
+        "h": 16,
+        "type": "text",
+        "text": "chevron_right",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n46",
+        "name": "agent.task0.div",
+        "x": 62,
+        "y": 587,
+        "w": 317,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "n47",
+        "name": "agent.task1.icon",
+        "x": 32,
+        "y": 606,
+        "w": 20,
+        "h": 20,
+        "type": "text",
+        "text": "query_stats",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-material-symbols-outlined-20-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n48",
+        "name": "agent.task1.title",
+        "x": 62,
+        "y": 596,
+        "w": 240,
+        "h": 18,
+        "type": "text",
+        "text": "Analizar gastos",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-12-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n49",
+        "name": "agent.task1.meta",
+        "x": 62,
+        "y": 616,
+        "w": 260,
+        "h": 14,
+        "type": "text",
+        "text": "Registros · Grupos",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-9-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n50",
+        "name": "agent.task1.chev",
+        "x": 364,
+        "y": 608,
+        "w": 16,
+        "h": 16,
+        "type": "text",
+        "text": "chevron_right",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n51",
+        "name": "agent.task1.div",
+        "x": 62,
+        "y": 643,
+        "w": 317,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "n52",
+        "name": "agent.task2.icon",
+        "x": 32,
+        "y": 662,
+        "w": 20,
+        "h": 20,
+        "type": "text",
+        "text": "shopping_cart",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-material-symbols-outlined-20-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n53",
+        "name": "agent.task2.title",
+        "x": 62,
+        "y": 652,
+        "w": 240,
+        "h": 18,
+        "type": "text",
+        "text": "Lista desde factura",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-12-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n54",
+        "name": "agent.task2.meta",
+        "x": 62,
+        "y": 672,
+        "w": 260,
+        "h": 14,
+        "type": "text",
+        "text": "Catálogos · Compras",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-9-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n55",
+        "name": "agent.task2.chev",
+        "x": 364,
+        "y": 664,
+        "w": 16,
+        "h": 16,
+        "type": "text",
+        "text": "chevron_right",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n56",
+        "name": "agent.task2.div",
+        "x": 62,
+        "y": 699,
+        "w": 317,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "n57",
+        "name": "agent.task3.icon",
+        "x": 32,
+        "y": 718,
+        "w": 20,
+        "h": 20,
+        "type": "text",
+        "text": "edit_note",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-material-symbols-outlined-20-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n58",
+        "name": "agent.task3.title",
+        "x": 62,
+        "y": 708,
+        "w": 240,
+        "h": 18,
+        "type": "text",
+        "text": "Registros desde texto",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-12-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n59",
+        "name": "agent.task3.meta",
+        "x": 62,
+        "y": 728,
+        "w": 260,
+        "h": 14,
+        "type": "text",
+        "text": "Grupos · Catálogos · Registros",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-9-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n60",
+        "name": "agent.task3.chev",
+        "x": 364,
+        "y": 720,
+        "w": 16,
+        "h": 16,
+        "type": "text",
+        "text": "chevron_right",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n61",
+        "name": "agent.task3.div",
+        "x": 62,
+        "y": 755,
+        "w": 317,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "n62",
+        "name": "agent.task4.icon",
+        "x": 32,
+        "y": 774,
+        "w": 20,
+        "h": 20,
+        "type": "text",
+        "text": "savings",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-material-symbols-outlined-20-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n63",
+        "name": "agent.task4.title",
+        "x": 62,
+        "y": 764,
+        "w": 240,
+        "h": 18,
+        "type": "text",
+        "text": "Plan de ahorro",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-12-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n64",
+        "name": "agent.task4.meta",
+        "x": 62,
+        "y": 784,
+        "w": 260,
+        "h": 14,
+        "type": "text",
+        "text": "Catálogos · Ahorros",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-9-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n65",
+        "name": "agent.task4.chev",
+        "x": 364,
+        "y": 776,
+        "w": 16,
+        "h": 16,
+        "type": "text",
+        "text": "chevron_right",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n66",
+        "name": "agent.task4.div",
+        "x": 62,
+        "y": 811,
+        "w": 317,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "n67",
+        "name": "agent.task5.icon",
+        "x": 32,
+        "y": 830,
+        "w": 20,
+        "h": 20,
+        "type": "text",
+        "text": "event_available",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-material-symbols-outlined-20-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n68",
+        "name": "agent.task5.title",
+        "x": 62,
+        "y": 820,
+        "w": 240,
+        "h": 18,
+        "type": "text",
+        "text": "¿Asumir un fijo?",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-12-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n69",
+        "name": "agent.task5.meta",
+        "x": 62,
+        "y": 840,
+        "w": 260,
+        "h": 14,
+        "type": "text",
+        "text": "Presupuestos · Fijos · Financiamientos",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-9-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n70",
+        "name": "agent.task5.chev",
+        "x": 364,
+        "y": 832,
+        "w": 16,
+        "h": 16,
+        "type": "text",
+        "text": "chevron_right",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n71",
+        "name": "agent.task5.div",
+        "x": 62,
+        "y": 867,
+        "w": 317,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "n72",
+        "name": "agent.task6.icon",
+        "x": 32,
+        "y": 886,
+        "w": 20,
+        "h": 20,
+        "type": "text",
+        "text": "account_balance",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-material-symbols-outlined-20-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n73",
+        "name": "agent.task6.title",
+        "x": 62,
+        "y": 876,
+        "w": 240,
+        "h": 18,
+        "type": "text",
+        "text": "Ordenar deudas",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-12-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n74",
+        "name": "agent.task6.meta",
+        "x": 62,
+        "y": 896,
+        "w": 260,
+        "h": 14,
+        "type": "text",
+        "text": "Fijos · Financiamientos · Presupuestos",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-9-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n75",
+        "name": "agent.task6.chev",
+        "x": 364,
+        "y": 888,
+        "w": 16,
+        "h": 16,
+        "type": "text",
+        "text": "chevron_right",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n76",
+        "name": "agent.task6.div",
+        "x": 62,
+        "y": 923,
+        "w": 317,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "n77",
+        "name": "agent.task7.icon",
+        "x": 32,
+        "y": 942,
+        "w": 20,
+        "h": 20,
+        "type": "text",
+        "text": "directions_car",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-material-symbols-outlined-20-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n78",
+        "name": "agent.task7.title",
+        "x": 62,
+        "y": 932,
+        "w": 240,
+        "h": 18,
+        "type": "text",
+        "text": "Costo del vehículo",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-12-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n79",
+        "name": "agent.task7.meta",
+        "x": 62,
+        "y": 952,
+        "w": 260,
+        "h": 14,
+        "type": "text",
+        "text": "Vehículo · Fijos · Registros",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-9-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n80",
+        "name": "agent.task7.chev",
+        "x": 364,
+        "y": 944,
+        "w": 16,
+        "h": 16,
+        "type": "text",
+        "text": "chevron_right",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n81",
+        "name": "agent.task7.div",
+        "x": 62,
+        "y": 979,
+        "w": 317,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "n82",
+        "name": "agent.task8.icon",
+        "x": 32,
+        "y": 998,
+        "w": 20,
+        "h": 20,
+        "type": "text",
+        "text": "local_gas_station",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-material-symbols-outlined-20-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n83",
+        "name": "agent.task8.title",
+        "x": 62,
+        "y": 988,
+        "w": 240,
+        "h": 18,
+        "type": "text",
+        "text": "Combustible o mantenimiento",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-12-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n84",
+        "name": "agent.task8.meta",
+        "x": 62,
+        "y": 1008,
+        "w": 260,
+        "h": 14,
+        "type": "text",
+        "text": "Vehículo · Catálogos",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-9-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n85",
+        "name": "agent.task8.chev",
+        "x": 364,
+        "y": 1000,
+        "w": 16,
+        "h": 16,
+        "type": "text",
+        "text": "chevron_right",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n86",
+        "name": "agent.task8.div",
+        "x": 62,
+        "y": 1035,
+        "w": 317,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "n87",
+        "name": "agent.task9.icon",
+        "x": 32,
+        "y": 1054,
+        "w": 20,
+        "h": 20,
+        "type": "text",
+        "text": "category",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-material-symbols-outlined-20-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n88",
+        "name": "agent.task9.title",
+        "x": 62,
+        "y": 1044,
+        "w": 240,
+        "h": 18,
+        "type": "text",
+        "text": "Catálogos iniciales",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-12-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n89",
+        "name": "agent.task9.meta",
+        "x": 62,
+        "y": 1064,
+        "w": 260,
+        "h": 14,
+        "type": "text",
+        "text": "Catálogos",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-9-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n90",
+        "name": "agent.task9.chev",
+        "x": 364,
+        "y": 1056,
+        "w": 16,
+        "h": 16,
+        "type": "text",
+        "text": "chevron_right",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n91",
+        "name": "agent.task9.div",
+        "x": 62,
+        "y": 1091,
+        "w": 317,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "n92",
+        "name": "agent.task10.icon",
+        "x": 32,
+        "y": 1110,
+        "w": 20,
+        "h": 20,
+        "type": "text",
+        "text": "fact_check",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-material-symbols-outlined-20-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n93",
+        "name": "agent.task10.title",
+        "x": 62,
+        "y": 1100,
+        "w": 240,
+        "h": 18,
+        "type": "text",
+        "text": "Revisar cierre",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-12-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n94",
+        "name": "agent.task10.meta",
+        "x": 62,
+        "y": 1120,
+        "w": 260,
+        "h": 14,
+        "type": "text",
+        "text": "Cierres · Registros",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-9-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n95",
+        "name": "agent.task10.chev",
+        "x": 364,
+        "y": 1112,
+        "w": 16,
+        "h": 16,
+        "type": "text",
+        "text": "chevron_right",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n96",
+        "name": "agent.task10.div",
+        "x": 62,
+        "y": 1147,
+        "w": 317,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "n97",
+        "name": "agent.task11.icon",
+        "x": 32,
+        "y": 1166,
+        "w": 20,
+        "h": 20,
+        "type": "text",
+        "text": "group",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-material-symbols-outlined-20-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n98",
+        "name": "agent.task11.title",
+        "x": 62,
+        "y": 1156,
+        "w": 240,
+        "h": 18,
+        "type": "text",
+        "text": "Conciliar personas",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-12-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n99",
+        "name": "agent.task11.meta",
+        "x": 62,
+        "y": 1176,
+        "w": 260,
+        "h": 14,
+        "type": "text",
+        "text": "Personas · Compartidos · Registros",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-9-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n100",
+        "name": "agent.task11.chev",
+        "x": 364,
+        "y": 1168,
+        "w": 16,
+        "h": 16,
+        "type": "text",
+        "text": "chevron_right",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n101",
+        "name": "tabbar.bg",
+        "x": 0,
+        "y": 1256,
+        "w": 411,
+        "h": 64,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff"
+        }
+      },
+      {
+        "id": "n102",
+        "name": "tabbar.border",
+        "x": 0,
+        "y": 1256,
+        "w": 411,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "n103",
+        "name": "tab.export.icon",
+        "x": 56.5,
+        "y": 1266,
+        "w": 24,
+        "h": 24,
+        "type": "text",
+        "text": "ios_share",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-24-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n104",
+        "name": "tab.export.label",
+        "x": 34.5,
+        "y": 1294,
+        "w": 68,
+        "h": 14,
+        "type": "text",
+        "text": "Exportar",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-10-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n105",
+        "name": "tab.import.icon",
+        "x": 193.5,
+        "y": 1266,
+        "w": 24,
+        "h": 24,
+        "type": "text",
+        "text": "file_download",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-24-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n106",
+        "name": "tab.import.label",
+        "x": 171.5,
+        "y": 1294,
+        "w": 68,
+        "h": 14,
+        "type": "text",
+        "text": "Importar",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-10-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n107",
+        "name": "tab.agent.icon",
+        "x": 330.5,
+        "y": 1266,
+        "w": 24,
+        "h": 24,
+        "type": "text",
+        "text": "smart_toy",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-material-symbols-outlined-24-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n108",
+        "name": "tab.agent.label",
+        "x": 308.5,
+        "y": 1294,
+        "w": 68,
+        "h": 14,
+        "type": "text",
+        "text": "Agente",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-roboto-10-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n109",
+        "name": "agent.prompt.date",
+        "x": 78,
+        "y": 150,
+        "w": 220,
+        "h": 16,
+        "type": "text",
+        "text": "Catálogos actualizados el 4 dic 2026",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-10-400",
+          "align": "left"
+        }
+      }
+    ]
+  },
+  "interactions": [],
+  "rev": 1
+}

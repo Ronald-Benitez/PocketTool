@@ -3,13 +3,365 @@
     "background": "#f7f8fa",
     "surface": "#ffffff",
     "text": "#1a1d21",
-    "primary": "#45adbf"
+    "primary": "#45adbf",
+    "c-1f2933": "#1f2933",
+    "c-6b7280": "#6b7280",
+    "c-ffffff": "#ffffff",
+    "c-e5e7eb": "#e5e7eb",
+    "c-f9f9f9": "#f9f9f9",
+    "c-000000": "#000000",
+    "c-9ca3af": "#9ca3af",
+    "c-0a7ea4": "#0a7ea4",
+    "c-b6b6b6": "#b6b6b6",
+    "c-45adbf": "#45adbf",
+    "c-2f8e9e": "#2f8e9e",
+    "c-0f172a": "#0f172a",
+    "c-8fc0c3": "#8fc0c3",
+    "c-d22626": "#d22626",
+    "c-2bc281": "#2bc281",
+    "c-f59e0b": "#f59e0b",
+    "c-111827": "#111827",
+    "c-007a9e": "#007a9e",
+    "c-b55b15": "#b55b15",
+    "c-0e2d2f": "#0e2d2f",
+    "c-2f80ed": "#2f80ed",
+    "c-f2994a": "#f2994a",
+    "c-9b51e0": "#9b51e0",
+    "c-eb5757": "#eb5757",
+    "c-27ae60": "#27ae60",
+    "c-2d9cdb": "#2d9cdb",
+    "c-497679": "#497679",
+    "c-e8f7ef": "#e8f7ef",
+    "c-146c43": "#146c43",
+    "c-fdecec": "#fdecec",
+    "c-8a1c1c": "#8a1c1c",
+    "c-fff7e6": "#fff7e6",
+    "c-8a5a00": "#8a5a00",
+    "c-e6f4f8": "#e6f4f8",
+    "c-0b5c73": "#0b5c73",
+    "c-eff5f5": "#eff5f5",
+    "c-fff4e5": "#fff4e5",
+    "c-e8f5f7": "#e8f5f7",
+    "c-f3f4f6": "#f3f4f6",
+    "c-d97706": "#d97706",
+    "c-dc2626": "#dc2626",
+    "c-edeff2": "#edeff2"
   },
   "font": {
     "body": {
       "family": "Roboto",
       "size": 16,
       "weight": 400
+    },
+    "f-roboto-26-700": {
+      "family": "Roboto",
+      "size": 26,
+      "weight": 700
+    },
+    "f-roboto-13-400": {
+      "family": "Roboto",
+      "size": 13,
+      "weight": 400
+    },
+    "f-roboto-13-600": {
+      "family": "Roboto",
+      "size": 13,
+      "weight": 600
+    },
+    "f-roboto-11-400": {
+      "family": "Roboto",
+      "size": 11,
+      "weight": 400
+    },
+    "f-roboto-22-700": {
+      "family": "Roboto",
+      "size": 22,
+      "weight": 700
+    },
+    "f-roboto-12-400": {
+      "family": "Roboto",
+      "size": 12,
+      "weight": 400
+    },
+    "f-roboto-32-700": {
+      "family": "Roboto",
+      "size": 32,
+      "weight": 700
+    },
+    "f-roboto-10-400": {
+      "family": "Roboto",
+      "size": 10,
+      "weight": 400
+    },
+    "f-roboto-24-700": {
+      "family": "Roboto",
+      "size": 24,
+      "weight": 700
+    },
+    "f-roboto-20-600": {
+      "family": "Roboto",
+      "size": 20,
+      "weight": 600
+    },
+    "f-roboto-16-400": {
+      "family": "Roboto",
+      "size": 16,
+      "weight": 400
+    },
+    "f-roboto-14-600": {
+      "family": "Roboto",
+      "size": 14,
+      "weight": 600
+    },
+    "f-roboto-11-500": {
+      "family": "Roboto",
+      "size": 11,
+      "weight": 500
+    },
+    "f-roboto-16-600": {
+      "family": "Roboto",
+      "size": 16,
+      "weight": 600
+    },
+    "f-material-symbols-outlined-14-400": {
+      "family": "Material Symbols Outlined",
+      "size": 14,
+      "weight": 400
+    },
+    "f-roboto-12-600": {
+      "family": "Roboto",
+      "size": 12,
+      "weight": 600
+    },
+    "f-roboto-10-600": {
+      "family": "Roboto",
+      "size": 10,
+      "weight": 600
+    },
+    "f-material-symbols-outlined-20-400": {
+      "family": "Material Symbols Outlined",
+      "size": 20,
+      "weight": 400
+    },
+    "f-roboto-20-700": {
+      "family": "Roboto",
+      "size": 20,
+      "weight": 700
+    },
+    "f-material-symbols-outlined-22-400": {
+      "family": "Material Symbols Outlined",
+      "size": 22,
+      "weight": 400
+    },
+    "f-material-symbols-outlined-18-400": {
+      "family": "Material Symbols Outlined",
+      "size": 18,
+      "weight": 400
+    },
+    "f-material-symbols-outlined-26-400": {
+      "family": "Material Symbols Outlined",
+      "size": 26,
+      "weight": 400
+    },
+    "f-roboto-18-700": {
+      "family": "Roboto",
+      "size": 18,
+      "weight": 700
+    },
+    "f-material-symbols-outlined-24-400": {
+      "family": "Material Symbols Outlined",
+      "size": 24,
+      "weight": 400
+    },
+    "f-roboto-12-500": {
+      "family": "Roboto",
+      "size": 12,
+      "weight": 500
+    },
+    "f-material-symbols-outlined-16-400": {
+      "family": "Material Symbols Outlined",
+      "size": 16,
+      "weight": 400
+    },
+    "f-roboto-11-600": {
+      "family": "Roboto",
+      "size": 11,
+      "weight": 600
+    },
+    "f-roboto-9-400": {
+      "family": "Roboto",
+      "size": 9,
+      "weight": 400
+    },
+    "f-roboto-14-400": {
+      "family": "Roboto",
+      "size": 14,
+      "weight": 400
+    },
+    "f-material-symbols-outlined-28-400": {
+      "family": "Material Symbols Outlined",
+      "size": 28,
+      "weight": 400
+    },
+    "f-roboto-18-400": {
+      "family": "Roboto",
+      "size": 18,
+      "weight": 400
+    },
+    "f-roboto-18-600": {
+      "family": "Roboto",
+      "size": 18,
+      "weight": 600
+    },
+    "f-roboto-20-400": {
+      "family": "Roboto",
+      "size": 20,
+      "weight": 400
+    },
+    "f-roboto-15-600": {
+      "family": "Roboto",
+      "size": 15,
+      "weight": 600
+    },
+    "f-roboto-24-600": {
+      "family": "Roboto",
+      "size": 24,
+      "weight": 600
+    },
+    "f-roboto-16-700": {
+      "family": "Roboto",
+      "size": 16,
+      "weight": 700
+    },
+    "f-roboto-22-400": {
+      "family": "Roboto",
+      "size": 22,
+      "weight": 400
+    },
+    "f-roboto-15-400": {
+      "family": "Roboto",
+      "size": 15,
+      "weight": 400
+    },
+    "f-material-symbols-outlined-44-400": {
+      "family": "Material Symbols Outlined",
+      "size": 44,
+      "weight": 400
+    },
+    "f-roboto-17-400": {
+      "family": "Roboto",
+      "size": 17,
+      "weight": 400
+    },
+    "f-material-symbols-outlined-32-400": {
+      "family": "Material Symbols Outlined",
+      "size": 32,
+      "weight": 400
+    },
+    "f-roboto-8-600": {
+      "family": "Roboto",
+      "size": 8,
+      "weight": 600
+    },
+    "f-roboto-7-600": {
+      "family": "Roboto",
+      "size": 7,
+      "weight": 600
+    },
+    "f-material-symbols-outlined-40-400": {
+      "family": "Material Symbols Outlined",
+      "size": 40,
+      "weight": 400
+    },
+    "f-material-symbols-outlined-64-400": {
+      "family": "Material Symbols Outlined",
+      "size": 64,
+      "weight": 400
+    },
+    "f-roboto-9-600": {
+      "family": "Roboto",
+      "size": 9,
+      "weight": 600
+    },
+    "f-roboto-8-400": {
+      "family": "Roboto",
+      "size": 8,
+      "weight": 400
+    },
+    "f-material-symbols-outlined-48-400": {
+      "family": "Material Symbols Outlined",
+      "size": 48,
+      "weight": 400
+    },
+    "f-roboto-17-700": {
+      "family": "Roboto",
+      "size": 17,
+      "weight": 700
+    },
+    "f-roboto-10-700": {
+      "family": "Roboto",
+      "size": 10,
+      "weight": 700
+    },
+    "f-roboto-12-700": {
+      "family": "Roboto",
+      "size": 12,
+      "weight": 700
+    },
+    "f-roboto-11-700": {
+      "family": "Roboto",
+      "size": 11,
+      "weight": 700
+    },
+    "f-roboto-8-700": {
+      "family": "Roboto",
+      "size": 8,
+      "weight": 700
+    },
+    "f-roboto-14-700": {
+      "family": "Roboto",
+      "size": 14,
+      "weight": 700
+    },
+    "f-roboto-17-600": {
+      "family": "Roboto",
+      "size": 17,
+      "weight": 600
+    },
+    "f-material-symbols-outlined-45-400": {
+      "family": "Material Symbols Outlined",
+      "size": 45,
+      "weight": 400
+    },
+    "f-material-symbols-outlined-36-400": {
+      "family": "Material Symbols Outlined",
+      "size": 36,
+      "weight": 400
+    },
+    "f-material-symbols-outlined-15-400": {
+      "family": "Material Symbols Outlined",
+      "size": 15,
+      "weight": 400
+    },
+    "f-material-symbols-outlined-17-400": {
+      "family": "Material Symbols Outlined",
+      "size": 17,
+      "weight": 400
+    },
+    "f-roboto-7-400": {
+      "family": "Roboto",
+      "size": 7,
+      "weight": 400
+    },
+    "f-roboto-15-700": {
+      "family": "Roboto",
+      "size": 15,
+      "weight": 700
+    },
+    "f-roboto-9-700": {
+      "family": "Roboto",
+      "size": 9,
+      "weight": 700
     }
   }
 }

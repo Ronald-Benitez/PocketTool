@@ -1,0 +1,388 @@
+{
+  "schema": 2,
+  "id": "13f-filtros",
+  "title": "13f · Filtros",
+  "page": "main",
+  "size": {
+    "w": 360,
+    "h": 600
+  },
+  "root": {
+    "id": "root",
+    "name": "13f · Filtros",
+    "type": "frame",
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 600,
+    "style": {
+      "fill": "c-ffffff"
+    },
+    "children": [
+      {
+        "id": "n1",
+        "name": "Filtrar y ordenar registros",
+        "x": 20,
+        "y": 16,
+        "w": 320,
+        "h": 30,
+        "type": "text",
+        "text": "Filtrar y ordenar registros",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-20-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n2",
+        "name": "icon.close",
+        "x": 320,
+        "y": 18,
+        "w": 22,
+        "h": 22,
+        "type": "text",
+        "text": "close",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-20-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n3",
+        "name": "filters.divider",
+        "x": 0,
+        "y": 56,
+        "w": 360,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "n4",
+        "name": "Filtros",
+        "x": 20,
+        "y": 76,
+        "w": 88,
+        "h": 30,
+        "type": "text",
+        "text": "Filtros",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-20-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n5",
+        "name": "Todavía no hay filtros.",
+        "x": 20,
+        "y": 108,
+        "w": 220,
+        "h": 25,
+        "type": "text",
+        "text": "Todavía no hay filtros.",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n6",
+        "name": "icon.add",
+        "x": 20,
+        "y": 146,
+        "w": 19.8,
+        "h": 19.8,
+        "type": "text",
+        "text": "add",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-material-symbols-outlined-18-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n7",
+        "name": "Agregar filtro",
+        "x": 44,
+        "y": 144,
+        "w": 136,
+        "h": 25,
+        "type": "text",
+        "text": "Agregar filtro",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-roboto-16-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n8",
+        "name": "Columnas avanzadas",
+        "x": 20,
+        "y": 190,
+        "w": 174,
+        "h": 25,
+        "type": "text",
+        "text": "Columnas avanzadas",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-16-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n9",
+        "name": "Incluye columnas técnicas y de u",
+        "x": 20,
+        "y": 218,
+        "w": 250,
+        "h": 47,
+        "type": "text",
+        "text": "Incluye columnas técnicas y de uso poco frecuente.",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n10",
+        "name": "filters.switch",
+        "x": 300,
+        "y": 218,
+        "w": 40,
+        "h": 22,
+        "type": "rect",
+        "style": {
+          "fill": "c-b6b6b6",
+          "radius": 11
+        }
+      },
+      {
+        "id": "n11",
+        "name": "filters.knob",
+        "x": 302,
+        "y": 221,
+        "w": 16,
+        "h": 16,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff",
+          "radius": 8
+        }
+      },
+      {
+        "id": "n12",
+        "name": "Ordenar por",
+        "x": 20,
+        "y": 292,
+        "w": 134,
+        "h": 30,
+        "type": "text",
+        "text": "Ordenar por",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-20-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n13",
+        "name": "filters.order",
+        "x": 20,
+        "y": 326,
+        "w": 232,
+        "h": 48,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 8
+        }
+      },
+      {
+        "id": "n14",
+        "name": "Fecha",
+        "x": 36,
+        "y": 340,
+        "w": 53,
+        "h": 25,
+        "type": "text",
+        "text": "Fecha",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n15",
+        "name": "icon.expand_more",
+        "x": 224,
+        "y": 340,
+        "w": 22,
+        "h": 22,
+        "type": "text",
+        "text": "expand_more",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-20-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n16",
+        "name": "filters.arrow",
+        "x": 264,
+        "y": 326,
+        "w": 44,
+        "h": 44,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 22
+        }
+      },
+      {
+        "id": "n17",
+        "name": "icon.arrow_upward",
+        "x": 274,
+        "y": 336,
+        "w": 22,
+        "h": 22,
+        "type": "text",
+        "text": "arrow_upward",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-material-symbols-outlined-20-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n18",
+        "name": "icon.delete",
+        "x": 330,
+        "y": 338,
+        "w": 22,
+        "h": 22,
+        "type": "text",
+        "text": "delete",
+        "style": {
+          "color": "c-d22626",
+          "font": "f-material-symbols-outlined-20-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n19",
+        "name": "icon.add",
+        "x": 20,
+        "y": 396,
+        "w": 19.8,
+        "h": 19.8,
+        "type": "text",
+        "text": "add",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-material-symbols-outlined-18-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n20",
+        "name": "Agregar orden",
+        "x": 44,
+        "y": 394,
+        "w": 127,
+        "h": 25,
+        "type": "text",
+        "text": "Agregar orden",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-roboto-16-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n21",
+        "name": "filters.footer.div",
+        "x": 0,
+        "y": 508,
+        "w": 360,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "n22",
+        "name": "filters.cancel",
+        "x": 20,
+        "y": 524,
+        "w": 152,
+        "h": 44,
+        "type": "rect",
+        "style": {
+          "stroke": "c-45adbf",
+          "strokeWidth": 1,
+          "radius": 8
+        }
+      },
+      {
+        "id": "n23",
+        "name": "Cancelar",
+        "x": 58.5,
+        "y": 534.8,
+        "w": 81,
+        "h": 25,
+        "type": "text",
+        "text": "Cancelar",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-roboto-16-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n24",
+        "name": "filters.accept",
+        "x": 188,
+        "y": 524,
+        "w": 152,
+        "h": 44,
+        "type": "rect",
+        "style": {
+          "fill": "c-45adbf",
+          "radius": 8
+        }
+      },
+      {
+        "id": "n25",
+        "name": "Aceptar",
+        "x": 231.5,
+        "y": 534.8,
+        "w": 71,
+        "h": 25,
+        "type": "text",
+        "text": "Aceptar",
+        "style": {
+          "color": "c-0f172a",
+          "font": "f-roboto-16-600",
+          "align": "left"
+        }
+      }
+    ]
+  },
+  "interactions": [],
+  "rev": 1
+}

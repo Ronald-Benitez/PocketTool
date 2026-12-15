@@ -1,0 +1,663 @@
+{
+  "schema": 2,
+  "id": "19f-revision",
+  "title": "19f · Revisión",
+  "page": "main",
+  "size": {
+    "w": 360,
+    "h": 880
+  },
+  "root": {
+    "id": "root",
+    "name": "19f · Revisión",
+    "type": "frame",
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 880,
+    "style": {
+      "fill": "c-ffffff"
+    },
+    "children": [
+      {
+        "id": "n1",
+        "name": "19f.title",
+        "x": 20,
+        "y": 16,
+        "w": 300,
+        "h": 30,
+        "type": "text",
+        "text": "Revisar factura",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-20-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n2",
+        "name": "19f.close",
+        "x": 320,
+        "y": 18,
+        "w": 22,
+        "h": 22,
+        "type": "text",
+        "text": "close",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-material-symbols-outlined-22-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n3",
+        "name": "19f.div",
+        "x": 0,
+        "y": 56,
+        "w": 360,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "n4",
+        "name": "19f.image",
+        "x": 20,
+        "y": 76,
+        "w": 320,
+        "h": 120,
+        "type": "rect",
+        "style": {
+          "fill": "c-f9f9f9",
+          "radius": 12
+        }
+      },
+      {
+        "id": "n5",
+        "name": "19f.image.icon",
+        "x": 176,
+        "y": 112,
+        "w": 32,
+        "h": 32,
+        "type": "text",
+        "text": "photo_camera",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-32-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n6",
+        "name": "19f.image.label",
+        "x": 20,
+        "y": 158,
+        "w": 320,
+        "h": 20,
+        "type": "text",
+        "text": "Foto de la factura",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-12-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n7",
+        "name": "19f.name.label",
+        "x": 20,
+        "y": 212,
+        "w": 220,
+        "h": 22,
+        "type": "text",
+        "text": "Nombre de la lista",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-14-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n8",
+        "name": "19f.name.field",
+        "x": 20,
+        "y": 234,
+        "w": 320,
+        "h": 48,
+        "type": "rect",
+        "style": {
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 10
+        }
+      },
+      {
+        "id": "n9",
+        "name": "19f.name.value",
+        "x": 34,
+        "y": 248,
+        "w": 280,
+        "h": 24,
+        "type": "text",
+        "text": "Mercado · 29/11",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n10",
+        "name": "19f.hint",
+        "x": 20,
+        "y": 290,
+        "w": 320,
+        "h": 40,
+        "type": "text",
+        "text": "Corrige los nombres o precios que el OCR haya leído mal antes de crear la lista.",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-12-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n11",
+        "name": "19f.totals",
+        "x": 20,
+        "y": 338,
+        "w": 320,
+        "h": 64,
+        "type": "rect",
+        "style": {
+          "fill": "c-f9f9f9",
+          "radius": 12
+        }
+      },
+      {
+        "id": "n12",
+        "name": "19f.total.receipt",
+        "x": 36,
+        "y": 350,
+        "w": 160,
+        "h": 18,
+        "type": "text",
+        "text": "Total de la factura",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-12-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n13",
+        "name": "19f.total.receipt.value",
+        "x": 240,
+        "y": 346,
+        "w": 80,
+        "h": 24,
+        "type": "text",
+        "text": "$55.00",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-16-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n14",
+        "name": "19f.total.items",
+        "x": 36,
+        "y": 374,
+        "w": 160,
+        "h": 18,
+        "type": "text",
+        "text": "Suma de ítems",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-12-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n15",
+        "name": "19f.total.items.value",
+        "x": 240,
+        "y": 370,
+        "w": 80,
+        "h": 24,
+        "type": "text",
+        "text": "$55.00",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-16-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n16",
+        "name": "19f.item418",
+        "x": 20,
+        "y": 418,
+        "w": 320,
+        "h": 140,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 12
+        }
+      },
+      {
+        "id": "n17",
+        "name": "19f.check418",
+        "x": 34,
+        "y": 430,
+        "w": 22,
+        "h": 22,
+        "type": "text",
+        "text": "check_circle",
+        "style": {
+          "color": "c-2bc281",
+          "font": "f-material-symbols-outlined-22-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n18",
+        "name": "19f.name418",
+        "x": 64,
+        "y": 426,
+        "w": 220,
+        "h": 40,
+        "type": "rect",
+        "style": {
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 8
+        }
+      },
+      {
+        "id": "n19",
+        "name": "19f.name.value418",
+        "x": 74,
+        "y": 436,
+        "w": 200,
+        "h": 24,
+        "type": "text",
+        "text": "Leche",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n20",
+        "name": "19f.delete418",
+        "x": 300,
+        "y": 432,
+        "w": 20,
+        "h": 20,
+        "type": "text",
+        "text": "delete",
+        "style": {
+          "color": "c-d22626",
+          "font": "f-material-symbols-outlined-20-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n21",
+        "name": "19f.price418",
+        "x": 64,
+        "y": 476,
+        "w": 130,
+        "h": 40,
+        "type": "rect",
+        "style": {
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 8
+        }
+      },
+      {
+        "id": "n22",
+        "name": "19f.price.value418",
+        "x": 74,
+        "y": 486,
+        "w": 110,
+        "h": 24,
+        "type": "text",
+        "text": "$25.00",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-14-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n23",
+        "name": "19f.qty418",
+        "x": 202,
+        "y": 476,
+        "w": 60,
+        "h": 40,
+        "type": "rect",
+        "style": {
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 8
+        }
+      },
+      {
+        "id": "n24",
+        "name": "19f.qty.value418",
+        "x": 202,
+        "y": 486,
+        "w": 60,
+        "h": 24,
+        "type": "text",
+        "text": "1",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-14-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n25",
+        "name": "19f.unit418",
+        "x": 270,
+        "y": 476,
+        "w": 60,
+        "h": 40,
+        "type": "rect",
+        "style": {
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 8
+        }
+      },
+      {
+        "id": "n26",
+        "name": "19f.unit.value418",
+        "x": 280,
+        "y": 486,
+        "w": 40,
+        "h": 24,
+        "type": "text",
+        "text": "u",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-14-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n27",
+        "name": "19f.item572",
+        "x": 20,
+        "y": 572,
+        "w": 320,
+        "h": 140,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 12
+        }
+      },
+      {
+        "id": "n28",
+        "name": "19f.check572",
+        "x": 34,
+        "y": 584,
+        "w": 22,
+        "h": 22,
+        "type": "text",
+        "text": "check_circle",
+        "style": {
+          "color": "c-2bc281",
+          "font": "f-material-symbols-outlined-22-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n29",
+        "name": "19f.name572",
+        "x": 64,
+        "y": 580,
+        "w": 220,
+        "h": 40,
+        "type": "rect",
+        "style": {
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 8
+        }
+      },
+      {
+        "id": "n30",
+        "name": "19f.name.value572",
+        "x": 74,
+        "y": 590,
+        "w": 200,
+        "h": 24,
+        "type": "text",
+        "text": "Pan",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n31",
+        "name": "19f.delete572",
+        "x": 300,
+        "y": 586,
+        "w": 20,
+        "h": 20,
+        "type": "text",
+        "text": "delete",
+        "style": {
+          "color": "c-d22626",
+          "font": "f-material-symbols-outlined-20-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n32",
+        "name": "19f.price572",
+        "x": 64,
+        "y": 630,
+        "w": 130,
+        "h": 40,
+        "type": "rect",
+        "style": {
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 8
+        }
+      },
+      {
+        "id": "n33",
+        "name": "19f.price.value572",
+        "x": 74,
+        "y": 640,
+        "w": 110,
+        "h": 24,
+        "type": "text",
+        "text": "$30.00",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-14-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n34",
+        "name": "19f.qty572",
+        "x": 202,
+        "y": 630,
+        "w": 60,
+        "h": 40,
+        "type": "rect",
+        "style": {
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 8
+        }
+      },
+      {
+        "id": "n35",
+        "name": "19f.qty.value572",
+        "x": 202,
+        "y": 640,
+        "w": 60,
+        "h": 24,
+        "type": "text",
+        "text": "1",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-14-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n36",
+        "name": "19f.unit572",
+        "x": 270,
+        "y": 630,
+        "w": 60,
+        "h": 40,
+        "type": "rect",
+        "style": {
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 8
+        }
+      },
+      {
+        "id": "n37",
+        "name": "19f.unit.value572",
+        "x": 280,
+        "y": 640,
+        "w": 40,
+        "h": 24,
+        "type": "text",
+        "text": "u",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-14-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n38",
+        "name": "19f.add",
+        "x": 20,
+        "y": 726,
+        "w": 320,
+        "h": 44,
+        "type": "rect",
+        "style": {
+          "stroke": "c-45adbf",
+          "strokeWidth": 1,
+          "radius": 12
+        }
+      },
+      {
+        "id": "n39",
+        "name": "19f.add.label",
+        "x": 20,
+        "y": 737,
+        "w": 320,
+        "h": 24,
+        "type": "text",
+        "text": "Agregar ítem",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-roboto-15-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n40",
+        "name": "19f.footer.div",
+        "x": 0,
+        "y": 800,
+        "w": 360,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "n41",
+        "name": "19f.cancel",
+        "x": 20,
+        "y": 816,
+        "w": 152,
+        "h": 44,
+        "type": "rect",
+        "style": {
+          "stroke": "c-45adbf",
+          "strokeWidth": 1,
+          "radius": 12
+        }
+      },
+      {
+        "id": "n42",
+        "name": "19f.cancel.label",
+        "x": 20,
+        "y": 827,
+        "w": 152,
+        "h": 24,
+        "type": "text",
+        "text": "Cancelar",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-roboto-15-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n43",
+        "name": "19f.accept",
+        "x": 188,
+        "y": 816,
+        "w": 152,
+        "h": 44,
+        "type": "rect",
+        "style": {
+          "fill": "c-45adbf",
+          "radius": 12
+        }
+      },
+      {
+        "id": "n44",
+        "name": "19f.accept.label",
+        "x": 188,
+        "y": 827,
+        "w": 152,
+        "h": 24,
+        "type": "text",
+        "text": "Crear lista",
+        "style": {
+          "color": "c-0f172a",
+          "font": "f-roboto-15-600",
+          "align": "left"
+        }
+      }
+    ]
+  },
+  "interactions": [],
+  "rev": 1
+}

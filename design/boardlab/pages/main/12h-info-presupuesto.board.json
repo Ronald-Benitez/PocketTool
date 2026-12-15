@@ -1,0 +1,71 @@
+{
+  "schema": 2,
+  "id": "12h-info-presupuesto",
+  "title": "12h · Info Presupuesto",
+  "page": "main",
+  "size": {
+    "w": 320,
+    "h": 170
+  },
+  "root": {
+    "id": "root",
+    "name": "12h · Info Presupuesto",
+    "type": "frame",
+    "x": 0,
+    "y": 0,
+    "w": 320,
+    "h": 170,
+    "style": {
+      "fill": "c-ffffff"
+    },
+    "children": [
+      {
+        "id": "n1",
+        "name": "Presupuesto",
+        "x": 20,
+        "y": 16,
+        "w": 134,
+        "h": 30,
+        "type": "text",
+        "text": "Presupuesto",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-20-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n2",
+        "name": "icon.close",
+        "x": 280,
+        "y": 18,
+        "w": 22,
+        "h": 22,
+        "type": "text",
+        "text": "close",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-20-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n3",
+        "name": "Plan versus real y saldo esperad",
+        "x": 20,
+        "y": 56,
+        "w": 280,
+        "h": 47,
+        "type": "text",
+        "text": "Plan versus real y saldo esperado.",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-16-400",
+          "align": "left"
+        }
+      }
+    ]
+  },
+  "interactions": [],
+  "rev": 1
+}

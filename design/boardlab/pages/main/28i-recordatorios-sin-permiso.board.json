@@ -1,0 +1,1017 @@
+{
+  "schema": 2,
+  "id": "28i-recordatorios-sin-permiso",
+  "title": "28i · Recordatorios · Sin permiso",
+  "page": "main",
+  "size": {
+    "w": 411,
+    "h": 1120
+  },
+  "root": {
+    "id": "root",
+    "name": "28i · Recordatorios · Sin permiso",
+    "type": "frame",
+    "x": 0,
+    "y": 0,
+    "w": 411,
+    "h": 1120,
+    "style": {
+      "fill": "c-ffffff"
+    },
+    "children": [
+      {
+        "id": "n1",
+        "name": "status.time",
+        "x": 18,
+        "y": 6,
+        "w": 40,
+        "h": 16,
+        "type": "text",
+        "text": "7:40",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-10-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n2",
+        "name": "status.signal",
+        "x": 345,
+        "y": 5,
+        "w": 16,
+        "h": 16,
+        "type": "text",
+        "text": "signal_cellular_alt",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-material-symbols-outlined-15-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n3",
+        "name": "status.wifi",
+        "x": 365,
+        "y": 5,
+        "w": 16,
+        "h": 16,
+        "type": "text",
+        "text": "wifi",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-material-symbols-outlined-15-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n4",
+        "name": "status.battery",
+        "x": 385,
+        "y": 5,
+        "w": 16,
+        "h": 16,
+        "type": "text",
+        "text": "battery_full",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-material-symbols-outlined-15-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n5",
+        "name": "header.bg",
+        "x": 0,
+        "y": 24,
+        "w": 411,
+        "h": 56,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff"
+        }
+      },
+      {
+        "id": "n6",
+        "name": "header.back",
+        "x": 16,
+        "y": 40,
+        "w": 24,
+        "h": 24,
+        "type": "text",
+        "text": "arrow_back",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-material-symbols-outlined-22-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n7",
+        "name": "group.pill",
+        "x": 244,
+        "y": 32,
+        "w": 151,
+        "h": 40,
+        "type": "rect",
+        "style": {
+          "fill": "c-f9f9f9",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 20
+        }
+      },
+      {
+        "id": "n8",
+        "name": "group.icon",
+        "x": 254,
+        "y": 44,
+        "w": 16,
+        "h": 16,
+        "type": "text",
+        "text": "folder",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-material-symbols-outlined-15-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n9",
+        "name": "group.name",
+        "x": 276,
+        "y": 38,
+        "w": 110,
+        "h": 16,
+        "type": "text",
+        "text": "Casa",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-11-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n10",
+        "name": "group.period",
+        "x": 276,
+        "y": 54,
+        "w": 110,
+        "h": 12,
+        "type": "text",
+        "text": "Diciembre 2026",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-9-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n11",
+        "name": "group.chev",
+        "x": 370,
+        "y": 44,
+        "w": 16,
+        "h": 16,
+        "type": "text",
+        "text": "expand_more",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-15-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n12",
+        "name": "header.divider",
+        "x": 0,
+        "y": 80,
+        "w": 411,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "n13",
+        "name": "header.title",
+        "x": 60,
+        "y": 39,
+        "w": 142,
+        "h": 27,
+        "type": "text",
+        "text": "Notificaciones",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-22-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n14",
+        "name": "intro",
+        "x": 16,
+        "y": 96,
+        "w": 199,
+        "h": 16,
+        "type": "text",
+        "text": "Elige qué te recordamos y cuándo.",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-13-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n15",
+        "name": "perm.card",
+        "x": 16,
+        "y": 128,
+        "w": 379,
+        "h": 150,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 20
+        }
+      },
+      {
+        "id": "n16",
+        "name": "perm.title",
+        "x": 32,
+        "y": 148,
+        "w": 174,
+        "h": 18,
+        "type": "text",
+        "text": "Permiso de notificaciones",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-15-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n17",
+        "name": "perm.value",
+        "x": 32,
+        "y": 172,
+        "w": 47,
+        "h": 15,
+        "type": "text",
+        "text": "Sin pedir",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-12-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n18",
+        "name": "perm.switch",
+        "x": 331,
+        "y": 146,
+        "w": 44,
+        "h": 26,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff",
+          "radius": 13
+        }
+      },
+      {
+        "id": "n19",
+        "name": "perm.btn",
+        "x": 32,
+        "y": 208,
+        "w": 170,
+        "h": 40,
+        "type": "rect",
+        "style": {
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 12
+        }
+      },
+      {
+        "id": "n20",
+        "name": "perm.btn.label",
+        "x": 52,
+        "y": 218,
+        "w": 46,
+        "h": 16,
+        "type": "text",
+        "text": "Permitir",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-13-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n21",
+        "name": "perm.hint",
+        "x": 212,
+        "y": 218,
+        "w": 166,
+        "h": 14,
+        "type": "text",
+        "text": "Android pedirá el permiso una vez",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-11-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n22",
+        "name": "hour.card",
+        "x": 16,
+        "y": 294,
+        "w": 379,
+        "h": 76,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 20
+        }
+      },
+      {
+        "id": "n23",
+        "name": "hour.title",
+        "x": 32,
+        "y": 310,
+        "w": 169,
+        "h": 17,
+        "type": "text",
+        "text": "Recordatorios automáticos",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-14-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n24",
+        "name": "hour.desc",
+        "x": 32,
+        "y": 332,
+        "w": 214,
+        "h": 14,
+        "type": "text",
+        "text": "Hora del aviso para fijos, créditos y vehículo",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-11-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n25",
+        "name": "hour.value",
+        "x": 330,
+        "y": 316,
+        "w": 35,
+        "h": 17,
+        "type": "text",
+        "text": "09:00",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-roboto-14-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n26",
+        "name": "hour.chev",
+        "x": 356,
+        "y": 336,
+        "w": 22,
+        "h": 22,
+        "type": "text",
+        "text": "chevron_right",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n27",
+        "name": "src.card",
+        "x": 16,
+        "y": 386,
+        "w": 379,
+        "h": 332,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 20
+        }
+      },
+      {
+        "id": "n28",
+        "name": "src.title",
+        "x": 32,
+        "y": 402,
+        "w": 50,
+        "h": 17,
+        "type": "text",
+        "text": "Fuentes",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-14-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n29",
+        "name": "src.fixed.name",
+        "x": 32,
+        "y": 432,
+        "w": 162,
+        "h": 16,
+        "type": "text",
+        "text": "Compromisos y gastos fijos",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-13-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n30",
+        "name": "src.fixed.desc",
+        "x": 32,
+        "y": 452,
+        "w": 117,
+        "h": 14,
+        "type": "text",
+        "text": "Aviso el día configurado",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-11-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n31",
+        "name": "src.fixed.track",
+        "x": 331,
+        "y": 438,
+        "w": 44,
+        "h": 26,
+        "type": "rect",
+        "style": {
+          "fill": "c-45adbf",
+          "radius": 13
+        }
+      },
+      {
+        "id": "n32",
+        "name": "src.fixed.knob",
+        "x": 352,
+        "y": 441,
+        "w": 20,
+        "h": 20,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff",
+          "radius": 10
+        }
+      },
+      {
+        "id": "n33",
+        "name": "src.financing.name",
+        "x": 32,
+        "y": 500,
+        "w": 96,
+        "h": 16,
+        "type": "text",
+        "text": "Financiamientos",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-13-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n34",
+        "name": "src.financing.desc",
+        "x": 32,
+        "y": 520,
+        "w": 147,
+        "h": 14,
+        "type": "text",
+        "text": "Cuota pendiente más próxima",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-11-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n35",
+        "name": "src.financing.track",
+        "x": 331,
+        "y": 506,
+        "w": 44,
+        "h": 26,
+        "type": "rect",
+        "style": {
+          "fill": "c-45adbf",
+          "radius": 13
+        }
+      },
+      {
+        "id": "n36",
+        "name": "src.financing.knob",
+        "x": 352,
+        "y": 509,
+        "w": 20,
+        "h": 20,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff",
+          "radius": 10
+        }
+      },
+      {
+        "id": "n37",
+        "name": "src.div.1",
+        "x": 32,
+        "y": 492,
+        "w": 347,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "n38",
+        "name": "src.vehicle.name",
+        "x": 32,
+        "y": 568,
+        "w": 50,
+        "h": 16,
+        "type": "text",
+        "text": "Vehículo",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-13-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n39",
+        "name": "src.vehicle.desc",
+        "x": 32,
+        "y": 588,
+        "w": 120,
+        "h": 14,
+        "type": "text",
+        "text": "Recordatorios con fecha",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-11-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n40",
+        "name": "src.vehicle.track",
+        "x": 331,
+        "y": 574,
+        "w": 44,
+        "h": 26,
+        "type": "rect",
+        "style": {
+          "fill": "c-45adbf",
+          "radius": 13
+        }
+      },
+      {
+        "id": "n41",
+        "name": "src.vehicle.knob",
+        "x": 352,
+        "y": 577,
+        "w": 20,
+        "h": 20,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff",
+          "radius": 10
+        }
+      },
+      {
+        "id": "n42",
+        "name": "src.div.2",
+        "x": 32,
+        "y": 560,
+        "w": 347,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "n43",
+        "name": "src.manual.name",
+        "x": 32,
+        "y": 636,
+        "w": 141,
+        "h": 16,
+        "type": "text",
+        "text": "Recordatorios manuales",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-13-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n44",
+        "name": "src.manual.desc",
+        "x": 32,
+        "y": 656,
+        "w": 102,
+        "h": 14,
+        "type": "text",
+        "text": "Fecha y hora propias",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-11-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n45",
+        "name": "src.manual.track",
+        "x": 331,
+        "y": 642,
+        "w": 44,
+        "h": 26,
+        "type": "rect",
+        "style": {
+          "fill": "c-45adbf",
+          "radius": 13
+        }
+      },
+      {
+        "id": "n46",
+        "name": "src.manual.knob",
+        "x": 352,
+        "y": 645,
+        "w": 20,
+        "h": 20,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff",
+          "radius": 10
+        }
+      },
+      {
+        "id": "n47",
+        "name": "src.div.3",
+        "x": 32,
+        "y": 628,
+        "w": 347,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "n48",
+        "name": "privacy.card",
+        "x": 16,
+        "y": 734,
+        "w": 379,
+        "h": 84,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 20
+        }
+      },
+      {
+        "id": "n49",
+        "name": "privacy.title",
+        "x": 32,
+        "y": 752,
+        "w": 100,
+        "h": 17,
+        "type": "text",
+        "text": "Mostrar montos",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-14-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n50",
+        "name": "privacy.desc",
+        "x": 32,
+        "y": 774,
+        "w": 242,
+        "h": 14,
+        "type": "text",
+        "text": "Si lo apagas, el aviso solo nombra el compromiso",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-11-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n51",
+        "name": "privacy.track",
+        "x": 331,
+        "y": 758,
+        "w": 44,
+        "h": 26,
+        "type": "rect",
+        "style": {
+          "fill": "c-45adbf",
+          "radius": 13
+        }
+      },
+      {
+        "id": "n52",
+        "name": "privacy.knob",
+        "x": 352,
+        "y": 761,
+        "w": 20,
+        "h": 20,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff",
+          "radius": 10
+        }
+      },
+      {
+        "id": "n53",
+        "name": "next.card",
+        "x": 16,
+        "y": 834,
+        "w": 379,
+        "h": 216,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 20
+        }
+      },
+      {
+        "id": "n54",
+        "name": "next.title",
+        "x": 32,
+        "y": 850,
+        "w": 60,
+        "h": 17,
+        "type": "text",
+        "text": "Próximos",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-14-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n55",
+        "name": "next.empty.hint",
+        "x": 32,
+        "y": 872,
+        "w": 133,
+        "h": 14,
+        "type": "text",
+        "text": "Los 3 avisos más cercanos",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-11-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n56",
+        "name": "next.0.icon",
+        "x": 32,
+        "y": 900,
+        "w": 26,
+        "h": 26,
+        "type": "text",
+        "text": "event_repeat",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-20-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n57",
+        "name": "next.0.name",
+        "x": 64,
+        "y": 898,
+        "w": 34,
+        "h": 16,
+        "type": "text",
+        "text": "Renta",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-13-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n58",
+        "name": "next.0.when",
+        "x": 64,
+        "y": 916,
+        "w": 55,
+        "h": 14,
+        "type": "text",
+        "text": "Hoy · 09:00",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-11-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n59",
+        "name": "next.1.icon",
+        "x": 32,
+        "y": 948,
+        "w": 26,
+        "h": 26,
+        "type": "text",
+        "text": "credit_card",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-20-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n60",
+        "name": "next.1.name",
+        "x": 64,
+        "y": 946,
+        "w": 59,
+        "h": 16,
+        "type": "text",
+        "text": "Pago Visa",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-13-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n61",
+        "name": "next.1.when",
+        "x": 64,
+        "y": 964,
+        "w": 76,
+        "h": 14,
+        "type": "text",
+        "text": "Mañana · 09:00",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-11-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n62",
+        "name": "next.div.1",
+        "x": 32,
+        "y": 938,
+        "w": 347,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "n63",
+        "name": "next.2.icon",
+        "x": 32,
+        "y": 996,
+        "w": 26,
+        "h": 26,
+        "type": "text",
+        "text": "directions_car",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-20-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n64",
+        "name": "next.2.name",
+        "x": 64,
+        "y": 994,
+        "w": 101,
+        "h": 16,
+        "type": "text",
+        "text": "Cambio de aceite",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-13-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n65",
+        "name": "next.2.when",
+        "x": 64,
+        "y": 1012,
+        "w": 45,
+        "h": 14,
+        "type": "text",
+        "text": "En 5 días",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-11-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n66",
+        "name": "next.div.2",
+        "x": 32,
+        "y": 986,
+        "w": 347,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "n67",
+        "name": "help.icon",
+        "x": 16,
+        "y": 1070,
+        "w": 24,
+        "h": 24,
+        "type": "text",
+        "text": "help_outline",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-18-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n68",
+        "name": "help.label",
+        "x": 42,
+        "y": 1070,
+        "w": 127,
+        "h": 16,
+        "type": "text",
+        "text": "Ayuda · Recordatorios",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-13-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n69",
+        "name": "help.chev",
+        "x": 379,
+        "y": 1070,
+        "w": 24,
+        "h": 24,
+        "type": "text",
+        "text": "chevron_right",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-18-400",
+          "align": "left"
+        }
+      }
+    ]
+  },
+  "interactions": [],
+  "rev": 1
+}

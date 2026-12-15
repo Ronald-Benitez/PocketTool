@@ -1,0 +1,875 @@
+{
+  "schema": 2,
+  "id": "23b-ayuda-tema",
+  "title": "23b · Ayuda · Tema",
+  "page": "main",
+  "size": {
+    "w": 411,
+    "h": 1280
+  },
+  "root": {
+    "id": "root",
+    "name": "23b · Ayuda · Tema",
+    "type": "frame",
+    "x": 0,
+    "y": 0,
+    "w": 411,
+    "h": 1280,
+    "style": {
+      "fill": "c-ffffff"
+    },
+    "children": [
+      {
+        "id": "n1",
+        "name": "status.time",
+        "x": 18,
+        "y": 6,
+        "w": 34,
+        "h": 16,
+        "type": "text",
+        "text": "7:40",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-11-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n2",
+        "name": "status.signal",
+        "x": 307,
+        "y": 5,
+        "w": 16,
+        "h": 16,
+        "type": "text",
+        "text": "signal_cellular_alt",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-material-symbols-outlined-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n3",
+        "name": "status.wifi",
+        "x": 327,
+        "y": 5,
+        "w": 16,
+        "h": 16,
+        "type": "text",
+        "text": "wifi",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-material-symbols-outlined-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n4",
+        "name": "status.battery",
+        "x": 347,
+        "y": 5,
+        "w": 16,
+        "h": 16,
+        "type": "text",
+        "text": "battery_full",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-material-symbols-outlined-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n5",
+        "name": "header.bg",
+        "x": 0,
+        "y": 24,
+        "w": 411,
+        "h": 56,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff"
+        }
+      },
+      {
+        "id": "n6",
+        "name": "header.menu",
+        "x": 16,
+        "y": 40,
+        "w": 24,
+        "h": 24,
+        "type": "text",
+        "text": "menu",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-material-symbols-outlined-24-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n7",
+        "name": "header.title",
+        "x": 60,
+        "y": 39,
+        "w": 150,
+        "h": 30,
+        "type": "text",
+        "text": "Ayuda",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-20-700",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n8",
+        "name": "header.divider",
+        "x": 0,
+        "y": 80,
+        "w": 411,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "n9",
+        "name": "group.pill",
+        "x": 222,
+        "y": 40,
+        "w": 173,
+        "h": 40,
+        "type": "rect",
+        "style": {
+          "fill": "c-f9f9f9",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 20
+        }
+      },
+      {
+        "id": "n10",
+        "name": "group.folder",
+        "x": 232,
+        "y": 51,
+        "w": 18,
+        "h": 18,
+        "type": "text",
+        "text": "folder",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-material-symbols-outlined-18-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n11",
+        "name": "group.name",
+        "x": 256,
+        "y": 45,
+        "w": 115,
+        "h": 16,
+        "type": "text",
+        "text": "Default Group",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-11-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n12",
+        "name": "group.period",
+        "x": 256,
+        "y": 61,
+        "w": 115,
+        "h": 14,
+        "type": "text",
+        "text": "Noviembre 2026",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-9-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n13",
+        "name": "group.chevron",
+        "x": 373,
+        "y": 51,
+        "w": 16,
+        "h": 16,
+        "type": "text",
+        "text": "expand_more",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n14",
+        "name": "topic.back.icon",
+        "x": 16,
+        "y": 100,
+        "w": 18,
+        "h": 18,
+        "type": "text",
+        "text": "arrow_back",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-material-symbols-outlined-18-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n15",
+        "name": "topic.back",
+        "x": 40,
+        "y": 99,
+        "w": 180,
+        "h": 20,
+        "type": "text",
+        "text": "Volver a la ayuda",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-roboto-12-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n16",
+        "name": "topic.title",
+        "x": 16,
+        "y": 132,
+        "w": 379,
+        "h": 30,
+        "type": "text",
+        "text": "Primeros pasos",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-24-700",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n17",
+        "name": "topic.summary",
+        "x": 16,
+        "y": 170,
+        "w": 379,
+        "h": 24,
+        "type": "text",
+        "text": "Crea tu primer grupo y agrega tu primer registro.",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-13-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n18",
+        "name": "topic.read",
+        "x": 16,
+        "y": 198,
+        "w": 200,
+        "h": 16,
+        "type": "text",
+        "text": "1 min de lectura",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-10-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n19",
+        "name": "topic.what.title",
+        "x": 16,
+        "y": 230,
+        "w": 379,
+        "h": 24,
+        "type": "text",
+        "text": "Qué es",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-17-700",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n20",
+        "name": "topic.what.body",
+        "x": 16,
+        "y": 258,
+        "w": 379,
+        "h": 60,
+        "type": "text",
+        "text": "PocketTool organiza tus finanzas por grupos mensuales. Cada grupo contiene registros, una meta, presupuestos y resúmenes de un mes.",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-13-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n21",
+        "name": "topic.how.title",
+        "x": 16,
+        "y": 334,
+        "w": 379,
+        "h": 24,
+        "type": "text",
+        "text": "Cómo funciona",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-17-700",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n22",
+        "name": "topic.how.body",
+        "x": 16,
+        "y": 362,
+        "w": 379,
+        "h": 60,
+        "type": "text",
+        "text": "Un registro pertenece a un grupo y afecta su balance según su tipo: ingreso suma, gasto resta y transferencia mueve dinero entre cuentas.",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-13-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n23",
+        "name": "topic.steps.title",
+        "x": 16,
+        "y": 440,
+        "w": 379,
+        "h": 24,
+        "type": "text",
+        "text": "Paso a paso",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-17-700",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n24",
+        "name": "topic.step0.circle",
+        "x": 16,
+        "y": 466,
+        "w": 24,
+        "h": 24,
+        "type": "rect",
+        "style": {
+          "fill": "c-45adbf",
+          "radius": 12
+        }
+      },
+      {
+        "id": "n25",
+        "name": "topic.step0.n",
+        "x": 16,
+        "y": 470,
+        "w": 24,
+        "h": 16,
+        "type": "text",
+        "text": "1",
+        "style": {
+          "color": "c-0f172a",
+          "font": "f-roboto-10-700",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n26",
+        "name": "topic.step0.text",
+        "x": 48,
+        "y": 466,
+        "w": 320,
+        "h": 40,
+        "type": "text",
+        "text": "Crea un grupo con su mes, año y meta.",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-12-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n27",
+        "name": "topic.step1.circle",
+        "x": 16,
+        "y": 514,
+        "w": 24,
+        "h": 24,
+        "type": "rect",
+        "style": {
+          "fill": "c-45adbf",
+          "radius": 12
+        }
+      },
+      {
+        "id": "n28",
+        "name": "topic.step1.n",
+        "x": 16,
+        "y": 518,
+        "w": 24,
+        "h": 16,
+        "type": "text",
+        "text": "2",
+        "style": {
+          "color": "c-0f172a",
+          "font": "f-roboto-10-700",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n29",
+        "name": "topic.step1.text",
+        "x": 48,
+        "y": 514,
+        "w": 320,
+        "h": 40,
+        "type": "text",
+        "text": "Crea las categorías y métodos de pago que uses.",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-12-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n30",
+        "name": "topic.step2.circle",
+        "x": 16,
+        "y": 562,
+        "w": 24,
+        "h": 24,
+        "type": "rect",
+        "style": {
+          "fill": "c-45adbf",
+          "radius": 12
+        }
+      },
+      {
+        "id": "n31",
+        "name": "topic.step2.n",
+        "x": 16,
+        "y": 566,
+        "w": 24,
+        "h": 16,
+        "type": "text",
+        "text": "3",
+        "style": {
+          "color": "c-0f172a",
+          "font": "f-roboto-10-700",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n32",
+        "name": "topic.step2.text",
+        "x": 48,
+        "y": 562,
+        "w": 320,
+        "h": 40,
+        "type": "text",
+        "text": "Abre Registros y agrega tu primer ingreso o gasto.",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-12-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n33",
+        "name": "topic.example",
+        "x": 16,
+        "y": 622,
+        "w": 379,
+        "h": 100,
+        "type": "rect",
+        "style": {
+          "fill": "c-f9f9f9",
+          "radius": 12
+        }
+      },
+      {
+        "id": "n34",
+        "name": "topic.example.title",
+        "x": 32,
+        "y": 634,
+        "w": 200,
+        "h": 18,
+        "type": "text",
+        "text": "Ejemplo",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-12-700",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n35",
+        "name": "topic.example.body",
+        "x": 32,
+        "y": 656,
+        "w": 340,
+        "h": 52,
+        "type": "text",
+        "text": "Grupo Octubre 2026 con meta 10,000. Agregas ingreso 5,000 y gasto 1,250. El balance del grupo es 3,750.",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-11-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n36",
+        "name": "topic.tips",
+        "x": 16,
+        "y": 742,
+        "w": 379,
+        "h": 100,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 12
+        }
+      },
+      {
+        "id": "n37",
+        "name": "topic.tips.title",
+        "x": 32,
+        "y": 754,
+        "w": 200,
+        "h": 18,
+        "type": "text",
+        "text": "Consejos",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-12-700",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n38",
+        "name": "topic.tips.body",
+        "x": 32,
+        "y": 776,
+        "w": 340,
+        "h": 52,
+        "type": "text",
+        "text": "Crea categorías y métodos de pago antes de agregar registros para organizar cada movimiento desde el inicio.",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-11-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n39",
+        "name": "topic.warning",
+        "x": 16,
+        "y": 862,
+        "w": 379,
+        "h": 76,
+        "type": "rect",
+        "style": {
+          "fill": "c-f9f9f9",
+          "radius": 12
+        }
+      },
+      {
+        "id": "n40",
+        "name": "topic.warning.icon",
+        "x": 30,
+        "y": 876,
+        "w": 16,
+        "h": 16,
+        "type": "text",
+        "text": "warning",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-material-symbols-outlined-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n41",
+        "name": "topic.warning.title",
+        "x": 54,
+        "y": 874,
+        "w": 300,
+        "h": 18,
+        "type": "text",
+        "text": "Error común",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-11-700",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n42",
+        "name": "topic.warning.body",
+        "x": 54,
+        "y": 894,
+        "w": 325,
+        "h": 34,
+        "type": "text",
+        "text": "Los registros necesitan un grupo seleccionado. Si cambias de grupo, también cambian las listas y los resúmenes.",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-10-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n43",
+        "name": "topic.related.title",
+        "x": 16,
+        "y": 968,
+        "w": 379,
+        "h": 24,
+        "type": "text",
+        "text": "Temas relacionados",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-17-700",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n44",
+        "name": "topic.related.card",
+        "x": 16,
+        "y": 996,
+        "w": 379,
+        "h": 148,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 16
+        }
+      },
+      {
+        "id": "n45",
+        "name": "topic.related1.icon",
+        "x": 32,
+        "y": 1016,
+        "w": 22,
+        "h": 22,
+        "type": "text",
+        "text": "folder",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-material-symbols-outlined-22-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n46",
+        "name": "topic.related1.title",
+        "x": 64,
+        "y": 1010,
+        "w": 280,
+        "h": 20,
+        "type": "text",
+        "text": "Grupos",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-13-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n47",
+        "name": "topic.related1.sub",
+        "x": 64,
+        "y": 1032,
+        "w": 280,
+        "h": 28,
+        "type": "text",
+        "text": "Entiende el contenedor de periodo que guarda todos tus datos.",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-10-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n48",
+        "name": "topic.related1.chev",
+        "x": 364,
+        "y": 1018,
+        "w": 20,
+        "h": 20,
+        "type": "text",
+        "text": "chevron_right",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-20-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n49",
+        "name": "topic.related.div",
+        "x": 32,
+        "y": 1070,
+        "w": 347,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "n50",
+        "name": "topic.related2.icon",
+        "x": 32,
+        "y": 1090,
+        "w": 22,
+        "h": 22,
+        "type": "text",
+        "text": "receipt_long",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-material-symbols-outlined-22-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n51",
+        "name": "topic.related2.title",
+        "x": 64,
+        "y": 1084,
+        "w": 280,
+        "h": 20,
+        "type": "text",
+        "text": "Registros",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-13-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n52",
+        "name": "topic.related2.sub",
+        "x": 64,
+        "y": 1106,
+        "w": 280,
+        "h": 28,
+        "type": "text",
+        "text": "Aprende cómo los ingresos, gastos y transferencias cambian tu balance.",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-10-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n53",
+        "name": "topic.related2.chev",
+        "x": 364,
+        "y": 1092,
+        "w": 20,
+        "h": 20,
+        "type": "text",
+        "text": "chevron_right",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-20-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n54",
+        "name": "topic.share.bg",
+        "x": 16,
+        "y": 1160,
+        "w": 379,
+        "h": 44,
+        "type": "rect",
+        "style": {
+          "stroke": "c-45adbf",
+          "strokeWidth": 1,
+          "radius": 12
+        }
+      },
+      {
+        "id": "n55",
+        "name": "topic.share.icon",
+        "x": 32,
+        "y": 1172,
+        "w": 20,
+        "h": 20,
+        "type": "text",
+        "text": "share",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-material-symbols-outlined-20-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n56",
+        "name": "topic.share.label",
+        "x": 62,
+        "y": 1174,
+        "w": 300,
+        "h": 20,
+        "type": "text",
+        "text": "Compartir ayuda",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-roboto-13-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n57",
+        "name": "topic.share.hit",
+        "x": 16,
+        "y": 1160,
+        "w": 379,
+        "h": 44,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff",
+          "radius": 12,
+          "opacity": 0.01
+        }
+      },
+      {
+        "id": "n58",
+        "name": "topic.share.note",
+        "x": 16,
+        "y": 1214,
+        "w": 379,
+        "h": 16,
+        "type": "text",
+        "text": "Markdown con título, resumen y pregunta guía.",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-10-400",
+          "align": "left"
+        }
+      }
+    ]
+  },
+  "interactions": [],
+  "rev": 1
+}

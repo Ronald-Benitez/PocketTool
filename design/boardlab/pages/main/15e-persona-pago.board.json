@@ -1,0 +1,401 @@
+{
+  "schema": 2,
+  "id": "15e-persona-pago",
+  "title": "15e · Persona · Pago",
+  "page": "main",
+  "size": {
+    "w": 360,
+    "h": 620
+  },
+  "root": {
+    "id": "root",
+    "name": "15e · Persona · Pago",
+    "type": "frame",
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 620,
+    "style": {
+      "fill": "c-ffffff"
+    },
+    "children": [
+      {
+        "id": "n1",
+        "name": "pay.title",
+        "x": 20,
+        "y": 16,
+        "w": 300,
+        "h": 30,
+        "type": "text",
+        "text": "Registrar pago · Maria",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-20-700",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n2",
+        "name": "pay.close",
+        "x": 320,
+        "y": 18,
+        "w": 22,
+        "h": 22,
+        "type": "text",
+        "text": "close",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-material-symbols-outlined-22-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n3",
+        "name": "pay.div",
+        "x": 0,
+        "y": 56,
+        "w": 360,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "n4",
+        "name": "pay.hint",
+        "x": 20,
+        "y": 76,
+        "w": 320,
+        "h": 18,
+        "type": "text",
+        "text": "Puedes pagar parte del saldo.",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-10-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n5",
+        "name": "pay.direction.label",
+        "x": 20,
+        "y": 108,
+        "w": 200,
+        "h": 18,
+        "type": "text",
+        "text": "Registrar pago",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-12-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n6",
+        "name": "pay.direction.field",
+        "x": 20,
+        "y": 128,
+        "w": 320,
+        "h": 42,
+        "type": "rect",
+        "style": {
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 10
+        }
+      },
+      {
+        "id": "n7",
+        "name": "pay.direction.value",
+        "x": 34,
+        "y": 139,
+        "w": 250,
+        "h": 20,
+        "type": "text",
+        "text": "Ella me pagó",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-13-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n8",
+        "name": "pay.direction.chev",
+        "x": 324,
+        "y": 139,
+        "w": 18,
+        "h": 18,
+        "type": "text",
+        "text": "expand_more",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-18-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n9",
+        "name": "pay.amount.label",
+        "x": 20,
+        "y": 190,
+        "w": 200,
+        "h": 18,
+        "type": "text",
+        "text": "Monto",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-12-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n10",
+        "name": "pay.amount.field",
+        "x": 20,
+        "y": 210,
+        "w": 320,
+        "h": 42,
+        "type": "rect",
+        "style": {
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 10
+        }
+      },
+      {
+        "id": "n11",
+        "name": "pay.amount.value",
+        "x": 34,
+        "y": 221,
+        "w": 250,
+        "h": 20,
+        "type": "text",
+        "text": "$30.00",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-13-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n12",
+        "name": "pay.date.label",
+        "x": 20,
+        "y": 272,
+        "w": 200,
+        "h": 18,
+        "type": "text",
+        "text": "Fecha",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-12-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n13",
+        "name": "pay.date.field",
+        "x": 20,
+        "y": 292,
+        "w": 320,
+        "h": 42,
+        "type": "rect",
+        "style": {
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 10
+        }
+      },
+      {
+        "id": "n14",
+        "name": "pay.date.value",
+        "x": 34,
+        "y": 303,
+        "w": 250,
+        "h": 20,
+        "type": "text",
+        "text": "3 dic 2026",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-13-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n15",
+        "name": "pay.date.cal",
+        "x": 324,
+        "y": 303,
+        "w": 18,
+        "h": 18,
+        "type": "text",
+        "text": "calendar_today",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-18-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n16",
+        "name": "pay.group.box",
+        "x": 20,
+        "y": 354,
+        "w": 320,
+        "h": 60,
+        "type": "rect",
+        "style": {
+          "fill": "c-f9f9f9",
+          "radius": 12
+        }
+      },
+      {
+        "id": "n17",
+        "name": "pay.group.label",
+        "x": 32,
+        "y": 364,
+        "w": 200,
+        "h": 16,
+        "type": "text",
+        "text": "Grupo",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-10-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n18",
+        "name": "pay.group.value",
+        "x": 32,
+        "y": 384,
+        "w": 250,
+        "h": 20,
+        "type": "text",
+        "text": "Default Group",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-13-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n19",
+        "name": "pay.notes.label",
+        "x": 20,
+        "y": 434,
+        "w": 200,
+        "h": 18,
+        "type": "text",
+        "text": "Notas",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-12-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n20",
+        "name": "pay.notes.field",
+        "x": 20,
+        "y": 454,
+        "w": 320,
+        "h": 60,
+        "type": "rect",
+        "style": {
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 10
+        }
+      },
+      {
+        "id": "n21",
+        "name": "pay.notes.placeholder",
+        "x": 34,
+        "y": 464,
+        "w": 250,
+        "h": 18,
+        "type": "text",
+        "text": "Notas",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-11-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n22",
+        "name": "pay.footer.div",
+        "x": 0,
+        "y": 540,
+        "w": 360,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "n23",
+        "name": "pay.cancel",
+        "x": 20,
+        "y": 556,
+        "w": 150,
+        "h": 44,
+        "type": "rect",
+        "style": {
+          "stroke": "c-45adbf",
+          "strokeWidth": 1,
+          "radius": 12
+        }
+      },
+      {
+        "id": "n24",
+        "name": "pay.cancel.label",
+        "x": 20,
+        "y": 568,
+        "w": 150,
+        "h": 20,
+        "type": "text",
+        "text": "Cancelar",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-roboto-13-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n25",
+        "name": "pay.confirm",
+        "x": 190,
+        "y": 556,
+        "w": 150,
+        "h": 44,
+        "type": "rect",
+        "style": {
+          "fill": "c-45adbf",
+          "radius": 12
+        }
+      },
+      {
+        "id": "n26",
+        "name": "pay.confirm.label",
+        "x": 190,
+        "y": 568,
+        "w": 150,
+        "h": 20,
+        "type": "text",
+        "text": "Confirmar",
+        "style": {
+          "color": "c-0f172a",
+          "font": "f-roboto-13-600",
+          "align": "left"
+        }
+      }
+    ]
+  },
+  "interactions": [],
+  "rev": 1
+}

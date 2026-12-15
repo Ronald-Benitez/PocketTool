@@ -1,0 +1,1299 @@
+{
+  "schema": 2,
+  "id": "21-vehiculo",
+  "title": "21 · Vehículo",
+  "page": "main",
+  "size": {
+    "w": 411,
+    "h": 1500
+  },
+  "root": {
+    "id": "root",
+    "name": "21 · Vehículo",
+    "type": "frame",
+    "x": 0,
+    "y": 0,
+    "w": 411,
+    "h": 1500,
+    "style": {
+      "fill": "c-ffffff"
+    },
+    "children": [
+      {
+        "id": "n1",
+        "name": "status.time",
+        "x": 18,
+        "y": 6,
+        "w": 34,
+        "h": 16,
+        "type": "text",
+        "text": "7:40",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-11-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n2",
+        "name": "status.signal",
+        "x": 307,
+        "y": 5,
+        "w": 16,
+        "h": 16,
+        "type": "text",
+        "text": "signal_cellular_alt",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-material-symbols-outlined-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n3",
+        "name": "status.wifi",
+        "x": 327,
+        "y": 5,
+        "w": 16,
+        "h": 16,
+        "type": "text",
+        "text": "wifi",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-material-symbols-outlined-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n4",
+        "name": "status.battery",
+        "x": 347,
+        "y": 5,
+        "w": 16,
+        "h": 16,
+        "type": "text",
+        "text": "battery_full",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-material-symbols-outlined-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n5",
+        "name": "header.bg",
+        "x": 0,
+        "y": 24,
+        "w": 411,
+        "h": 56,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff"
+        }
+      },
+      {
+        "id": "n6",
+        "name": "header.menu",
+        "x": 16,
+        "y": 40,
+        "w": 24,
+        "h": 24,
+        "type": "text",
+        "text": "menu",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-material-symbols-outlined-24-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n7",
+        "name": "header.title",
+        "x": 60,
+        "y": 39,
+        "w": 150,
+        "h": 30,
+        "type": "text",
+        "text": "Vehículo",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-20-700",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n8",
+        "name": "header.divider",
+        "x": 0,
+        "y": 80,
+        "w": 411,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "n9",
+        "name": "group.pill",
+        "x": 222,
+        "y": 40,
+        "w": 173,
+        "h": 40,
+        "type": "rect",
+        "style": {
+          "fill": "c-f9f9f9",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 20
+        }
+      },
+      {
+        "id": "n10",
+        "name": "group.folder",
+        "x": 232,
+        "y": 51,
+        "w": 18,
+        "h": 18,
+        "type": "text",
+        "text": "folder",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-material-symbols-outlined-18-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n11",
+        "name": "group.name",
+        "x": 256,
+        "y": 45,
+        "w": 115,
+        "h": 16,
+        "type": "text",
+        "text": "Default Group",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-11-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n12",
+        "name": "group.period",
+        "x": 256,
+        "y": 61,
+        "w": 115,
+        "h": 14,
+        "type": "text",
+        "text": "Noviembre 2026",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-9-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n13",
+        "name": "group.chevron",
+        "x": 373,
+        "y": 51,
+        "w": 16,
+        "h": 16,
+        "type": "text",
+        "text": "expand_more",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n14",
+        "name": "veh.selector",
+        "x": 16,
+        "y": 96,
+        "w": 110,
+        "h": 40,
+        "type": "rect",
+        "style": {
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 12
+        }
+      },
+      {
+        "id": "n15",
+        "name": "veh.selector.name",
+        "x": 30,
+        "y": 105,
+        "w": 80,
+        "h": 20,
+        "type": "text",
+        "text": "Mi carro",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-12-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n16",
+        "name": "veh.selector.chevron",
+        "x": 100,
+        "y": 106,
+        "w": 18,
+        "h": 18,
+        "type": "text",
+        "text": "expand_more",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-18-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n17",
+        "name": "veh.add",
+        "x": 136,
+        "y": 96,
+        "w": 140,
+        "h": 40,
+        "type": "rect",
+        "style": {
+          "stroke": "c-45adbf",
+          "strokeWidth": 1,
+          "radius": 12
+        }
+      },
+      {
+        "id": "n18",
+        "name": "veh.add.label",
+        "x": 136,
+        "y": 106,
+        "w": 140,
+        "h": 20,
+        "type": "text",
+        "text": "Agregar vehículo",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-roboto-12-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n19",
+        "name": "veh.edit",
+        "x": 288,
+        "y": 106,
+        "w": 100,
+        "h": 20,
+        "type": "text",
+        "text": "Editar vehículo",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-roboto-11-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n20",
+        "name": "veh.visual",
+        "x": 16,
+        "y": 152,
+        "w": 379,
+        "h": 150,
+        "type": "rect",
+        "style": {
+          "fill": "c-f9f9f9",
+          "radius": 16
+        }
+      },
+      {
+        "id": "n21",
+        "name": "veh.car",
+        "x": 32,
+        "y": 184,
+        "w": 64,
+        "h": 64,
+        "type": "text",
+        "text": "directions_car",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-material-symbols-outlined-64-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n22",
+        "name": "veh.name",
+        "x": 120,
+        "y": 180,
+        "w": 180,
+        "h": 26,
+        "type": "text",
+        "text": "Mi carro",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-20-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n23",
+        "name": "veh.type",
+        "x": 120,
+        "y": 210,
+        "w": 180,
+        "h": 20,
+        "type": "text",
+        "text": "Otro",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-13-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n24",
+        "name": "veh.badge",
+        "x": 120,
+        "y": 236,
+        "w": 56,
+        "h": 22,
+        "type": "rect",
+        "style": {
+          "stroke": "c-45adbf",
+          "strokeWidth": 1,
+          "radius": 11
+        }
+      },
+      {
+        "id": "n25",
+        "name": "veh.badge.label",
+        "x": 120,
+        "y": 240,
+        "w": 56,
+        "h": 14,
+        "type": "text",
+        "text": "Otro",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-roboto-9-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n26",
+        "name": "veh.summary",
+        "x": 16,
+        "y": 318,
+        "w": 379,
+        "h": 300,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 20
+        }
+      },
+      {
+        "id": "n27",
+        "name": "veh.summary.title",
+        "x": 32,
+        "y": 332,
+        "w": 200,
+        "h": 24,
+        "type": "text",
+        "text": "Resumen",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-15-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n28",
+        "name": "veh.stat.l0",
+        "x": 32,
+        "y": 368,
+        "w": 150,
+        "h": 16,
+        "type": "text",
+        "text": "Odómetro actual",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-10-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n29",
+        "name": "veh.stat.v0",
+        "x": 32,
+        "y": 386,
+        "w": 150,
+        "h": 22,
+        "type": "text",
+        "text": "12,450 mi",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-15-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n30",
+        "name": "veh.stat.l1",
+        "x": 220,
+        "y": 368,
+        "w": 150,
+        "h": 16,
+        "type": "text",
+        "text": "Consumo promedio",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-10-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n31",
+        "name": "veh.stat.v1",
+        "x": 220,
+        "y": 386,
+        "w": 150,
+        "h": 22,
+        "type": "text",
+        "text": "32 mi/gal",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-15-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n32",
+        "name": "veh.stat.l2",
+        "x": 32,
+        "y": 430,
+        "w": 150,
+        "h": 16,
+        "type": "text",
+        "text": "Gastado este mes",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-10-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n33",
+        "name": "veh.stat.v2",
+        "x": 32,
+        "y": 448,
+        "w": 150,
+        "h": 22,
+        "type": "text",
+        "text": "$120.00",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-15-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n34",
+        "name": "veh.stat.l3",
+        "x": 220,
+        "y": 430,
+        "w": 150,
+        "h": 16,
+        "type": "text",
+        "text": "Próximo cambio",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-10-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n35",
+        "name": "veh.stat.v3",
+        "x": 220,
+        "y": 448,
+        "w": 150,
+        "h": 22,
+        "type": "text",
+        "text": "12,900 mi",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-15-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n36",
+        "name": "veh.next.oil",
+        "x": 32,
+        "y": 492,
+        "w": 300,
+        "h": 18,
+        "type": "text",
+        "text": "Próximo cambio de aceite · 15 dic 2026",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-10-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n37",
+        "name": "veh.add.fuel",
+        "x": 32,
+        "y": 512,
+        "w": 170,
+        "h": 40,
+        "type": "rect",
+        "style": {
+          "fill": "c-45adbf",
+          "radius": 12
+        }
+      },
+      {
+        "id": "n38",
+        "name": "veh.add.fuel.label",
+        "x": 32,
+        "y": 522,
+        "w": 170,
+        "h": 20,
+        "type": "text",
+        "text": "Agregar combustible",
+        "style": {
+          "color": "c-0f172a",
+          "font": "f-roboto-11-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n39",
+        "name": "veh.add.maint",
+        "x": 214,
+        "y": 512,
+        "w": 160,
+        "h": 40,
+        "type": "rect",
+        "style": {
+          "stroke": "c-45adbf",
+          "strokeWidth": 1,
+          "radius": 12
+        }
+      },
+      {
+        "id": "n40",
+        "name": "veh.add.maint.label",
+        "x": 214,
+        "y": 522,
+        "w": 160,
+        "h": 20,
+        "type": "text",
+        "text": "Agregar mantenimiento",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-roboto-10-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n41",
+        "name": "veh.add.reminder",
+        "x": 32,
+        "y": 562,
+        "w": 200,
+        "h": 20,
+        "type": "text",
+        "text": "Agregar recordatorio",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-roboto-11-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n42",
+        "name": "veh.maint.card",
+        "x": 16,
+        "y": 634,
+        "w": 379,
+        "h": 170,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 20
+        }
+      },
+      {
+        "id": "n43",
+        "name": "veh.maint.title",
+        "x": 32,
+        "y": 648,
+        "w": 200,
+        "h": 24,
+        "type": "text",
+        "text": "Mantenimiento",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-15-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n44",
+        "name": "veh.maint.add",
+        "x": 250,
+        "y": 650,
+        "w": 120,
+        "h": 18,
+        "type": "text",
+        "text": "Agregar mantenimiento",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-roboto-10-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n45",
+        "name": "veh.maint.l0",
+        "x": 32,
+        "y": 686,
+        "w": 150,
+        "h": 16,
+        "type": "text",
+        "text": "Total en mantenimiento",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-10-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n46",
+        "name": "veh.maint.v0",
+        "x": 32,
+        "y": 704,
+        "w": 150,
+        "h": 20,
+        "type": "text",
+        "text": "$480.00",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-14-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n47",
+        "name": "veh.maint.l1",
+        "x": 220,
+        "y": 686,
+        "w": 150,
+        "h": 16,
+        "type": "text",
+        "text": "Mantenimiento este mes",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-10-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n48",
+        "name": "veh.maint.v1",
+        "x": 220,
+        "y": 704,
+        "w": 150,
+        "h": 20,
+        "type": "text",
+        "text": "$0.00",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-14-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n49",
+        "name": "veh.maint.l2",
+        "x": 32,
+        "y": 734,
+        "w": 150,
+        "h": 16,
+        "type": "text",
+        "text": "Próximo aceite",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-10-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n50",
+        "name": "veh.maint.v2",
+        "x": 32,
+        "y": 752,
+        "w": 150,
+        "h": 20,
+        "type": "text",
+        "text": "12,900 mi",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-14-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n51",
+        "name": "veh.fuel.card",
+        "x": 16,
+        "y": 820,
+        "w": 379,
+        "h": 220,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 20
+        }
+      },
+      {
+        "id": "n52",
+        "name": "veh.fuel.title",
+        "x": 32,
+        "y": 834,
+        "w": 200,
+        "h": 24,
+        "type": "text",
+        "text": "Combustible",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-15-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n53",
+        "name": "veh.fuel.add",
+        "x": 250,
+        "y": 836,
+        "w": 120,
+        "h": 18,
+        "type": "text",
+        "text": "Agregar combustible",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-roboto-10-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n54",
+        "name": "veh.fuel.date0",
+        "x": 32,
+        "y": 872,
+        "w": 70,
+        "h": 16,
+        "type": "text",
+        "text": "28 nov",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-9-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n55",
+        "name": "veh.fuel.gal0",
+        "x": 100,
+        "y": 872,
+        "w": 100,
+        "h": 18,
+        "type": "text",
+        "text": "10.5 gal",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-12-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n56",
+        "name": "veh.fuel.total0",
+        "x": 280,
+        "y": 872,
+        "w": 80,
+        "h": 18,
+        "type": "text",
+        "text": "$42.00",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-12-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n57",
+        "name": "veh.fuel.div0",
+        "x": 32,
+        "y": 910,
+        "w": 347,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "n58",
+        "name": "veh.fuel.date1",
+        "x": 32,
+        "y": 920,
+        "w": 70,
+        "h": 16,
+        "type": "text",
+        "text": "12 nov",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-9-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n59",
+        "name": "veh.fuel.gal1",
+        "x": 100,
+        "y": 920,
+        "w": 100,
+        "h": 18,
+        "type": "text",
+        "text": "9.8 gal",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-12-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n60",
+        "name": "veh.fuel.total1",
+        "x": 280,
+        "y": 920,
+        "w": 80,
+        "h": 18,
+        "type": "text",
+        "text": "$38.50",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-12-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n61",
+        "name": "veh.fuel.div1",
+        "x": 32,
+        "y": 958,
+        "w": 347,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "n62",
+        "name": "veh.fuel.date2",
+        "x": 32,
+        "y": 968,
+        "w": 70,
+        "h": 16,
+        "type": "text",
+        "text": "28 oct",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-9-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n63",
+        "name": "veh.fuel.gal2",
+        "x": 100,
+        "y": 968,
+        "w": 100,
+        "h": 18,
+        "type": "text",
+        "text": "11.2 gal",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-12-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n64",
+        "name": "veh.fuel.total2",
+        "x": 280,
+        "y": 968,
+        "w": 80,
+        "h": 18,
+        "type": "text",
+        "text": "$45.00",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-12-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n65",
+        "name": "veh.rem.card",
+        "x": 16,
+        "y": 1056,
+        "w": 379,
+        "h": 180,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 20
+        }
+      },
+      {
+        "id": "n66",
+        "name": "veh.rem.title",
+        "x": 32,
+        "y": 1070,
+        "w": 200,
+        "h": 24,
+        "type": "text",
+        "text": "Recordatorios",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-15-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n67",
+        "name": "veh.rem.add",
+        "x": 250,
+        "y": 1072,
+        "w": 120,
+        "h": 18,
+        "type": "text",
+        "text": "Agregar recordatorio",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-roboto-10-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n68",
+        "name": "veh.rem.icon0",
+        "x": 32,
+        "y": 1108,
+        "w": 18,
+        "h": 18,
+        "type": "text",
+        "text": "event",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-material-symbols-outlined-18-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n69",
+        "name": "veh.rem.name0",
+        "x": 60,
+        "y": 1106,
+        "w": 180,
+        "h": 20,
+        "type": "text",
+        "text": "Cambio de aceite",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-12-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n70",
+        "name": "veh.rem.date0",
+        "x": 60,
+        "y": 1128,
+        "w": 120,
+        "h": 16,
+        "type": "text",
+        "text": "15 dic 2026",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-9-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n71",
+        "name": "veh.rem.badge0",
+        "x": 280,
+        "y": 1108,
+        "w": 80,
+        "h": 22,
+        "type": "rect",
+        "style": {
+          "radius": 11
+        }
+      },
+      {
+        "id": "n72",
+        "name": "veh.rem.badge0.label",
+        "x": 280,
+        "y": 1112,
+        "w": 80,
+        "h": 14,
+        "type": "text",
+        "text": "Pendiente",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-9-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n73",
+        "name": "veh.rem.icon1",
+        "x": 32,
+        "y": 1156,
+        "w": 18,
+        "h": 18,
+        "type": "text",
+        "text": "event",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-material-symbols-outlined-18-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n74",
+        "name": "veh.rem.name1",
+        "x": 60,
+        "y": 1154,
+        "w": 180,
+        "h": 20,
+        "type": "text",
+        "text": "Seguro",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-12-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n75",
+        "name": "veh.rem.date1",
+        "x": 60,
+        "y": 1176,
+        "w": 120,
+        "h": 16,
+        "type": "text",
+        "text": "1 ene 2027",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-9-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n76",
+        "name": "veh.rem.badge1",
+        "x": 280,
+        "y": 1156,
+        "w": 80,
+        "h": 22,
+        "type": "rect",
+        "style": {
+          "radius": 11
+        }
+      },
+      {
+        "id": "n77",
+        "name": "veh.rem.badge1.label",
+        "x": 280,
+        "y": 1160,
+        "w": 80,
+        "h": 14,
+        "type": "text",
+        "text": "Pendiente",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-9-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n78",
+        "name": "tabs.bg",
+        "x": 0,
+        "y": 1420,
+        "w": 411,
+        "h": 80,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff"
+        }
+      },
+      {
+        "id": "n79",
+        "name": "tabs.div",
+        "x": 0,
+        "y": 1420,
+        "w": 411,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "n80",
+        "name": "tab.0",
+        "x": 52,
+        "y": 1442,
+        "w": 24,
+        "h": 24,
+        "type": "text",
+        "text": "directions_car",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-material-symbols-outlined-24-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n81",
+        "name": "tab.label.0",
+        "x": 24,
+        "y": 1470,
+        "w": 80,
+        "h": 14,
+        "type": "text",
+        "text": "Vehículo",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-roboto-8-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n82",
+        "name": "tab.1",
+        "x": 154,
+        "y": 1442,
+        "w": 24,
+        "h": 24,
+        "type": "text",
+        "text": "local_gas_station",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-24-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n83",
+        "name": "tab.label.1",
+        "x": 126,
+        "y": 1470,
+        "w": 80,
+        "h": 14,
+        "type": "text",
+        "text": "Combustible",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-8-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n84",
+        "name": "tab.2",
+        "x": 256,
+        "y": 1442,
+        "w": 24,
+        "h": 24,
+        "type": "text",
+        "text": "build",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-24-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n85",
+        "name": "tab.label.2",
+        "x": 228,
+        "y": 1470,
+        "w": 80,
+        "h": 14,
+        "type": "text",
+        "text": "Mantenimiento",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-8-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n86",
+        "name": "tab.3",
+        "x": 358,
+        "y": 1442,
+        "w": 24,
+        "h": 24,
+        "type": "text",
+        "text": "event",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-24-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n87",
+        "name": "tab.label.3",
+        "x": 330,
+        "y": 1470,
+        "w": 80,
+        "h": 14,
+        "type": "text",
+        "text": "Recordatorios",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-8-400",
+          "align": "left"
+        }
+      }
+    ]
+  },
+  "interactions": [],
+  "rev": 1
+}

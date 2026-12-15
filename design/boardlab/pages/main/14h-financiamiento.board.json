@@ -1,0 +1,628 @@
+{
+  "schema": 2,
+  "id": "14h-financiamiento",
+  "title": "14h · Financiamiento",
+  "page": "main",
+  "size": {
+    "w": 360,
+    "h": 840
+  },
+  "root": {
+    "id": "root",
+    "name": "14h · Financiamiento",
+    "type": "frame",
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 840,
+    "style": {
+      "fill": "c-ffffff"
+    },
+    "children": [
+      {
+        "id": "n1",
+        "name": "Agregar financiamiento",
+        "x": 20,
+        "y": 16,
+        "w": 262,
+        "h": 30,
+        "type": "text",
+        "text": "Agregar financiamiento",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-20-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n2",
+        "name": "icon.close",
+        "x": 320,
+        "y": 18,
+        "w": 22,
+        "h": 22,
+        "type": "text",
+        "text": "close",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-20-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n3",
+        "name": "h.div",
+        "x": 0,
+        "y": 56,
+        "w": 360,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "n4",
+        "name": "Tipo",
+        "x": 20,
+        "y": 76,
+        "w": 39,
+        "h": 22,
+        "type": "text",
+        "text": "Tipo",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-14-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n5",
+        "name": "h.type",
+        "x": 20,
+        "y": 98,
+        "w": 320,
+        "h": 48,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 8
+        }
+      },
+      {
+        "id": "n6",
+        "name": "Compra a plazo",
+        "x": 34,
+        "y": 112,
+        "w": 136,
+        "h": 25,
+        "type": "text",
+        "text": "Compra a plazo",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n7",
+        "name": "icon.expand_more",
+        "x": 314,
+        "y": 112,
+        "w": 22,
+        "h": 22,
+        "type": "text",
+        "text": "expand_more",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-20-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n8",
+        "name": "Nombre",
+        "x": 20,
+        "y": 166,
+        "w": 55,
+        "h": 22,
+        "type": "text",
+        "text": "Nombre",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-14-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n9",
+        "name": "*",
+        "x": 71,
+        "y": 166,
+        "w": 15,
+        "h": 22,
+        "type": "text",
+        "text": "*",
+        "style": {
+          "color": "c-d22626",
+          "font": "f-roboto-14-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n10",
+        "name": "h.name",
+        "x": 20,
+        "y": 188,
+        "w": 320,
+        "h": 48,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 8
+        }
+      },
+      {
+        "id": "n11",
+        "name": "Prestamista",
+        "x": 34,
+        "y": 202,
+        "w": 109,
+        "h": 25,
+        "type": "text",
+        "text": "Prestamista",
+        "style": {
+          "color": "c-9ca3af",
+          "font": "f-roboto-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n12",
+        "name": "Monto original",
+        "x": 20,
+        "y": 256,
+        "w": 120,
+        "h": 22,
+        "type": "text",
+        "text": "Monto original",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-14-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n13",
+        "name": "h.amount",
+        "x": 20,
+        "y": 278,
+        "w": 320,
+        "h": 48,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 8
+        }
+      },
+      {
+        "id": "n14",
+        "name": "$",
+        "x": 34,
+        "y": 292,
+        "w": 16,
+        "h": 25,
+        "type": "text",
+        "text": "$",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n15",
+        "name": "0.00",
+        "x": 290,
+        "y": 292,
+        "w": 44,
+        "h": 25,
+        "type": "text",
+        "text": "0.00",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n16",
+        "name": "Enganche",
+        "x": 20,
+        "y": 346,
+        "w": 71,
+        "h": 22,
+        "type": "text",
+        "text": "Enganche",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-14-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n17",
+        "name": "h.down",
+        "x": 20,
+        "y": 368,
+        "w": 320,
+        "h": 48,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 8
+        }
+      },
+      {
+        "id": "n18",
+        "name": "$",
+        "x": 34,
+        "y": 382,
+        "w": 16,
+        "h": 25,
+        "type": "text",
+        "text": "$",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n19",
+        "name": "0.00",
+        "x": 290,
+        "y": 382,
+        "w": 44,
+        "h": 25,
+        "type": "text",
+        "text": "0.00",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n20",
+        "name": "Monto financiado: $0.00",
+        "x": 20,
+        "y": 430,
+        "w": 193,
+        "h": 22,
+        "type": "text",
+        "text": "Monto financiado: $0.00",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-14-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n21",
+        "name": "Tasa anual (%)",
+        "x": 20,
+        "y": 462,
+        "w": 120,
+        "h": 22,
+        "type": "text",
+        "text": "Tasa anual (%)",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-14-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n22",
+        "name": "h.rate",
+        "x": 20,
+        "y": 484,
+        "w": 320,
+        "h": 48,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 8
+        }
+      },
+      {
+        "id": "n23",
+        "name": "0",
+        "x": 34,
+        "y": 498,
+        "w": 16,
+        "h": 25,
+        "type": "text",
+        "text": "0",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n24",
+        "name": "Tipo de tasa",
+        "x": 20,
+        "y": 552,
+        "w": 104,
+        "h": 22,
+        "type": "text",
+        "text": "Tipo de tasa",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-14-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n25",
+        "name": "h.rateType",
+        "x": 20,
+        "y": 574,
+        "w": 320,
+        "h": 48,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 8
+        }
+      },
+      {
+        "id": "n26",
+        "name": "Fija",
+        "x": 34,
+        "y": 588,
+        "w": 44,
+        "h": 25,
+        "type": "text",
+        "text": "Fija",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n27",
+        "name": "icon.expand_more",
+        "x": 314,
+        "y": 588,
+        "w": 22,
+        "h": 22,
+        "type": "text",
+        "text": "expand_more",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-20-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n28",
+        "name": "Plazo",
+        "x": 20,
+        "y": 642,
+        "w": 47,
+        "h": 22,
+        "type": "text",
+        "text": "Plazo",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-14-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n29",
+        "name": "h.unit",
+        "x": 20,
+        "y": 664,
+        "w": 80,
+        "h": 48,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 8
+        }
+      },
+      {
+        "id": "n30",
+        "name": "12",
+        "x": 34,
+        "y": 678,
+        "w": 25,
+        "h": 25,
+        "type": "text",
+        "text": "12",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n31",
+        "name": "h.period",
+        "x": 108,
+        "y": 664,
+        "w": 232,
+        "h": 48,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 8
+        }
+      },
+      {
+        "id": "n32",
+        "name": "Meses",
+        "x": 122,
+        "y": 678,
+        "w": 53,
+        "h": 25,
+        "type": "text",
+        "text": "Meses",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n33",
+        "name": "icon.expand_more",
+        "x": 314,
+        "y": 678,
+        "w": 22,
+        "h": 22,
+        "type": "text",
+        "text": "expand_more",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-material-symbols-outlined-20-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n34",
+        "name": "Usar cuota calculada",
+        "x": 20,
+        "y": 734,
+        "w": 192,
+        "h": 25,
+        "type": "text",
+        "text": "Usar cuota calculada",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n35",
+        "name": "h.switch",
+        "x": 300,
+        "y": 728,
+        "w": 40,
+        "h": 22,
+        "type": "rect",
+        "style": {
+          "fill": "c-b6b6b6",
+          "radius": 11
+        }
+      },
+      {
+        "id": "n36",
+        "name": "h.knob",
+        "x": 302,
+        "y": 731,
+        "w": 16,
+        "h": 16,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff",
+          "radius": 8
+        }
+      },
+      {
+        "id": "n37",
+        "name": "h.footer.div",
+        "x": 0,
+        "y": 772,
+        "w": 360,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "n38",
+        "name": "h.cancel",
+        "x": 20,
+        "y": 788,
+        "w": 152,
+        "h": 40,
+        "type": "rect",
+        "style": {
+          "stroke": "c-45adbf",
+          "strokeWidth": 1,
+          "radius": 8
+        }
+      },
+      {
+        "id": "n39",
+        "name": "Cancelar",
+        "x": 61,
+        "y": 797.5,
+        "w": 76,
+        "h": 23,
+        "type": "text",
+        "text": "Cancelar",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-roboto-15-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n40",
+        "name": "h.accept",
+        "x": 188,
+        "y": 788,
+        "w": 152,
+        "h": 40,
+        "type": "rect",
+        "style": {
+          "fill": "c-45adbf",
+          "radius": 8
+        }
+      },
+      {
+        "id": "n41",
+        "name": "Aceptar",
+        "x": 233.5,
+        "y": 797.5,
+        "w": 67,
+        "h": 23,
+        "type": "text",
+        "text": "Aceptar",
+        "style": {
+          "color": "c-0f172a",
+          "font": "f-roboto-15-600",
+          "align": "left"
+        }
+      }
+    ]
+  },
+  "interactions": [],
+  "rev": 1
+}
