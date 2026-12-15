@@ -137,7 +137,7 @@
             "w": 280,
             "h": 24,
             "type": "text",
-            "text": "Mercado · 29/11",
+            "text": "Mercado · 9/12",
             "style": {
               "color": "c-1f2933",
               "font": "f-roboto-16-400",
@@ -673,5 +673,5 @@
     ]
   },
   "interactions": [],
-  "rev": 1
+  "rev": 2
 }

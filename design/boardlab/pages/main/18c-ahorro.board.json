@@ -228,7 +228,7 @@
       {
         "id": "n15",
         "name": "*",
-        "x": 148,
+        "x": 162,
         "y": 266,
         "w": 15,
         "h": 22,
@@ -310,7 +310,7 @@
             "w": 238,
             "h": 25,
             "type": "text",
-            "text": "Domingo 29 Noviembre 2026",
+            "text": "Miércoles 9 Diciembre 2026",
             "style": {
               "color": "c-1f2933",
               "font": "f-roboto-16-400",
@@ -572,5 +572,5 @@
     ]
   },
   "interactions": [],
-  "rev": 1
+  "rev": 2
 }

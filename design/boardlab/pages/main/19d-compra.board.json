@@ -301,7 +301,7 @@
             "w": 250,
             "h": 24,
             "type": "text",
-            "text": "Domingo 29 Noviembre 2026",
+            "text": "Miércoles 9 Diciembre 2026",
             "style": {
               "color": "c-1f2933",
               "font": "f-roboto-16-400",
@@ -346,7 +346,7 @@
             "w": 250,
             "h": 24,
             "type": "text",
-            "text": "Default Group · Noviembre 2026",
+            "text": "Default Group · Diciembre 2026",
             "style": {
               "color": "c-1f2933",
               "font": "f-roboto-16-400",
@@ -617,5 +617,5 @@
     ]
   },
   "interactions": [],
-  "rev": 1
+  "rev": 2
 }

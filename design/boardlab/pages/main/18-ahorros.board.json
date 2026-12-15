@@ -159,7 +159,7 @@
                 "w": 115,
                 "h": 14,
                 "type": "text",
-                "text": "Noviembre 2026",
+                "text": "Diciembre 2026",
                 "style": {
                   "color": "c-6b7280",
                   "font": "f-roboto-9-400",
@@ -1149,7 +1149,7 @@
             "w": 41,
             "h": 16,
             "type": "text",
-            "text": "19 nov",
+            "text": "8 dic",
             "style": {
               "color": "c-6b7280",
               "font": "f-roboto-10-400",
@@ -1164,7 +1164,7 @@
             "w": 41,
             "h": 16,
             "type": "text",
-            "text": "24 nov",
+            "text": "9 dic",
             "style": {
               "color": "c-6b7280",
               "font": "f-roboto-10-400",
@@ -1613,7 +1613,7 @@
             "w": 271,
             "h": 19,
             "type": "text",
-            "text": "11/19/2026 · Tu parte · Aporte inicial",
+            "text": "12/8/2026 · Tu parte · Aporte inicial",
             "style": {
               "color": "c-6b7280",
               "font": "f-roboto-12-400",
@@ -1652,5 +1652,5 @@
     ]
   },
   "interactions": [],
-  "rev": 1
+  "rev": 2
 }
