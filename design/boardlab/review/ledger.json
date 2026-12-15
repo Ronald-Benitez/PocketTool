@@ -533,10 +533,11 @@
           "id": "13g-001",
           "type": "EXTRA",
           "severity": "P2",
-          "status": "open",
+          "status": "fixed",
           "summary": "Asterisco de obligatorio superpuesto al label Método de pago; revisar posicion.",
           "evidence": null,
-          "resolution": null
+          "resolution": "Asterisco movido a x145; audit 0.",
+          "fixedAt": "2026-12-14"
         }
       ]
     },
@@ -565,10 +566,11 @@
           "id": "13i-001",
           "type": "LAYOUT",
           "severity": "P1",
-          "status": "open",
+          "status": "fixed",
           "summary": "Tablero de 240px de alto corta HEX y swatches (fuera de tablero) y Cancelar se superpone con #000000; revisar layout contra el modal Agregar categoría.",
           "evidence": null,
-          "resolution": null
+          "resolution": "Tablero ampliado a 340x376; HEX y swatches dentro; footer separado; botones Cancelar/Aceptar movidos tras swatches; #000000 separado de Cancelar; audit 0.",
+          "fixedAt": "2026-12-14"
         }
       ]
     },
