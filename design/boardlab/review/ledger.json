@@ -704,188 +704,374 @@
       "title": "14 · Compromisos",
       "kind": "view",
       "group": "compromisos",
-      "status": "pending",
+      "status": "in-review",
       "parity": {
-        "light": null,
+        "light": 4.53,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "14-001",
+          "type": "DATA",
+          "severity": "P2",
+          "status": "open",
+          "summary": "El grupo Default de la app no tiene transacciones fijas (estado vacío); el tablero muestra Rent. Paridad 4.53%.",
+          "evidence": "/tmp/opencode/parity-14/report.json",
+          "resolution": null
+        }
+      ]
     },
     "14b-financiamientos": {
       "title": "14b · Financiamientos",
       "kind": "view",
       "group": "compromisos",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "14b-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 3.",
+          "resolution": "Periodo actualizado; textos Agregar financiamiento y 12 Meses ajustados al ancho; audit 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo actualizado; textos Agregar financiamiento y 12 Meses ajustados al ancho; audit 0."
     },
     "14c-por-tipo-de-registro": {
       "title": "14c · Por tipo de registro",
       "kind": "view",
       "group": "compromisos",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "14c-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 3.",
+          "resolution": "Periodo actualizado y titulo ajustado para no solapar el group pill; audit 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo actualizado y titulo ajustado para no solapar el group pill; audit 0."
     },
     "14d-por-metodo": {
       "title": "14d · Por método",
       "kind": "view",
       "group": "compromisos",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "14d-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 3.",
+          "resolution": "Periodo/fechas y copy actualizados a Diciembre 2026; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/fechas y copy actualizados a Diciembre 2026; auditoria 0."
     },
     "14e-por-categoria": {
       "title": "14e · Por categoría",
       "kind": "view",
       "group": "compromisos",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "14e-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 3.",
+          "resolution": "Periodo/fechas y copy actualizados a Diciembre 2026; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/fechas y copy actualizados a Diciembre 2026; auditoria 0."
     },
     "14f-por-tipo-de-pago": {
       "title": "14f · Por tipo de pago",
       "kind": "view",
       "group": "compromisos",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "14f-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 3.",
+          "resolution": "Periodo/fechas y copy actualizados a Diciembre 2026; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/fechas y copy actualizados a Diciembre 2026; auditoria 0."
     },
     "14g-nuevo-fijo": {
       "title": "14g · Nuevo fijo",
       "kind": "modal",
       "group": "compromisos",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "14g-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 3.",
+          "resolution": "Copy/fecha actualizados (Crear registro, placeholders, Miércoles 9 Diciembre) y asterisco movido; audit 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Copy/fecha actualizados (Crear registro, placeholders, Miércoles 9 Diciembre) y asterisco movido; audit 0."
     },
     "14h-financiamiento": {
       "title": "14h · Financiamiento",
       "kind": "view",
       "group": "compromisos",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "14h-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 3.",
+          "resolution": "Periodo/fechas y copy actualizados a Diciembre 2026; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/fechas y copy actualizados a Diciembre 2026; auditoria 0."
     },
     "15-personas": {
       "title": "15 · Personas",
       "kind": "view",
       "group": "personas",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "15-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 3.",
+          "resolution": "Periodo/fechas y copy actualizados a Diciembre 2026; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/fechas y copy actualizados a Diciembre 2026; auditoria 0."
     },
     "15b-persona": {
       "title": "15b · Persona",
       "kind": "view",
       "group": "personas",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "15b-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 3.",
+          "resolution": "Periodo/fechas y copy actualizados a Diciembre 2026; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/fechas y copy actualizados a Diciembre 2026; auditoria 0."
     },
     "15c-eliminar-persona": {
       "title": "15c · Eliminar persona",
       "kind": "modal",
       "group": "personas",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "15c-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 3.",
+          "resolution": "Periodo/fechas y copy actualizados a Diciembre 2026; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/fechas y copy actualizados a Diciembre 2026; auditoria 0."
     },
     "15d-estado-de-cuenta": {
       "title": "15d · Estado de cuenta",
       "kind": "view",
       "group": "personas",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "15d-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 3.",
+          "resolution": "Sin cambios de copy; audit 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Sin cambios de copy; audit 0."
     },
     "15e-persona-pago": {
       "title": "15e · Persona · Pago",
       "kind": "view",
       "group": "personas",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "15e-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 3.",
+          "resolution": "Sin cambios de copy; audit 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Sin cambios de copy; audit 0."
     },
     "16-resumen": {
       "title": "16 · Resumen",
       "kind": "view",
       "group": "resumen",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "16-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 3.",
+          "resolution": "Periodo/fechas y copy actualizados a Diciembre 2026; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/fechas y copy actualizados a Diciembre 2026; auditoria 0."
     },
     "16b-por-metodo": {
       "title": "16b · Por método",
       "kind": "view",
       "group": "resumen",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "16b-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 3.",
+          "resolution": "Periodo/fechas y copy actualizados a Diciembre 2026; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/fechas y copy actualizados a Diciembre 2026; auditoria 0."
     },
     "16c-por-categoria": {
       "title": "16c · Por categoría",
       "kind": "view",
       "group": "resumen",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "16c-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 3.",
+          "resolution": "Periodo/fechas y copy actualizados a Diciembre 2026; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/fechas y copy actualizados a Diciembre 2026; auditoria 0."
     },
     "16d-por-tipo-de-pago": {
       "title": "16d · Por tipo de pago",
       "kind": "view",
       "group": "resumen",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "16d-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 3.",
+          "resolution": "Periodo/fechas y copy actualizados a Diciembre 2026; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/fechas y copy actualizados a Diciembre 2026; auditoria 0."
     },
     "17-creditos": {
       "title": "17 · Créditos",
