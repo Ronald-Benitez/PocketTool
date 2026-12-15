@@ -141,7 +141,7 @@
       "group": "navegacion",
       "status": "in-review",
       "parity": {
-        "light": null,
+        "light": 8.31,
         "dark": null
       },
       "divergences": [
@@ -154,6 +154,15 @@
           "evidence": "/tmp/opencode/audit-all.json",
           "resolution": "boardlab audit 11-drawer --fix-occluded eliminó 6 nodos",
           "fixedAt": "2026-12-14"
+        },
+        {
+          "id": "11-drawer-002",
+          "type": "LAYOUT",
+          "severity": "P1",
+          "status": "open",
+          "summary": "Paridad base 8.31%: revisar diferencias visuales (captura app en inglés y estado de iconos) con el mismo idioma del diseño.",
+          "evidence": "/tmp/opencode/parity-11/report.json",
+          "resolution": null
         }
       ]
     },
@@ -166,7 +175,26 @@
         "light": 11.41,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "12-inicio-001",
+          "type": "EXTRA",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "5 tarjetas con nombre [object Object]",
+          "resolution": "Renombradas a card.balance, card.pending, card.budget, card.savings, card.movements; audit 0.",
+          "fixedAt": "2026-12-14"
+        },
+        {
+          "id": "12-inicio-002",
+          "type": "LAYOUT",
+          "severity": "P1",
+          "status": "open",
+          "summary": "Paridad base 11.41%: captura app en inglés; repetir en español y clasificar diferencias de layout/colores.",
+          "evidence": "/tmp/opencode/parity-12-lote1/report.json",
+          "resolution": null
+        }
+      ]
     },
     "12b-inicio-editar": {
       "title": "12b · Inicio · Editar",
@@ -183,12 +211,22 @@
       "title": "12c · Grupo",
       "kind": "view",
       "group": "navegacion",
-      "status": "pending",
+      "status": "in-review",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "12c-grupo-001",
+          "type": "LAYOUT",
+          "severity": "P1",
+          "status": "open",
+          "summary": "El selector de grupo de la app muestra Year/Bag/Create group; el tablero muestra Año/Selecciona un grupo/Default Group (Noviembre 2026) y no incluye Bag. Revisar con captura recortada de la tarjeta.",
+          "evidence": null,
+          "resolution": null
+        }
+      ]
     },
     "12d-nuevo-registro": {
       "title": "12d · Nuevo registro",

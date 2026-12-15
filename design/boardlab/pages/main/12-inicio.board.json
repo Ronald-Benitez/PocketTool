@@ -249,7 +249,7 @@
       },
       {
         "id": "n13",
-        "name": "card.[object Object]",
+        "name": "card.balance",
         "x": 16,
         "y": 152,
         "w": 379,
@@ -478,7 +478,7 @@
       },
       {
         "id": "n29",
-        "name": "card.[object Object]",
+        "name": "card.pending",
         "x": 16,
         "y": 404,
         "w": 379,
@@ -689,7 +689,7 @@
       },
       {
         "id": "n44",
-        "name": "card.[object Object]",
+        "name": "card.budget",
         "x": 16,
         "y": 640,
         "w": 379,
@@ -905,7 +905,7 @@
       },
       {
         "id": "n59",
-        "name": "card.[object Object]",
+        "name": "card.savings",
         "x": 16,
         "y": 876,
         "w": 379,
@@ -1106,7 +1106,7 @@
       },
       {
         "id": "n73",
-        "name": "card.[object Object]",
+        "name": "card.movements",
         "x": 16,
         "y": 1122,
         "w": 379,
@@ -1485,5 +1485,5 @@
     ]
   },
   "interactions": [],
-  "rev": 1
+  "rev": 2
 }
