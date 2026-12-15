@@ -193,7 +193,8 @@
           "resolution": "Reconstruido drawer.panel: pill activo, 5 items, 2 secciones colapsadas, pie Ayuda/Datos e IA/Configuraciones, overlay 59px; audit 0.",
           "fixedAt": "2026-12-14"
         }
-      ]
+      ],
+      "notes": "Drawer base con Movimiento diario expandido; encabezados Planificacion y Modulos navegan a sus estados expandidos; items e iconos con interacciones."
     },
     "12-inicio": {
       "title": "12 · Inicio",
@@ -3191,6 +3192,30 @@
         }
       ],
       "notes": "Periodo actualizado a Diciembre 2026; auditoria 0."
+    },
+    "11-drawer-planificacion": {
+      "title": "11 · Drawer · Planificación",
+      "kind": "view",
+      "group": "navegacion",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [],
+      "notes": "Estado expandido de Planificacion y control con Presupuestos, Resumen, Creditos, Ahorros y Cierre interactivos."
+    },
+    "11-drawer-modulos": {
+      "title": "11 · Drawer · Módulos",
+      "kind": "view",
+      "group": "navegacion",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [],
+      "notes": "Estado expandido de Modulos especializados con Personas y Vehiculo interactivos."
     }
   }
 }

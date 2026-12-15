@@ -163,7 +163,7 @@
             "x": 0,
             "y": 104,
             "w": 352,
-            "h": 341,
+            "h": 348,
             "children": [
               {
                 "id": "drawer.daily.icon",
@@ -183,7 +183,7 @@
                 "type": "text",
                 "x": 59,
                 "y": 17,
-                "w": 220,
+                "w": 240,
                 "h": 25,
                 "text": "Movimiento diario",
                 "style": {
@@ -368,7 +368,7 @@
                 "type": "text",
                 "x": 59,
                 "y": 17,
-                "w": 230,
+                "w": 240,
                 "h": 25,
                 "text": "Planificación y control",
                 "style": {
@@ -418,7 +418,7 @@
                 "type": "text",
                 "x": 59,
                 "y": 17,
-                "w": 230,
+                "w": 240,
                 "h": 25,
                 "text": "Módulos especializados",
                 "style": {
@@ -557,6 +557,12 @@
       "to": "12-inicio"
     },
     {
+      "from": "drawer.active",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "12-inicio"
+    },
+    {
       "from": "drawer.active.icon",
       "trigger": "click",
       "action": "navigate",
@@ -569,7 +575,19 @@
       "to": "12-inicio"
     },
     {
-      "from": "drawer.daily.icon",
+      "from": "drawer.planning",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "11-drawer-planificacion"
+    },
+    {
+      "from": "drawer.modules",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "11-drawer-modulos"
+    },
+    {
+      "from": "drawer.daily.item0.icon",
       "trigger": "click",
       "action": "navigate",
       "to": "13-registros"
@@ -593,22 +611,22 @@
       "to": "14-compromisos"
     },
     {
-      "from": "drawer.daily.item4.label",
+      "from": "drawer.daily.item2.icon",
       "trigger": "click",
       "action": "navigate",
-      "to": "19-compras"
+      "to": "28-recordatorios"
     },
     {
-      "from": "drawer.footer.item0.label",
+      "from": "drawer.daily.item2.label",
       "trigger": "click",
       "action": "navigate",
-      "to": "23-ayuda"
+      "to": "28-recordatorios"
     },
     {
-      "from": "drawer.footer.item2.label",
+      "from": "drawer.daily.item3.icon",
       "trigger": "click",
       "action": "navigate",
-      "to": "24-ajustes"
+      "to": "25-bolsas"
     },
     {
       "from": "drawer.daily.item3.label",
@@ -617,16 +635,52 @@
       "to": "25-bolsas"
     },
     {
+      "from": "drawer.daily.item4.icon",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "19-compras"
+    },
+    {
+      "from": "drawer.daily.item4.label",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "19-compras"
+    },
+    {
+      "from": "drawer.footer.item0.icon",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "23-ayuda"
+    },
+    {
+      "from": "drawer.footer.item0.label",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "23-ayuda"
+    },
+    {
+      "from": "drawer.footer.item1.icon",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26-datos-e-ia-exportar"
+    },
+    {
       "from": "drawer.footer.item1.label",
       "trigger": "click",
       "action": "navigate",
       "to": "26-datos-e-ia-exportar"
     },
     {
-      "from": "drawer.daily.item2.label",
+      "from": "drawer.footer.item2.icon",
       "trigger": "click",
       "action": "navigate",
-      "to": "28-recordatorios"
+      "to": "24-ajustes"
+    },
+    {
+      "from": "drawer.footer.item2.label",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "24-ajustes"
     }
   ],
   "rev": 7
