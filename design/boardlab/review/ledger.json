@@ -237,12 +237,31 @@
       "title": "12b · Inicio · Editar",
       "kind": "modal",
       "group": "navegacion",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "12b-001",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Periodo del grupo Noviembre 2026 vs Diciembre 2026.",
+          "resolution": "Actualizado a Diciembre 2026.",
+          "fixedAt": "2026-12-14"
+        },
+        {
+          "id": "12b-002",
+          "type": "DATA",
+          "severity": "P2",
+          "status": "accepted",
+          "summary": "Hora de barra de estado y datos de grupo son dinamicos; estructura de bloques coincide con la app.",
+          "resolution": "Aceptado como diferencia dinamica.",
+          "fixedAt": "2026-12-14"
+        }
+      ]
     },
     "12c-grupo": {
       "title": "12c · Grupo",
@@ -259,8 +278,8 @@
           "type": "LAYOUT",
           "severity": "P1",
           "status": "open",
-          "summary": "El selector de grupo actual muestra pestañas Bolsa/Crear grupo y layout de hoja inferior; el tablero muestra Grupo/Bolsa, Año y Default Group (Noviembre 2026) con otra disposición.",
-          "evidence": "/tmp/opencode/group-es.png",
+          "summary": "Selector de grupo: la app muestra hoja inferior con pestañas Bolsa/Crear grupo y lista de grupos; el tablero mantiene diseno anterior con Grupo/Bolsa, Año y tarjeta seleccionada.",
+          "evidence": "/tmp/opencode/ui-group.xml",
           "resolution": null
         }
       ]
@@ -279,26 +298,38 @@
           "id": "12d-001",
           "type": "COPY",
           "severity": "P1",
-          "status": "open",
+          "status": "fixed",
           "summary": "Título del modal: tablero \"Crear item\" vs app \"Crear registro\".",
           "evidence": "/tmp/opencode/ui-newrecord.xml",
-          "resolution": null
+          "resolution": "Copy/fecha actualizados al texto de la app.",
+          "fixedAt": "2026-12-14"
         },
         {
           "id": "12d-002",
           "type": "COPY",
           "severity": "P1",
-          "status": "open",
+          "status": "fixed",
           "summary": "Placeholders: tablero \"Selecciona una categoría\"/\"Selecciona un método\" vs app \"Selecciona una opción\"/\"Seleccione un método de pago\".",
           "evidence": "/tmp/opencode/ui-newrecord.xml",
-          "resolution": null
+          "resolution": "Copy/fecha actualizados al texto de la app.",
+          "fixedAt": "2026-12-14"
         },
         {
           "id": "12d-003",
           "type": "DATA",
           "severity": "P2",
-          "status": "open",
+          "status": "fixed",
           "summary": "Fecha de ejemplo 29 Nov 2026 vs 9 Dic 2026; paridad con recorte de hoja 25.06%.",
+          "evidence": "/tmp/opencode/parity-12d/report.json",
+          "resolution": "Copy/fecha actualizados al texto de la app.",
+          "fixedAt": "2026-12-14"
+        },
+        {
+          "id": "12d-004",
+          "type": "LAYOUT",
+          "severity": "P1",
+          "status": "open",
+          "summary": "Paridad 25.06%: revisar estructura/espaciado del formulario contra el modal Crear registro.",
           "evidence": "/tmp/opencode/parity-12d/report.json",
           "resolution": null
         }
@@ -308,67 +339,82 @@
       "title": "12e · Reiniciar panel",
       "kind": "view",
       "group": "navegacion",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "12e-001",
+          "type": "COPY",
+          "severity": "P1",
+          "status": "fixed",
+          "summary": "Titulo \"Restablecer panel\" y descripcion no coincidian con la app (\"Restablecer\" / \"¿Restaurar el panel predeterminado?\").",
+          "resolution": "Textos actualizados al copy de la app.",
+          "fixedAt": "2026-12-14"
+        }
+      ]
     },
     "12f-info-saldo": {
       "title": "12f · Info Saldo",
       "kind": "modal",
       "group": "navegacion",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [],
+      "notes": "Contenido verificado contra la hoja de informacion de la app; titulo y descripcion coinciden."
     },
     "12g-info-pendientes": {
       "title": "12g · Info Pendientes",
       "kind": "modal",
       "group": "navegacion",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [],
+      "notes": "Contenido verificado contra la hoja de informacion de la app; titulo y descripcion coinciden."
     },
     "12h-info-presupuesto": {
       "title": "12h · Info Presupuesto",
       "kind": "modal",
       "group": "navegacion",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [],
+      "notes": "Contenido verificado contra la hoja de informacion de la app; titulo y descripcion coinciden."
     },
     "12i-info-ahorros": {
       "title": "12i · Info Ahorros",
       "kind": "modal",
       "group": "navegacion",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [],
+      "notes": "Contenido verificado contra la hoja de informacion de la app; titulo y descripcion coinciden."
     },
     "12j-info-movimientos": {
       "title": "12j · Info Movimientos",
       "kind": "modal",
       "group": "navegacion",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [],
+      "notes": "Contenido verificado contra la hoja de informacion de la app; titulo y descripcion coinciden."
     },
     "13-registros": {
       "title": "13 · Registros",
@@ -376,10 +422,47 @@
       "group": "registros",
       "status": "in-review",
       "parity": {
-        "light": 10.6,
+        "light": 10.8,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "13-registros-001",
+          "type": "DATA",
+          "severity": "P1",
+          "status": "open",
+          "summary": "Datos dinamicos distintos: hora 7:40 vs 7:08 PM, grupo Noviembre vs Diciembre, fechas Dom 29 Nov vs Mié 9 Dic.",
+          "evidence": "/tmp/opencode/parity-13-es/report.json",
+          "resolution": null
+        },
+        {
+          "id": "13-registros-002",
+          "type": "LAYOUT",
+          "severity": "P1",
+          "status": "open",
+          "summary": "La app agrupa balance y filtros dentro de la misma tarjeta; el tablero separa los chips en una fila fuera de la tarjeta.",
+          "evidence": "/tmp/opencode/parity-13-es/diff.png",
+          "resolution": null
+        },
+        {
+          "id": "13-registros-003",
+          "type": "LAYOUT",
+          "severity": "P1",
+          "status": "open",
+          "summary": "Barra inferior del tablero tiene 5 iconos; la app muestra 2 pestañas.",
+          "evidence": "/tmp/opencode/parity-13-es/app.png",
+          "resolution": null
+        },
+        {
+          "id": "13-registros-004",
+          "type": "COLOR",
+          "severity": "P2",
+          "status": "open",
+          "summary": "Tarjetas de registro: fondo blanco con borde en tablero vs superficie gris sin borde en app.",
+          "evidence": "/tmp/opencode/parity-13-es/diff.png",
+          "resolution": null
+        }
+      ]
     },
     "13b-metodos": {
       "title": "13b · Métodos",
@@ -440,12 +523,22 @@
       "title": "13g · Editar registro",
       "kind": "modal",
       "group": "registros",
-      "status": "pending",
+      "status": "in-review",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "13g-001",
+          "type": "EXTRA",
+          "severity": "P2",
+          "status": "open",
+          "summary": "Asterisco de obligatorio superpuesto al label Método de pago; revisar posicion.",
+          "evidence": null,
+          "resolution": null
+        }
+      ]
     },
     "13h-metodo": {
       "title": "13h · Método",
@@ -462,12 +555,22 @@
       "title": "13i · Categoría",
       "kind": "view",
       "group": "registros",
-      "status": "pending",
+      "status": "in-review",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "13i-001",
+          "type": "LAYOUT",
+          "severity": "P1",
+          "status": "open",
+          "summary": "Tablero de 240px de alto corta HEX y swatches (fuera de tablero) y Cancelar se superpone con #000000; revisar layout contra el modal Agregar categoría.",
+          "evidence": null,
+          "resolution": null
+        }
+      ]
     },
     "13j-tipo-de-pago": {
       "title": "13j · Tipo de pago",

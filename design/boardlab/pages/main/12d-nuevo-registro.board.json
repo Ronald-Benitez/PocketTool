@@ -27,7 +27,7 @@
         "w": 122,
         "h": 30,
         "type": "text",
-        "text": "Crear item",
+        "text": "Crear registro",
         "style": {
           "color": "c-1f2933",
           "font": "f-roboto-20-600",
@@ -245,7 +245,7 @@
             "w": 229,
             "h": 25,
             "type": "text",
-            "text": "Selecciona una categoría",
+            "text": "Selecciona una opción",
             "style": {
               "color": "c-9ca3af",
               "font": "f-roboto-16-400",
@@ -332,7 +332,7 @@
             "w": 192,
             "h": 25,
             "type": "text",
-            "text": "Selecciona un método",
+            "text": "Seleccione un método de pago",
             "style": {
               "color": "c-1f2933",
               "font": "f-roboto-16-400",
@@ -468,7 +468,7 @@
             "w": 238,
             "h": 25,
             "type": "text",
-            "text": "Domingo 29 Noviembre 2026",
+            "text": "Miércoles 9 Diciembre 2026",
             "style": {
               "color": "c-1f2933",
               "font": "f-roboto-16-400",
@@ -565,5 +565,5 @@
     ]
   },
   "interactions": [],
-  "rev": 1
+  "rev": 2
 }

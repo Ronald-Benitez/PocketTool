@@ -142,7 +142,7 @@
         "w": 285,
         "h": 25,
         "type": "text",
-        "text": "Default Group (Noviembre 2026)",
+        "text": "Default Group",
         "style": {
           "color": "c-45adbf",
           "font": "f-roboto-16-400",
@@ -232,5 +232,5 @@
     ]
   },
   "interactions": [],
-  "rev": 1
+  "rev": 2
 }
