@@ -32,48 +32,6 @@
         },
         "children": [
           {
-            "id": "n3",
-            "name": "Inicio",
-            "x": 24,
-            "y": 18,
-            "w": 69,
-            "h": 28,
-            "type": "text",
-            "text": "Inicio",
-            "style": {
-              "color": "c-1f2933",
-              "font": "f-roboto-18-700",
-              "align": "left"
-            }
-          },
-          {
-            "id": "n39",
-            "name": "7:15",
-            "x": 18,
-            "y": 6,
-            "w": 34,
-            "h": 19,
-            "type": "text",
-            "text": "7:15",
-            "style": {
-              "color": "c-1f2933",
-              "font": "f-roboto-12-500",
-              "align": "left"
-            }
-          },
-          {
-            "id": "n40",
-            "name": "signal_cellular_alt",
-            "type": "icon",
-            "x": 307,
-            "y": 5,
-            "w": 17.6,
-            "h": 17.6,
-            "style": {
-              "color": "c-1f2933"
-            }
-          },
-          {
             "id": "n41",
             "name": "wifi",
             "type": "icon",
@@ -125,50 +83,7 @@
           "strokeWidth": 1,
           "radius": 12
         },
-        "children": [
-          {
-            "id": "n6",
-            "name": "$2,487.50",
-            "x": 16,
-            "y": 36,
-            "w": 142,
-            "h": 39,
-            "type": "text",
-            "text": "$2,487.50",
-            "style": {
-              "color": "c-1f2933",
-              "font": "f-roboto-26-700",
-              "align": "left"
-            }
-          },
-          {
-            "id": "n15",
-            "name": "wallet",
-            "type": "icon",
-            "x": 12,
-            "y": 68,
-            "w": 26.4,
-            "h": 26.4,
-            "style": {
-              "color": "c-6b7280"
-            }
-          },
-          {
-            "id": "n16",
-            "name": "Finanzas",
-            "x": 48,
-            "y": 70,
-            "w": 81,
-            "h": 25,
-            "type": "text",
-            "text": "Finanzas",
-            "style": {
-              "color": "c-6b7280",
-              "font": "f-roboto-16-400",
-              "align": "left"
-            }
-          }
-        ]
+        "children": []
       },
       {
         "id": "n8",
@@ -680,5 +595,5 @@
     ]
   },
   "interactions": [],
-  "rev": 1
+  "rev": 2
 }

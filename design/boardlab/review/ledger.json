@@ -1,0 +1,1646 @@
+{
+  "schema": 1,
+  "project": "pockettool",
+  "updatedAt": "2026-12-14",
+  "boards": {
+    "01-color-tokens": {
+      "title": "01 · Color tokens",
+      "kind": "system",
+      "group": "sistema-diseno",
+      "status": "reference",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "02-tipografia": {
+      "title": "02 · Tipografía",
+      "kind": "system",
+      "group": "sistema-diseno",
+      "status": "reference",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "03-espaciado-y-radios": {
+      "title": "03 · Espaciado y radios",
+      "kind": "system",
+      "group": "sistema-diseno",
+      "status": "reference",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "04-superficies": {
+      "title": "04 · Superficies",
+      "kind": "system",
+      "group": "sistema-diseno",
+      "status": "reference",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "05-acciones": {
+      "title": "05 · Acciones",
+      "kind": "system",
+      "group": "sistema-diseno",
+      "status": "reference",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "06-formularios": {
+      "title": "06 · Formularios",
+      "kind": "system",
+      "group": "sistema-diseno",
+      "status": "reference",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "07-campos-especializados": {
+      "title": "07 · Campos especializados",
+      "kind": "system",
+      "group": "sistema-diseno",
+      "status": "reference",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "08-datos": {
+      "title": "08 · Datos",
+      "kind": "system",
+      "group": "sistema-diseno",
+      "status": "reference",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "09-feedback": {
+      "title": "09 · Feedback",
+      "kind": "system",
+      "group": "sistema-diseno",
+      "status": "reference",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "09b-dialogo": {
+      "title": "09b · Diálogo",
+      "kind": "system",
+      "group": "sistema-diseno",
+      "status": "reference",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "10-listas-y-swipe": {
+      "title": "10 · Listas y swipe",
+      "kind": "system",
+      "group": "sistema-diseno",
+      "status": "reference",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "10b-confirmar-eliminacion": {
+      "title": "10b · Confirmar eliminación",
+      "kind": "system",
+      "group": "sistema-diseno",
+      "status": "reference",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "11-drawer": {
+      "title": "11 · Drawer",
+      "kind": "view",
+      "group": "navegacion",
+      "status": "in-review",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "11-drawer-001",
+          "type": "EXTRA",
+          "severity": "P1",
+          "status": "fixed",
+          "summary": "Textos e iconos del home ocultos tras drawer.panel (7:15, $2,487.50, Inicio, Finanzas, wallet, signal_cellular_alt)",
+          "evidence": "/tmp/opencode/audit-all.json",
+          "resolution": "boardlab audit 11-drawer --fix-occluded eliminó 6 nodos",
+          "fixedAt": "2026-12-14"
+        }
+      ]
+    },
+    "12-inicio": {
+      "title": "12 · Inicio",
+      "kind": "view",
+      "group": "navegacion",
+      "status": "in-review",
+      "parity": {
+        "light": 11.41,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "12b-inicio-editar": {
+      "title": "12b · Inicio · Editar",
+      "kind": "modal",
+      "group": "navegacion",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "12c-grupo": {
+      "title": "12c · Grupo",
+      "kind": "view",
+      "group": "navegacion",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "12d-nuevo-registro": {
+      "title": "12d · Nuevo registro",
+      "kind": "modal",
+      "group": "navegacion",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "12e-reiniciar-panel": {
+      "title": "12e · Reiniciar panel",
+      "kind": "view",
+      "group": "navegacion",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "12f-info-saldo": {
+      "title": "12f · Info Saldo",
+      "kind": "modal",
+      "group": "navegacion",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "12g-info-pendientes": {
+      "title": "12g · Info Pendientes",
+      "kind": "modal",
+      "group": "navegacion",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "12h-info-presupuesto": {
+      "title": "12h · Info Presupuesto",
+      "kind": "modal",
+      "group": "navegacion",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "12i-info-ahorros": {
+      "title": "12i · Info Ahorros",
+      "kind": "modal",
+      "group": "navegacion",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "12j-info-movimientos": {
+      "title": "12j · Info Movimientos",
+      "kind": "modal",
+      "group": "navegacion",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "13-registros": {
+      "title": "13 · Registros",
+      "kind": "view",
+      "group": "registros",
+      "status": "in-review",
+      "parity": {
+        "light": 10.6,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "13b-metodos": {
+      "title": "13b · Métodos",
+      "kind": "view",
+      "group": "registros",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "13c-categorias": {
+      "title": "13c · Categorías",
+      "kind": "view",
+      "group": "registros",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "13d-tipos-de-pago": {
+      "title": "13d · Tipos de pago",
+      "kind": "view",
+      "group": "registros",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "13e-tipos-de-registro": {
+      "title": "13e · Tipos de registro",
+      "kind": "view",
+      "group": "registros",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "13f-filtros": {
+      "title": "13f · Filtros",
+      "kind": "modal",
+      "group": "registros",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "13g-editar-registro": {
+      "title": "13g · Editar registro",
+      "kind": "modal",
+      "group": "registros",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "13h-metodo": {
+      "title": "13h · Método",
+      "kind": "view",
+      "group": "registros",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "13i-categoria": {
+      "title": "13i · Categoría",
+      "kind": "view",
+      "group": "registros",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "13j-tipo-de-pago": {
+      "title": "13j · Tipo de pago",
+      "kind": "view",
+      "group": "registros",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "13k-tipo-de-registro": {
+      "title": "13k · Tipo de registro",
+      "kind": "view",
+      "group": "registros",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "13l-swipe-registro": {
+      "title": "13l · Swipe registro",
+      "kind": "view",
+      "group": "registros",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "14-compromisos": {
+      "title": "14 · Compromisos",
+      "kind": "view",
+      "group": "compromisos",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "14b-financiamientos": {
+      "title": "14b · Financiamientos",
+      "kind": "view",
+      "group": "compromisos",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "14c-por-tipo-de-registro": {
+      "title": "14c · Por tipo de registro",
+      "kind": "view",
+      "group": "compromisos",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "14d-por-metodo": {
+      "title": "14d · Por método",
+      "kind": "view",
+      "group": "compromisos",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "14e-por-categoria": {
+      "title": "14e · Por categoría",
+      "kind": "view",
+      "group": "compromisos",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "14f-por-tipo-de-pago": {
+      "title": "14f · Por tipo de pago",
+      "kind": "view",
+      "group": "compromisos",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "14g-nuevo-fijo": {
+      "title": "14g · Nuevo fijo",
+      "kind": "modal",
+      "group": "compromisos",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "14h-financiamiento": {
+      "title": "14h · Financiamiento",
+      "kind": "view",
+      "group": "compromisos",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "15-personas": {
+      "title": "15 · Personas",
+      "kind": "view",
+      "group": "personas",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "15b-persona": {
+      "title": "15b · Persona",
+      "kind": "view",
+      "group": "personas",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "15c-eliminar-persona": {
+      "title": "15c · Eliminar persona",
+      "kind": "modal",
+      "group": "personas",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "15d-estado-de-cuenta": {
+      "title": "15d · Estado de cuenta",
+      "kind": "view",
+      "group": "personas",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "15e-persona-pago": {
+      "title": "15e · Persona · Pago",
+      "kind": "view",
+      "group": "personas",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "16-resumen": {
+      "title": "16 · Resumen",
+      "kind": "view",
+      "group": "resumen",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "16b-por-metodo": {
+      "title": "16b · Por método",
+      "kind": "view",
+      "group": "resumen",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "16c-por-categoria": {
+      "title": "16c · Por categoría",
+      "kind": "view",
+      "group": "resumen",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "16d-por-tipo-de-pago": {
+      "title": "16d · Por tipo de pago",
+      "kind": "view",
+      "group": "resumen",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "17-creditos": {
+      "title": "17 · Créditos",
+      "kind": "view",
+      "group": "creditos",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "18-ahorros": {
+      "title": "18 · Ahorros",
+      "kind": "view",
+      "group": "ahorros",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "18b-movimiento": {
+      "title": "18b · Movimiento",
+      "kind": "view",
+      "group": "ahorros",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "18c-ahorro": {
+      "title": "18c · Ahorro",
+      "kind": "view",
+      "group": "ahorros",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "19-compras": {
+      "title": "19 · Compras",
+      "kind": "view",
+      "group": "compras",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "19b-nueva-lista": {
+      "title": "19b · Nueva lista",
+      "kind": "modal",
+      "group": "compras",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "19c-articulo": {
+      "title": "19c · Artículo",
+      "kind": "view",
+      "group": "compras",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "19d-compra": {
+      "title": "19d · Compra",
+      "kind": "view",
+      "group": "compras",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "19e-escanear": {
+      "title": "19e · Escanear",
+      "kind": "view",
+      "group": "compras",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "19f-revision": {
+      "title": "19f · Revisión",
+      "kind": "view",
+      "group": "compras",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "19g-cerrar-lista": {
+      "title": "19g · Cerrar lista",
+      "kind": "modal",
+      "group": "compras",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "19h-eliminar-lista": {
+      "title": "19h · Eliminar lista",
+      "kind": "modal",
+      "group": "compras",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "19i-eliminar-articulo": {
+      "title": "19i · Eliminar artículo",
+      "kind": "modal",
+      "group": "compras",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "19j-compras-cerrada": {
+      "title": "19j · Compras · Cerrada",
+      "kind": "view",
+      "group": "compras",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "19k-compras-cerrada-sin-registro": {
+      "title": "19k · Compras · Cerrada sin registro",
+      "kind": "view",
+      "group": "compras",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "20-presupuestos": {
+      "title": "20 · Presupuestos",
+      "kind": "view",
+      "group": "presupuestos",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "20b-plantillas": {
+      "title": "20b · Plantillas",
+      "kind": "modal",
+      "group": "presupuestos",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "20c-agregar-categoria": {
+      "title": "20c · Agregar categoría",
+      "kind": "view",
+      "group": "presupuestos",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "20d-plantilla": {
+      "title": "20d · Plantilla",
+      "kind": "modal",
+      "group": "presupuestos",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "20e-aplicar-plantilla": {
+      "title": "20e · Aplicar plantilla",
+      "kind": "modal",
+      "group": "presupuestos",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "21-vehiculo": {
+      "title": "21 · Vehículo",
+      "kind": "view",
+      "group": "vehiculo",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "21b-combustible": {
+      "title": "21b · Combustible",
+      "kind": "view",
+      "group": "vehiculo",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "21c-mantenimiento": {
+      "title": "21c · Mantenimiento",
+      "kind": "view",
+      "group": "vehiculo",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "21d-recordatorios": {
+      "title": "21d · Recordatorios",
+      "kind": "view",
+      "group": "vehiculo",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "21e-carga-de-combustible": {
+      "title": "21e · Carga de combustible",
+      "kind": "view",
+      "group": "vehiculo",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "21f-mantenimiento": {
+      "title": "21f · Mantenimiento",
+      "kind": "view",
+      "group": "vehiculo",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "21g-recordatorio": {
+      "title": "21g · Recordatorio",
+      "kind": "view",
+      "group": "vehiculo",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "21h-vehiculo": {
+      "title": "21h · Vehículo",
+      "kind": "view",
+      "group": "vehiculo",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "22-cierre": {
+      "title": "22 · Cierre",
+      "kind": "view",
+      "group": "cierre",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "22b-cierre-editor": {
+      "title": "22b · Cierre · Editor",
+      "kind": "view",
+      "group": "cierre",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "22c-cierre-linea": {
+      "title": "22c · Cierre · Línea",
+      "kind": "view",
+      "group": "cierre",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "22d-cierre-finalizar": {
+      "title": "22d · Cierre · Finalizar",
+      "kind": "view",
+      "group": "cierre",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "22e-cierre-vacio": {
+      "title": "22e · Cierre · Vacío",
+      "kind": "view",
+      "group": "cierre",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "22f-cierre-finalizado": {
+      "title": "22f · Cierre · Finalizado",
+      "kind": "view",
+      "group": "cierre",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "23-ayuda": {
+      "title": "23 · Ayuda",
+      "kind": "view",
+      "group": "ayuda",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "23b-ayuda-tema": {
+      "title": "23b · Ayuda · Tema",
+      "kind": "view",
+      "group": "ayuda",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "23c-ayuda-sin-resultados": {
+      "title": "23c · Ayuda · Sin resultados",
+      "kind": "view",
+      "group": "ayuda",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "23d-ayuda-novedades": {
+      "title": "23d · Ayuda · Novedades",
+      "kind": "view",
+      "group": "ayuda",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "23e-ayuda-compartir": {
+      "title": "23e · Ayuda · Compartir",
+      "kind": "modal",
+      "group": "ayuda",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "23f-ayuda-flujo-ia": {
+      "title": "23f · Ayuda · Flujo IA",
+      "kind": "view",
+      "group": "ayuda",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "23g-ayuda-compartir-todo": {
+      "title": "23g · Ayuda · Compartir todo",
+      "kind": "modal",
+      "group": "ayuda",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "23h-ayuda-compartir-bloques": {
+      "title": "23h · Ayuda · Compartir bloques",
+      "kind": "modal",
+      "group": "ayuda",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "24-ajustes": {
+      "title": "24 · Ajustes",
+      "kind": "view",
+      "group": "ajustes",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "24b-ajustes-grupos": {
+      "title": "24b · Ajustes · Grupos",
+      "kind": "view",
+      "group": "ajustes",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "24c-ajustes-respaldo": {
+      "title": "24c · Ajustes · Respaldo",
+      "kind": "view",
+      "group": "ajustes",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "24d-ajustes-restaurar": {
+      "title": "24d · Ajustes · Restaurar",
+      "kind": "view",
+      "group": "ajustes",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "25-bolsas": {
+      "title": "25 · Bolsas",
+      "kind": "view",
+      "group": "bolsas",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "25b-bolsas-vacia": {
+      "title": "25b · Bolsas · Vacía",
+      "kind": "view",
+      "group": "bolsas",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "25c-bolsa": {
+      "title": "25c · Bolsa",
+      "kind": "view",
+      "group": "bolsas",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "25d-bolsa-vacia": {
+      "title": "25d · Bolsa · Vacía",
+      "kind": "view",
+      "group": "bolsas",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "25e-selector-de-bolsa": {
+      "title": "25e · Selector de bolsa",
+      "kind": "modal",
+      "group": "bolsas",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "25f-selector-swipe": {
+      "title": "25f · Selector · Swipe",
+      "kind": "modal",
+      "group": "bolsas",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "25g-nueva-bolsa": {
+      "title": "25g · Nueva bolsa",
+      "kind": "modal",
+      "group": "bolsas",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "25h-agregar-a-bolsa": {
+      "title": "25h · Agregar a bolsa",
+      "kind": "view",
+      "group": "bolsas",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "25i-agregar-a-bolsa-varios": {
+      "title": "25i · Agregar a bolsa · Varios",
+      "kind": "view",
+      "group": "bolsas",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "25j-valor-agregar": {
+      "title": "25j · Valor · Agregar",
+      "kind": "view",
+      "group": "bolsas",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "25k-confirmar-eliminacion": {
+      "title": "25k · Confirmar eliminación",
+      "kind": "modal",
+      "group": "bolsas",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "26-datos-e-ia-exportar": {
+      "title": "26 · Datos e IA · Exportar",
+      "kind": "modal",
+      "group": "datos-ia",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "26b-exportar-bloques": {
+      "title": "26b · Exportar · Bloques",
+      "kind": "modal",
+      "group": "datos-ia",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "26c-exportar-vista-previa": {
+      "title": "26c · Exportar · Vista previa",
+      "kind": "modal",
+      "group": "datos-ia",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "26d-exportar-compartir": {
+      "title": "26d · Exportar · Compartir",
+      "kind": "modal",
+      "group": "datos-ia",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "26e-importar": {
+      "title": "26e · Importar",
+      "kind": "modal",
+      "group": "datos-ia",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "26f-importar-validando": {
+      "title": "26f · Importar · Validando",
+      "kind": "modal",
+      "group": "datos-ia",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "26g-importar-errores": {
+      "title": "26g · Importar · Errores",
+      "kind": "modal",
+      "group": "datos-ia",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "26h-importar-previsualizacion": {
+      "title": "26h · Importar · Previsualización",
+      "kind": "modal",
+      "group": "datos-ia",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "26i-importar-confirmar": {
+      "title": "26i · Importar · Confirmar",
+      "kind": "modal",
+      "group": "datos-ia",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "26j-agente": {
+      "title": "26j · Agente",
+      "kind": "view",
+      "group": "datos-ia",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "26k-agente-vista-previa": {
+      "title": "26k · Agente · Vista previa",
+      "kind": "view",
+      "group": "datos-ia",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "26l-agente-desactualizado": {
+      "title": "26l · Agente · Desactualizado",
+      "kind": "view",
+      "group": "datos-ia",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "26m-agente-compromisos": {
+      "title": "26m · Agente · Compromisos",
+      "kind": "view",
+      "group": "datos-ia",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "26n-agente-vehiculo": {
+      "title": "26n · Agente · Vehículo",
+      "kind": "view",
+      "group": "datos-ia",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "26o-exportar-alcance": {
+      "title": "26o · Exportar · Alcance",
+      "kind": "modal",
+      "group": "datos-ia",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "27-widgets": {
+      "title": "27 · Widgets",
+      "kind": "widget",
+      "group": "widgets",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "27b-resumen": {
+      "title": "27b · Resumen",
+      "kind": "view",
+      "group": "widgets",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "27c-compras": {
+      "title": "27c · Compras",
+      "kind": "view",
+      "group": "widgets",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "27e-gasolina": {
+      "title": "27e · Gasolina",
+      "kind": "view",
+      "group": "widgets",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "27f-estados": {
+      "title": "27f · Estados",
+      "kind": "view",
+      "group": "widgets",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "27g-ajustes-widgets": {
+      "title": "27g · Ajustes · Widgets",
+      "kind": "widget",
+      "group": "widgets",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "27h-widget-recordatorios": {
+      "title": "27h · Widget · Recordatorios",
+      "kind": "widget",
+      "group": "widgets",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "27i-widget-recordatorios-vacio": {
+      "title": "27i · Widget · Recordatorios vacío",
+      "kind": "widget",
+      "group": "widgets",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "28-recordatorios": {
+      "title": "28 · Recordatorios",
+      "kind": "view",
+      "group": "recordatorios",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "28b-recordatorios-filtros": {
+      "title": "28b · Recordatorios · Filtros",
+      "kind": "modal",
+      "group": "recordatorios",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "28c-recordatorios-vacio": {
+      "title": "28c · Recordatorios · Vacío",
+      "kind": "view",
+      "group": "recordatorios",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "28d-recordatorios-vencidos": {
+      "title": "28d · Recordatorios · Vencidos",
+      "kind": "view",
+      "group": "recordatorios",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "28e-recordatorios-nuevo": {
+      "title": "28e · Recordatorios · Nuevo",
+      "kind": "modal",
+      "group": "recordatorios",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "28f-recordatorios-editar": {
+      "title": "28f · Recordatorios · Editar",
+      "kind": "modal",
+      "group": "recordatorios",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "28g-recordatorios-eliminar": {
+      "title": "28g · Recordatorios · Eliminar",
+      "kind": "modal",
+      "group": "recordatorios",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "28h-recordatorios-notificaciones": {
+      "title": "28h · Recordatorios · Notificaciones",
+      "kind": "notification",
+      "group": "recordatorios",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "28i-recordatorios-sin-permiso": {
+      "title": "28i · Recordatorios · Sin permiso",
+      "kind": "view",
+      "group": "recordatorios",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "28j-recordatorios-permiso-denegado": {
+      "title": "28j · Recordatorios · Permiso denegado",
+      "kind": "view",
+      "group": "recordatorios",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "28k-recordatorios-apagado": {
+      "title": "28k · Recordatorios · Apagado",
+      "kind": "view",
+      "group": "recordatorios",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "28l-recordatorios-hora": {
+      "title": "28l · Recordatorios · Hora",
+      "kind": "view",
+      "group": "recordatorios",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "28m-notificacion-compromiso": {
+      "title": "28m · Notificación · Compromiso",
+      "kind": "notification",
+      "group": "recordatorios",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "28n-notificacion-vehiculo": {
+      "title": "28n · Notificación · Vehículo",
+      "kind": "notification",
+      "group": "recordatorios",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "28o-notificacion-manual": {
+      "title": "28o · Notificación · Manual",
+      "kind": "notification",
+      "group": "recordatorios",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "28p-notificacion-prueba": {
+      "title": "28p · Notificación · Prueba",
+      "kind": "notification",
+      "group": "recordatorios",
+      "status": "pending",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    }
+  }
+}
