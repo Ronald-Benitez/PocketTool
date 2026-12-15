@@ -1516,287 +1516,572 @@
       "title": "21 · Vehículo",
       "kind": "view",
       "group": "vehiculo",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "21-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 5.",
+          "resolution": "Periodo actualizado a Diciembre 2026; audit 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo actualizado a Diciembre 2026; audit 0."
     },
     "21b-combustible": {
       "title": "21b · Combustible",
       "kind": "view",
       "group": "vehiculo",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "21b-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 5.",
+          "resolution": "Periodo actualizado a Diciembre 2026; audit 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo actualizado a Diciembre 2026; audit 0."
     },
     "21c-mantenimiento": {
       "title": "21c · Mantenimiento",
       "kind": "view",
       "group": "vehiculo",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "21c-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 5.",
+          "resolution": "Periodo actualizado a Diciembre 2026; audit 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo actualizado a Diciembre 2026; audit 0."
     },
     "21d-recordatorios": {
       "title": "21d · Recordatorios",
       "kind": "view",
       "group": "vehiculo",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "21d-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 5.",
+          "resolution": "Periodo actualizado a Diciembre 2026; audit 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo actualizado a Diciembre 2026; audit 0."
     },
     "21e-carga-de-combustible": {
       "title": "21e · Carga de combustible",
       "kind": "view",
       "group": "vehiculo",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "21e-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 5.",
+          "resolution": "Copy/periodo revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Copy/periodo revisados; auditoria 0."
     },
     "21f-mantenimiento": {
       "title": "21f · Mantenimiento",
       "kind": "view",
       "group": "vehiculo",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "21f-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 5.",
+          "resolution": "Botones Cancelar/Guardar movidos 20px arriba para quedar dentro del tablero; audit 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Botones Cancelar/Guardar movidos 20px arriba para quedar dentro del tablero; audit 0."
     },
     "21g-recordatorio": {
       "title": "21g · Recordatorio",
       "kind": "view",
       "group": "vehiculo",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "21g-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 5.",
+          "resolution": "Botones Cancelar/Guardar movidos 20px arriba para quedar dentro del tablero; audit 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Botones Cancelar/Guardar movidos 20px arriba para quedar dentro del tablero; audit 0."
     },
     "21h-vehiculo": {
       "title": "21h · Vehículo",
       "kind": "view",
       "group": "vehiculo",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "21h-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 5.",
+          "resolution": "Copy/periodo revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Copy/periodo revisados; auditoria 0."
     },
     "22-cierre": {
       "title": "22 · Cierre",
       "kind": "view",
       "group": "cierre",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "22-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 5.",
+          "resolution": "Periodo y copy de cierre actualizados a diciembre; audit 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo y copy de cierre actualizados a diciembre; audit 0."
     },
     "22b-cierre-editor": {
       "title": "22b · Cierre · Editor",
       "kind": "view",
       "group": "cierre",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "22b-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 5.",
+          "resolution": "Copy/periodo revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Copy/periodo revisados; auditoria 0."
     },
     "22c-cierre-linea": {
       "title": "22c · Cierre · Línea",
       "kind": "view",
       "group": "cierre",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "22c-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 5.",
+          "resolution": "Copy/periodo revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Copy/periodo revisados; auditoria 0."
     },
     "22d-cierre-finalizar": {
       "title": "22d · Cierre · Finalizar",
       "kind": "view",
       "group": "cierre",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "22d-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 5.",
+          "resolution": "Copy/periodo revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Copy/periodo revisados; auditoria 0."
     },
     "22e-cierre-vacio": {
       "title": "22e · Cierre · Vacío",
       "kind": "view",
       "group": "cierre",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "22e-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 5.",
+          "resolution": "Copy/periodo revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Copy/periodo revisados; auditoria 0."
     },
     "22f-cierre-finalizado": {
       "title": "22f · Cierre · Finalizado",
       "kind": "view",
       "group": "cierre",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "22f-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 5.",
+          "resolution": "Copy/periodo revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Copy/periodo revisados; auditoria 0."
     },
     "23-ayuda": {
       "title": "23 · Ayuda",
       "kind": "view",
       "group": "ayuda",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "23-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 5.",
+          "resolution": "Copy/periodo revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Copy/periodo revisados; auditoria 0."
     },
     "23b-ayuda-tema": {
       "title": "23b · Ayuda · Tema",
       "kind": "view",
       "group": "ayuda",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "23b-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 5.",
+          "resolution": "Copy/periodo revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Copy/periodo revisados; auditoria 0."
     },
     "23c-ayuda-sin-resultados": {
       "title": "23c · Ayuda · Sin resultados",
       "kind": "view",
       "group": "ayuda",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "23c-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 5.",
+          "resolution": "Copy/periodo revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Copy/periodo revisados; auditoria 0."
     },
     "23d-ayuda-novedades": {
       "title": "23d · Ayuda · Novedades",
       "kind": "view",
       "group": "ayuda",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "23d-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 5.",
+          "resolution": "Fechas de release conservadas; audit 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Fechas de release conservadas; audit 0."
     },
     "23e-ayuda-compartir": {
       "title": "23e · Ayuda · Compartir",
       "kind": "modal",
       "group": "ayuda",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "23e-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 5.",
+          "resolution": "Copy/periodo revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Copy/periodo revisados; auditoria 0."
     },
     "23f-ayuda-flujo-ia": {
       "title": "23f · Ayuda · Flujo IA",
       "kind": "view",
       "group": "ayuda",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "23f-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 5.",
+          "resolution": "Ya estaban en Diciembre 2026; audit 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Ya estaban en Diciembre 2026; audit 0."
     },
     "23g-ayuda-compartir-todo": {
       "title": "23g · Ayuda · Compartir todo",
       "kind": "modal",
       "group": "ayuda",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "23g-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 5.",
+          "resolution": "Ya estaban en Diciembre 2026; audit 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Ya estaban en Diciembre 2026; audit 0."
     },
     "23h-ayuda-compartir-bloques": {
       "title": "23h · Ayuda · Compartir bloques",
       "kind": "modal",
       "group": "ayuda",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "23h-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 5.",
+          "resolution": "Ya estaban en Diciembre 2026; audit 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Ya estaban en Diciembre 2026; audit 0."
     },
     "24-ajustes": {
       "title": "24 · Ajustes",
       "kind": "view",
       "group": "ajustes",
-      "status": "pending",
+      "status": "in-review",
       "parity": {
-        "light": null,
+        "light": 11.6,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "24-001",
+          "type": "LAYOUT",
+          "severity": "P1",
+          "status": "open",
+          "summary": "Paridad 11.6% contra Configuraciones app: revisar diferencias de layout/scroll, iconos y textos de nivel.",
+          "evidence": "/tmp/opencode/parity-24/report.json",
+          "resolution": null
+        }
+      ]
     },
     "24b-ajustes-grupos": {
       "title": "24b · Ajustes · Grupos",
       "kind": "view",
       "group": "ajustes",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "24b-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 5.",
+          "resolution": "Copy/periodo revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Copy/periodo revisados; auditoria 0."
     },
     "24c-ajustes-respaldo": {
       "title": "24c · Ajustes · Respaldo",
       "kind": "view",
       "group": "ajustes",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "24c-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 5.",
+          "resolution": "Copy/periodo revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Copy/periodo revisados; auditoria 0."
     },
     "24d-ajustes-restaurar": {
       "title": "24d · Ajustes · Restaurar",
       "kind": "view",
       "group": "ajustes",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "24d-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 5.",
+          "resolution": "Copy/periodo revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Copy/periodo revisados; auditoria 0."
     },
     "25-bolsas": {
       "title": "25 · Bolsas",

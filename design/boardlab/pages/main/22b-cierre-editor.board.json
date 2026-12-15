@@ -1091,7 +1091,7 @@
             "w": 300,
             "h": 18,
             "type": "text",
-            "text": "Cierre de noviembre",
+            "text": "Cierre de diciembre",
             "style": {
               "color": "c-6b7280",
               "font": "f-roboto-12-400",
@@ -1195,5 +1195,5 @@
     ]
   },
   "interactions": [],
-  "rev": 1
+  "rev": 2
 }
