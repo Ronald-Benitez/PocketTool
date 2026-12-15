@@ -26,10 +26,78 @@
         "y": 0,
         "w": 411,
         "h": 56,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "fill": "c-ffffff"
-        }
+        },
+        "children": [
+          {
+            "id": "n3",
+            "name": "Inicio",
+            "x": 24,
+            "y": 18,
+            "w": 69,
+            "h": 28,
+            "type": "text",
+            "text": "Inicio",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-18-700",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n39",
+            "name": "7:15",
+            "x": 18,
+            "y": 6,
+            "w": 34,
+            "h": 19,
+            "type": "text",
+            "text": "7:15",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-12-500",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n40",
+            "name": "signal_cellular_alt",
+            "type": "icon",
+            "x": 307,
+            "y": 5,
+            "w": 17.6,
+            "h": 17.6,
+            "style": {
+              "color": "c-1f2933"
+            }
+          },
+          {
+            "id": "n41",
+            "name": "wifi",
+            "type": "icon",
+            "x": 327,
+            "y": 5,
+            "w": 17.6,
+            "h": 17.6,
+            "style": {
+              "color": "c-1f2933"
+            }
+          },
+          {
+            "id": "n42",
+            "name": "battery_full",
+            "type": "icon",
+            "x": 347,
+            "y": 5,
+            "w": 17.6,
+            "h": 17.6,
+            "style": {
+              "color": "c-1f2933"
+            }
+          }
+        ]
       },
       {
         "id": "n2",
@@ -44,79 +112,63 @@
         }
       },
       {
-        "id": "n3",
-        "name": "Inicio",
-        "x": 24,
-        "y": 18,
-        "w": 69,
-        "h": 28,
-        "type": "text",
-        "text": "Inicio",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-18-700",
-          "align": "left"
-        }
-      },
-      {
         "id": "n4",
         "name": "screen.hero",
         "x": 16,
         "y": 76,
         "w": 379,
         "h": 128,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "fill": "c-f9f9f9",
           "stroke": "c-e5e7eb",
           "strokeWidth": 1,
           "radius": 12
-        }
-      },
-      {
-        "id": "n5",
-        "name": "Tu balance",
-        "x": 32,
-        "y": 92,
-        "w": 76,
-        "h": 19,
-        "type": "text",
-        "text": "Tu balance",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-12-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n6",
-        "name": "$2,487.50",
-        "x": 32,
-        "y": 112,
-        "w": 142,
-        "h": 39,
-        "type": "text",
-        "text": "$2,487.50",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-26-700",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n7",
-        "name": "screen.card1",
-        "x": 16,
-        "y": 220,
-        "w": 179,
-        "h": 96,
-        "type": "rect",
-        "style": {
-          "fill": "c-ffffff",
-          "stroke": "c-e5e7eb",
-          "strokeWidth": 1,
-          "radius": 10
-        }
+        },
+        "children": [
+          {
+            "id": "n6",
+            "name": "$2,487.50",
+            "x": 16,
+            "y": 36,
+            "w": 142,
+            "h": 39,
+            "type": "text",
+            "text": "$2,487.50",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-26-700",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n15",
+            "name": "wallet",
+            "type": "icon",
+            "x": 12,
+            "y": 68,
+            "w": 26.4,
+            "h": 26.4,
+            "style": {
+              "color": "c-6b7280"
+            }
+          },
+          {
+            "id": "n16",
+            "name": "Finanzas",
+            "x": 48,
+            "y": 70,
+            "w": 81,
+            "h": 25,
+            "type": "text",
+            "text": "Finanzas",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-16-400",
+              "align": "left"
+            }
+          }
+        ]
       },
       {
         "id": "n8",
@@ -153,576 +205,477 @@
         "y": 0,
         "w": 343,
         "h": 968,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "fill": "c-ffffff"
-        }
-      },
-      {
-        "id": "n11",
-        "name": "drawer.border",
-        "x": 342,
-        "y": 0,
-        "w": 1,
-        "h": 968,
-        "type": "rect",
-        "style": {
-          "fill": "c-e5e7eb"
-        }
-      },
-      {
-        "id": "n12",
-        "name": "drawer.active",
-        "x": 12,
-        "y": 75,
-        "w": 331,
-        "h": 54,
-        "type": "rect",
-        "style": {
-          "fill": "c-45adbf",
-          "radius": 27,
-          "opacity": 0.12
-        }
-      },
-      {
-        "id": "n13",
-        "name": "icon.home",
-        "x": 28,
-        "y": 90,
-        "w": 26.4,
-        "h": 26.4,
-        "type": "text",
-        "text": "home",
-        "style": {
-          "color": "c-45adbf",
-          "font": "f-material-symbols-outlined-24-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n14",
-        "name": "Inicio",
-        "x": 64,
-        "y": 92,
-        "w": 62,
-        "h": 25,
-        "type": "text",
-        "text": "Inicio",
-        "style": {
-          "color": "c-45adbf",
-          "font": "f-roboto-16-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n15",
-        "name": "icon.wallet",
-        "x": 28,
-        "y": 144,
-        "w": 26.4,
-        "h": 26.4,
-        "type": "text",
-        "text": "wallet",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-material-symbols-outlined-24-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n16",
-        "name": "Finanzas",
-        "x": 64,
-        "y": 146,
-        "w": 81,
-        "h": 25,
-        "type": "text",
-        "text": "Finanzas",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-16-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n17",
-        "name": "icon.repeat",
-        "x": 28,
-        "y": 198,
-        "w": 26.4,
-        "h": 26.4,
-        "type": "text",
-        "text": "repeat",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-material-symbols-outlined-24-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n18",
-        "name": "Compromisos",
-        "x": 64,
-        "y": 200,
-        "w": 109,
-        "h": 25,
-        "type": "text",
-        "text": "Compromisos",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-16-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n19",
-        "name": "icon.group",
-        "x": 28,
-        "y": 252,
-        "w": 26.4,
-        "h": 26.4,
-        "type": "text",
-        "text": "group",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-material-symbols-outlined-24-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n20",
-        "name": "Personas",
-        "x": 64,
-        "y": 254,
-        "w": 81,
-        "h": 25,
-        "type": "text",
-        "text": "Personas",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-16-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n21",
-        "name": "icon.bar_chart",
-        "x": 28,
-        "y": 306,
-        "w": 26.4,
-        "h": 26.4,
-        "type": "text",
-        "text": "bar_chart",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-material-symbols-outlined-24-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n22",
-        "name": "Resumen",
-        "x": 64,
-        "y": 308,
-        "w": 71,
-        "h": 25,
-        "type": "text",
-        "text": "Resumen",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-16-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n23",
-        "name": "icon.account_balance",
-        "x": 28,
-        "y": 360,
-        "w": 26.4,
-        "h": 26.4,
-        "type": "text",
-        "text": "account_balance",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-material-symbols-outlined-24-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n24",
-        "name": "Créditos",
-        "x": 64,
-        "y": 362,
-        "w": 81,
-        "h": 25,
-        "type": "text",
-        "text": "Créditos",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-16-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n25",
-        "name": "icon.savings",
-        "x": 28,
-        "y": 414,
-        "w": 26.4,
-        "h": 26.4,
-        "type": "text",
-        "text": "savings",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-material-symbols-outlined-24-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n26",
-        "name": "Ahorros",
-        "x": 64,
-        "y": 416,
-        "w": 71,
-        "h": 25,
-        "type": "text",
-        "text": "Ahorros",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-16-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n27",
-        "name": "icon.shopping_cart",
-        "x": 28,
-        "y": 468,
-        "w": 26.4,
-        "h": 26.4,
-        "type": "text",
-        "text": "shopping_cart",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-material-symbols-outlined-24-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n28",
-        "name": "Compras",
-        "x": 64,
-        "y": 470,
-        "w": 71,
-        "h": 25,
-        "type": "text",
-        "text": "Compras",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-16-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n29",
-        "name": "icon.pie_chart",
-        "x": 28,
-        "y": 522,
-        "w": 26.4,
-        "h": 26.4,
-        "type": "text",
-        "text": "pie_chart",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-material-symbols-outlined-24-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n30",
-        "name": "Presupuestos",
-        "x": 64,
-        "y": 524,
-        "w": 118,
-        "h": 25,
-        "type": "text",
-        "text": "Presupuestos",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-16-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n31",
-        "name": "icon.directions_car",
-        "x": 28,
-        "y": 576,
-        "w": 26.4,
-        "h": 26.4,
-        "type": "text",
-        "text": "directions_car",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-material-symbols-outlined-24-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n32",
-        "name": "Vehículo",
-        "x": 64,
-        "y": 578,
-        "w": 81,
-        "h": 25,
-        "type": "text",
-        "text": "Vehículo",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-16-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n33",
-        "name": "icon.calculate",
-        "x": 28,
-        "y": 738,
-        "w": 26.4,
-        "h": 26.4,
-        "type": "text",
-        "text": "calculate",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-material-symbols-outlined-24-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n34",
-        "name": "Cierre",
-        "x": 64,
-        "y": 740,
-        "w": 62,
-        "h": 25,
-        "type": "text",
-        "text": "Cierre",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-16-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n35",
-        "name": "icon.help",
-        "x": 28,
-        "y": 792,
-        "w": 26.4,
-        "h": 26.4,
-        "type": "text",
-        "text": "help",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-material-symbols-outlined-24-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n36",
-        "name": "Ayuda",
-        "x": 64,
-        "y": 794,
-        "w": 53,
-        "h": 25,
-        "type": "text",
-        "text": "Ayuda",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-16-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n37",
-        "name": "icon.settings",
-        "x": 28,
-        "y": 900,
-        "w": 26.4,
-        "h": 26.4,
-        "type": "text",
-        "text": "settings",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-material-symbols-outlined-24-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n38",
-        "name": "Configuraciones",
-        "x": 64,
-        "y": 902,
-        "w": 146,
-        "h": 25,
-        "type": "text",
-        "text": "Configuraciones",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-16-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n39",
-        "name": "7:15",
-        "x": 18,
-        "y": 6,
-        "w": 34,
-        "h": 19,
-        "type": "text",
-        "text": "7:15",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-12-500",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n40",
-        "name": "icon.signal_cellular_alt",
-        "x": 307,
-        "y": 5,
-        "w": 17.6,
-        "h": 17.6,
-        "type": "text",
-        "text": "signal_cellular_alt",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-material-symbols-outlined-16-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n41",
-        "name": "icon.wifi",
-        "x": 327,
-        "y": 5,
-        "w": 17.6,
-        "h": 17.6,
-        "type": "text",
-        "text": "wifi",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-material-symbols-outlined-16-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n42",
-        "name": "icon.battery_full",
-        "x": 347,
-        "y": 5,
-        "w": 17.6,
-        "h": 17.6,
-        "type": "text",
-        "text": "battery_full",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-material-symbols-outlined-16-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n43",
-        "name": "icon.bags",
-        "x": 28,
-        "y": 684,
-        "w": 26,
-        "h": 26,
-        "type": "text",
-        "text": "receipt_long",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-material-symbols-outlined-24-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n44",
-        "name": "Bolsas",
-        "x": 64,
-        "y": 686,
-        "w": 62,
-        "h": 25,
-        "type": "text",
-        "text": "Bolsas",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-16-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n45",
-        "name": "icon.ai",
-        "x": 28,
-        "y": 846,
-        "w": 24,
-        "h": 24,
-        "type": "text",
-        "text": "auto_awesome",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-material-symbols-outlined-24-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n46",
-        "name": "Datos e IA",
-        "x": 64,
-        "y": 848,
-        "w": 160,
-        "h": 25,
-        "type": "text",
-        "text": "Datos e IA",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-16-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n47",
-        "name": "icon.recordatorios",
-        "x": 28,
-        "y": 630,
-        "w": 30,
-        "h": 30,
-        "type": "text",
-        "text": "notifications",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-material-symbols-outlined-24-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n48",
-        "name": "Recordatorios",
-        "x": 64,
-        "y": 632,
-        "w": 100,
-        "h": 20,
-        "type": "text",
-        "text": "Recordatorios",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-16-400",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n7",
+            "name": "screen.card1",
+            "x": 16,
+            "y": 220,
+            "w": 179,
+            "h": 96,
+            "type": "frame",
+            "style": {
+              "fill": "c-ffffff",
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 10
+            },
+            "children": [
+              {
+                "id": "n19",
+                "name": "group",
+                "type": "icon",
+                "x": 12,
+                "y": 32,
+                "w": 26.4,
+                "h": 26.4,
+                "style": {
+                  "color": "c-6b7280"
+                }
+              },
+              {
+                "id": "n20",
+                "name": "Personas",
+                "x": 48,
+                "y": 34,
+                "w": 81,
+                "h": 25,
+                "type": "text",
+                "text": "Personas",
+                "style": {
+                  "color": "c-6b7280",
+                  "font": "f-roboto-16-400",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n11",
+            "name": "drawer.border",
+            "x": 342,
+            "y": 0,
+            "w": 1,
+            "h": 968,
+            "type": "rect",
+            "style": {
+              "fill": "c-e5e7eb"
+            }
+          },
+          {
+            "id": "n12",
+            "name": "drawer.active",
+            "x": 12,
+            "y": 75,
+            "w": 331,
+            "h": 54,
+            "type": "frame",
+            "style": {
+              "fill": "c-45adbf",
+              "radius": 27,
+              "opacity": 0.12
+            },
+            "children": [
+              {
+                "id": "n5",
+                "name": "Tu balance",
+                "x": 20,
+                "y": 17,
+                "w": 76,
+                "h": 19,
+                "type": "text",
+                "text": "Tu balance",
+                "style": {
+                  "color": "c-6b7280",
+                  "font": "f-roboto-12-400",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "n13",
+                "name": "home",
+                "type": "icon",
+                "x": 16,
+                "y": 15,
+                "w": 26.4,
+                "h": 26.4,
+                "style": {
+                  "color": "c-45adbf"
+                }
+              },
+              {
+                "id": "n14",
+                "name": "Inicio",
+                "x": 52,
+                "y": 17,
+                "w": 62,
+                "h": 25,
+                "type": "text",
+                "text": "Inicio",
+                "style": {
+                  "color": "c-45adbf",
+                  "font": "f-roboto-16-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n17",
+            "name": "repeat",
+            "type": "icon",
+            "x": 28,
+            "y": 198,
+            "w": 26.4,
+            "h": 26.4,
+            "style": {
+              "color": "c-6b7280"
+            }
+          },
+          {
+            "id": "n18",
+            "name": "Compromisos",
+            "x": 64,
+            "y": 200,
+            "w": 109,
+            "h": 25,
+            "type": "text",
+            "text": "Compromisos",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-16-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n21",
+            "name": "bar_chart",
+            "type": "icon",
+            "x": 28,
+            "y": 306,
+            "w": 26.4,
+            "h": 26.4,
+            "style": {
+              "color": "c-6b7280"
+            }
+          },
+          {
+            "id": "n22",
+            "name": "Resumen",
+            "x": 64,
+            "y": 308,
+            "w": 71,
+            "h": 25,
+            "type": "text",
+            "text": "Resumen",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-16-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n23",
+            "name": "account_balance",
+            "type": "icon",
+            "x": 28,
+            "y": 360,
+            "w": 26.4,
+            "h": 26.4,
+            "style": {
+              "color": "c-6b7280"
+            }
+          },
+          {
+            "id": "n24",
+            "name": "Créditos",
+            "x": 64,
+            "y": 362,
+            "w": 81,
+            "h": 25,
+            "type": "text",
+            "text": "Créditos",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-16-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n25",
+            "name": "savings",
+            "type": "icon",
+            "x": 28,
+            "y": 414,
+            "w": 26.4,
+            "h": 26.4,
+            "style": {
+              "color": "c-6b7280"
+            }
+          },
+          {
+            "id": "n26",
+            "name": "Ahorros",
+            "x": 64,
+            "y": 416,
+            "w": 71,
+            "h": 25,
+            "type": "text",
+            "text": "Ahorros",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-16-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n27",
+            "name": "shopping_cart",
+            "type": "icon",
+            "x": 28,
+            "y": 468,
+            "w": 26.4,
+            "h": 26.4,
+            "style": {
+              "color": "c-6b7280"
+            }
+          },
+          {
+            "id": "n28",
+            "name": "Compras",
+            "x": 64,
+            "y": 470,
+            "w": 71,
+            "h": 25,
+            "type": "text",
+            "text": "Compras",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-16-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n29",
+            "name": "pie_chart",
+            "type": "icon",
+            "x": 28,
+            "y": 522,
+            "w": 26.4,
+            "h": 26.4,
+            "style": {
+              "color": "c-6b7280"
+            }
+          },
+          {
+            "id": "n30",
+            "name": "Presupuestos",
+            "x": 64,
+            "y": 524,
+            "w": 118,
+            "h": 25,
+            "type": "text",
+            "text": "Presupuestos",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-16-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n31",
+            "name": "directions_car",
+            "type": "icon",
+            "x": 28,
+            "y": 576,
+            "w": 26.4,
+            "h": 26.4,
+            "style": {
+              "color": "c-6b7280"
+            }
+          },
+          {
+            "id": "n32",
+            "name": "Vehículo",
+            "x": 64,
+            "y": 578,
+            "w": 81,
+            "h": 25,
+            "type": "text",
+            "text": "Vehículo",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-16-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n33",
+            "name": "calculate",
+            "type": "icon",
+            "x": 28,
+            "y": 738,
+            "w": 26.4,
+            "h": 26.4,
+            "style": {
+              "color": "c-6b7280"
+            }
+          },
+          {
+            "id": "n34",
+            "name": "Cierre",
+            "x": 64,
+            "y": 740,
+            "w": 62,
+            "h": 25,
+            "type": "text",
+            "text": "Cierre",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-16-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n35",
+            "name": "help",
+            "type": "icon",
+            "x": 28,
+            "y": 792,
+            "w": 26.4,
+            "h": 26.4,
+            "style": {
+              "color": "c-6b7280"
+            }
+          },
+          {
+            "id": "n36",
+            "name": "Ayuda",
+            "x": 64,
+            "y": 794,
+            "w": 53,
+            "h": 25,
+            "type": "text",
+            "text": "Ayuda",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-16-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n37",
+            "name": "settings",
+            "type": "icon",
+            "x": 28,
+            "y": 900,
+            "w": 26.4,
+            "h": 26.4,
+            "style": {
+              "color": "c-6b7280"
+            }
+          },
+          {
+            "id": "n38",
+            "name": "Configuraciones",
+            "x": 64,
+            "y": 902,
+            "w": 146,
+            "h": 25,
+            "type": "text",
+            "text": "Configuraciones",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-16-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n43",
+            "name": "receipt_long",
+            "type": "icon",
+            "x": 28,
+            "y": 684,
+            "w": 26,
+            "h": 26,
+            "style": {
+              "color": "c-6b7280"
+            }
+          },
+          {
+            "id": "n44",
+            "name": "Bolsas",
+            "x": 64,
+            "y": 686,
+            "w": 62,
+            "h": 25,
+            "type": "text",
+            "text": "Bolsas",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-16-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n45",
+            "name": "auto_awesome",
+            "type": "icon",
+            "x": 28,
+            "y": 846,
+            "w": 24,
+            "h": 24,
+            "style": {
+              "color": "c-6b7280"
+            }
+          },
+          {
+            "id": "n46",
+            "name": "Datos e IA",
+            "x": 64,
+            "y": 848,
+            "w": 160,
+            "h": 25,
+            "type": "text",
+            "text": "Datos e IA",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-16-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n47",
+            "name": "notifications",
+            "type": "icon",
+            "x": 28,
+            "y": 630,
+            "w": 30,
+            "h": 30,
+            "style": {
+              "color": "c-1f2933"
+            }
+          },
+          {
+            "id": "n48",
+            "name": "Recordatorios",
+            "x": 64,
+            "y": 632,
+            "w": 100,
+            "h": 20,
+            "type": "text",
+            "text": "Recordatorios",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-16-400",
+              "align": "left"
+            }
+          }
+        ]
       }
     ]
   },

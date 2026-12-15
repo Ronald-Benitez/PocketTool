@@ -36,17 +36,14 @@
       },
       {
         "id": "n2",
-        "name": "icon.close",
+        "name": "close",
+        "type": "icon",
         "x": 300,
         "y": 18,
         "w": 22,
         "h": 22,
-        "type": "text",
-        "text": "close",
         "style": {
-          "color": "c-6b7280",
-          "font": "f-material-symbols-outlined-20-400",
-          "align": "left"
+          "color": "c-6b7280"
         }
       },
       {
@@ -98,28 +95,30 @@
         "y": 98,
         "w": 300,
         "h": 48,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "fill": "c-ffffff",
           "stroke": "c-e5e7eb",
           "strokeWidth": 1,
           "radius": 8
-        }
-      },
-      {
-        "id": "n7",
-        "name": "Nombre",
-        "x": 34,
-        "y": 112,
-        "w": 62,
-        "h": 25,
-        "type": "text",
-        "text": "Nombre",
-        "style": {
-          "color": "c-9ca3af",
-          "font": "f-roboto-16-400",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n7",
+            "name": "Nombre",
+            "x": 14,
+            "y": 14,
+            "w": 62,
+            "h": 25,
+            "type": "text",
+            "text": "Nombre",
+            "style": {
+              "color": "c-9ca3af",
+              "font": "f-roboto-16-400",
+              "align": "left"
+            }
+          }
+        ]
       },
       {
         "id": "n8",
@@ -158,28 +157,30 @@
         "y": 188,
         "w": 300,
         "h": 48,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "fill": "c-ffffff",
           "stroke": "c-e5e7eb",
           "strokeWidth": 1,
           "radius": 8
-        }
-      },
-      {
-        "id": "n11",
-        "name": "#000000",
-        "x": 34,
-        "y": 202,
-        "w": 71,
-        "h": 25,
-        "type": "text",
-        "text": "#000000",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-16-400",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n11",
+            "name": "#000000",
+            "x": 14,
+            "y": 14,
+            "w": 71,
+            "h": 25,
+            "type": "text",
+            "text": "#000000",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-16-400",
+              "align": "left"
+            }
+          }
+        ]
       },
       {
         "id": "n12",
@@ -306,27 +307,29 @@
         "y": 308,
         "w": 144,
         "h": 40,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "stroke": "c-45adbf",
           "strokeWidth": 1,
           "radius": 8
-        }
-      },
-      {
-        "id": "n22",
-        "name": "Cancelar",
-        "x": 57,
-        "y": 317.5,
-        "w": 76,
-        "h": 23,
-        "type": "text",
-        "text": "Cancelar",
-        "style": {
-          "color": "c-45adbf",
-          "font": "f-roboto-15-600",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n22",
+            "name": "Cancelar",
+            "x": 37,
+            "y": 9.5,
+            "w": 76,
+            "h": 23,
+            "type": "text",
+            "text": "Cancelar",
+            "style": {
+              "color": "c-45adbf",
+              "font": "f-roboto-15-600",
+              "align": "left"
+            }
+          }
+        ]
       },
       {
         "id": "n23",
@@ -335,26 +338,28 @@
         "y": 308,
         "w": 144,
         "h": 40,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "fill": "c-45adbf",
           "radius": 8
-        }
-      },
-      {
-        "id": "n24",
-        "name": "Aceptar",
-        "x": 217.5,
-        "y": 317.5,
-        "w": 67,
-        "h": 23,
-        "type": "text",
-        "text": "Aceptar",
-        "style": {
-          "color": "c-0f172a",
-          "font": "f-roboto-15-600",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n24",
+            "name": "Aceptar",
+            "x": 41.5,
+            "y": 9.5,
+            "w": 67,
+            "h": 23,
+            "type": "text",
+            "text": "Aceptar",
+            "style": {
+              "color": "c-0f172a",
+              "font": "f-roboto-15-600",
+              "align": "left"
+            }
+          }
+        ]
       }
     ]
   },

@@ -71,101 +71,103 @@
         "y": 108,
         "w": 363,
         "h": 64,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "fill": "c-ffffff",
           "stroke": "c-e5e7eb",
           "strokeWidth": 1,
           "radius": 8
-        }
-      },
-      {
-        "id": "n5",
-        "name": "swipe.normal.bar",
-        "x": 24,
-        "y": 116,
-        "w": 4,
-        "h": 48,
-        "type": "rect",
-        "style": {
-          "fill": "c-d22626",
-          "radius": 2
-        }
-      },
-      {
-        "id": "n6",
-        "name": "Dom",
-        "x": 38,
-        "y": 116,
-        "w": 27,
-        "h": 19,
-        "type": "text",
-        "text": "Dom",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-12-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n7",
-        "name": "29",
-        "x": 42,
-        "y": 132,
-        "w": 25,
-        "h": 25,
-        "type": "text",
-        "text": "29",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-16-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n8",
-        "name": "Nov",
-        "x": 38,
-        "y": 152,
-        "w": 27,
-        "h": 19,
-        "type": "text",
-        "text": "Nov",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-12-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n9",
-        "name": "Groceries",
-        "x": 84,
-        "y": 130,
-        "w": 100,
-        "h": 28,
-        "type": "text",
-        "text": "Groceries",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-18-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n10",
-        "name": "$200.00",
-        "x": 307,
-        "y": 130,
-        "w": 80,
-        "h": 28,
-        "type": "text",
-        "text": "$200.00",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-18-600",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n5",
+            "name": "swipe.normal.bar",
+            "x": 0,
+            "y": 8,
+            "w": 4,
+            "h": 48,
+            "type": "rect",
+            "style": {
+              "fill": "c-d22626",
+              "radius": 2
+            }
+          },
+          {
+            "id": "n6",
+            "name": "Dom",
+            "x": 14,
+            "y": 8,
+            "w": 27,
+            "h": 19,
+            "type": "text",
+            "text": "Dom",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-12-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n7",
+            "name": "29",
+            "x": 18,
+            "y": 24,
+            "w": 25,
+            "h": 25,
+            "type": "text",
+            "text": "29",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-16-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n8",
+            "name": "Nov",
+            "x": 14,
+            "y": 44,
+            "w": 27,
+            "h": 19,
+            "type": "text",
+            "text": "Nov",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-12-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n9",
+            "name": "Groceries",
+            "x": 60,
+            "y": 22,
+            "w": 100,
+            "h": 28,
+            "type": "text",
+            "text": "Groceries",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-18-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n10",
+            "name": "$200.00",
+            "x": 283,
+            "y": 22,
+            "w": 80,
+            "h": 28,
+            "type": "text",
+            "text": "$200.00",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-18-600",
+              "align": "left"
+            }
+          }
+        ]
       },
       {
         "id": "n11",
@@ -189,26 +191,25 @@
         "y": 208,
         "w": 52,
         "h": 64,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "fill": "c-f59e0b",
           "radius": 10
-        }
-      },
-      {
-        "id": "n13",
-        "name": "icon.edit",
-        "x": 38,
-        "y": 226,
-        "w": 24.2,
-        "h": 24.2,
-        "type": "text",
-        "text": "edit",
-        "style": {
-          "color": "c-111827",
-          "font": "f-material-symbols-outlined-22-400",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n13",
+            "name": "edit",
+            "type": "icon",
+            "x": 14,
+            "y": 18,
+            "w": 24.2,
+            "h": 24.2,
+            "style": {
+              "color": "c-111827"
+            }
+          }
+        ]
       },
       {
         "id": "n14",
@@ -217,101 +218,103 @@
         "y": 208,
         "w": 311,
         "h": 64,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "fill": "c-ffffff",
           "stroke": "c-e5e7eb",
           "strokeWidth": 1,
           "radius": 8
-        }
-      },
-      {
-        "id": "n15",
-        "name": "swipe.edit.row.bar",
-        "x": 76,
-        "y": 216,
-        "w": 4,
-        "h": 48,
-        "type": "rect",
-        "style": {
-          "fill": "c-d22626",
-          "radius": 2
-        }
-      },
-      {
-        "id": "n16",
-        "name": "Dom",
-        "x": 90,
-        "y": 216,
-        "w": 27,
-        "h": 19,
-        "type": "text",
-        "text": "Dom",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-12-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n17",
-        "name": "29",
-        "x": 94,
-        "y": 232,
-        "w": 25,
-        "h": 25,
-        "type": "text",
-        "text": "29",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-16-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n18",
-        "name": "Nov",
-        "x": 90,
-        "y": 252,
-        "w": 27,
-        "h": 19,
-        "type": "text",
-        "text": "Nov",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-12-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n19",
-        "name": "Groceries",
-        "x": 136,
-        "y": 230,
-        "w": 100,
-        "h": 28,
-        "type": "text",
-        "text": "Groceries",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-18-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n20",
-        "name": "$200.00",
-        "x": 307,
-        "y": 230,
-        "w": 80,
-        "h": 28,
-        "type": "text",
-        "text": "$200.00",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-18-600",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n15",
+            "name": "swipe.edit.row.bar",
+            "x": 0,
+            "y": 8,
+            "w": 4,
+            "h": 48,
+            "type": "rect",
+            "style": {
+              "fill": "c-d22626",
+              "radius": 2
+            }
+          },
+          {
+            "id": "n16",
+            "name": "Dom",
+            "x": 14,
+            "y": 8,
+            "w": 27,
+            "h": 19,
+            "type": "text",
+            "text": "Dom",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-12-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n17",
+            "name": "29",
+            "x": 18,
+            "y": 24,
+            "w": 25,
+            "h": 25,
+            "type": "text",
+            "text": "29",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-16-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n18",
+            "name": "Nov",
+            "x": 14,
+            "y": 44,
+            "w": 27,
+            "h": 19,
+            "type": "text",
+            "text": "Nov",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-12-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n19",
+            "name": "Groceries",
+            "x": 60,
+            "y": 22,
+            "w": 100,
+            "h": 28,
+            "type": "text",
+            "text": "Groceries",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-18-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n20",
+            "name": "$200.00",
+            "x": 231,
+            "y": 22,
+            "w": 80,
+            "h": 28,
+            "type": "text",
+            "text": "$200.00",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-18-600",
+              "align": "left"
+            }
+          }
+        ]
       },
       {
         "id": "n21",
@@ -335,26 +338,25 @@
         "y": 308,
         "w": 52,
         "h": 64,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "fill": "c-d22626",
           "radius": 10
-        }
-      },
-      {
-        "id": "n23",
-        "name": "icon.delete",
-        "x": 349,
-        "y": 326,
-        "w": 24.2,
-        "h": 24.2,
-        "type": "text",
-        "text": "delete",
-        "style": {
-          "color": "c-ffffff",
-          "font": "f-material-symbols-outlined-22-400",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n23",
+            "name": "delete",
+            "type": "icon",
+            "x": 14,
+            "y": 18,
+            "w": 24.2,
+            "h": 24.2,
+            "style": {
+              "color": "c-ffffff"
+            }
+          }
+        ]
       },
       {
         "id": "n24",
@@ -363,101 +365,103 @@
         "y": 308,
         "w": 311,
         "h": 64,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "fill": "c-ffffff",
           "stroke": "c-e5e7eb",
           "strokeWidth": 1,
           "radius": 8
-        }
-      },
-      {
-        "id": "n25",
-        "name": "swipe.delete.row.bar",
-        "x": 24,
-        "y": 316,
-        "w": 4,
-        "h": 48,
-        "type": "rect",
-        "style": {
-          "fill": "c-d22626",
-          "radius": 2
-        }
-      },
-      {
-        "id": "n26",
-        "name": "Dom",
-        "x": 38,
-        "y": 316,
-        "w": 27,
-        "h": 19,
-        "type": "text",
-        "text": "Dom",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-12-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n27",
-        "name": "29",
-        "x": 42,
-        "y": 332,
-        "w": 25,
-        "h": 25,
-        "type": "text",
-        "text": "29",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-16-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n28",
-        "name": "Nov",
-        "x": 38,
-        "y": 352,
-        "w": 27,
-        "h": 19,
-        "type": "text",
-        "text": "Nov",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-12-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n29",
-        "name": "Groceries",
-        "x": 84,
-        "y": 330,
-        "w": 100,
-        "h": 28,
-        "type": "text",
-        "text": "Groceries",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-18-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n30",
-        "name": "$200.00",
-        "x": 255,
-        "y": 330,
-        "w": 80,
-        "h": 28,
-        "type": "text",
-        "text": "$200.00",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-18-600",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n25",
+            "name": "swipe.delete.row.bar",
+            "x": 0,
+            "y": 8,
+            "w": 4,
+            "h": 48,
+            "type": "rect",
+            "style": {
+              "fill": "c-d22626",
+              "radius": 2
+            }
+          },
+          {
+            "id": "n26",
+            "name": "Dom",
+            "x": 14,
+            "y": 8,
+            "w": 27,
+            "h": 19,
+            "type": "text",
+            "text": "Dom",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-12-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n27",
+            "name": "29",
+            "x": 18,
+            "y": 24,
+            "w": 25,
+            "h": 25,
+            "type": "text",
+            "text": "29",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-16-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n28",
+            "name": "Nov",
+            "x": 14,
+            "y": 44,
+            "w": 27,
+            "h": 19,
+            "type": "text",
+            "text": "Nov",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-12-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n29",
+            "name": "Groceries",
+            "x": 60,
+            "y": 22,
+            "w": 100,
+            "h": 28,
+            "type": "text",
+            "text": "Groceries",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-18-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n30",
+            "name": "$200.00",
+            "x": 231,
+            "y": 22,
+            "w": 80,
+            "h": 28,
+            "type": "text",
+            "text": "$200.00",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-18-600",
+              "align": "left"
+            }
+          }
+        ]
       }
     ]
   },

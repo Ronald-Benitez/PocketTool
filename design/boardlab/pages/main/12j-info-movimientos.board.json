@@ -36,17 +36,14 @@
       },
       {
         "id": "n2",
-        "name": "icon.close",
+        "name": "close",
+        "type": "icon",
         "x": 280,
         "y": 18,
         "w": 22,
         "h": 22,
-        "type": "text",
-        "text": "close",
         "style": {
-          "color": "c-6b7280",
-          "font": "f-material-symbols-outlined-20-400",
-          "align": "left"
+          "color": "c-6b7280"
         }
       },
       {

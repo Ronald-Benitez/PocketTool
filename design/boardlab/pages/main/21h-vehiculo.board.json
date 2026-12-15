@@ -36,17 +36,14 @@
       },
       {
         "id": "n2",
-        "name": "veh.f.close",
+        "name": "close",
+        "type": "icon",
         "x": 300,
         "y": 18,
         "w": 22,
         "h": 22,
-        "type": "text",
-        "text": "close",
         "style": {
-          "color": "c-1f2933",
-          "font": "f-material-symbols-outlined-22-400",
-          "align": "left"
+          "color": "c-1f2933"
         }
       },
       {
@@ -63,17 +60,14 @@
       },
       {
         "id": "n4",
-        "name": "veh.f.car",
+        "name": "directions_car",
+        "type": "icon",
         "x": 138,
         "y": 74,
         "w": 64,
         "h": 64,
-        "type": "text",
-        "text": "directions_car",
         "style": {
-          "color": "c-45adbf",
-          "font": "f-material-symbols-outlined-64-400",
-          "align": "left"
+          "color": "c-45adbf"
         }
       },
       {
@@ -98,27 +92,29 @@
         "y": 176,
         "w": 300,
         "h": 42,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "stroke": "c-e5e7eb",
           "strokeWidth": 1,
           "radius": 10
-        }
-      },
-      {
-        "id": "n7",
-        "name": "veh.f.Nombre.value",
-        "x": 34,
-        "y": 186,
-        "w": 250,
-        "h": 20,
-        "type": "text",
-        "text": "Mi carro",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-13-400",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n7",
+            "name": "veh.f.Nombre.value",
+            "x": 14,
+            "y": 10,
+            "w": 250,
+            "h": 20,
+            "type": "text",
+            "text": "Mi carro",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-13-400",
+              "align": "left"
+            }
+          }
+        ]
       },
       {
         "id": "n8",
@@ -142,42 +138,41 @@
         "y": 252,
         "w": 300,
         "h": 42,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "stroke": "c-e5e7eb",
           "strokeWidth": 1,
           "radius": 10
-        }
-      },
-      {
-        "id": "n10",
-        "name": "veh.f.Tipo de vehículo.chev",
-        "x": 294,
-        "y": 262,
-        "w": 18,
-        "h": 18,
-        "type": "text",
-        "text": "expand_more",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-material-symbols-outlined-18-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n11",
-        "name": "veh.f.Tipo de vehículo.value",
-        "x": 34,
-        "y": 262,
-        "w": 250,
-        "h": 20,
-        "type": "text",
-        "text": "Otro",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-13-400",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n10",
+            "name": "expand_more",
+            "type": "icon",
+            "x": 274,
+            "y": 10,
+            "w": 18,
+            "h": 18,
+            "style": {
+              "color": "c-6b7280"
+            }
+          },
+          {
+            "id": "n11",
+            "name": "veh.f.Tipo de vehículo.value",
+            "x": 14,
+            "y": 10,
+            "w": 250,
+            "h": 20,
+            "type": "text",
+            "text": "Otro",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-13-400",
+              "align": "left"
+            }
+          }
+        ]
       },
       {
         "id": "n12",
@@ -201,27 +196,29 @@
         "y": 328,
         "w": 300,
         "h": 42,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "stroke": "c-e5e7eb",
           "strokeWidth": 1,
           "radius": 10
-        }
-      },
-      {
-        "id": "n14",
-        "name": "veh.f.Marca.value",
-        "x": 34,
-        "y": 338,
-        "w": 250,
-        "h": 20,
-        "type": "text",
-        "text": "Genérica",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-13-400",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n14",
+            "name": "veh.f.Marca.value",
+            "x": 14,
+            "y": 10,
+            "w": 250,
+            "h": 20,
+            "type": "text",
+            "text": "Genérica",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-13-400",
+              "align": "left"
+            }
+          }
+        ]
       },
       {
         "id": "n15",
@@ -245,27 +242,29 @@
         "y": 404,
         "w": 300,
         "h": 42,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "stroke": "c-e5e7eb",
           "strokeWidth": 1,
           "radius": 10
-        }
-      },
-      {
-        "id": "n17",
-        "name": "veh.f.Modelo.value",
-        "x": 34,
-        "y": 414,
-        "w": 250,
-        "h": 20,
-        "type": "text",
-        "text": "Genérico",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-13-400",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n17",
+            "name": "veh.f.Modelo.value",
+            "x": 14,
+            "y": 10,
+            "w": 250,
+            "h": 20,
+            "type": "text",
+            "text": "Genérico",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-13-400",
+              "align": "left"
+            }
+          }
+        ]
       },
       {
         "id": "n18",
@@ -289,27 +288,29 @@
         "y": 480,
         "w": 300,
         "h": 42,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "stroke": "c-e5e7eb",
           "strokeWidth": 1,
           "radius": 10
-        }
-      },
-      {
-        "id": "n20",
-        "name": "veh.f.Año.value",
-        "x": 34,
-        "y": 490,
-        "w": 250,
-        "h": 20,
-        "type": "text",
-        "text": "2022",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-13-400",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n20",
+            "name": "veh.f.Año.value",
+            "x": 14,
+            "y": 10,
+            "w": 250,
+            "h": 20,
+            "type": "text",
+            "text": "2022",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-13-400",
+              "align": "left"
+            }
+          }
+        ]
       },
       {
         "id": "n21",
@@ -333,42 +334,41 @@
         "y": 556,
         "w": 300,
         "h": 42,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "stroke": "c-e5e7eb",
           "strokeWidth": 1,
           "radius": 10
-        }
-      },
-      {
-        "id": "n23",
-        "name": "veh.f.Unidad de distancia.chev",
-        "x": 294,
-        "y": 566,
-        "w": 18,
-        "h": 18,
-        "type": "text",
-        "text": "expand_more",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-material-symbols-outlined-18-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n24",
-        "name": "veh.f.Unidad de distancia.value",
-        "x": 34,
-        "y": 566,
-        "w": 250,
-        "h": 20,
-        "type": "text",
-        "text": "Millas",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-13-400",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n23",
+            "name": "expand_more",
+            "type": "icon",
+            "x": 274,
+            "y": 10,
+            "w": 18,
+            "h": 18,
+            "style": {
+              "color": "c-6b7280"
+            }
+          },
+          {
+            "id": "n24",
+            "name": "veh.f.Unidad de distancia.value",
+            "x": 14,
+            "y": 10,
+            "w": 250,
+            "h": 20,
+            "type": "text",
+            "text": "Millas",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-13-400",
+              "align": "left"
+            }
+          }
+        ]
       },
       {
         "id": "n25",
@@ -392,42 +392,41 @@
         "y": 632,
         "w": 300,
         "h": 42,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "stroke": "c-e5e7eb",
           "strokeWidth": 1,
           "radius": 10
-        }
-      },
-      {
-        "id": "n27",
-        "name": "veh.f.Unidad de volumen.chev",
-        "x": 294,
-        "y": 642,
-        "w": 18,
-        "h": 18,
-        "type": "text",
-        "text": "expand_more",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-material-symbols-outlined-18-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n28",
-        "name": "veh.f.Unidad de volumen.value",
-        "x": 34,
-        "y": 642,
-        "w": 250,
-        "h": 20,
-        "type": "text",
-        "text": "Galones",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-13-400",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n27",
+            "name": "expand_more",
+            "type": "icon",
+            "x": 274,
+            "y": 10,
+            "w": 18,
+            "h": 18,
+            "style": {
+              "color": "c-6b7280"
+            }
+          },
+          {
+            "id": "n28",
+            "name": "veh.f.Unidad de volumen.value",
+            "x": 14,
+            "y": 10,
+            "w": 250,
+            "h": 20,
+            "type": "text",
+            "text": "Galones",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-13-400",
+              "align": "left"
+            }
+          }
+        ]
       },
       {
         "id": "n29",
@@ -448,27 +447,29 @@
         "y": 776,
         "w": 144,
         "h": 44,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "stroke": "c-45adbf",
           "strokeWidth": 1,
           "radius": 12
-        }
-      },
-      {
-        "id": "n31",
-        "name": "veh.f.cancel.label",
-        "x": 20,
-        "y": 787,
-        "w": 144,
-        "h": 22,
-        "type": "text",
-        "text": "Cancelar",
-        "style": {
-          "color": "c-45adbf",
-          "font": "f-roboto-14-600",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n31",
+            "name": "veh.f.cancel.label",
+            "x": 0,
+            "y": 11,
+            "w": 144,
+            "h": 22,
+            "type": "text",
+            "text": "Cancelar",
+            "style": {
+              "color": "c-45adbf",
+              "font": "f-roboto-14-600",
+              "align": "left"
+            }
+          }
+        ]
       },
       {
         "id": "n32",
@@ -477,26 +478,28 @@
         "y": 776,
         "w": 144,
         "h": 44,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "fill": "c-45adbf",
           "radius": 12
-        }
-      },
-      {
-        "id": "n33",
-        "name": "veh.f.accept.label",
-        "x": 176,
-        "y": 787,
-        "w": 144,
-        "h": 22,
-        "type": "text",
-        "text": "Guardar",
-        "style": {
-          "color": "c-0f172a",
-          "font": "f-roboto-14-600",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n33",
+            "name": "veh.f.accept.label",
+            "x": 0,
+            "y": 11,
+            "w": 144,
+            "h": 22,
+            "type": "text",
+            "text": "Guardar",
+            "style": {
+              "color": "c-0f172a",
+              "font": "f-roboto-14-600",
+              "align": "left"
+            }
+          }
+        ]
       }
     ]
   },

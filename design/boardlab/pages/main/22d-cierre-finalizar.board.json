@@ -36,17 +36,14 @@
       },
       {
         "id": "n2",
-        "name": "final.close",
+        "name": "close",
+        "type": "icon",
         "x": 300,
         "y": 18,
         "w": 22,
         "h": 22,
-        "type": "text",
-        "text": "close",
         "style": {
-          "color": "c-1f2933",
-          "font": "f-material-symbols-outlined-22-400",
-          "align": "left"
+          "color": "c-1f2933"
         }
       },
       {
@@ -95,27 +92,29 @@
         "y": 236,
         "w": 144,
         "h": 40,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "stroke": "c-45adbf",
           "strokeWidth": 1,
           "radius": 12
-        }
-      },
-      {
-        "id": "n7",
-        "name": "final.cancel.label",
-        "x": 20,
-        "y": 246,
-        "w": 144,
-        "h": 20,
-        "type": "text",
-        "text": "Cancelar",
-        "style": {
-          "color": "c-45adbf",
-          "font": "f-roboto-13-600",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n7",
+            "name": "final.cancel.label",
+            "x": 0,
+            "y": 10,
+            "w": 144,
+            "h": 20,
+            "type": "text",
+            "text": "Cancelar",
+            "style": {
+              "color": "c-45adbf",
+              "font": "f-roboto-13-600",
+              "align": "left"
+            }
+          }
+        ]
       },
       {
         "id": "n8",
@@ -124,26 +123,28 @@
         "y": 236,
         "w": 144,
         "h": 40,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "fill": "c-45adbf",
           "radius": 12
-        }
-      },
-      {
-        "id": "n9",
-        "name": "final.accept.label",
-        "x": 176,
-        "y": 246,
-        "w": 144,
-        "h": 20,
-        "type": "text",
-        "text": "Finalizar",
-        "style": {
-          "color": "c-0f172a",
-          "font": "f-roboto-13-600",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n9",
+            "name": "final.accept.label",
+            "x": 0,
+            "y": 10,
+            "w": 144,
+            "h": 20,
+            "type": "text",
+            "text": "Finalizar",
+            "style": {
+              "color": "c-0f172a",
+              "font": "f-roboto-13-600",
+              "align": "left"
+            }
+          }
+        ]
       }
     ]
   },

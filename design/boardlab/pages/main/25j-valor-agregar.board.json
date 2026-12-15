@@ -36,17 +36,14 @@
       },
       {
         "id": "n2",
-        "name": "value.close",
+        "name": "close",
+        "type": "icon",
         "x": 298,
         "y": 18,
         "w": 22,
         "h": 22,
-        "type": "text",
-        "text": "close",
         "style": {
-          "color": "c-1f2933",
-          "font": "f-material-symbols-outlined-22-400",
-          "align": "left"
+          "color": "c-1f2933"
         }
       },
       {
@@ -98,27 +95,29 @@
         "y": 98,
         "w": 300,
         "h": 48,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "stroke": "c-e5e7eb",
           "strokeWidth": 1,
           "radius": 10
-        }
-      },
-      {
-        "id": "n7",
-        "name": "value.name.placeholder",
-        "x": 34,
-        "y": 112,
-        "w": 270,
-        "h": 24,
-        "type": "text",
-        "text": "Ahorro Viaje",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-14-400",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n7",
+            "name": "value.name.placeholder",
+            "x": 14,
+            "y": 14,
+            "w": 270,
+            "h": 24,
+            "type": "text",
+            "text": "Ahorro Viaje",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-14-400",
+              "align": "left"
+            }
+          }
+        ]
       },
       {
         "id": "n8",
@@ -142,27 +141,29 @@
         "y": 182,
         "w": 300,
         "h": 48,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "stroke": "c-e5e7eb",
           "strokeWidth": 1,
           "radius": 10
-        }
-      },
-      {
-        "id": "n10",
-        "name": "value.desc.placeholder",
-        "x": 34,
-        "y": 196,
-        "w": 270,
-        "h": 24,
-        "type": "text",
-        "text": "Ahorro «Viaje» · 4 dic 2026",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-14-400",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n10",
+            "name": "value.desc.placeholder",
+            "x": 14,
+            "y": 14,
+            "w": 270,
+            "h": 24,
+            "type": "text",
+            "text": "Ahorro «Viaje» · 4 dic 2026",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-14-400",
+              "align": "left"
+            }
+          }
+        ]
       },
       {
         "id": "n11",
@@ -201,42 +202,44 @@
         "y": 266,
         "w": 300,
         "h": 48,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "stroke": "c-e5e7eb",
           "strokeWidth": 1,
           "radius": 10
-        }
-      },
-      {
-        "id": "n14",
-        "name": "value.amount.symbol",
-        "x": 34,
-        "y": 280,
-        "w": 16,
-        "h": 24,
-        "type": "text",
-        "text": "$",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-14-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n15",
-        "name": "value.amount.value",
-        "x": 230,
-        "y": 280,
-        "w": 74,
-        "h": 24,
-        "type": "text",
-        "text": "1,250.00",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-14-600",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n14",
+            "name": "value.amount.symbol",
+            "x": 14,
+            "y": 14,
+            "w": 16,
+            "h": 24,
+            "type": "text",
+            "text": "$",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-14-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n15",
+            "name": "value.amount.value",
+            "x": 210,
+            "y": 14,
+            "w": 74,
+            "h": 24,
+            "type": "text",
+            "text": "1,250.00",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-14-600",
+              "align": "left"
+            }
+          }
+        ]
       },
       {
         "id": "n16",
@@ -260,26 +263,28 @@
         "y": 350,
         "w": 144,
         "h": 44,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "fill": "c-45adbf",
           "radius": 12
-        }
-      },
-      {
-        "id": "n18",
-        "name": "value.op.add.label",
-        "x": 20,
-        "y": 361,
-        "w": 144,
-        "h": 24,
-        "type": "text",
-        "text": "+ Sumar",
-        "style": {
-          "color": "c-0f172a",
-          "font": "f-roboto-14-600",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n18",
+            "name": "value.op.add.label",
+            "x": 0,
+            "y": 11,
+            "w": 144,
+            "h": 24,
+            "type": "text",
+            "text": "+ Sumar",
+            "style": {
+              "color": "c-0f172a",
+              "font": "f-roboto-14-600",
+              "align": "left"
+            }
+          }
+        ]
       },
       {
         "id": "n19",
@@ -288,27 +293,29 @@
         "y": 350,
         "w": 144,
         "h": 44,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "stroke": "c-e5e7eb",
           "strokeWidth": 1,
           "radius": 12
-        }
-      },
-      {
-        "id": "n20",
-        "name": "value.op.sub.label",
-        "x": 176,
-        "y": 361,
-        "w": 144,
-        "h": 24,
-        "type": "text",
-        "text": "− Restar",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-14-600",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n20",
+            "name": "value.op.sub.label",
+            "x": 0,
+            "y": 11,
+            "w": 144,
+            "h": 24,
+            "type": "text",
+            "text": "− Restar",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-14-600",
+              "align": "left"
+            }
+          }
+        ]
       },
       {
         "id": "n21",
@@ -344,27 +351,29 @@
         "y": 556,
         "w": 144,
         "h": 44,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "stroke": "c-e5e7eb",
           "strokeWidth": 1,
           "radius": 12
-        }
-      },
-      {
-        "id": "n24",
-        "name": "value.cancel.label",
-        "x": 20,
-        "y": 567,
-        "w": 144,
-        "h": 24,
-        "type": "text",
-        "text": "Cancelar",
-        "style": {
-          "color": "c-45adbf",
-          "font": "f-roboto-14-600",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n24",
+            "name": "value.cancel.label",
+            "x": 0,
+            "y": 11,
+            "w": 144,
+            "h": 24,
+            "type": "text",
+            "text": "Cancelar",
+            "style": {
+              "color": "c-45adbf",
+              "font": "f-roboto-14-600",
+              "align": "left"
+            }
+          }
+        ]
       },
       {
         "id": "n25",
@@ -373,26 +382,28 @@
         "y": 556,
         "w": 144,
         "h": 44,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "fill": "c-45adbf",
           "radius": 12
-        }
-      },
-      {
-        "id": "n26",
-        "name": "value.accept.label",
-        "x": 176,
-        "y": 567,
-        "w": 144,
-        "h": 24,
-        "type": "text",
-        "text": "Guardar",
-        "style": {
-          "color": "c-0f172a",
-          "font": "f-roboto-14-600",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n26",
+            "name": "value.accept.label",
+            "x": 0,
+            "y": 11,
+            "w": 144,
+            "h": 24,
+            "type": "text",
+            "text": "Guardar",
+            "style": {
+              "color": "c-0f172a",
+              "font": "f-roboto-14-600",
+              "align": "left"
+            }
+          }
+        ]
       }
     ]
   },

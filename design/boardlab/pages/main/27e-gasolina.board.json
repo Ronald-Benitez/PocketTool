@@ -38,17 +38,14 @@
       },
       {
         "id": "n2",
-        "name": "icon",
+        "name": "local_gas_station",
+        "type": "icon",
         "x": 150,
         "y": 10,
         "w": 18,
         "h": 18,
-        "type": "text",
-        "text": "local_gas_station",
         "style": {
-          "color": "c-45adbf",
-          "font": "f-material-symbols-outlined-15-400",
-          "align": "left"
+          "color": "c-45adbf"
         }
       },
       {
@@ -133,26 +130,28 @@
         "y": 142,
         "w": 156,
         "h": 30,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "fill": "c-45adbf",
           "radius": 10
-        }
-      },
-      {
-        "id": "n9",
-        "name": "button.label",
-        "x": 22,
-        "y": 149,
-        "w": 136,
-        "h": 16,
-        "type": "text",
-        "text": "Registrar gasolina",
-        "style": {
-          "color": "c-0f172a",
-          "font": "f-roboto-9-600",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n9",
+            "name": "button.label",
+            "x": 10,
+            "y": 7,
+            "w": 136,
+            "h": 16,
+            "type": "text",
+            "text": "Registrar gasolina",
+            "style": {
+              "color": "c-0f172a",
+              "font": "f-roboto-9-600",
+              "align": "left"
+            }
+          }
+        ]
       },
       {
         "id": "n10",

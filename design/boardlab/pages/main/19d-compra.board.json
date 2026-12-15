@@ -36,17 +36,14 @@
       },
       {
         "id": "n2",
-        "name": "19d.close",
+        "name": "close",
+        "type": "icon",
         "x": 320,
         "y": 18,
         "w": 22,
         "h": 22,
-        "type": "text",
-        "text": "close",
         "style": {
-          "color": "c-1f2933",
-          "font": "f-material-symbols-outlined-22-400",
-          "align": "left"
+          "color": "c-1f2933"
         }
       },
       {
@@ -68,41 +65,43 @@
         "y": 76,
         "w": 320,
         "h": 64,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "fill": "c-f9f9f9",
           "radius": 12
-        }
-      },
-      {
-        "id": "n5",
-        "name": "19d.summary.name",
-        "x": 36,
-        "y": 88,
-        "w": 280,
-        "h": 24,
-        "type": "text",
-        "text": "Súper semanal",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-16-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n6",
-        "name": "19d.summary.meta",
-        "x": 36,
-        "y": 112,
-        "w": 280,
-        "h": 18,
-        "type": "text",
-        "text": "Total calculado: $175.00",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-12-400",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n5",
+            "name": "19d.summary.name",
+            "x": 16,
+            "y": 12,
+            "w": 280,
+            "h": 24,
+            "type": "text",
+            "text": "Súper semanal",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-16-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n6",
+            "name": "19d.summary.meta",
+            "x": 16,
+            "y": 36,
+            "w": 280,
+            "h": 18,
+            "type": "text",
+            "text": "Total calculado: $175.00",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-12-400",
+              "align": "left"
+            }
+          }
+        ]
       },
       {
         "id": "n7",
@@ -126,42 +125,41 @@
         "y": 178,
         "w": 320,
         "h": 48,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "stroke": "c-e5e7eb",
           "strokeWidth": 1,
           "radius": 10
-        }
-      },
-      {
-        "id": "n9",
-        "name": "19d.Registro.chevron",
-        "x": 314,
-        "y": 192,
-        "w": 22,
-        "h": 22,
-        "type": "text",
-        "text": "expand_more",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-material-symbols-outlined-22-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n10",
-        "name": "19d.Registro.value",
-        "x": 34,
-        "y": 192,
-        "w": 250,
-        "h": 24,
-        "type": "text",
-        "text": "Crear un registro nuevo",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-16-400",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n9",
+            "name": "expand_more",
+            "type": "icon",
+            "x": 294,
+            "y": 14,
+            "w": 22,
+            "h": 22,
+            "style": {
+              "color": "c-6b7280"
+            }
+          },
+          {
+            "id": "n10",
+            "name": "19d.Registro.value",
+            "x": 14,
+            "y": 14,
+            "w": 250,
+            "h": 24,
+            "type": "text",
+            "text": "Crear un registro nuevo",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-16-400",
+              "align": "left"
+            }
+          }
+        ]
       },
       {
         "id": "n11",
@@ -185,42 +183,44 @@
         "y": 264,
         "w": 320,
         "h": 48,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "stroke": "c-e5e7eb",
           "strokeWidth": 1,
           "radius": 10
-        }
-      },
-      {
-        "id": "n13",
-        "name": "19d.amount.symbol",
-        "x": 34,
-        "y": 278,
-        "w": 20,
-        "h": 24,
-        "type": "text",
-        "text": "$",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-16-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n14",
-        "name": "19d.amount.value",
-        "x": 270,
-        "y": 278,
-        "w": 36,
-        "h": 24,
-        "type": "text",
-        "text": "175.00",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-16-600",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n13",
+            "name": "19d.amount.symbol",
+            "x": 14,
+            "y": 14,
+            "w": 20,
+            "h": 24,
+            "type": "text",
+            "text": "$",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-16-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n14",
+            "name": "19d.amount.value",
+            "x": 250,
+            "y": 14,
+            "w": 36,
+            "h": 24,
+            "type": "text",
+            "text": "175.00",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-16-600",
+              "align": "left"
+            }
+          }
+        ]
       },
       {
         "id": "n15",
@@ -274,42 +274,41 @@
         "y": 372,
         "w": 320,
         "h": 48,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "stroke": "c-e5e7eb",
           "strokeWidth": 1,
           "radius": 10
-        }
-      },
-      {
-        "id": "n19",
-        "name": "19d.Fecha de compra.icon",
-        "x": 310,
-        "y": 386,
-        "w": 22,
-        "h": 22,
-        "type": "text",
-        "text": "calendar_today",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-material-symbols-outlined-22-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n20",
-        "name": "19d.Fecha de compra.value",
-        "x": 34,
-        "y": 386,
-        "w": 250,
-        "h": 24,
-        "type": "text",
-        "text": "Domingo 29 Noviembre 2026",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-16-400",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n19",
+            "name": "calendar_today",
+            "type": "icon",
+            "x": 290,
+            "y": 14,
+            "w": 22,
+            "h": 22,
+            "style": {
+              "color": "c-6b7280"
+            }
+          },
+          {
+            "id": "n20",
+            "name": "19d.Fecha de compra.value",
+            "x": 14,
+            "y": 14,
+            "w": 250,
+            "h": 24,
+            "type": "text",
+            "text": "Domingo 29 Noviembre 2026",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-16-400",
+              "align": "left"
+            }
+          }
+        ]
       },
       {
         "id": "n21",
@@ -333,26 +332,40 @@
         "y": 458,
         "w": 320,
         "h": 48,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "fill": "c-f9f9f9",
           "radius": 10
-        }
-      },
-      {
-        "id": "n23",
-        "name": "19d.Grupo del mes.value",
-        "x": 34,
-        "y": 472,
-        "w": 250,
-        "h": 24,
-        "type": "text",
-        "text": "Default Group · Noviembre 2026",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-16-400",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n23",
+            "name": "19d.Grupo del mes.value",
+            "x": 14,
+            "y": 14,
+            "w": 250,
+            "h": 24,
+            "type": "text",
+            "text": "Default Group · Noviembre 2026",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-16-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n41",
+            "name": "check_circle",
+            "type": "icon",
+            "x": 290,
+            "y": 15,
+            "w": 18,
+            "h": 18,
+            "style": {
+              "color": "c-2bc281"
+            }
+          }
+        ]
       },
       {
         "id": "n24",
@@ -376,42 +389,41 @@
         "y": 544,
         "w": 320,
         "h": 48,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "stroke": "c-e5e7eb",
           "strokeWidth": 1,
           "radius": 10
-        }
-      },
-      {
-        "id": "n26",
-        "name": "19d.Tipo de registro.chevron",
-        "x": 314,
-        "y": 558,
-        "w": 22,
-        "h": 22,
-        "type": "text",
-        "text": "expand_more",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-material-symbols-outlined-22-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n27",
-        "name": "19d.Tipo de registro.value",
-        "x": 34,
-        "y": 558,
-        "w": 250,
-        "h": 24,
-        "type": "text",
-        "text": "Gasto",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-16-400",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n26",
+            "name": "expand_more",
+            "type": "icon",
+            "x": 294,
+            "y": 14,
+            "w": 22,
+            "h": 22,
+            "style": {
+              "color": "c-6b7280"
+            }
+          },
+          {
+            "id": "n27",
+            "name": "19d.Tipo de registro.value",
+            "x": 14,
+            "y": 14,
+            "w": 250,
+            "h": 24,
+            "type": "text",
+            "text": "Gasto",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-16-400",
+              "align": "left"
+            }
+          }
+        ]
       },
       {
         "id": "n28",
@@ -435,42 +447,41 @@
         "y": 630,
         "w": 320,
         "h": 48,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "stroke": "c-e5e7eb",
           "strokeWidth": 1,
           "radius": 10
-        }
-      },
-      {
-        "id": "n30",
-        "name": "19d.Categoría.chevron",
-        "x": 314,
-        "y": 644,
-        "w": 22,
-        "h": 22,
-        "type": "text",
-        "text": "expand_more",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-material-symbols-outlined-22-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n31",
-        "name": "19d.Categoría.value",
-        "x": 34,
-        "y": 644,
-        "w": 250,
-        "h": 24,
-        "type": "text",
-        "text": "Súper",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-16-400",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n30",
+            "name": "expand_more",
+            "type": "icon",
+            "x": 294,
+            "y": 14,
+            "w": 22,
+            "h": 22,
+            "style": {
+              "color": "c-6b7280"
+            }
+          },
+          {
+            "id": "n31",
+            "name": "19d.Categoría.value",
+            "x": 14,
+            "y": 14,
+            "w": 250,
+            "h": 24,
+            "type": "text",
+            "text": "Súper",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-16-400",
+              "align": "left"
+            }
+          }
+        ]
       },
       {
         "id": "n32",
@@ -494,42 +505,41 @@
         "y": 716,
         "w": 320,
         "h": 48,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "stroke": "c-e5e7eb",
           "strokeWidth": 1,
           "radius": 10
-        }
-      },
-      {
-        "id": "n34",
-        "name": "19d.Método de pago.chevron",
-        "x": 314,
-        "y": 730,
-        "w": 22,
-        "h": 22,
-        "type": "text",
-        "text": "expand_more",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-material-symbols-outlined-22-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n35",
-        "name": "19d.Método de pago.value",
-        "x": 34,
-        "y": 730,
-        "w": 250,
-        "h": 24,
-        "type": "text",
-        "text": "Visa",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-16-400",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n34",
+            "name": "expand_more",
+            "type": "icon",
+            "x": 294,
+            "y": 14,
+            "w": 22,
+            "h": 22,
+            "style": {
+              "color": "c-6b7280"
+            }
+          },
+          {
+            "id": "n35",
+            "name": "19d.Método de pago.value",
+            "x": 14,
+            "y": 14,
+            "w": 250,
+            "h": 24,
+            "type": "text",
+            "text": "Visa",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-16-400",
+              "align": "left"
+            }
+          }
+        ]
       },
       {
         "id": "n36",
@@ -550,27 +560,29 @@
         "y": 816,
         "w": 152,
         "h": 44,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "stroke": "c-45adbf",
           "strokeWidth": 1,
           "radius": 12
-        }
-      },
-      {
-        "id": "n38",
-        "name": "19d.cancel.label",
-        "x": 20,
-        "y": 827,
-        "w": 152,
-        "h": 24,
-        "type": "text",
-        "text": "Cancelar",
-        "style": {
-          "color": "c-45adbf",
-          "font": "f-roboto-15-600",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n38",
+            "name": "19d.cancel.label",
+            "x": 0,
+            "y": 11,
+            "w": 152,
+            "h": 24,
+            "type": "text",
+            "text": "Cancelar",
+            "style": {
+              "color": "c-45adbf",
+              "font": "f-roboto-15-600",
+              "align": "left"
+            }
+          }
+        ]
       },
       {
         "id": "n39",
@@ -579,41 +591,28 @@
         "y": 816,
         "w": 152,
         "h": 44,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "fill": "c-45adbf",
           "radius": 12
-        }
-      },
-      {
-        "id": "n40",
-        "name": "19d.accept.label",
-        "x": 188,
-        "y": 827,
-        "w": 152,
-        "h": 24,
-        "type": "text",
-        "text": "Confirmar",
-        "style": {
-          "color": "c-0f172a",
-          "font": "f-roboto-15-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n41",
-        "name": "19d.Grupo del mes.check",
-        "x": 310,
-        "y": 473,
-        "w": 18,
-        "h": 18,
-        "type": "text",
-        "text": "check_circle",
-        "style": {
-          "color": "c-2bc281",
-          "font": "f-material-symbols-outlined-18-400",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n40",
+            "name": "19d.accept.label",
+            "x": 0,
+            "y": 11,
+            "w": 152,
+            "h": 24,
+            "type": "text",
+            "text": "Confirmar",
+            "style": {
+              "color": "c-0f172a",
+              "font": "f-roboto-15-600",
+              "align": "left"
+            }
+          }
+        ]
       }
     ]
   },

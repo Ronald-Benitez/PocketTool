@@ -36,47 +36,38 @@
       },
       {
         "id": "n2",
-        "name": "status.signal",
+        "name": "signal_cellular_alt",
+        "type": "icon",
         "x": 307,
         "y": 5,
         "w": 16,
         "h": 16,
-        "type": "text",
-        "text": "signal_cellular_alt",
         "style": {
-          "color": "c-1f2933",
-          "font": "f-material-symbols-outlined-16-400",
-          "align": "left"
+          "color": "c-1f2933"
         }
       },
       {
         "id": "n3",
-        "name": "status.wifi",
+        "name": "wifi",
+        "type": "icon",
         "x": 327,
         "y": 5,
         "w": 16,
         "h": 16,
-        "type": "text",
-        "text": "wifi",
         "style": {
-          "color": "c-1f2933",
-          "font": "f-material-symbols-outlined-16-400",
-          "align": "left"
+          "color": "c-1f2933"
         }
       },
       {
         "id": "n4",
-        "name": "status.battery",
+        "name": "battery_full",
+        "type": "icon",
         "x": 347,
         "y": 5,
         "w": 16,
         "h": 16,
-        "type": "text",
-        "text": "battery_full",
         "style": {
-          "color": "c-1f2933",
-          "font": "f-material-symbols-outlined-16-400",
-          "align": "left"
+          "color": "c-1f2933"
         }
       },
       {
@@ -86,40 +77,110 @@
         "y": 24,
         "w": 411,
         "h": 56,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "fill": "c-ffffff"
-        }
-      },
-      {
-        "id": "n6",
-        "name": "header.menu",
-        "x": 16,
-        "y": 40,
-        "w": 24,
-        "h": 24,
-        "type": "text",
-        "text": "menu",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-material-symbols-outlined-24-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n7",
-        "name": "header.title",
-        "x": 60,
-        "y": 38,
-        "w": 150,
-        "h": 30,
-        "type": "text",
-        "text": "Compromisos",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-20-600",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n6",
+            "name": "menu",
+            "type": "icon",
+            "x": 16,
+            "y": 16,
+            "w": 24,
+            "h": 24,
+            "style": {
+              "color": "c-1f2933"
+            }
+          },
+          {
+            "id": "n7",
+            "name": "header.title",
+            "x": 60,
+            "y": 14,
+            "w": 150,
+            "h": 30,
+            "type": "text",
+            "text": "Compromisos",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-20-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n9",
+            "name": "group.pill",
+            "x": 222,
+            "y": 16,
+            "w": 173,
+            "h": 40,
+            "type": "frame",
+            "style": {
+              "fill": "c-f9f9f9",
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 20
+            },
+            "children": [
+              {
+                "id": "n10",
+                "name": "folder",
+                "type": "icon",
+                "x": 10,
+                "y": 11,
+                "w": 18,
+                "h": 18,
+                "style": {
+                  "color": "c-45adbf"
+                }
+              },
+              {
+                "id": "n11",
+                "name": "group.name",
+                "x": 32,
+                "y": 5,
+                "w": 115,
+                "h": 16,
+                "type": "text",
+                "text": "Diciembre 2026",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-11-600",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "n12",
+                "name": "group.period",
+                "x": 32,
+                "y": 21,
+                "w": 115,
+                "h": 14,
+                "type": "text",
+                "text": "12 · 2026",
+                "style": {
+                  "color": "c-6b7280",
+                  "font": "f-roboto-9-400",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "n13",
+                "name": "expand_more",
+                "type": "icon",
+                "x": 151,
+                "y": 11,
+                "w": 16,
+                "h": 16,
+                "style": {
+                  "color": "c-6b7280"
+                }
+              }
+            ]
+          }
+        ]
       },
       {
         "id": "n8",
@@ -131,81 +192,6 @@
         "type": "rect",
         "style": {
           "fill": "c-e5e7eb"
-        }
-      },
-      {
-        "id": "n9",
-        "name": "group.pill",
-        "x": 222,
-        "y": 40,
-        "w": 173,
-        "h": 40,
-        "type": "rect",
-        "style": {
-          "fill": "c-f9f9f9",
-          "stroke": "c-e5e7eb",
-          "strokeWidth": 1,
-          "radius": 20
-        }
-      },
-      {
-        "id": "n10",
-        "name": "group.folder",
-        "x": 232,
-        "y": 51,
-        "w": 18,
-        "h": 18,
-        "type": "text",
-        "text": "folder",
-        "style": {
-          "color": "c-45adbf",
-          "font": "f-material-symbols-outlined-18-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n11",
-        "name": "group.name",
-        "x": 254,
-        "y": 45,
-        "w": 115,
-        "h": 16,
-        "type": "text",
-        "text": "Diciembre 2026",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-11-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n12",
-        "name": "group.period",
-        "x": 254,
-        "y": 61,
-        "w": 115,
-        "h": 14,
-        "type": "text",
-        "text": "12 · 2026",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-9-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n13",
-        "name": "group.chevron",
-        "x": 373,
-        "y": 51,
-        "w": 16,
-        "h": 16,
-        "type": "text",
-        "text": "expand_more",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-material-symbols-outlined-16-400",
-          "align": "left"
         }
       },
       {
@@ -245,293 +231,309 @@
         "y": 150,
         "w": 379,
         "h": 222,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "fill": "c-ffffff",
           "stroke": "c-e5e7eb",
           "strokeWidth": 1,
           "radius": 20
-        }
-      },
-      {
-        "id": "n17",
-        "name": "commit.task1.title",
-        "x": 32,
-        "y": 166,
-        "w": 330,
-        "h": 40,
-        "type": "text",
-        "text": "¿Puedo asumir un fijo o financiamiento?",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-15-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n18",
-        "name": "commit.task1.body",
-        "x": 32,
-        "y": 208,
-        "w": 330,
-        "h": 32,
-        "type": "text",
-        "text": "Compara ingresos, gastos fijos y deudas antes de decidir.",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-10-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n19",
-        "name": "commit.task1.blocks",
-        "x": 32,
-        "y": 250,
-        "w": 300,
-        "h": 14,
-        "type": "text",
-        "text": "Bloques recomendados",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-9-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n20",
-        "name": "commit.task1.b1.bg",
-        "x": 32,
-        "y": 268,
-        "w": 100,
-        "h": 28,
-        "type": "rect",
-        "style": {
-          "fill": "c-eff5f5",
-          "stroke": "c-e5e7eb",
-          "strokeWidth": 1,
-          "radius": 14
-        }
-      },
-      {
-        "id": "n21",
-        "name": "commit.task1.b1.label",
-        "x": 38,
-        "y": 273,
-        "w": 88,
-        "h": 18,
-        "type": "text",
-        "text": "Presupuestos",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-9-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n22",
-        "name": "commit.task1.b2.bg",
-        "x": 140,
-        "y": 268,
-        "w": 54,
-        "h": 28,
-        "type": "rect",
-        "style": {
-          "fill": "c-eff5f5",
-          "stroke": "c-e5e7eb",
-          "strokeWidth": 1,
-          "radius": 14
-        }
-      },
-      {
-        "id": "n23",
-        "name": "commit.task1.b2.label",
-        "x": 146,
-        "y": 273,
-        "w": 42,
-        "h": 18,
-        "type": "text",
-        "text": "Fijos",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-9-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n24",
-        "name": "commit.task1.b3.bg",
-        "x": 202,
-        "y": 268,
-        "w": 110,
-        "h": 28,
-        "type": "rect",
-        "style": {
-          "fill": "c-eff5f5",
-          "stroke": "c-e5e7eb",
-          "strokeWidth": 1,
-          "radius": 14
-        }
-      },
-      {
-        "id": "n25",
-        "name": "commit.task1.b3.label",
-        "x": 208,
-        "y": 273,
-        "w": 98,
-        "h": 18,
-        "type": "text",
-        "text": "Financiamientos",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-9-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n26",
-        "name": "commit.task1.b4.bg",
-        "x": 32,
-        "y": 300,
-        "w": 80,
-        "h": 28,
-        "type": "rect",
-        "style": {
-          "fill": "c-eff5f5",
-          "stroke": "c-e5e7eb",
-          "strokeWidth": 1,
-          "radius": 14
-        }
-      },
-      {
-        "id": "n27",
-        "name": "commit.task1.b4.label",
-        "x": 38,
-        "y": 305,
-        "w": 68,
-        "h": 18,
-        "type": "text",
-        "text": "Registros",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-9-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n28",
-        "name": "commit.task1.b5.bg",
-        "x": 120,
-        "y": 300,
-        "w": 64,
-        "h": 28,
-        "type": "rect",
-        "style": {
-          "fill": "c-eff5f5",
-          "stroke": "c-e5e7eb",
-          "strokeWidth": 1,
-          "radius": 14
-        }
-      },
-      {
-        "id": "n29",
-        "name": "commit.task1.b5.label",
-        "x": 126,
-        "y": 305,
-        "w": 52,
-        "h": 18,
-        "type": "text",
-        "text": "Grupos",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-9-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n30",
-        "name": "commit.task1.copy.bg",
-        "x": 32,
-        "y": 330,
-        "w": 120,
-        "h": 36,
-        "type": "rect",
-        "style": {
-          "fill": "c-45adbf",
-          "radius": 12
-        }
-      },
-      {
-        "id": "n31",
-        "name": "commit.task1.copy.label",
-        "x": 40,
-        "y": 339,
-        "w": 104,
-        "h": 18,
-        "type": "text",
-        "text": "Copiar prompt",
-        "style": {
-          "color": "c-0f172a",
-          "font": "f-roboto-10-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n32",
-        "name": "commit.task1.copy.hit",
-        "x": 32,
-        "y": 330,
-        "w": 120,
-        "h": 36,
-        "type": "rect",
-        "style": {
-          "fill": "c-ffffff",
-          "radius": 12,
-          "opacity": 0.01
-        }
-      },
-      {
-        "id": "n33",
-        "name": "commit.task1.export.bg",
-        "x": 160,
-        "y": 330,
-        "w": 120,
-        "h": 36,
-        "type": "rect",
-        "style": {
-          "stroke": "c-45adbf",
-          "strokeWidth": 1,
-          "radius": 12
-        }
-      },
-      {
-        "id": "n34",
-        "name": "commit.task1.export.label",
-        "x": 168,
-        "y": 339,
-        "w": 104,
-        "h": 18,
-        "type": "text",
-        "text": "Exportar datos",
-        "style": {
-          "color": "c-45adbf",
-          "font": "f-roboto-10-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n35",
-        "name": "commit.task1.export.hit",
-        "x": 160,
-        "y": 330,
-        "w": 120,
-        "h": 36,
-        "type": "rect",
-        "style": {
-          "fill": "c-ffffff",
-          "radius": 12,
-          "opacity": 0.01
-        }
+        },
+        "children": [
+          {
+            "id": "n17",
+            "name": "commit.task1.title",
+            "x": 16,
+            "y": 16,
+            "w": 330,
+            "h": 40,
+            "type": "text",
+            "text": "¿Puedo asumir un fijo o financiamiento?",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-15-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n18",
+            "name": "commit.task1.body",
+            "x": 16,
+            "y": 58,
+            "w": 330,
+            "h": 32,
+            "type": "text",
+            "text": "Compara ingresos, gastos fijos y deudas antes de decidir.",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-10-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n19",
+            "name": "commit.task1.blocks",
+            "x": 16,
+            "y": 100,
+            "w": 300,
+            "h": 14,
+            "type": "text",
+            "text": "Bloques recomendados",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-9-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n20",
+            "name": "commit.task1.b1.bg",
+            "x": 16,
+            "y": 118,
+            "w": 100,
+            "h": 28,
+            "type": "frame",
+            "style": {
+              "fill": "c-eff5f5",
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 14
+            },
+            "children": [
+              {
+                "id": "n21",
+                "name": "commit.task1.b1.label",
+                "x": 6,
+                "y": 5,
+                "w": 88,
+                "h": 18,
+                "type": "text",
+                "text": "Presupuestos",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-9-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n22",
+            "name": "commit.task1.b2.bg",
+            "x": 124,
+            "y": 118,
+            "w": 54,
+            "h": 28,
+            "type": "frame",
+            "style": {
+              "fill": "c-eff5f5",
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 14
+            },
+            "children": [
+              {
+                "id": "n23",
+                "name": "commit.task1.b2.label",
+                "x": 6,
+                "y": 5,
+                "w": 42,
+                "h": 18,
+                "type": "text",
+                "text": "Fijos",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-9-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n24",
+            "name": "commit.task1.b3.bg",
+            "x": 186,
+            "y": 118,
+            "w": 110,
+            "h": 28,
+            "type": "frame",
+            "style": {
+              "fill": "c-eff5f5",
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 14
+            },
+            "children": [
+              {
+                "id": "n25",
+                "name": "commit.task1.b3.label",
+                "x": 6,
+                "y": 5,
+                "w": 98,
+                "h": 18,
+                "type": "text",
+                "text": "Financiamientos",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-9-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n26",
+            "name": "commit.task1.b4.bg",
+            "x": 16,
+            "y": 150,
+            "w": 80,
+            "h": 28,
+            "type": "frame",
+            "style": {
+              "fill": "c-eff5f5",
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 14
+            },
+            "children": [
+              {
+                "id": "n27",
+                "name": "commit.task1.b4.label",
+                "x": 6,
+                "y": 5,
+                "w": 68,
+                "h": 18,
+                "type": "text",
+                "text": "Registros",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-9-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n28",
+            "name": "commit.task1.b5.bg",
+            "x": 104,
+            "y": 150,
+            "w": 64,
+            "h": 28,
+            "type": "frame",
+            "style": {
+              "fill": "c-eff5f5",
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 14
+            },
+            "children": [
+              {
+                "id": "n29",
+                "name": "commit.task1.b5.label",
+                "x": 6,
+                "y": 5,
+                "w": 52,
+                "h": 18,
+                "type": "text",
+                "text": "Grupos",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-9-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n30",
+            "name": "commit.task1.copy.bg",
+            "x": 16,
+            "y": 180,
+            "w": 120,
+            "h": 36,
+            "type": "frame",
+            "style": {
+              "fill": "c-45adbf",
+              "radius": 12
+            },
+            "children": [
+              {
+                "id": "n31",
+                "name": "commit.task1.copy.label",
+                "x": 8,
+                "y": 9,
+                "w": 104,
+                "h": 18,
+                "type": "text",
+                "text": "Copiar prompt",
+                "style": {
+                  "color": "c-0f172a",
+                  "font": "f-roboto-10-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n32",
+            "name": "commit.task1.copy.hit",
+            "x": 16,
+            "y": 180,
+            "w": 120,
+            "h": 36,
+            "type": "rect",
+            "style": {
+              "fill": "c-ffffff",
+              "radius": 12,
+              "opacity": 0.01
+            }
+          },
+          {
+            "id": "n33",
+            "name": "commit.task1.export.bg",
+            "x": 144,
+            "y": 180,
+            "w": 120,
+            "h": 36,
+            "type": "frame",
+            "style": {
+              "stroke": "c-45adbf",
+              "strokeWidth": 1,
+              "radius": 12
+            },
+            "children": [
+              {
+                "id": "n34",
+                "name": "commit.task1.export.label",
+                "x": 8,
+                "y": 9,
+                "w": 104,
+                "h": 18,
+                "type": "text",
+                "text": "Exportar datos",
+                "style": {
+                  "color": "c-45adbf",
+                  "font": "f-roboto-10-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n35",
+            "name": "commit.task1.export.hit",
+            "x": 144,
+            "y": 180,
+            "w": 120,
+            "h": 36,
+            "type": "rect",
+            "style": {
+              "fill": "c-ffffff",
+              "radius": 12,
+              "opacity": 0.01
+            }
+          }
+        ]
       },
       {
         "id": "n36",
@@ -540,263 +542,277 @@
         "y": 388,
         "w": 379,
         "h": 222,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "fill": "c-ffffff",
           "stroke": "c-e5e7eb",
           "strokeWidth": 1,
           "radius": 20
-        }
-      },
-      {
-        "id": "n37",
-        "name": "commit.task2.title",
-        "x": 32,
-        "y": 404,
-        "w": 330,
-        "h": 40,
-        "type": "text",
-        "text": "Ordenar deudas y planificar pagos",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-15-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n38",
-        "name": "commit.task2.body",
-        "x": 32,
-        "y": 446,
-        "w": 330,
-        "h": 32,
-        "type": "text",
-        "text": "Prioriza deudas y arma un plan de pagos con fechas.",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-10-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n39",
-        "name": "commit.task2.blocks",
-        "x": 32,
-        "y": 488,
-        "w": 300,
-        "h": 14,
-        "type": "text",
-        "text": "Bloques recomendados",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-9-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n40",
-        "name": "commit.task2.b1.bg",
-        "x": 32,
-        "y": 506,
-        "w": 54,
-        "h": 28,
-        "type": "rect",
-        "style": {
-          "fill": "c-eff5f5",
-          "stroke": "c-e5e7eb",
-          "strokeWidth": 1,
-          "radius": 14
-        }
-      },
-      {
-        "id": "n41",
-        "name": "commit.task2.b1.label",
-        "x": 38,
-        "y": 511,
-        "w": 42,
-        "h": 18,
-        "type": "text",
-        "text": "Fijos",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-9-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n42",
-        "name": "commit.task2.b2.bg",
-        "x": 94,
-        "y": 506,
-        "w": 110,
-        "h": 28,
-        "type": "rect",
-        "style": {
-          "fill": "c-eff5f5",
-          "stroke": "c-e5e7eb",
-          "strokeWidth": 1,
-          "radius": 14
-        }
-      },
-      {
-        "id": "n43",
-        "name": "commit.task2.b2.label",
-        "x": 100,
-        "y": 511,
-        "w": 98,
-        "h": 18,
-        "type": "text",
-        "text": "Financiamientos",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-9-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n44",
-        "name": "commit.task2.b3.bg",
-        "x": 212,
-        "y": 506,
-        "w": 100,
-        "h": 28,
-        "type": "rect",
-        "style": {
-          "fill": "c-eff5f5",
-          "stroke": "c-e5e7eb",
-          "strokeWidth": 1,
-          "radius": 14
-        }
-      },
-      {
-        "id": "n45",
-        "name": "commit.task2.b3.label",
-        "x": 218,
-        "y": 511,
-        "w": 88,
-        "h": 18,
-        "type": "text",
-        "text": "Presupuestos",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-9-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n46",
-        "name": "commit.task2.b4.bg",
-        "x": 32,
-        "y": 538,
-        "w": 80,
-        "h": 28,
-        "type": "rect",
-        "style": {
-          "fill": "c-eff5f5",
-          "stroke": "c-e5e7eb",
-          "strokeWidth": 1,
-          "radius": 14
-        }
-      },
-      {
-        "id": "n47",
-        "name": "commit.task2.b4.label",
-        "x": 38,
-        "y": 543,
-        "w": 68,
-        "h": 18,
-        "type": "text",
-        "text": "Registros",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-9-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n48",
-        "name": "commit.task2.copy.bg",
-        "x": 32,
-        "y": 568,
-        "w": 120,
-        "h": 36,
-        "type": "rect",
-        "style": {
-          "fill": "c-45adbf",
-          "radius": 12
-        }
-      },
-      {
-        "id": "n49",
-        "name": "commit.task2.copy.label",
-        "x": 40,
-        "y": 577,
-        "w": 104,
-        "h": 18,
-        "type": "text",
-        "text": "Copiar prompt",
-        "style": {
-          "color": "c-0f172a",
-          "font": "f-roboto-10-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n50",
-        "name": "commit.task2.copy.hit",
-        "x": 32,
-        "y": 568,
-        "w": 120,
-        "h": 36,
-        "type": "rect",
-        "style": {
-          "fill": "c-ffffff",
-          "radius": 12,
-          "opacity": 0.01
-        }
-      },
-      {
-        "id": "n51",
-        "name": "commit.task2.export.bg",
-        "x": 160,
-        "y": 568,
-        "w": 120,
-        "h": 36,
-        "type": "rect",
-        "style": {
-          "stroke": "c-45adbf",
-          "strokeWidth": 1,
-          "radius": 12
-        }
-      },
-      {
-        "id": "n52",
-        "name": "commit.task2.export.label",
-        "x": 168,
-        "y": 577,
-        "w": 104,
-        "h": 18,
-        "type": "text",
-        "text": "Exportar datos",
-        "style": {
-          "color": "c-45adbf",
-          "font": "f-roboto-10-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n53",
-        "name": "commit.task2.export.hit",
-        "x": 160,
-        "y": 568,
-        "w": 120,
-        "h": 36,
-        "type": "rect",
-        "style": {
-          "fill": "c-ffffff",
-          "radius": 12,
-          "opacity": 0.01
-        }
+        },
+        "children": [
+          {
+            "id": "n37",
+            "name": "commit.task2.title",
+            "x": 16,
+            "y": 16,
+            "w": 330,
+            "h": 40,
+            "type": "text",
+            "text": "Ordenar deudas y planificar pagos",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-15-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n38",
+            "name": "commit.task2.body",
+            "x": 16,
+            "y": 58,
+            "w": 330,
+            "h": 32,
+            "type": "text",
+            "text": "Prioriza deudas y arma un plan de pagos con fechas.",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-10-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n39",
+            "name": "commit.task2.blocks",
+            "x": 16,
+            "y": 100,
+            "w": 300,
+            "h": 14,
+            "type": "text",
+            "text": "Bloques recomendados",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-9-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n40",
+            "name": "commit.task2.b1.bg",
+            "x": 16,
+            "y": 118,
+            "w": 54,
+            "h": 28,
+            "type": "frame",
+            "style": {
+              "fill": "c-eff5f5",
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 14
+            },
+            "children": [
+              {
+                "id": "n41",
+                "name": "commit.task2.b1.label",
+                "x": 6,
+                "y": 5,
+                "w": 42,
+                "h": 18,
+                "type": "text",
+                "text": "Fijos",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-9-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n42",
+            "name": "commit.task2.b2.bg",
+            "x": 78,
+            "y": 118,
+            "w": 110,
+            "h": 28,
+            "type": "frame",
+            "style": {
+              "fill": "c-eff5f5",
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 14
+            },
+            "children": [
+              {
+                "id": "n43",
+                "name": "commit.task2.b2.label",
+                "x": 6,
+                "y": 5,
+                "w": 98,
+                "h": 18,
+                "type": "text",
+                "text": "Financiamientos",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-9-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n44",
+            "name": "commit.task2.b3.bg",
+            "x": 196,
+            "y": 118,
+            "w": 100,
+            "h": 28,
+            "type": "frame",
+            "style": {
+              "fill": "c-eff5f5",
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 14
+            },
+            "children": [
+              {
+                "id": "n45",
+                "name": "commit.task2.b3.label",
+                "x": 6,
+                "y": 5,
+                "w": 88,
+                "h": 18,
+                "type": "text",
+                "text": "Presupuestos",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-9-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n46",
+            "name": "commit.task2.b4.bg",
+            "x": 16,
+            "y": 150,
+            "w": 80,
+            "h": 28,
+            "type": "frame",
+            "style": {
+              "fill": "c-eff5f5",
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 14
+            },
+            "children": [
+              {
+                "id": "n47",
+                "name": "commit.task2.b4.label",
+                "x": 6,
+                "y": 5,
+                "w": 68,
+                "h": 18,
+                "type": "text",
+                "text": "Registros",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-9-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n48",
+            "name": "commit.task2.copy.bg",
+            "x": 16,
+            "y": 180,
+            "w": 120,
+            "h": 36,
+            "type": "frame",
+            "style": {
+              "fill": "c-45adbf",
+              "radius": 12
+            },
+            "children": [
+              {
+                "id": "n49",
+                "name": "commit.task2.copy.label",
+                "x": 8,
+                "y": 9,
+                "w": 104,
+                "h": 18,
+                "type": "text",
+                "text": "Copiar prompt",
+                "style": {
+                  "color": "c-0f172a",
+                  "font": "f-roboto-10-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n50",
+            "name": "commit.task2.copy.hit",
+            "x": 16,
+            "y": 180,
+            "w": 120,
+            "h": 36,
+            "type": "rect",
+            "style": {
+              "fill": "c-ffffff",
+              "radius": 12,
+              "opacity": 0.01
+            }
+          },
+          {
+            "id": "n51",
+            "name": "commit.task2.export.bg",
+            "x": 144,
+            "y": 180,
+            "w": 120,
+            "h": 36,
+            "type": "frame",
+            "style": {
+              "stroke": "c-45adbf",
+              "strokeWidth": 1,
+              "radius": 12
+            },
+            "children": [
+              {
+                "id": "n52",
+                "name": "commit.task2.export.label",
+                "x": 8,
+                "y": 9,
+                "w": 104,
+                "h": 18,
+                "type": "text",
+                "text": "Exportar datos",
+                "style": {
+                  "color": "c-45adbf",
+                  "font": "f-roboto-10-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n53",
+            "name": "commit.task2.export.hit",
+            "x": 144,
+            "y": 180,
+            "w": 120,
+            "h": 36,
+            "type": "rect",
+            "style": {
+              "fill": "c-ffffff",
+              "radius": 12,
+              "opacity": 0.01
+            }
+          }
+        ]
       },
       {
         "id": "n54",
@@ -805,43 +821,42 @@
         "y": 622,
         "w": 379,
         "h": 86,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "fill": "c-fff7e6",
           "stroke": "c-f59e0b",
           "strokeWidth": 1,
           "radius": 12
-        }
-      },
-      {
-        "id": "n55",
-        "name": "commit.note.icon",
-        "x": 28,
-        "y": 634,
-        "w": 18,
-        "h": 18,
-        "type": "text",
-        "text": "info",
-        "style": {
-          "color": "c-f59e0b",
-          "font": "f-material-symbols-outlined-18-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n56",
-        "name": "commit.note.text",
-        "x": 54,
-        "y": 632,
-        "w": 329,
-        "h": 70,
-        "type": "text",
-        "text": "La IA trabaja con los datos que exportes y los supuestos que declare. Verifica tasas, plazos y montos. No es asesoría financiera.",
-        "style": {
-          "color": "c-8a5a00",
-          "font": "f-roboto-10-400",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n55",
+            "name": "info",
+            "type": "icon",
+            "x": 12,
+            "y": 12,
+            "w": 18,
+            "h": 18,
+            "style": {
+              "color": "c-f59e0b"
+            }
+          },
+          {
+            "id": "n56",
+            "name": "commit.note.text",
+            "x": 38,
+            "y": 10,
+            "w": 329,
+            "h": 70,
+            "type": "text",
+            "text": "La IA trabaja con los datos que exportes y los supuestos que declare. Verifica tasas, plazos y montos. No es asesoría financiera.",
+            "style": {
+              "color": "c-8a5a00",
+              "font": "f-roboto-10-400",
+              "align": "left"
+            }
+          }
+        ]
       },
       {
         "id": "n57",
@@ -850,112 +865,105 @@
         "y": 716,
         "w": 411,
         "h": 64,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "fill": "c-ffffff"
-        }
-      },
-      {
-        "id": "n58",
-        "name": "tabbar.border",
-        "x": 0,
-        "y": 716,
-        "w": 411,
-        "h": 1,
-        "type": "rect",
-        "style": {
-          "fill": "c-e5e7eb"
-        }
-      },
-      {
-        "id": "n59",
-        "name": "tab.export.icon",
-        "x": 56.5,
-        "y": 726,
-        "w": 24,
-        "h": 24,
-        "type": "text",
-        "text": "ios_share",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-material-symbols-outlined-24-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n60",
-        "name": "tab.export.label",
-        "x": 34.5,
-        "y": 754,
-        "w": 68,
-        "h": 14,
-        "type": "text",
-        "text": "Exportar",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-10-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n61",
-        "name": "tab.import.icon",
-        "x": 193.5,
-        "y": 726,
-        "w": 24,
-        "h": 24,
-        "type": "text",
-        "text": "file_download",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-material-symbols-outlined-24-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n62",
-        "name": "tab.import.label",
-        "x": 171.5,
-        "y": 754,
-        "w": 68,
-        "h": 14,
-        "type": "text",
-        "text": "Importar",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-10-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n63",
-        "name": "tab.agent.icon",
-        "x": 330.5,
-        "y": 726,
-        "w": 24,
-        "h": 24,
-        "type": "text",
-        "text": "smart_toy",
-        "style": {
-          "color": "c-45adbf",
-          "font": "f-material-symbols-outlined-24-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n64",
-        "name": "tab.agent.label",
-        "x": 308.5,
-        "y": 754,
-        "w": 68,
-        "h": 14,
-        "type": "text",
-        "text": "Agente",
-        "style": {
-          "color": "c-45adbf",
-          "font": "f-roboto-10-600",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n58",
+            "name": "tabbar.border",
+            "x": 0,
+            "y": 0,
+            "w": 411,
+            "h": 1,
+            "type": "rect",
+            "style": {
+              "fill": "c-e5e7eb"
+            }
+          },
+          {
+            "id": "n59",
+            "name": "ios_share",
+            "type": "icon",
+            "x": 56.5,
+            "y": 10,
+            "w": 24,
+            "h": 24,
+            "style": {
+              "color": "c-6b7280"
+            }
+          },
+          {
+            "id": "n60",
+            "name": "tab.export.label",
+            "x": 34.5,
+            "y": 38,
+            "w": 68,
+            "h": 14,
+            "type": "text",
+            "text": "Exportar",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-10-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n61",
+            "name": "file_download",
+            "type": "icon",
+            "x": 193.5,
+            "y": 10,
+            "w": 24,
+            "h": 24,
+            "style": {
+              "color": "c-6b7280"
+            }
+          },
+          {
+            "id": "n62",
+            "name": "tab.import.label",
+            "x": 171.5,
+            "y": 38,
+            "w": 68,
+            "h": 14,
+            "type": "text",
+            "text": "Importar",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-10-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n63",
+            "name": "smart_toy",
+            "type": "icon",
+            "x": 330.5,
+            "y": 10,
+            "w": 24,
+            "h": 24,
+            "style": {
+              "color": "c-45adbf"
+            }
+          },
+          {
+            "id": "n64",
+            "name": "tab.agent.label",
+            "x": 308.5,
+            "y": 38,
+            "w": 68,
+            "h": 14,
+            "type": "text",
+            "text": "Agente",
+            "style": {
+              "color": "c-45adbf",
+              "font": "f-roboto-10-600",
+              "align": "left"
+            }
+          }
+        ]
       }
     ]
   },

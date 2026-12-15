@@ -36,47 +36,38 @@
       },
       {
         "id": "n2",
-        "name": "status.signal",
+        "name": "signal_cellular_alt",
+        "type": "icon",
         "x": 307,
         "y": 5,
         "w": 16,
         "h": 16,
-        "type": "text",
-        "text": "signal_cellular_alt",
         "style": {
-          "color": "c-1f2933",
-          "font": "f-material-symbols-outlined-16-400",
-          "align": "left"
+          "color": "c-1f2933"
         }
       },
       {
         "id": "n3",
-        "name": "status.wifi",
+        "name": "wifi",
+        "type": "icon",
         "x": 327,
         "y": 5,
         "w": 16,
         "h": 16,
-        "type": "text",
-        "text": "wifi",
         "style": {
-          "color": "c-1f2933",
-          "font": "f-material-symbols-outlined-16-400",
-          "align": "left"
+          "color": "c-1f2933"
         }
       },
       {
         "id": "n4",
-        "name": "status.battery",
+        "name": "battery_full",
+        "type": "icon",
         "x": 347,
         "y": 5,
         "w": 16,
         "h": 16,
-        "type": "text",
-        "text": "battery_full",
         "style": {
-          "color": "c-1f2933",
-          "font": "f-material-symbols-outlined-16-400",
-          "align": "left"
+          "color": "c-1f2933"
         }
       },
       {
@@ -86,40 +77,110 @@
         "y": 24,
         "w": 411,
         "h": 56,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "fill": "c-ffffff"
-        }
-      },
-      {
-        "id": "n6",
-        "name": "header.menu",
-        "x": 16,
-        "y": 40,
-        "w": 24,
-        "h": 24,
-        "type": "text",
-        "text": "menu",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-material-symbols-outlined-24-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n7",
-        "name": "header.title",
-        "x": 60,
-        "y": 38,
-        "w": 150,
-        "h": 30,
-        "type": "text",
-        "text": "Ayuda",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-20-600",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n6",
+            "name": "menu",
+            "type": "icon",
+            "x": 16,
+            "y": 16,
+            "w": 24,
+            "h": 24,
+            "style": {
+              "color": "c-1f2933"
+            }
+          },
+          {
+            "id": "n7",
+            "name": "header.title",
+            "x": 60,
+            "y": 14,
+            "w": 150,
+            "h": 30,
+            "type": "text",
+            "text": "Ayuda",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-20-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n9",
+            "name": "group.pill",
+            "x": 222,
+            "y": 16,
+            "w": 173,
+            "h": 40,
+            "type": "frame",
+            "style": {
+              "fill": "c-f9f9f9",
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 20
+            },
+            "children": [
+              {
+                "id": "n10",
+                "name": "folder",
+                "type": "icon",
+                "x": 10,
+                "y": 11,
+                "w": 18,
+                "h": 18,
+                "style": {
+                  "color": "c-45adbf"
+                }
+              },
+              {
+                "id": "n11",
+                "name": "group.name",
+                "x": 32,
+                "y": 5,
+                "w": 115,
+                "h": 16,
+                "type": "text",
+                "text": "Diciembre 2026",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-11-600",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "n12",
+                "name": "group.period",
+                "x": 32,
+                "y": 21,
+                "w": 115,
+                "h": 14,
+                "type": "text",
+                "text": "12 · 2026",
+                "style": {
+                  "color": "c-6b7280",
+                  "font": "f-roboto-9-400",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "n13",
+                "name": "expand_more",
+                "type": "icon",
+                "x": 151,
+                "y": 11,
+                "w": 16,
+                "h": 16,
+                "style": {
+                  "color": "c-6b7280"
+                }
+              }
+            ]
+          }
+        ]
       },
       {
         "id": "n8",
@@ -134,93 +195,15 @@
         }
       },
       {
-        "id": "n9",
-        "name": "group.pill",
-        "x": 222,
-        "y": 40,
-        "w": 173,
-        "h": 40,
-        "type": "rect",
-        "style": {
-          "fill": "c-f9f9f9",
-          "stroke": "c-e5e7eb",
-          "strokeWidth": 1,
-          "radius": 20
-        }
-      },
-      {
-        "id": "n10",
-        "name": "group.folder",
-        "x": 232,
-        "y": 51,
-        "w": 18,
-        "h": 18,
-        "type": "text",
-        "text": "folder",
-        "style": {
-          "color": "c-45adbf",
-          "font": "f-material-symbols-outlined-18-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n11",
-        "name": "group.name",
-        "x": 254,
-        "y": 45,
-        "w": 115,
-        "h": 16,
-        "type": "text",
-        "text": "Diciembre 2026",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-11-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n12",
-        "name": "group.period",
-        "x": 254,
-        "y": 61,
-        "w": 115,
-        "h": 14,
-        "type": "text",
-        "text": "12 · 2026",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-9-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n13",
-        "name": "group.chevron",
-        "x": 373,
-        "y": 51,
-        "w": 16,
-        "h": 16,
-        "type": "text",
-        "text": "expand_more",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-material-symbols-outlined-16-400",
-          "align": "left"
-        }
-      },
-      {
         "id": "n14",
-        "name": "sharehub.back.icon",
+        "name": "arrow_back",
+        "type": "icon",
         "x": 16,
         "y": 110,
         "w": 18,
         "h": 18,
-        "type": "text",
-        "text": "arrow_back",
         "style": {
-          "color": "c-45adbf",
-          "font": "f-material-symbols-outlined-18-400",
-          "align": "left"
+          "color": "c-45adbf"
         }
       },
       {
@@ -275,143 +258,148 @@
         "y": 224,
         "w": 379,
         "h": 150,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "fill": "c-ffffff",
           "stroke": "c-e5e7eb",
           "strokeWidth": 1,
           "radius": 20
-        }
-      },
-      {
-        "id": "n19",
-        "name": "sharehub.all.circle",
-        "x": 32,
-        "y": 242,
-        "w": 32,
-        "h": 32,
-        "type": "rect",
-        "style": {
-          "fill": "c-f9f9f9",
-          "radius": 16
-        }
-      },
-      {
-        "id": "n20",
-        "name": "sharehub.all.icon",
-        "x": 40,
-        "y": 250,
-        "w": 16,
-        "h": 16,
-        "type": "text",
-        "text": "description",
-        "style": {
-          "color": "c-45adbf",
-          "font": "f-material-symbols-outlined-16-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n21",
-        "name": "sharehub.all.title",
-        "x": 76,
-        "y": 246,
-        "w": 230,
-        "h": 20,
-        "type": "text",
-        "text": "Compartir ayuda completa",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-14-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n22",
-        "name": "sharehub.all.sub",
-        "x": 76,
-        "y": 268,
-        "w": 250,
-        "h": 26,
-        "type": "text",
-        "text": "Todos los temas en un Markdown.",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-11-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n23",
-        "name": "sharehub.all.count.bg",
-        "x": 300,
-        "y": 244,
-        "w": 64,
-        "h": 28,
-        "type": "rect",
-        "style": {
-          "fill": "c-eff5f5",
-          "stroke": "c-e5e7eb",
-          "strokeWidth": 1,
-          "radius": 14
-        }
-      },
-      {
-        "id": "n24",
-        "name": "sharehub.all.count.label",
-        "x": 306,
-        "y": 249,
-        "w": 52,
-        "h": 18,
-        "type": "text",
-        "text": "18 temas",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-9-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n25",
-        "name": "sharehub.all.btn.bg",
-        "x": 32,
-        "y": 310,
-        "w": 170,
-        "h": 36,
-        "type": "rect",
-        "style": {
-          "fill": "c-45adbf",
-          "radius": 12
-        }
-      },
-      {
-        "id": "n26",
-        "name": "sharehub.all.btn.label",
-        "x": 40,
-        "y": 319,
-        "w": 154,
-        "h": 18,
-        "type": "text",
-        "text": "Compartir todo",
-        "style": {
-          "color": "c-0f172a",
-          "font": "f-roboto-11-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n27",
-        "name": "sharehub.all.btn.hit",
-        "x": 32,
-        "y": 310,
-        "w": 170,
-        "h": 36,
-        "type": "rect",
-        "style": {
-          "fill": "c-ffffff",
-          "radius": 12,
-          "opacity": 0.01
-        }
+        },
+        "children": [
+          {
+            "id": "n19",
+            "name": "sharehub.all.circle",
+            "x": 16,
+            "y": 18,
+            "w": 32,
+            "h": 32,
+            "type": "frame",
+            "style": {
+              "fill": "c-f9f9f9",
+              "radius": 16
+            },
+            "children": [
+              {
+                "id": "n20",
+                "name": "description",
+                "type": "icon",
+                "x": 8,
+                "y": 8,
+                "w": 16,
+                "h": 16,
+                "style": {
+                  "color": "c-45adbf"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n21",
+            "name": "sharehub.all.title",
+            "x": 60,
+            "y": 22,
+            "w": 230,
+            "h": 20,
+            "type": "text",
+            "text": "Compartir ayuda completa",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-14-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n22",
+            "name": "sharehub.all.sub",
+            "x": 60,
+            "y": 44,
+            "w": 250,
+            "h": 26,
+            "type": "text",
+            "text": "Todos los temas en un Markdown.",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-11-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n23",
+            "name": "sharehub.all.count.bg",
+            "x": 284,
+            "y": 20,
+            "w": 64,
+            "h": 28,
+            "type": "frame",
+            "style": {
+              "fill": "c-eff5f5",
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 14
+            },
+            "children": [
+              {
+                "id": "n24",
+                "name": "sharehub.all.count.label",
+                "x": 6,
+                "y": 5,
+                "w": 52,
+                "h": 18,
+                "type": "text",
+                "text": "18 temas",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-9-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n25",
+            "name": "sharehub.all.btn.bg",
+            "x": 16,
+            "y": 86,
+            "w": 170,
+            "h": 36,
+            "type": "frame",
+            "style": {
+              "fill": "c-45adbf",
+              "radius": 12
+            },
+            "children": [
+              {
+                "id": "n26",
+                "name": "sharehub.all.btn.label",
+                "x": 8,
+                "y": 9,
+                "w": 154,
+                "h": 18,
+                "type": "text",
+                "text": "Compartir todo",
+                "style": {
+                  "color": "c-0f172a",
+                  "font": "f-roboto-11-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n27",
+            "name": "sharehub.all.btn.hit",
+            "x": 16,
+            "y": 86,
+            "w": 170,
+            "h": 36,
+            "type": "rect",
+            "style": {
+              "fill": "c-ffffff",
+              "radius": 12,
+              "opacity": 0.01
+            }
+          }
+        ]
       },
       {
         "id": "n28",
@@ -420,143 +408,148 @@
         "y": 390,
         "w": 379,
         "h": 150,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "fill": "c-ffffff",
           "stroke": "c-e5e7eb",
           "strokeWidth": 1,
           "radius": 20
-        }
-      },
-      {
-        "id": "n29",
-        "name": "sharehub.blocks.circle",
-        "x": 32,
-        "y": 408,
-        "w": 32,
-        "h": 32,
-        "type": "rect",
-        "style": {
-          "fill": "c-f9f9f9",
-          "radius": 16
-        }
-      },
-      {
-        "id": "n30",
-        "name": "sharehub.blocks.icon",
-        "x": 40,
-        "y": 416,
-        "w": 16,
-        "h": 16,
-        "type": "text",
-        "text": "checklist",
-        "style": {
-          "color": "c-45adbf",
-          "font": "f-material-symbols-outlined-16-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n31",
-        "name": "sharehub.blocks.title",
-        "x": 76,
-        "y": 412,
-        "w": 230,
-        "h": 20,
-        "type": "text",
-        "text": "Compartir por bloques",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-14-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n32",
-        "name": "sharehub.blocks.sub",
-        "x": 76,
-        "y": 434,
-        "w": 250,
-        "h": 26,
-        "type": "text",
-        "text": "Elige categorías y temas.",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-11-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n33",
-        "name": "sharehub.blocks.count.bg",
-        "x": 300,
-        "y": 410,
-        "w": 64,
-        "h": 28,
-        "type": "rect",
-        "style": {
-          "fill": "c-eff5f5",
-          "stroke": "c-e5e7eb",
-          "strokeWidth": 1,
-          "radius": 14
-        }
-      },
-      {
-        "id": "n34",
-        "name": "sharehub.blocks.count.label",
-        "x": 306,
-        "y": 415,
-        "w": 52,
-        "h": 18,
-        "type": "text",
-        "text": "4 de 5",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-9-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n35",
-        "name": "sharehub.blocks.btn.bg",
-        "x": 32,
-        "y": 476,
-        "w": 170,
-        "h": 36,
-        "type": "rect",
-        "style": {
-          "fill": "c-45adbf",
-          "radius": 12
-        }
-      },
-      {
-        "id": "n36",
-        "name": "sharehub.blocks.btn.label",
-        "x": 40,
-        "y": 485,
-        "w": 154,
-        "h": 18,
-        "type": "text",
-        "text": "Elegir categorías",
-        "style": {
-          "color": "c-0f172a",
-          "font": "f-roboto-11-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n37",
-        "name": "sharehub.blocks.btn.hit",
-        "x": 32,
-        "y": 476,
-        "w": 170,
-        "h": 36,
-        "type": "rect",
-        "style": {
-          "fill": "c-ffffff",
-          "radius": 12,
-          "opacity": 0.01
-        }
+        },
+        "children": [
+          {
+            "id": "n29",
+            "name": "sharehub.blocks.circle",
+            "x": 16,
+            "y": 18,
+            "w": 32,
+            "h": 32,
+            "type": "frame",
+            "style": {
+              "fill": "c-f9f9f9",
+              "radius": 16
+            },
+            "children": [
+              {
+                "id": "n30",
+                "name": "checklist",
+                "type": "icon",
+                "x": 8,
+                "y": 8,
+                "w": 16,
+                "h": 16,
+                "style": {
+                  "color": "c-45adbf"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n31",
+            "name": "sharehub.blocks.title",
+            "x": 60,
+            "y": 22,
+            "w": 230,
+            "h": 20,
+            "type": "text",
+            "text": "Compartir por bloques",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-14-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n32",
+            "name": "sharehub.blocks.sub",
+            "x": 60,
+            "y": 44,
+            "w": 250,
+            "h": 26,
+            "type": "text",
+            "text": "Elige categorías y temas.",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-11-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n33",
+            "name": "sharehub.blocks.count.bg",
+            "x": 284,
+            "y": 20,
+            "w": 64,
+            "h": 28,
+            "type": "frame",
+            "style": {
+              "fill": "c-eff5f5",
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 14
+            },
+            "children": [
+              {
+                "id": "n34",
+                "name": "sharehub.blocks.count.label",
+                "x": 6,
+                "y": 5,
+                "w": 52,
+                "h": 18,
+                "type": "text",
+                "text": "4 de 5",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-9-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n35",
+            "name": "sharehub.blocks.btn.bg",
+            "x": 16,
+            "y": 86,
+            "w": 170,
+            "h": 36,
+            "type": "frame",
+            "style": {
+              "fill": "c-45adbf",
+              "radius": 12
+            },
+            "children": [
+              {
+                "id": "n36",
+                "name": "sharehub.blocks.btn.label",
+                "x": 8,
+                "y": 9,
+                "w": 154,
+                "h": 18,
+                "type": "text",
+                "text": "Elegir categorías",
+                "style": {
+                  "color": "c-0f172a",
+                  "font": "f-roboto-11-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n37",
+            "name": "sharehub.blocks.btn.hit",
+            "x": 16,
+            "y": 86,
+            "w": 170,
+            "h": 36,
+            "type": "rect",
+            "style": {
+              "fill": "c-ffffff",
+              "radius": 12,
+              "opacity": 0.01
+            }
+          }
+        ]
       },
       {
         "id": "n38",
@@ -565,143 +558,148 @@
         "y": 556,
         "w": 379,
         "h": 150,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "fill": "c-ffffff",
           "stroke": "c-e5e7eb",
           "strokeWidth": 1,
           "radius": 20
-        }
-      },
-      {
-        "id": "n39",
-        "name": "sharehub.topic.circle",
-        "x": 32,
-        "y": 574,
-        "w": 32,
-        "h": 32,
-        "type": "rect",
-        "style": {
-          "fill": "c-f9f9f9",
-          "radius": 16
-        }
-      },
-      {
-        "id": "n40",
-        "name": "sharehub.topic.icon",
-        "x": 40,
-        "y": 582,
-        "w": 16,
-        "h": 16,
-        "type": "text",
-        "text": "auto_awesome",
-        "style": {
-          "color": "c-45adbf",
-          "font": "f-material-symbols-outlined-16-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n41",
-        "name": "sharehub.topic.title",
-        "x": 76,
-        "y": 578,
-        "w": 230,
-        "h": 20,
-        "type": "text",
-        "text": "Compartir ayuda con IA",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-14-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n42",
-        "name": "sharehub.topic.sub",
-        "x": 76,
-        "y": 600,
-        "w": 250,
-        "h": 26,
-        "type": "text",
-        "text": "Un tema con pregunta guía.",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-11-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n43",
-        "name": "sharehub.topic.count.bg",
-        "x": 300,
-        "y": 576,
-        "w": 64,
-        "h": 28,
-        "type": "rect",
-        "style": {
-          "fill": "c-eff5f5",
-          "stroke": "c-e5e7eb",
-          "strokeWidth": 1,
-          "radius": 14
-        }
-      },
-      {
-        "id": "n44",
-        "name": "sharehub.topic.count.label",
-        "x": 306,
-        "y": 581,
-        "w": 52,
-        "h": 18,
-        "type": "text",
-        "text": "1 tema",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-9-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n45",
-        "name": "sharehub.topic.btn.bg",
-        "x": 32,
-        "y": 642,
-        "w": 170,
-        "h": 36,
-        "type": "rect",
-        "style": {
-          "fill": "c-45adbf",
-          "radius": 12
-        }
-      },
-      {
-        "id": "n46",
-        "name": "sharehub.topic.btn.label",
-        "x": 40,
-        "y": 651,
-        "w": 154,
-        "h": 18,
-        "type": "text",
-        "text": "Elegir tema",
-        "style": {
-          "color": "c-0f172a",
-          "font": "f-roboto-11-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n47",
-        "name": "sharehub.topic.btn.hit",
-        "x": 32,
-        "y": 642,
-        "w": 170,
-        "h": 36,
-        "type": "rect",
-        "style": {
-          "fill": "c-ffffff",
-          "radius": 12,
-          "opacity": 0.01
-        }
+        },
+        "children": [
+          {
+            "id": "n39",
+            "name": "sharehub.topic.circle",
+            "x": 16,
+            "y": 18,
+            "w": 32,
+            "h": 32,
+            "type": "frame",
+            "style": {
+              "fill": "c-f9f9f9",
+              "radius": 16
+            },
+            "children": [
+              {
+                "id": "n40",
+                "name": "auto_awesome",
+                "type": "icon",
+                "x": 8,
+                "y": 8,
+                "w": 16,
+                "h": 16,
+                "style": {
+                  "color": "c-45adbf"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n41",
+            "name": "sharehub.topic.title",
+            "x": 60,
+            "y": 22,
+            "w": 230,
+            "h": 20,
+            "type": "text",
+            "text": "Compartir ayuda con IA",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-14-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n42",
+            "name": "sharehub.topic.sub",
+            "x": 60,
+            "y": 44,
+            "w": 250,
+            "h": 26,
+            "type": "text",
+            "text": "Un tema con pregunta guía.",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-11-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n43",
+            "name": "sharehub.topic.count.bg",
+            "x": 284,
+            "y": 20,
+            "w": 64,
+            "h": 28,
+            "type": "frame",
+            "style": {
+              "fill": "c-eff5f5",
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 14
+            },
+            "children": [
+              {
+                "id": "n44",
+                "name": "sharehub.topic.count.label",
+                "x": 6,
+                "y": 5,
+                "w": 52,
+                "h": 18,
+                "type": "text",
+                "text": "1 tema",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-9-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n45",
+            "name": "sharehub.topic.btn.bg",
+            "x": 16,
+            "y": 86,
+            "w": 170,
+            "h": 36,
+            "type": "frame",
+            "style": {
+              "fill": "c-45adbf",
+              "radius": 12
+            },
+            "children": [
+              {
+                "id": "n46",
+                "name": "sharehub.topic.btn.label",
+                "x": 8,
+                "y": 9,
+                "w": 154,
+                "h": 18,
+                "type": "text",
+                "text": "Elegir tema",
+                "style": {
+                  "color": "c-0f172a",
+                  "font": "f-roboto-11-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n47",
+            "name": "sharehub.topic.btn.hit",
+            "x": 16,
+            "y": 86,
+            "w": 170,
+            "h": 36,
+            "type": "rect",
+            "style": {
+              "fill": "c-ffffff",
+              "radius": 12,
+              "opacity": 0.01
+            }
+          }
+        ]
       },
       {
         "id": "n48",
@@ -710,43 +708,42 @@
         "y": 722,
         "w": 379,
         "h": 90,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "fill": "c-fff7e6",
           "stroke": "c-f59e0b",
           "strokeWidth": 1,
           "radius": 12
-        }
-      },
-      {
-        "id": "n49",
-        "name": "sharehub.warning.icon",
-        "x": 28,
-        "y": 734,
-        "w": 18,
-        "h": 18,
-        "type": "text",
-        "text": "privacy_tip",
-        "style": {
-          "color": "c-f59e0b",
-          "font": "f-material-symbols-outlined-18-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n50",
-        "name": "sharehub.warning.text",
-        "x": 54,
-        "y": 732,
-        "w": 329,
-        "h": 74,
-        "type": "text",
-        "text": "El Markdown no contiene datos financieros. La respuesta de la IA es tu responsabilidad.",
-        "style": {
-          "color": "c-8a5a00",
-          "font": "f-roboto-10-400",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n49",
+            "name": "privacy_tip",
+            "type": "icon",
+            "x": 12,
+            "y": 12,
+            "w": 18,
+            "h": 18,
+            "style": {
+              "color": "c-f59e0b"
+            }
+          },
+          {
+            "id": "n50",
+            "name": "sharehub.warning.text",
+            "x": 38,
+            "y": 10,
+            "w": 329,
+            "h": 74,
+            "type": "text",
+            "text": "El Markdown no contiene datos financieros. La respuesta de la IA es tu responsabilidad.",
+            "style": {
+              "color": "c-8a5a00",
+              "font": "f-roboto-10-400",
+              "align": "left"
+            }
+          }
+        ]
       },
       {
         "id": "n51",

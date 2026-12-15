@@ -36,17 +36,14 @@
       },
       {
         "id": "n2",
-        "name": "icon.close",
+        "name": "close",
+        "type": "icon",
         "x": 300,
         "y": 18,
         "w": 22,
         "h": 22,
-        "type": "text",
-        "text": "close",
         "style": {
-          "color": "c-6b7280",
-          "font": "f-material-symbols-outlined-20-400",
-          "align": "left"
+          "color": "c-6b7280"
         }
       },
       {
@@ -95,27 +92,29 @@
         "y": 192,
         "w": 144,
         "h": 44,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "stroke": "c-45adbf",
           "strokeWidth": 1,
           "radius": 8
-        }
-      },
-      {
-        "id": "n7",
-        "name": "Cancelar",
-        "x": 54.5,
-        "y": 202.8,
-        "w": 81,
-        "h": 25,
-        "type": "text",
-        "text": "Cancelar",
-        "style": {
-          "color": "c-45adbf",
-          "font": "f-roboto-16-600",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n7",
+            "name": "Cancelar",
+            "x": 34.5,
+            "y": 10.8,
+            "w": 81,
+            "h": 25,
+            "type": "text",
+            "text": "Cancelar",
+            "style": {
+              "color": "c-45adbf",
+              "font": "f-roboto-16-600",
+              "align": "left"
+            }
+          }
+        ]
       },
       {
         "id": "n8",
@@ -124,26 +123,28 @@
         "y": 192,
         "w": 144,
         "h": 44,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "fill": "c-45adbf",
           "radius": 8
-        }
-      },
-      {
-        "id": "n9",
-        "name": "Eliminar",
-        "x": 210.5,
-        "y": 202.8,
-        "w": 81,
-        "h": 25,
-        "type": "text",
-        "text": "Cerrar lista",
-        "style": {
-          "color": "c-0f172a",
-          "font": "f-roboto-16-600",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n9",
+            "name": "Eliminar",
+            "x": 34.5,
+            "y": 10.8,
+            "w": 81,
+            "h": 25,
+            "type": "text",
+            "text": "Cerrar lista",
+            "style": {
+              "color": "c-0f172a",
+              "font": "f-roboto-16-600",
+              "align": "left"
+            }
+          }
+        ]
       }
     ]
   },

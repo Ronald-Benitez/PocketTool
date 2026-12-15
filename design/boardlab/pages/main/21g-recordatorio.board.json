@@ -36,17 +36,14 @@
       },
       {
         "id": "n2",
-        "name": "f.close",
+        "name": "close",
+        "type": "icon",
         "x": 300,
         "y": 18,
         "w": 22,
         "h": 22,
-        "type": "text",
-        "text": "close",
         "style": {
-          "color": "c-1f2933",
-          "font": "f-material-symbols-outlined-22-400",
-          "align": "left"
+          "color": "c-1f2933"
         }
       },
       {
@@ -83,42 +80,41 @@
         "y": 98,
         "w": 300,
         "h": 44,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "stroke": "c-e5e7eb",
           "strokeWidth": 1,
           "radius": 10
-        }
-      },
-      {
-        "id": "n6",
-        "name": "f.Tipo.chevron",
-        "x": 294,
-        "y": 108,
-        "w": 20,
-        "h": 20,
-        "type": "text",
-        "text": "expand_more",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-material-symbols-outlined-20-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n7",
-        "name": "f.Tipo.value",
-        "x": 34,
-        "y": 108,
-        "w": 250,
-        "h": 22,
-        "type": "text",
-        "text": "Cambio de aceite",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-14-400",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n6",
+            "name": "expand_more",
+            "type": "icon",
+            "x": 274,
+            "y": 10,
+            "w": 20,
+            "h": 20,
+            "style": {
+              "color": "c-6b7280"
+            }
+          },
+          {
+            "id": "n7",
+            "name": "f.Tipo.value",
+            "x": 14,
+            "y": 10,
+            "w": 250,
+            "h": 22,
+            "type": "text",
+            "text": "Cambio de aceite",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-14-400",
+              "align": "left"
+            }
+          }
+        ]
       },
       {
         "id": "n8",
@@ -142,27 +138,29 @@
         "y": 174,
         "w": 300,
         "h": 44,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "stroke": "c-e5e7eb",
           "strokeWidth": 1,
           "radius": 10
-        }
-      },
-      {
-        "id": "n10",
-        "name": "f.Título.value",
-        "x": 34,
-        "y": 184,
-        "w": 250,
-        "h": 22,
-        "type": "text",
-        "text": "Próximo cambio",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-14-400",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n10",
+            "name": "f.Título.value",
+            "x": 14,
+            "y": 10,
+            "w": 250,
+            "h": 22,
+            "type": "text",
+            "text": "Próximo cambio",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-14-400",
+              "align": "left"
+            }
+          }
+        ]
       },
       {
         "id": "n11",
@@ -186,42 +184,41 @@
         "y": 250,
         "w": 300,
         "h": 44,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "stroke": "c-e5e7eb",
           "strokeWidth": 1,
           "radius": 10
-        }
-      },
-      {
-        "id": "n13",
-        "name": "f.Fecha.calendar",
-        "x": 294,
-        "y": 260,
-        "w": 20,
-        "h": 20,
-        "type": "text",
-        "text": "calendar_today",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-material-symbols-outlined-20-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n14",
-        "name": "f.Fecha.value",
-        "x": 34,
-        "y": 260,
-        "w": 250,
-        "h": 22,
-        "type": "text",
-        "text": "15 dic 2026",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-14-400",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n13",
+            "name": "calendar_today",
+            "type": "icon",
+            "x": 274,
+            "y": 10,
+            "w": 20,
+            "h": 20,
+            "style": {
+              "color": "c-6b7280"
+            }
+          },
+          {
+            "id": "n14",
+            "name": "f.Fecha.value",
+            "x": 14,
+            "y": 10,
+            "w": 250,
+            "h": 22,
+            "type": "text",
+            "text": "15 dic 2026",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-14-400",
+              "align": "left"
+            }
+          }
+        ]
       },
       {
         "id": "n15",
@@ -245,27 +242,29 @@
         "y": 326,
         "w": 300,
         "h": 44,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "stroke": "c-e5e7eb",
           "strokeWidth": 1,
           "radius": 10
-        }
-      },
-      {
-        "id": "n17",
-        "name": "f.Odómetro.value",
-        "x": 34,
-        "y": 336,
-        "w": 250,
-        "h": 22,
-        "type": "text",
-        "text": "12,900 mi",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-14-400",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n17",
+            "name": "f.Odómetro.value",
+            "x": 14,
+            "y": 10,
+            "w": 250,
+            "h": 22,
+            "type": "text",
+            "text": "12,900 mi",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-14-400",
+              "align": "left"
+            }
+          }
+        ]
       },
       {
         "id": "n18",
@@ -289,27 +288,29 @@
         "y": 402,
         "w": 300,
         "h": 64,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "stroke": "c-e5e7eb",
           "strokeWidth": 1,
           "radius": 10
-        }
-      },
-      {
-        "id": "n20",
-        "name": "f.Notas.value",
-        "x": 34,
-        "y": 412,
-        "w": 250,
-        "h": 22,
-        "type": "text",
-        "text": "Revisar filtro también",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-12-400",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n20",
+            "name": "f.Notas.value",
+            "x": 14,
+            "y": 10,
+            "w": 250,
+            "h": 22,
+            "type": "text",
+            "text": "Revisar filtro también",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-12-400",
+              "align": "left"
+            }
+          }
+        ]
       },
       {
         "id": "n21",
@@ -330,27 +331,29 @@
         "y": 610,
         "w": 144,
         "h": 44,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "stroke": "c-45adbf",
           "strokeWidth": 1,
           "radius": 12
-        }
-      },
-      {
-        "id": "n23",
-        "name": "f.cancel.label",
-        "x": 20,
-        "y": 621,
-        "w": 144,
-        "h": 22,
-        "type": "text",
-        "text": "Cancelar",
-        "style": {
-          "color": "c-45adbf",
-          "font": "f-roboto-14-600",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n23",
+            "name": "f.cancel.label",
+            "x": 0,
+            "y": 11,
+            "w": 144,
+            "h": 22,
+            "type": "text",
+            "text": "Cancelar",
+            "style": {
+              "color": "c-45adbf",
+              "font": "f-roboto-14-600",
+              "align": "left"
+            }
+          }
+        ]
       },
       {
         "id": "n24",
@@ -359,26 +362,28 @@
         "y": 610,
         "w": 144,
         "h": 44,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "fill": "c-45adbf",
           "radius": 12
-        }
-      },
-      {
-        "id": "n25",
-        "name": "f.accept.label",
-        "x": 176,
-        "y": 621,
-        "w": 144,
-        "h": 22,
-        "type": "text",
-        "text": "Guardar",
-        "style": {
-          "color": "c-0f172a",
-          "font": "f-roboto-14-600",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n25",
+            "name": "f.accept.label",
+            "x": 0,
+            "y": 11,
+            "w": 144,
+            "h": 22,
+            "type": "text",
+            "text": "Guardar",
+            "style": {
+              "color": "c-0f172a",
+              "font": "f-roboto-14-600",
+              "align": "left"
+            }
+          }
+        ]
       }
     ]
   },

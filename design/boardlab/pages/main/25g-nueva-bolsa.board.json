@@ -36,17 +36,14 @@
       },
       {
         "id": "n2",
-        "name": "19b.close",
+        "name": "close",
+        "type": "icon",
         "x": 300,
         "y": 18,
         "w": 22,
         "h": 22,
-        "type": "text",
-        "text": "close",
         "style": {
-          "color": "c-1f2933",
-          "font": "f-material-symbols-outlined-22-400",
-          "align": "left"
+          "color": "c-1f2933"
         }
       },
       {
@@ -98,27 +95,29 @@
         "y": 98,
         "w": 300,
         "h": 48,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "stroke": "c-e5e7eb",
           "strokeWidth": 1,
           "radius": 10
-        }
-      },
-      {
-        "id": "n7",
-        "name": "19b.placeholder",
-        "x": 34,
-        "y": 112,
-        "w": 270,
-        "h": 24,
-        "type": "text",
-        "text": "Por ejemplo, Diciembre",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-16-400",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n7",
+            "name": "19b.placeholder",
+            "x": 14,
+            "y": 14,
+            "w": 270,
+            "h": 24,
+            "type": "text",
+            "text": "Por ejemplo, Diciembre",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-16-400",
+              "align": "left"
+            }
+          }
+        ]
       },
       {
         "id": "n8",
@@ -139,27 +138,29 @@
         "y": 192,
         "w": 144,
         "h": 44,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "stroke": "c-45adbf",
           "strokeWidth": 1,
           "radius": 12
-        }
-      },
-      {
-        "id": "n10",
-        "name": "19b.cancel.label",
-        "x": 20,
-        "y": 203,
-        "w": 144,
-        "h": 24,
-        "type": "text",
-        "text": "Cancelar",
-        "style": {
-          "color": "c-45adbf",
-          "font": "f-roboto-15-600",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n10",
+            "name": "19b.cancel.label",
+            "x": 0,
+            "y": 11,
+            "w": 144,
+            "h": 24,
+            "type": "text",
+            "text": "Cancelar",
+            "style": {
+              "color": "c-45adbf",
+              "font": "f-roboto-15-600",
+              "align": "left"
+            }
+          }
+        ]
       },
       {
         "id": "n11",
@@ -168,26 +169,28 @@
         "y": 192,
         "w": 144,
         "h": 44,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "fill": "c-45adbf",
           "radius": 12
-        }
-      },
-      {
-        "id": "n12",
-        "name": "19b.accept.label",
-        "x": 176,
-        "y": 203,
-        "w": 144,
-        "h": 24,
-        "type": "text",
-        "text": "Guardar",
-        "style": {
-          "color": "c-0f172a",
-          "font": "f-roboto-15-600",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n12",
+            "name": "19b.accept.label",
+            "x": 0,
+            "y": 11,
+            "w": 144,
+            "h": 24,
+            "type": "text",
+            "text": "Guardar",
+            "style": {
+              "color": "c-0f172a",
+              "font": "f-roboto-15-600",
+              "align": "left"
+            }
+          }
+        ]
       }
     ]
   },

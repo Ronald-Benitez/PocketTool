@@ -36,47 +36,38 @@
       },
       {
         "id": "n2",
-        "name": "status.signal",
+        "name": "signal_cellular_alt",
+        "type": "icon",
         "x": 307,
         "y": 5,
         "w": 16,
         "h": 16,
-        "type": "text",
-        "text": "signal_cellular_alt",
         "style": {
-          "color": "c-1f2933",
-          "font": "f-material-symbols-outlined-16-400",
-          "align": "left"
+          "color": "c-1f2933"
         }
       },
       {
         "id": "n3",
-        "name": "status.wifi",
+        "name": "wifi",
+        "type": "icon",
         "x": 327,
         "y": 5,
         "w": 16,
         "h": 16,
-        "type": "text",
-        "text": "wifi",
         "style": {
-          "color": "c-1f2933",
-          "font": "f-material-symbols-outlined-16-400",
-          "align": "left"
+          "color": "c-1f2933"
         }
       },
       {
         "id": "n4",
-        "name": "status.battery",
+        "name": "battery_full",
+        "type": "icon",
         "x": 347,
         "y": 5,
         "w": 16,
         "h": 16,
-        "type": "text",
-        "text": "battery_full",
         "style": {
-          "color": "c-1f2933",
-          "font": "f-material-symbols-outlined-16-400",
-          "align": "left"
+          "color": "c-1f2933"
         }
       },
       {
@@ -86,40 +77,110 @@
         "y": 24,
         "w": 411,
         "h": 56,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "fill": "c-ffffff"
-        }
-      },
-      {
-        "id": "n6",
-        "name": "header.menu",
-        "x": 16,
-        "y": 40,
-        "w": 24,
-        "h": 24,
-        "type": "text",
-        "text": "menu",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-material-symbols-outlined-24-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n7",
-        "name": "header.title",
-        "x": 60,
-        "y": 39,
-        "w": 150,
-        "h": 30,
-        "type": "text",
-        "text": "Bolsas",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-20-700",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n6",
+            "name": "menu",
+            "type": "icon",
+            "x": 16,
+            "y": 16,
+            "w": 24,
+            "h": 24,
+            "style": {
+              "color": "c-1f2933"
+            }
+          },
+          {
+            "id": "n7",
+            "name": "header.title",
+            "x": 60,
+            "y": 15,
+            "w": 150,
+            "h": 30,
+            "type": "text",
+            "text": "Bolsas",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-20-700",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n9",
+            "name": "group.pill",
+            "x": 222,
+            "y": 16,
+            "w": 173,
+            "h": 40,
+            "type": "frame",
+            "style": {
+              "fill": "c-f9f9f9",
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 20
+            },
+            "children": [
+              {
+                "id": "n10",
+                "name": "receipt_long",
+                "type": "icon",
+                "x": 10,
+                "y": 11,
+                "w": 18,
+                "h": 18,
+                "style": {
+                  "color": "c-45adbf"
+                }
+              },
+              {
+                "id": "n11",
+                "name": "group.name",
+                "x": 32,
+                "y": 5,
+                "w": 115,
+                "h": 16,
+                "type": "text",
+                "text": "Viaje",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-11-600",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "n12",
+                "name": "group.period",
+                "x": 32,
+                "y": 21,
+                "w": 115,
+                "h": 14,
+                "type": "text",
+                "text": "0 valores",
+                "style": {
+                  "color": "c-6b7280",
+                  "font": "f-roboto-9-400",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "n13",
+                "name": "expand_more",
+                "type": "icon",
+                "x": 151,
+                "y": 11,
+                "w": 16,
+                "h": 16,
+                "style": {
+                  "color": "c-6b7280"
+                }
+              }
+            ]
+          }
+        ]
       },
       {
         "id": "n8",
@@ -134,242 +195,168 @@
         }
       },
       {
-        "id": "n9",
-        "name": "group.pill",
-        "x": 222,
-        "y": 40,
-        "w": 173,
-        "h": 40,
-        "type": "rect",
-        "style": {
-          "fill": "c-f9f9f9",
-          "stroke": "c-e5e7eb",
-          "strokeWidth": 1,
-          "radius": 20
-        }
-      },
-      {
-        "id": "n10",
-        "name": "group.folder",
-        "x": 232,
-        "y": 51,
-        "w": 18,
-        "h": 18,
-        "type": "text",
-        "text": "receipt_long",
-        "style": {
-          "color": "c-45adbf",
-          "font": "f-material-symbols-outlined-18-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n11",
-        "name": "group.name",
-        "x": 254,
-        "y": 45,
-        "w": 115,
-        "h": 16,
-        "type": "text",
-        "text": "Viaje",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-11-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n12",
-        "name": "group.period",
-        "x": 254,
-        "y": 61,
-        "w": 115,
-        "h": 14,
-        "type": "text",
-        "text": "0 valores",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-9-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n13",
-        "name": "group.chevron",
-        "x": 373,
-        "y": 51,
-        "w": 16,
-        "h": 16,
-        "type": "text",
-        "text": "expand_more",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-material-symbols-outlined-16-400",
-          "align": "left"
-        }
-      },
-      {
         "id": "n14",
         "name": "tpl.card",
         "x": 16,
         "y": 96,
         "w": 379,
         "h": 480,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "fill": "c-ffffff",
           "stroke": "c-e5e7eb",
           "strokeWidth": 1,
           "radius": 20
-        }
-      },
-      {
-        "id": "n15",
-        "name": "tpl.title",
-        "x": 32,
-        "y": 108,
-        "w": 200,
-        "h": 26,
-        "type": "text",
-        "text": "Valores",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-18-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n16",
-        "name": "tpl.subtitle",
-        "x": 32,
-        "y": 136,
-        "w": 200,
-        "h": 18,
-        "type": "text",
-        "text": "0 valores",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-12-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n17",
-        "name": "tpl.create",
-        "x": 16,
-        "y": 360,
-        "w": 347,
-        "h": 44,
-        "type": "rect",
-        "style": {
-          "fill": "c-45adbf",
-          "radius": 12
-        }
-      },
-      {
-        "id": "n18",
-        "name": "tpl.create.label",
-        "x": 16,
-        "y": 371,
-        "w": 347,
-        "h": 22,
-        "type": "text",
-        "text": "Agregar valor",
-        "style": {
-          "color": "c-0f172a",
-          "font": "f-roboto-14-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n19",
-        "name": "tpl.note",
-        "x": 16,
-        "y": 420,
-        "w": 347,
-        "h": 34,
-        "type": "text",
-        "text": "Los valores son copias; el origen no se modifica.",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-11-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n20",
-        "name": "bag.total.label",
-        "x": 250,
-        "y": 104,
-        "w": 145,
-        "h": 18,
-        "type": "text",
-        "text": "Total",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-11-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n21",
-        "name": "bag.total.value",
-        "x": 230,
-        "y": 120,
-        "w": 165,
-        "h": 32,
-        "type": "text",
-        "text": "+$0.00",
-        "style": {
-          "color": "c-2bc281",
-          "font": "f-roboto-22-700",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n22",
-        "name": "empty.icon",
-        "x": 185,
-        "y": 200,
-        "w": 40,
-        "h": 40,
-        "type": "text",
-        "text": "receipt_long",
-        "style": {
-          "color": "c-45adbf",
-          "font": "f-material-symbols-outlined-40-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n23",
-        "name": "empty.title",
-        "x": 60,
-        "y": 258,
-        "w": 291,
-        "h": 24,
-        "type": "text",
-        "text": "Esta bolsa no tiene valores",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-16-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n24",
-        "name": "empty.subtitle",
-        "x": 60,
-        "y": 284,
-        "w": 291,
-        "h": 34,
-        "type": "text",
-        "text": "Agrega uno a mano o captura un monto con una pulsación larga.",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-12-400",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n15",
+            "name": "tpl.title",
+            "x": 16,
+            "y": 12,
+            "w": 200,
+            "h": 26,
+            "type": "text",
+            "text": "Valores",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-18-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n16",
+            "name": "tpl.subtitle",
+            "x": 16,
+            "y": 40,
+            "w": 200,
+            "h": 18,
+            "type": "text",
+            "text": "0 valores",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-12-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n17",
+            "name": "tpl.create",
+            "x": 0,
+            "y": 264,
+            "w": 347,
+            "h": 44,
+            "type": "frame",
+            "style": {
+              "fill": "c-45adbf",
+              "radius": 12
+            },
+            "children": [
+              {
+                "id": "n18",
+                "name": "tpl.create.label",
+                "x": 0,
+                "y": 11,
+                "w": 347,
+                "h": 22,
+                "type": "text",
+                "text": "Agregar valor",
+                "style": {
+                  "color": "c-0f172a",
+                  "font": "f-roboto-14-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n19",
+            "name": "tpl.note",
+            "x": 0,
+            "y": 324,
+            "w": 347,
+            "h": 34,
+            "type": "text",
+            "text": "Los valores son copias; el origen no se modifica.",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-11-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n20",
+            "name": "bag.total.label",
+            "x": 234,
+            "y": 8,
+            "w": 145,
+            "h": 18,
+            "type": "text",
+            "text": "Total",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-11-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n21",
+            "name": "bag.total.value",
+            "x": 214,
+            "y": 24,
+            "w": 165,
+            "h": 32,
+            "type": "text",
+            "text": "+$0.00",
+            "style": {
+              "color": "c-2bc281",
+              "font": "f-roboto-22-700",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n22",
+            "name": "receipt_long",
+            "type": "icon",
+            "x": 169,
+            "y": 104,
+            "w": 40,
+            "h": 40,
+            "style": {
+              "color": "c-45adbf"
+            }
+          },
+          {
+            "id": "n23",
+            "name": "empty.title",
+            "x": 44,
+            "y": 162,
+            "w": 291,
+            "h": 24,
+            "type": "text",
+            "text": "Esta bolsa no tiene valores",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-16-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n24",
+            "name": "empty.subtitle",
+            "x": 44,
+            "y": 188,
+            "w": 291,
+            "h": 34,
+            "type": "text",
+            "text": "Agrega uno a mano o captura un monto con una pulsación larga.",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-12-400",
+              "align": "left"
+            }
+          }
+        ]
       }
     ]
   },

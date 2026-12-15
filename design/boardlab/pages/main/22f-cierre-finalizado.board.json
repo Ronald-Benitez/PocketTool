@@ -21,17 +21,14 @@
     "children": [
       {
         "id": "n1",
-        "name": "final.back",
+        "name": "arrow_back",
+        "type": "icon",
         "x": 16,
         "y": 24,
         "w": 24,
         "h": 24,
-        "type": "text",
-        "text": "arrow_back",
         "style": {
-          "color": "c-45adbf",
-          "font": "f-material-symbols-outlined-24-400",
-          "align": "left"
+          "color": "c-45adbf"
         }
       },
       {
@@ -56,27 +53,29 @@
         "y": 24,
         "w": 80,
         "h": 22,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "stroke": "c-2bc281",
           "strokeWidth": 1,
           "radius": 11
-        }
-      },
-      {
-        "id": "n4",
-        "name": "final.badge.label",
-        "x": 300,
-        "y": 28,
-        "w": 80,
-        "h": 14,
-        "type": "text",
-        "text": "Final",
-        "style": {
-          "color": "c-2bc281",
-          "font": "f-roboto-9-600",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n4",
+            "name": "final.badge.label",
+            "x": 0,
+            "y": 4,
+            "w": 80,
+            "h": 14,
+            "type": "text",
+            "text": "Final",
+            "style": {
+              "color": "c-2bc281",
+              "font": "f-roboto-9-600",
+              "align": "left"
+            }
+          }
+        ]
       },
       {
         "id": "n5",
@@ -100,41 +99,40 @@
         "y": 84,
         "w": 379,
         "h": 64,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "fill": "c-f9f9f9",
           "radius": 12
-        }
-      },
-      {
-        "id": "n7",
-        "name": "final.notice.icon",
-        "x": 32,
-        "y": 102,
-        "w": 18,
-        "h": 18,
-        "type": "text",
-        "text": "info",
-        "style": {
-          "color": "c-45adbf",
-          "font": "f-material-symbols-outlined-18-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n8",
-        "name": "final.notice.text",
-        "x": 58,
-        "y": 104,
-        "w": 320,
-        "h": 34,
-        "type": "text",
-        "text": "Este cierre es solo un cálculo. No modifica registros, deudas, ahorros ni saldos.",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-11-400",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n7",
+            "name": "info",
+            "type": "icon",
+            "x": 16,
+            "y": 18,
+            "w": 18,
+            "h": 18,
+            "style": {
+              "color": "c-45adbf"
+            }
+          },
+          {
+            "id": "n8",
+            "name": "final.notice.text",
+            "x": 42,
+            "y": 20,
+            "w": 320,
+            "h": 34,
+            "type": "text",
+            "text": "Este cierre es solo un cálculo. No modifica registros, deudas, ahorros ni saldos.",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-11-400",
+              "align": "left"
+            }
+          }
+        ]
       },
       {
         "id": "n9",
@@ -143,163 +141,169 @@
         "y": 164,
         "w": 379,
         "h": 300,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "fill": "c-ffffff",
           "stroke": "c-e5e7eb",
           "strokeWidth": 1,
           "radius": 20
-        }
-      },
-      {
-        "id": "n10",
-        "name": "final.name.label",
-        "x": 32,
-        "y": 180,
-        "w": 200,
-        "h": 18,
-        "type": "text",
-        "text": "Nombre",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-12-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n11",
-        "name": "final.name.field",
-        "x": 32,
-        "y": 200,
-        "w": 347,
-        "h": 42,
-        "type": "rect",
-        "style": {
-          "fill": "c-f9f9f9",
-          "stroke": "c-e5e7eb",
-          "strokeWidth": 1,
-          "radius": 10
-        }
-      },
-      {
-        "id": "n12",
-        "name": "final.name.value",
-        "x": 46,
-        "y": 211,
-        "w": 300,
-        "h": 20,
-        "type": "text",
-        "text": "Cierre de octubre",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-13-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n13",
-        "name": "final.date.label",
-        "x": 32,
-        "y": 252,
-        "w": 200,
-        "h": 18,
-        "type": "text",
-        "text": "Fecha",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-12-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n14",
-        "name": "final.date.field",
-        "x": 32,
-        "y": 272,
-        "w": 347,
-        "h": 42,
-        "type": "rect",
-        "style": {
-          "fill": "c-f9f9f9",
-          "stroke": "c-e5e7eb",
-          "strokeWidth": 1,
-          "radius": 10
-        }
-      },
-      {
-        "id": "n15",
-        "name": "final.date.value",
-        "x": 46,
-        "y": 283,
-        "w": 300,
-        "h": 20,
-        "type": "text",
-        "text": "31 oct 2026",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-13-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n16",
-        "name": "final.period.title",
-        "x": 32,
-        "y": 330,
-        "w": 200,
-        "h": 24,
-        "type": "text",
-        "text": "Periodo",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-15-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n17",
-        "name": "final.period.start",
-        "x": 32,
-        "y": 360,
-        "w": 300,
-        "h": 18,
-        "type": "text",
-        "text": "Inicio: 1 oct 2026",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-11-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n18",
-        "name": "final.period.end",
-        "x": 32,
-        "y": 382,
-        "w": 300,
-        "h": 18,
-        "type": "text",
-        "text": "Fin: 31 oct 2026",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-11-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n19",
-        "name": "final.period.until",
-        "x": 32,
-        "y": 404,
-        "w": 300,
-        "h": 18,
-        "type": "text",
-        "text": "Editable hasta: 5 nov 2026",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-11-400",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n10",
+            "name": "final.name.label",
+            "x": 16,
+            "y": 16,
+            "w": 200,
+            "h": 18,
+            "type": "text",
+            "text": "Nombre",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-12-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n11",
+            "name": "final.name.field",
+            "x": 16,
+            "y": 36,
+            "w": 347,
+            "h": 42,
+            "type": "frame",
+            "style": {
+              "fill": "c-f9f9f9",
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 10
+            },
+            "children": [
+              {
+                "id": "n12",
+                "name": "final.name.value",
+                "x": 14,
+                "y": 11,
+                "w": 300,
+                "h": 20,
+                "type": "text",
+                "text": "Cierre de octubre",
+                "style": {
+                  "color": "c-6b7280",
+                  "font": "f-roboto-13-400",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n13",
+            "name": "final.date.label",
+            "x": 16,
+            "y": 88,
+            "w": 200,
+            "h": 18,
+            "type": "text",
+            "text": "Fecha",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-12-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n14",
+            "name": "final.date.field",
+            "x": 16,
+            "y": 108,
+            "w": 347,
+            "h": 42,
+            "type": "frame",
+            "style": {
+              "fill": "c-f9f9f9",
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 10
+            },
+            "children": [
+              {
+                "id": "n15",
+                "name": "final.date.value",
+                "x": 14,
+                "y": 11,
+                "w": 300,
+                "h": 20,
+                "type": "text",
+                "text": "31 oct 2026",
+                "style": {
+                  "color": "c-6b7280",
+                  "font": "f-roboto-13-400",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n16",
+            "name": "final.period.title",
+            "x": 16,
+            "y": 166,
+            "w": 200,
+            "h": 24,
+            "type": "text",
+            "text": "Periodo",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-15-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n17",
+            "name": "final.period.start",
+            "x": 16,
+            "y": 196,
+            "w": 300,
+            "h": 18,
+            "type": "text",
+            "text": "Inicio: 1 oct 2026",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-11-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n18",
+            "name": "final.period.end",
+            "x": 16,
+            "y": 218,
+            "w": 300,
+            "h": 18,
+            "type": "text",
+            "text": "Fin: 31 oct 2026",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-11-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n19",
+            "name": "final.period.until",
+            "x": 16,
+            "y": 240,
+            "w": 300,
+            "h": 18,
+            "type": "text",
+            "text": "Editable hasta: 5 nov 2026",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-11-400",
+              "align": "left"
+            }
+          }
+        ]
       },
       {
         "id": "n20",
@@ -308,86 +312,88 @@
         "y": 480,
         "w": 379,
         "h": 160,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "fill": "c-f9f9f9",
           "radius": 16
-        }
-      },
-      {
-        "id": "n21",
-        "name": "final.available.title",
-        "x": 32,
-        "y": 494,
-        "w": 200,
-        "h": 22,
-        "type": "text",
-        "text": "Disponible",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-14-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n22",
-        "name": "final.avail.l0",
-        "x": 32,
-        "y": 528,
-        "w": 160,
-        "h": 18,
-        "type": "text",
-        "text": "Efectivo",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-11-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n23",
-        "name": "final.avail.v0",
-        "x": 260,
-        "y": 526,
-        "w": 100,
-        "h": 20,
-        "type": "text",
-        "text": "$1,500.00",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-13-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n24",
-        "name": "final.avail.l1",
-        "x": 32,
-        "y": 580,
-        "w": 160,
-        "h": 18,
-        "type": "text",
-        "text": "Banco",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-11-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n25",
-        "name": "final.avail.v1",
-        "x": 260,
-        "y": 578,
-        "w": 100,
-        "h": 20,
-        "type": "text",
-        "text": "$800.00",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-13-600",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n21",
+            "name": "final.available.title",
+            "x": 16,
+            "y": 14,
+            "w": 200,
+            "h": 22,
+            "type": "text",
+            "text": "Disponible",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-14-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n22",
+            "name": "final.avail.l0",
+            "x": 16,
+            "y": 48,
+            "w": 160,
+            "h": 18,
+            "type": "text",
+            "text": "Efectivo",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-11-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n23",
+            "name": "final.avail.v0",
+            "x": 244,
+            "y": 46,
+            "w": 100,
+            "h": 20,
+            "type": "text",
+            "text": "$1,500.00",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-13-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n24",
+            "name": "final.avail.l1",
+            "x": 16,
+            "y": 100,
+            "w": 160,
+            "h": 18,
+            "type": "text",
+            "text": "Banco",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-11-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n25",
+            "name": "final.avail.v1",
+            "x": 244,
+            "y": 98,
+            "w": 100,
+            "h": 20,
+            "type": "text",
+            "text": "$800.00",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-13-600",
+              "align": "left"
+            }
+          }
+        ]
       },
       {
         "id": "n26",
@@ -396,86 +402,88 @@
         "y": 656,
         "w": 379,
         "h": 160,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "fill": "c-f9f9f9",
           "radius": 16
-        }
-      },
-      {
-        "id": "n27",
-        "name": "final.obl.title",
-        "x": 32,
-        "y": 670,
-        "w": 200,
-        "h": 22,
-        "type": "text",
-        "text": "Obligaciones",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-14-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n28",
-        "name": "final.obl.l0",
-        "x": 32,
-        "y": 704,
-        "w": 160,
-        "h": 18,
-        "type": "text",
-        "text": "Renta",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-11-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n29",
-        "name": "final.obl.v0",
-        "x": 260,
-        "y": 702,
-        "w": 100,
-        "h": 20,
-        "type": "text",
-        "text": "$1,200.00",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-13-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n30",
-        "name": "final.obl.l1",
-        "x": 32,
-        "y": 756,
-        "w": 160,
-        "h": 18,
-        "type": "text",
-        "text": "Tarjeta Visa",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-11-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n31",
-        "name": "final.obl.v1",
-        "x": 260,
-        "y": 754,
-        "w": 100,
-        "h": 20,
-        "type": "text",
-        "text": "$300.00",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-13-600",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n27",
+            "name": "final.obl.title",
+            "x": 16,
+            "y": 14,
+            "w": 200,
+            "h": 22,
+            "type": "text",
+            "text": "Obligaciones",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-14-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n28",
+            "name": "final.obl.l0",
+            "x": 16,
+            "y": 48,
+            "w": 160,
+            "h": 18,
+            "type": "text",
+            "text": "Renta",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-11-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n29",
+            "name": "final.obl.v0",
+            "x": 244,
+            "y": 46,
+            "w": 100,
+            "h": 20,
+            "type": "text",
+            "text": "$1,200.00",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-13-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n30",
+            "name": "final.obl.l1",
+            "x": 16,
+            "y": 100,
+            "w": 160,
+            "h": 18,
+            "type": "text",
+            "text": "Tarjeta Visa",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-11-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n31",
+            "name": "final.obl.v1",
+            "x": 244,
+            "y": 98,
+            "w": 100,
+            "h": 20,
+            "type": "text",
+            "text": "$300.00",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-13-600",
+              "align": "left"
+            }
+          }
+        ]
       },
       {
         "id": "n32",
@@ -484,56 +492,58 @@
         "y": 832,
         "w": 379,
         "h": 120,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "fill": "c-f9f9f9",
           "radius": 16
-        }
-      },
-      {
-        "id": "n33",
-        "name": "final.res.title",
-        "x": 32,
-        "y": 846,
-        "w": 200,
-        "h": 22,
-        "type": "text",
-        "text": "Resolución",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-14-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n34",
-        "name": "final.res.l",
-        "x": 32,
-        "y": 880,
-        "w": 160,
-        "h": 18,
-        "type": "text",
-        "text": "Línea de ajuste",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-11-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n35",
-        "name": "final.res.v",
-        "x": 260,
-        "y": 878,
-        "w": 100,
-        "h": 20,
-        "type": "text",
-        "text": "$0.00",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-13-600",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n33",
+            "name": "final.res.title",
+            "x": 16,
+            "y": 14,
+            "w": 200,
+            "h": 22,
+            "type": "text",
+            "text": "Resolución",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-14-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n34",
+            "name": "final.res.l",
+            "x": 16,
+            "y": 48,
+            "w": 160,
+            "h": 18,
+            "type": "text",
+            "text": "Línea de ajuste",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-11-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n35",
+            "name": "final.res.v",
+            "x": 244,
+            "y": 46,
+            "w": 100,
+            "h": 20,
+            "type": "text",
+            "text": "$0.00",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-13-600",
+              "align": "left"
+            }
+          }
+        ]
       },
       {
         "id": "n36",
@@ -542,118 +552,120 @@
         "y": 968,
         "w": 379,
         "h": 150,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "fill": "c-ffffff",
           "stroke": "c-e5e7eb",
           "strokeWidth": 1,
           "radius": 20
-        }
-      },
-      {
-        "id": "n37",
-        "name": "final.result.title",
-        "x": 32,
-        "y": 982,
-        "w": 200,
-        "h": 22,
-        "type": "text",
-        "text": "Resultado",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-14-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n38",
-        "name": "final.result.l0",
-        "x": 32,
-        "y": 1016,
-        "w": 120,
-        "h": 16,
-        "type": "text",
-        "text": "Disponible",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-10-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n39",
-        "name": "final.result.v0",
-        "x": 32,
-        "y": 1034,
-        "w": 120,
-        "h": 22,
-        "type": "text",
-        "text": "$2,300.00",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-15-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n40",
-        "name": "final.result.l1",
-        "x": 32,
-        "y": 1064,
-        "w": 120,
-        "h": 16,
-        "type": "text",
-        "text": "Obligaciones",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-10-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n41",
-        "name": "final.result.v1",
-        "x": 32,
-        "y": 1082,
-        "w": 120,
-        "h": 22,
-        "type": "text",
-        "text": "$1,500.00",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-15-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n42",
-        "name": "final.result.l2",
-        "x": 220,
-        "y": 1016,
-        "w": 120,
-        "h": 16,
-        "type": "text",
-        "text": "Restante",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-10-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n43",
-        "name": "final.result.v2",
-        "x": 220,
-        "y": 1034,
-        "w": 120,
-        "h": 22,
-        "type": "text",
-        "text": "$800.00",
-        "style": {
-          "color": "c-2bc281",
-          "font": "f-roboto-15-600",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n37",
+            "name": "final.result.title",
+            "x": 16,
+            "y": 14,
+            "w": 200,
+            "h": 22,
+            "type": "text",
+            "text": "Resultado",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-14-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n38",
+            "name": "final.result.l0",
+            "x": 16,
+            "y": 48,
+            "w": 120,
+            "h": 16,
+            "type": "text",
+            "text": "Disponible",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-10-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n39",
+            "name": "final.result.v0",
+            "x": 16,
+            "y": 66,
+            "w": 120,
+            "h": 22,
+            "type": "text",
+            "text": "$2,300.00",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-15-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n40",
+            "name": "final.result.l1",
+            "x": 16,
+            "y": 96,
+            "w": 120,
+            "h": 16,
+            "type": "text",
+            "text": "Obligaciones",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-10-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n41",
+            "name": "final.result.v1",
+            "x": 16,
+            "y": 114,
+            "w": 120,
+            "h": 22,
+            "type": "text",
+            "text": "$1,500.00",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-15-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n42",
+            "name": "final.result.l2",
+            "x": 204,
+            "y": 48,
+            "w": 120,
+            "h": 16,
+            "type": "text",
+            "text": "Restante",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-10-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n43",
+            "name": "final.result.v2",
+            "x": 204,
+            "y": 66,
+            "w": 120,
+            "h": 22,
+            "type": "text",
+            "text": "$800.00",
+            "style": {
+              "color": "c-2bc281",
+              "font": "f-roboto-15-600",
+              "align": "left"
+            }
+          }
+        ]
       },
       {
         "id": "n44",
@@ -662,43 +674,45 @@
         "y": 1134,
         "w": 379,
         "h": 90,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "fill": "c-ffffff",
           "stroke": "c-e5e7eb",
           "strokeWidth": 1,
           "radius": 20
-        }
-      },
-      {
-        "id": "n45",
-        "name": "final.notes.title",
-        "x": 32,
-        "y": 1148,
-        "w": 200,
-        "h": 22,
-        "type": "text",
-        "text": "Notas",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-14-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n46",
-        "name": "final.notes.body",
-        "x": 32,
-        "y": 1174,
-        "w": 300,
-        "h": 18,
-        "type": "text",
-        "text": "Cierre de octubre",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-11-400",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n45",
+            "name": "final.notes.title",
+            "x": 16,
+            "y": 14,
+            "w": 200,
+            "h": 22,
+            "type": "text",
+            "text": "Notas",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-14-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n46",
+            "name": "final.notes.body",
+            "x": 16,
+            "y": 40,
+            "w": 300,
+            "h": 18,
+            "type": "text",
+            "text": "Cierre de octubre",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-11-400",
+              "align": "left"
+            }
+          }
+        ]
       },
       {
         "id": "n47",
@@ -707,27 +721,29 @@
         "y": 1250,
         "w": 180,
         "h": 44,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "stroke": "c-45adbf",
           "strokeWidth": 1,
           "radius": 12
-        }
-      },
-      {
-        "id": "n48",
-        "name": "final.close.label",
-        "x": 16,
-        "y": 1261,
-        "w": 180,
-        "h": 22,
-        "type": "text",
-        "text": "Cerrar",
-        "style": {
-          "color": "c-45adbf",
-          "font": "f-roboto-14-600",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n48",
+            "name": "final.close.label",
+            "x": 0,
+            "y": 11,
+            "w": 180,
+            "h": 22,
+            "type": "text",
+            "text": "Cerrar",
+            "style": {
+              "color": "c-45adbf",
+              "font": "f-roboto-14-600",
+              "align": "left"
+            }
+          }
+        ]
       },
       {
         "id": "n49",
@@ -736,27 +752,29 @@
         "y": 1250,
         "w": 181,
         "h": 44,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "stroke": "c-45adbf",
           "strokeWidth": 1,
           "radius": 12
-        }
-      },
-      {
-        "id": "n50",
-        "name": "final.reopen.label",
-        "x": 214,
-        "y": 1261,
-        "w": 181,
-        "h": 22,
-        "type": "text",
-        "text": "Reabrir",
-        "style": {
-          "color": "c-45adbf",
-          "font": "f-roboto-14-600",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n50",
+            "name": "final.reopen.label",
+            "x": 0,
+            "y": 11,
+            "w": 181,
+            "h": 22,
+            "type": "text",
+            "text": "Reabrir",
+            "style": {
+              "color": "c-45adbf",
+              "font": "f-roboto-14-600",
+              "align": "left"
+            }
+          }
+        ]
       }
     ]
   },

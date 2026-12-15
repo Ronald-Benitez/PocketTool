@@ -36,47 +36,38 @@
       },
       {
         "id": "n2",
-        "name": "icon.signal_cellular_alt",
+        "name": "signal_cellular_alt",
+        "type": "icon",
         "x": 307,
         "y": 5,
         "w": 17.6,
         "h": 17.6,
-        "type": "text",
-        "text": "signal_cellular_alt",
         "style": {
-          "color": "c-1f2933",
-          "font": "f-material-symbols-outlined-16-400",
-          "align": "left"
+          "color": "c-1f2933"
         }
       },
       {
         "id": "n3",
-        "name": "icon.wifi",
+        "name": "wifi",
+        "type": "icon",
         "x": 327,
         "y": 5,
         "w": 17.6,
         "h": 17.6,
-        "type": "text",
-        "text": "wifi",
         "style": {
-          "color": "c-1f2933",
-          "font": "f-material-symbols-outlined-16-400",
-          "align": "left"
+          "color": "c-1f2933"
         }
       },
       {
         "id": "n4",
-        "name": "icon.battery_full",
+        "name": "battery_full",
+        "type": "icon",
         "x": 347,
         "y": 5,
         "w": 17.6,
         "h": 17.6,
-        "type": "text",
-        "text": "battery_full",
         "style": {
-          "color": "c-1f2933",
-          "font": "f-material-symbols-outlined-16-400",
-          "align": "left"
+          "color": "c-1f2933"
         }
       },
       {
@@ -86,40 +77,110 @@
         "y": 24,
         "w": 411,
         "h": 56,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "fill": "c-ffffff"
-        }
-      },
-      {
-        "id": "n6",
-        "name": "icon.menu",
-        "x": 16,
-        "y": 40,
-        "w": 26.4,
-        "h": 26.4,
-        "type": "text",
-        "text": "menu",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-material-symbols-outlined-24-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n7",
-        "name": "Por categoría",
-        "x": 60,
-        "y": 39,
-        "w": 172,
-        "h": 33,
-        "type": "text",
-        "text": "Por categoría",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-22-700",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n6",
+            "name": "menu",
+            "type": "icon",
+            "x": 16,
+            "y": 16,
+            "w": 26.4,
+            "h": 26.4,
+            "style": {
+              "color": "c-1f2933"
+            }
+          },
+          {
+            "id": "n7",
+            "name": "Por categoría",
+            "x": 60,
+            "y": 15,
+            "w": 172,
+            "h": 33,
+            "type": "text",
+            "text": "Por categoría",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-22-700",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n67",
+            "name": "group.pill",
+            "x": 222,
+            "y": 16,
+            "w": 173,
+            "h": 40,
+            "type": "frame",
+            "style": {
+              "fill": "c-eff5f5",
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 20
+            },
+            "children": [
+              {
+                "id": "n68",
+                "name": "folder",
+                "type": "icon",
+                "x": 10,
+                "y": 11,
+                "w": 18,
+                "h": 18,
+                "style": {
+                  "color": "c-45adbf"
+                }
+              },
+              {
+                "id": "n69",
+                "name": "group.name",
+                "x": 34,
+                "y": 6,
+                "w": 115,
+                "h": 16,
+                "type": "text",
+                "text": "Default Group",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-11-600",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "n70",
+                "name": "group.period",
+                "x": 34,
+                "y": 22,
+                "w": 115,
+                "h": 14,
+                "type": "text",
+                "text": "Noviembre 2026",
+                "style": {
+                  "color": "c-6b7280",
+                  "font": "f-roboto-9-400",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "n71",
+                "name": "expand_more",
+                "type": "icon",
+                "x": 151,
+                "y": 11,
+                "w": 16,
+                "h": 16,
+                "style": {
+                  "color": "c-6b7280"
+                }
+              }
+            ]
+          }
+        ]
       },
       {
         "id": "n8",
@@ -140,13 +201,27 @@
         "y": 96,
         "w": 250,
         "h": 48,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "fill": "c-ffffff",
           "stroke": "c-e5e7eb",
           "strokeWidth": 1,
           "radius": 24
-        }
+        },
+        "children": [
+          {
+            "id": "n11",
+            "name": "expand_more",
+            "type": "icon",
+            "x": 224,
+            "y": 14,
+            "w": 22,
+            "h": 22,
+            "style": {
+              "color": "c-6b7280"
+            }
+          }
+        ]
       },
       {
         "id": "n10",
@@ -164,621 +239,622 @@
         }
       },
       {
-        "id": "n11",
-        "name": "icon.expand_more",
-        "x": 304,
-        "y": 110,
-        "w": 22,
-        "h": 22,
-        "type": "text",
-        "text": "expand_more",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-material-symbols-outlined-20-400",
-          "align": "left"
-        }
-      },
-      {
         "id": "n12",
         "name": "cat.card",
         "x": 16,
         "y": 160,
         "w": 379,
         "h": 690,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "fill": "c-ffffff",
           "stroke": "c-e5e7eb",
           "strokeWidth": 1,
           "radius": 20
-        }
-      },
-      {
-        "id": "n13",
-        "name": "Resumen por categorías",
-        "x": 32,
-        "y": 178,
-        "w": 262,
-        "h": 30,
-        "type": "text",
-        "text": "Resumen por categorías",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-20-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n14",
-        "name": "cat.div",
-        "x": 16,
-        "y": 228,
-        "w": 379,
-        "h": 1,
-        "type": "rect",
-        "style": {
-          "fill": "c-e5e7eb"
-        }
-      },
-      {
-        "id": "n15",
-        "name": "chip.mine",
-        "x": 32,
-        "y": 244,
-        "w": 84,
-        "h": 40,
-        "type": "rect",
-        "style": {
-          "fill": "c-45adbf",
-          "radius": 20
-        }
-      },
-      {
-        "id": "n16",
-        "name": "Tu parte",
-        "x": 44,
-        "y": 252,
-        "w": 71,
-        "h": 22,
-        "type": "text",
-        "text": "Tu parte",
-        "style": {
-          "color": "c-0f172a",
-          "font": "f-roboto-14-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n17",
-        "name": "chip.shared",
-        "x": 124,
-        "y": 244,
-        "w": 96,
-        "h": 40,
-        "type": "rect",
-        "style": {
-          "stroke": "c-45adbf",
-          "strokeWidth": 1,
-          "radius": 20
-        }
-      },
-      {
-        "id": "n18",
-        "name": "Compartido",
-        "x": 136,
-        "y": 252,
-        "w": 88,
-        "h": 22,
-        "type": "text",
-        "text": "Compartido",
-        "style": {
-          "color": "c-45adbf",
-          "font": "f-roboto-14-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n19",
-        "name": "chip.total",
-        "x": 228,
-        "y": 244,
-        "w": 64,
-        "h": 40,
-        "type": "rect",
-        "style": {
-          "stroke": "c-45adbf",
-          "strokeWidth": 1,
-          "radius": 20
-        }
-      },
-      {
-        "id": "n20",
-        "name": "Total",
-        "x": 240,
-        "y": 252,
-        "w": 47,
-        "h": 22,
-        "type": "text",
-        "text": "Total",
-        "style": {
-          "color": "c-45adbf",
-          "font": "f-roboto-14-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n21",
-        "name": "chip.gross",
-        "x": 32,
-        "y": 292,
-        "w": 100,
-        "h": 40,
-        "type": "rect",
-        "style": {
-          "stroke": "c-45adbf",
-          "strokeWidth": 1,
-          "radius": 20
-        }
-      },
-      {
-        "id": "n22",
-        "name": "Propio bruto",
-        "x": 44,
-        "y": 300,
-        "w": 104,
-        "h": 22,
-        "type": "text",
-        "text": "Propio bruto",
-        "style": {
-          "color": "c-45adbf",
-          "font": "f-roboto-14-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n23",
-        "name": "grp.Groceries",
-        "x": 32,
-        "y": 340,
-        "w": 347,
-        "h": 90,
-        "type": "rect",
-        "style": {
-          "fill": "c-ffffff",
-          "stroke": "c-e5e7eb",
-          "strokeWidth": 1,
-          "radius": 8
-        }
-      },
-      {
-        "id": "n24",
-        "name": "Groceries",
-        "x": 48,
-        "y": 352,
-        "w": 100,
-        "h": 28,
-        "type": "text",
-        "text": "Groceries",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-18-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n25",
-        "name": "-$200.00",
-        "x": 287,
-        "y": 352,
-        "w": 81,
-        "h": 25,
-        "type": "text",
-        "text": "-$200.00",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-16-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n26",
-        "name": "grp.div.Groceries",
-        "x": 48,
-        "y": 390,
-        "w": 315,
-        "h": 1,
-        "type": "rect",
-        "style": {
-          "fill": "c-e5e7eb"
-        }
-      },
-      {
-        "id": "n27",
-        "name": "grp.dot.Groceries",
-        "x": 48,
-        "y": 406,
-        "w": 8,
-        "h": 8,
-        "type": "rect",
-        "style": {
-          "fill": "c-d22626",
-          "radius": 4
-        }
-      },
-      {
-        "id": "n28",
-        "name": "Expense",
-        "x": 62,
-        "y": 396,
-        "w": 63,
-        "h": 22,
-        "type": "text",
-        "text": "Expense",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-14-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n29",
-        "name": "-$200.00",
-        "x": 295,
-        "y": 396,
-        "w": 71,
-        "h": 22,
-        "type": "text",
-        "text": "-$200.00",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-14-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n30",
-        "name": "grp.Gas",
-        "x": 32,
-        "y": 438,
-        "w": 347,
-        "h": 90,
-        "type": "rect",
-        "style": {
-          "fill": "c-ffffff",
-          "stroke": "c-e5e7eb",
-          "strokeWidth": 1,
-          "radius": 8
-        }
-      },
-      {
-        "id": "n31",
-        "name": "Gas",
-        "x": 48,
-        "y": 450,
-        "w": 38,
-        "h": 28,
-        "type": "text",
-        "text": "Gas",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-18-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n32",
-        "name": "-$150.00",
-        "x": 287,
-        "y": 450,
-        "w": 81,
-        "h": 25,
-        "type": "text",
-        "text": "-$150.00",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-16-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n33",
-        "name": "grp.div.Gas",
-        "x": 48,
-        "y": 488,
-        "w": 315,
-        "h": 1,
-        "type": "rect",
-        "style": {
-          "fill": "c-e5e7eb"
-        }
-      },
-      {
-        "id": "n34",
-        "name": "grp.dot.Gas",
-        "x": 48,
-        "y": 504,
-        "w": 8,
-        "h": 8,
-        "type": "rect",
-        "style": {
-          "fill": "c-d22626",
-          "radius": 4
-        }
-      },
-      {
-        "id": "n35",
-        "name": "Expense",
-        "x": 62,
-        "y": 494,
-        "w": 63,
-        "h": 22,
-        "type": "text",
-        "text": "Expense",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-14-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n36",
-        "name": "-$150.00",
-        "x": 295,
-        "y": 494,
-        "w": 71,
-        "h": 22,
-        "type": "text",
-        "text": "-$150.00",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-14-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n37",
-        "name": "grp.Entertainment",
-        "x": 32,
-        "y": 536,
-        "w": 347,
-        "h": 90,
-        "type": "rect",
-        "style": {
-          "fill": "c-ffffff",
-          "stroke": "c-e5e7eb",
-          "strokeWidth": 1,
-          "radius": 8
-        }
-      },
-      {
-        "id": "n38",
-        "name": "Entertainment",
-        "x": 48,
-        "y": 548,
-        "w": 142,
-        "h": 28,
-        "type": "text",
-        "text": "Entertainment",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-18-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n39",
-        "name": "-$150.00",
-        "x": 287,
-        "y": 548,
-        "w": 81,
-        "h": 25,
-        "type": "text",
-        "text": "-$150.00",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-16-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n40",
-        "name": "grp.div.Entertainment",
-        "x": 48,
-        "y": 586,
-        "w": 315,
-        "h": 1,
-        "type": "rect",
-        "style": {
-          "fill": "c-e5e7eb"
-        }
-      },
-      {
-        "id": "n41",
-        "name": "grp.dot.Entertainment",
-        "x": 48,
-        "y": 602,
-        "w": 8,
-        "h": 8,
-        "type": "rect",
-        "style": {
-          "fill": "c-d22626",
-          "radius": 4
-        }
-      },
-      {
-        "id": "n42",
-        "name": "Expense",
-        "x": 62,
-        "y": 592,
-        "w": 63,
-        "h": 22,
-        "type": "text",
-        "text": "Expense",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-14-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n43",
-        "name": "-$150.00",
-        "x": 295,
-        "y": 592,
-        "w": 71,
-        "h": 22,
-        "type": "text",
-        "text": "-$150.00",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-14-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n44",
-        "name": "grp.Utilities",
-        "x": 32,
-        "y": 634,
-        "w": 347,
-        "h": 56,
-        "type": "rect",
-        "style": {
-          "fill": "c-ffffff",
-          "stroke": "c-e5e7eb",
-          "strokeWidth": 1,
-          "radius": 8
-        }
-      },
-      {
-        "id": "n45",
-        "name": "Utilities",
-        "x": 48,
-        "y": 646,
-        "w": 100,
-        "h": 28,
-        "type": "text",
-        "text": "Utilities",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-18-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n46",
-        "name": "$0.00",
-        "x": 315,
-        "y": 646,
-        "w": 53,
-        "h": 25,
-        "type": "text",
-        "text": "$0.00",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-16-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n47",
-        "name": "grp.Rent",
-        "x": 32,
-        "y": 698,
-        "w": 347,
-        "h": 90,
-        "type": "rect",
-        "style": {
-          "fill": "c-ffffff",
-          "stroke": "c-e5e7eb",
-          "strokeWidth": 1,
-          "radius": 8
-        }
-      },
-      {
-        "id": "n48",
-        "name": "Rent",
-        "x": 48,
-        "y": 710,
-        "w": 48,
-        "h": 28,
-        "type": "text",
-        "text": "Rent",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-18-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n49",
-        "name": "-$1200.00",
-        "x": 277,
-        "y": 710,
-        "w": 90,
-        "h": 25,
-        "type": "text",
-        "text": "-$1200.00",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-16-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n50",
-        "name": "grp.div.Rent",
-        "x": 48,
-        "y": 748,
-        "w": 315,
-        "h": 1,
-        "type": "rect",
-        "style": {
-          "fill": "c-e5e7eb"
-        }
-      },
-      {
-        "id": "n51",
-        "name": "grp.dot.Rent",
-        "x": 48,
-        "y": 764,
-        "w": 8,
-        "h": 8,
-        "type": "rect",
-        "style": {
-          "fill": "c-d22626",
-          "radius": 4
-        }
-      },
-      {
-        "id": "n52",
-        "name": "Expense",
-        "x": 62,
-        "y": 754,
-        "w": 63,
-        "h": 22,
-        "type": "text",
-        "text": "Expense",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-14-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n53",
-        "name": "-$1200.00",
-        "x": 286,
-        "y": 754,
-        "w": 80,
-        "h": 22,
-        "type": "text",
-        "text": "-$1200.00",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-14-600",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n13",
+            "name": "Resumen por categorías",
+            "x": 16,
+            "y": 18,
+            "w": 262,
+            "h": 30,
+            "type": "text",
+            "text": "Resumen por categorías",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-20-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n14",
+            "name": "cat.div",
+            "x": 0,
+            "y": 68,
+            "w": 379,
+            "h": 1,
+            "type": "rect",
+            "style": {
+              "fill": "c-e5e7eb"
+            }
+          },
+          {
+            "id": "n15",
+            "name": "chip.mine",
+            "x": 16,
+            "y": 84,
+            "w": 84,
+            "h": 40,
+            "type": "frame",
+            "style": {
+              "fill": "c-45adbf",
+              "radius": 20
+            },
+            "children": [
+              {
+                "id": "n16",
+                "name": "Tu parte",
+                "x": 12,
+                "y": 8,
+                "w": 71,
+                "h": 22,
+                "type": "text",
+                "text": "Tu parte",
+                "style": {
+                  "color": "c-0f172a",
+                  "font": "f-roboto-14-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n17",
+            "name": "chip.shared",
+            "x": 108,
+            "y": 84,
+            "w": 96,
+            "h": 40,
+            "type": "rect",
+            "style": {
+              "stroke": "c-45adbf",
+              "strokeWidth": 1,
+              "radius": 20
+            }
+          },
+          {
+            "id": "n18",
+            "name": "Compartido",
+            "x": 120,
+            "y": 92,
+            "w": 88,
+            "h": 22,
+            "type": "text",
+            "text": "Compartido",
+            "style": {
+              "color": "c-45adbf",
+              "font": "f-roboto-14-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n19",
+            "name": "chip.total",
+            "x": 212,
+            "y": 84,
+            "w": 64,
+            "h": 40,
+            "type": "frame",
+            "style": {
+              "stroke": "c-45adbf",
+              "strokeWidth": 1,
+              "radius": 20
+            },
+            "children": [
+              {
+                "id": "n20",
+                "name": "Total",
+                "x": 12,
+                "y": 8,
+                "w": 47,
+                "h": 22,
+                "type": "text",
+                "text": "Total",
+                "style": {
+                  "color": "c-45adbf",
+                  "font": "f-roboto-14-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n21",
+            "name": "chip.gross",
+            "x": 16,
+            "y": 132,
+            "w": 100,
+            "h": 40,
+            "type": "rect",
+            "style": {
+              "stroke": "c-45adbf",
+              "strokeWidth": 1,
+              "radius": 20
+            }
+          },
+          {
+            "id": "n22",
+            "name": "Propio bruto",
+            "x": 28,
+            "y": 140,
+            "w": 104,
+            "h": 22,
+            "type": "text",
+            "text": "Propio bruto",
+            "style": {
+              "color": "c-45adbf",
+              "font": "f-roboto-14-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n23",
+            "name": "grp.Groceries",
+            "x": 16,
+            "y": 180,
+            "w": 347,
+            "h": 90,
+            "type": "frame",
+            "style": {
+              "fill": "c-ffffff",
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 8
+            },
+            "children": [
+              {
+                "id": "n24",
+                "name": "Groceries",
+                "x": 16,
+                "y": 12,
+                "w": 100,
+                "h": 28,
+                "type": "text",
+                "text": "Groceries",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-18-400",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "n25",
+                "name": "-$200.00",
+                "x": 255,
+                "y": 12,
+                "w": 81,
+                "h": 25,
+                "type": "text",
+                "text": "-$200.00",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-16-600",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "n26",
+                "name": "grp.div.Groceries",
+                "x": 16,
+                "y": 50,
+                "w": 315,
+                "h": 1,
+                "type": "rect",
+                "style": {
+                  "fill": "c-e5e7eb"
+                }
+              },
+              {
+                "id": "n27",
+                "name": "grp.dot.Groceries",
+                "x": 16,
+                "y": 66,
+                "w": 8,
+                "h": 8,
+                "type": "rect",
+                "style": {
+                  "fill": "c-d22626",
+                  "radius": 4
+                }
+              },
+              {
+                "id": "n28",
+                "name": "Expense",
+                "x": 30,
+                "y": 56,
+                "w": 63,
+                "h": 22,
+                "type": "text",
+                "text": "Expense",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-14-400",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "n29",
+                "name": "-$200.00",
+                "x": 263,
+                "y": 56,
+                "w": 71,
+                "h": 22,
+                "type": "text",
+                "text": "-$200.00",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-14-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n30",
+            "name": "grp.Gas",
+            "x": 16,
+            "y": 278,
+            "w": 347,
+            "h": 90,
+            "type": "frame",
+            "style": {
+              "fill": "c-ffffff",
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 8
+            },
+            "children": [
+              {
+                "id": "n31",
+                "name": "Gas",
+                "x": 16,
+                "y": 12,
+                "w": 38,
+                "h": 28,
+                "type": "text",
+                "text": "Gas",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-18-400",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "n32",
+                "name": "-$150.00",
+                "x": 255,
+                "y": 12,
+                "w": 81,
+                "h": 25,
+                "type": "text",
+                "text": "-$150.00",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-16-600",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "n33",
+                "name": "grp.div.Gas",
+                "x": 16,
+                "y": 50,
+                "w": 315,
+                "h": 1,
+                "type": "rect",
+                "style": {
+                  "fill": "c-e5e7eb"
+                }
+              },
+              {
+                "id": "n34",
+                "name": "grp.dot.Gas",
+                "x": 16,
+                "y": 66,
+                "w": 8,
+                "h": 8,
+                "type": "rect",
+                "style": {
+                  "fill": "c-d22626",
+                  "radius": 4
+                }
+              },
+              {
+                "id": "n35",
+                "name": "Expense",
+                "x": 30,
+                "y": 56,
+                "w": 63,
+                "h": 22,
+                "type": "text",
+                "text": "Expense",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-14-400",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "n36",
+                "name": "-$150.00",
+                "x": 263,
+                "y": 56,
+                "w": 71,
+                "h": 22,
+                "type": "text",
+                "text": "-$150.00",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-14-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n37",
+            "name": "grp.Entertainment",
+            "x": 16,
+            "y": 376,
+            "w": 347,
+            "h": 90,
+            "type": "frame",
+            "style": {
+              "fill": "c-ffffff",
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 8
+            },
+            "children": [
+              {
+                "id": "n38",
+                "name": "Entertainment",
+                "x": 16,
+                "y": 12,
+                "w": 142,
+                "h": 28,
+                "type": "text",
+                "text": "Entertainment",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-18-400",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "n39",
+                "name": "-$150.00",
+                "x": 255,
+                "y": 12,
+                "w": 81,
+                "h": 25,
+                "type": "text",
+                "text": "-$150.00",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-16-600",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "n40",
+                "name": "grp.div.Entertainment",
+                "x": 16,
+                "y": 50,
+                "w": 315,
+                "h": 1,
+                "type": "rect",
+                "style": {
+                  "fill": "c-e5e7eb"
+                }
+              },
+              {
+                "id": "n41",
+                "name": "grp.dot.Entertainment",
+                "x": 16,
+                "y": 66,
+                "w": 8,
+                "h": 8,
+                "type": "rect",
+                "style": {
+                  "fill": "c-d22626",
+                  "radius": 4
+                }
+              },
+              {
+                "id": "n42",
+                "name": "Expense",
+                "x": 30,
+                "y": 56,
+                "w": 63,
+                "h": 22,
+                "type": "text",
+                "text": "Expense",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-14-400",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "n43",
+                "name": "-$150.00",
+                "x": 263,
+                "y": 56,
+                "w": 71,
+                "h": 22,
+                "type": "text",
+                "text": "-$150.00",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-14-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n44",
+            "name": "grp.Utilities",
+            "x": 16,
+            "y": 474,
+            "w": 347,
+            "h": 56,
+            "type": "frame",
+            "style": {
+              "fill": "c-ffffff",
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 8
+            },
+            "children": [
+              {
+                "id": "n45",
+                "name": "Utilities",
+                "x": 16,
+                "y": 12,
+                "w": 100,
+                "h": 28,
+                "type": "text",
+                "text": "Utilities",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-18-400",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "n46",
+                "name": "$0.00",
+                "x": 283,
+                "y": 12,
+                "w": 53,
+                "h": 25,
+                "type": "text",
+                "text": "$0.00",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-16-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n47",
+            "name": "grp.Rent",
+            "x": 16,
+            "y": 538,
+            "w": 347,
+            "h": 90,
+            "type": "frame",
+            "style": {
+              "fill": "c-ffffff",
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 8
+            },
+            "children": [
+              {
+                "id": "n48",
+                "name": "Rent",
+                "x": 16,
+                "y": 12,
+                "w": 48,
+                "h": 28,
+                "type": "text",
+                "text": "Rent",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-18-400",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "n49",
+                "name": "-$1200.00",
+                "x": 245,
+                "y": 12,
+                "w": 90,
+                "h": 25,
+                "type": "text",
+                "text": "-$1200.00",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-16-600",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "n50",
+                "name": "grp.div.Rent",
+                "x": 16,
+                "y": 50,
+                "w": 315,
+                "h": 1,
+                "type": "rect",
+                "style": {
+                  "fill": "c-e5e7eb"
+                }
+              },
+              {
+                "id": "n51",
+                "name": "grp.dot.Rent",
+                "x": 16,
+                "y": 66,
+                "w": 8,
+                "h": 8,
+                "type": "rect",
+                "style": {
+                  "fill": "c-d22626",
+                  "radius": 4
+                }
+              },
+              {
+                "id": "n52",
+                "name": "Expense",
+                "x": 30,
+                "y": 56,
+                "w": 63,
+                "h": 22,
+                "type": "text",
+                "text": "Expense",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-14-400",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "n53",
+                "name": "-$1200.00",
+                "x": 254,
+                "y": 56,
+                "w": 80,
+                "h": 22,
+                "type": "text",
+                "text": "-$1200.00",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-14-600",
+                  "align": "left"
+                }
+              }
+            ]
+          }
+        ]
       },
       {
         "id": "n54",
@@ -787,98 +863,100 @@
         "y": 796,
         "w": 347,
         "h": 90,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "fill": "c-ffffff",
           "stroke": "c-e5e7eb",
           "strokeWidth": 1,
           "radius": 8
-        }
-      },
-      {
-        "id": "n55",
-        "name": "Salary",
-        "x": 48,
-        "y": 808,
-        "w": 69,
-        "h": 28,
-        "type": "text",
-        "text": "Salary",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-18-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n56",
-        "name": "$1000.00",
-        "x": 287,
-        "y": 808,
-        "w": 81,
-        "h": 25,
-        "type": "text",
-        "text": "$1000.00",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-16-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n57",
-        "name": "grp.div.Salary",
-        "x": 48,
-        "y": 846,
-        "w": 315,
-        "h": 1,
-        "type": "rect",
-        "style": {
-          "fill": "c-e5e7eb"
-        }
-      },
-      {
-        "id": "n58",
-        "name": "grp.dot.Salary",
-        "x": 48,
-        "y": 862,
-        "w": 8,
-        "h": 8,
-        "type": "rect",
-        "style": {
-          "fill": "c-2bc281",
-          "radius": 4
-        }
-      },
-      {
-        "id": "n59",
-        "name": "Income",
-        "x": 62,
-        "y": 852,
-        "w": 55,
-        "h": 22,
-        "type": "text",
-        "text": "Income",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-14-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n60",
-        "name": "$1000.00",
-        "x": 295,
-        "y": 852,
-        "w": 71,
-        "h": 22,
-        "type": "text",
-        "text": "$1000.00",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-14-600",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n55",
+            "name": "Salary",
+            "x": 16,
+            "y": 12,
+            "w": 69,
+            "h": 28,
+            "type": "text",
+            "text": "Salary",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-18-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n56",
+            "name": "$1000.00",
+            "x": 255,
+            "y": 12,
+            "w": 81,
+            "h": 25,
+            "type": "text",
+            "text": "$1000.00",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-16-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n57",
+            "name": "grp.div.Salary",
+            "x": 16,
+            "y": 50,
+            "w": 315,
+            "h": 1,
+            "type": "rect",
+            "style": {
+              "fill": "c-e5e7eb"
+            }
+          },
+          {
+            "id": "n58",
+            "name": "grp.dot.Salary",
+            "x": 16,
+            "y": 66,
+            "w": 8,
+            "h": 8,
+            "type": "rect",
+            "style": {
+              "fill": "c-2bc281",
+              "radius": 4
+            }
+          },
+          {
+            "id": "n59",
+            "name": "Income",
+            "x": 30,
+            "y": 56,
+            "w": 55,
+            "h": 22,
+            "type": "text",
+            "text": "Income",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-14-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n60",
+            "name": "$1000.00",
+            "x": 263,
+            "y": 56,
+            "w": 71,
+            "h": 22,
+            "type": "text",
+            "text": "$1000.00",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-14-600",
+              "align": "left"
+            }
+          }
+        ]
       },
       {
         "id": "n61",
@@ -887,157 +965,72 @@
         "y": 1044,
         "w": 411,
         "h": 56,
-        "type": "rect",
+        "type": "frame",
         "style": {
           "fill": "c-ffffff"
-        }
-      },
-      {
-        "id": "n62",
-        "name": "tabbar.border",
-        "x": 0,
-        "y": 1044,
-        "w": 411,
-        "h": 1,
-        "type": "rect",
-        "style": {
-          "fill": "c-e5e7eb"
-        }
-      },
-      {
-        "id": "n63",
-        "name": "icon.home",
-        "x": 41,
-        "y": 1060,
-        "w": 26.4,
-        "h": 26.4,
-        "type": "text",
-        "text": "home",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-material-symbols-outlined-24-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n64",
-        "name": "icon.payments",
-        "x": 143,
-        "y": 1060,
-        "w": 26.4,
-        "h": 26.4,
-        "type": "text",
-        "text": "payments",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-material-symbols-outlined-24-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n65",
-        "name": "icon.tune",
-        "x": 245,
-        "y": 1060,
-        "w": 26.4,
-        "h": 26.4,
-        "type": "text",
-        "text": "tune",
-        "style": {
-          "color": "c-45adbf",
-          "font": "f-material-symbols-outlined-24-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n66",
-        "name": "icon.receipt_long",
-        "x": 347,
-        "y": 1060,
-        "w": 26.4,
-        "h": 26.4,
-        "type": "text",
-        "text": "receipt_long",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-material-symbols-outlined-24-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n67",
-        "name": "group.pill",
-        "x": 222,
-        "y": 40,
-        "w": 173,
-        "h": 40,
-        "type": "rect",
-        "style": {
-          "fill": "c-eff5f5",
-          "stroke": "c-e5e7eb",
-          "strokeWidth": 1,
-          "radius": 20
-        }
-      },
-      {
-        "id": "n68",
-        "name": "group.folder",
-        "x": 232,
-        "y": 51,
-        "w": 18,
-        "h": 18,
-        "type": "text",
-        "text": "folder",
-        "style": {
-          "color": "c-45adbf",
-          "font": "f-material-symbols-outlined-18-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n69",
-        "name": "group.name",
-        "x": 256,
-        "y": 46,
-        "w": 115,
-        "h": 16,
-        "type": "text",
-        "text": "Default Group",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-11-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n70",
-        "name": "group.period",
-        "x": 256,
-        "y": 62,
-        "w": 115,
-        "h": 14,
-        "type": "text",
-        "text": "Noviembre 2026",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-9-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n71",
-        "name": "group.chevron",
-        "x": 373,
-        "y": 51,
-        "w": 16,
-        "h": 16,
-        "type": "text",
-        "text": "expand_more",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-material-symbols-outlined-16-400",
-          "align": "left"
-        }
+        },
+        "children": [
+          {
+            "id": "n62",
+            "name": "tabbar.border",
+            "x": 0,
+            "y": 0,
+            "w": 411,
+            "h": 1,
+            "type": "rect",
+            "style": {
+              "fill": "c-e5e7eb"
+            }
+          },
+          {
+            "id": "n63",
+            "name": "home",
+            "type": "icon",
+            "x": 41,
+            "y": 16,
+            "w": 26.4,
+            "h": 26.4,
+            "style": {
+              "color": "c-6b7280"
+            }
+          },
+          {
+            "id": "n64",
+            "name": "payments",
+            "type": "icon",
+            "x": 143,
+            "y": 16,
+            "w": 26.4,
+            "h": 26.4,
+            "style": {
+              "color": "c-6b7280"
+            }
+          },
+          {
+            "id": "n65",
+            "name": "tune",
+            "type": "icon",
+            "x": 245,
+            "y": 16,
+            "w": 26.4,
+            "h": 26.4,
+            "style": {
+              "color": "c-45adbf"
+            }
+          },
+          {
+            "id": "n66",
+            "name": "receipt_long",
+            "type": "icon",
+            "x": 347,
+            "y": 16,
+            "w": 26.4,
+            "h": 26.4,
+            "style": {
+              "color": "c-6b7280"
+            }
+          }
+        ]
       }
     ]
   },
