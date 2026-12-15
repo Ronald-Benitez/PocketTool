@@ -49,35 +49,32 @@ Web no es un objetivo de soporte. La app se mantiene para Android e iOS.
 - Verificación con TypeScript, Jest, `test:db` sobre `node:sqlite`, ESLint y
   `docs:audit`.
 
-## Diseño en Penpot
+## Diseño en BoardLab
 
-El diseño vive como **espejo navegable** de la app, no como fuente de reglas:
+El diseño activo vive en **`design/boardlab/`** como workspace JSON versionado
+en este repo: 151 tableros, temas `light`/`dark`, 1382 interacciones, kit de
+componentes (`design/boardlab/components/`), ledger de paridad e inventario
+(`design/boardlab/review/`). BoardLab es la herramienta principal para validar
+lo que se agrega o modifica a la app; la app y su código son la fuente de verdad.
 
-- Archivo `Pockettool` con páginas **`Bright`** y **`Dark`** (94 tableros por
-  página) y **`Propuestas`** para comparaciones puntuales.
-- **Sin glass:** la app y el espejo usan superficies sólidas (`flat`, `outlined`,
-  `muted`, `raised`).
-- **El código es la fuente de verdad.** El diseño aprobado guía al builder y se
-  valida con capturas y la checklist de paridad.
-- Entorno local con Docker + Penpot 2.18 + MCP y el AVD de Android Studio.
+- **Explorar y editar:** `boardlab serve --port 8788` (desde este repo) y abrir
+  `http://127.0.0.1:8788`.
+- **Validar:** `boardlab validate` y `boardlab audit`.
+- **Revisar propuestas de un agente:** `boardlab work start`, `work focus`,
+  `work status`/`work diff` y panel **En desarrollo** del editor.
+- **Exportar/presentar:** botón **Presentar** o `boardlab export <boardId> --out`.
+- **MCP para agentes:** `boardlab mcp` o `boardlab-mcp`.
+- **Kit de componentes:** [`design/boardlab/components/README.md`](design/boardlab/components/README.md).
+- **Inventario final:** [`design/boardlab/review/inventory.md`](design/boardlab/review/inventory.md).
+- **Ledger de paridad:** [`design/boardlab/review/ledger.json`](design/boardlab/review/ledger.json).
+- **Herramienta y documentación completa:** [`../boardlab/README.md`](../boardlab/README.md).
 
-Referencias:
+### Penpot (archivo histórico)
 
-- Contrato, estado y enlaces: [`docs/design/overview.md`](docs/design/overview.md)
-- Reglas del espejo: [`docs/design/AGENTS.md`](docs/design/AGENTS.md)
-- Inventario de tableros: [`docs/design/board-inventory.md`](docs/design/board-inventory.md)
-- Flujo de trabajo: [`docs/design/penpot-workflow.md`](docs/design/penpot-workflow.md)
-- Paridad app ↔ Penpot: [`docs/design/parity-checklist.md`](docs/design/parity-checklist.md)
-- Snapshot, restauración y entorno: [`docs/design/penpot-backup.md`](docs/design/penpot-backup.md)
-- Snapshot versionado: `docs/design/penpot/pockettool.penpot`
-
-Comandos:
-
-```bash
-npm run design:env -- --check   # comprueba herramientas, Penpot, MCP y AVD
-npm run design:env              # levanta Penpot, MCP y emulador
-npm run design:env -- --build   # compila e instala el APK local antes
-```
+Penpot está retirado del flujo activo. El snapshot versionado
+`docs/design/penpot/pockettool.penpot` se conserva como respaldo de la
+migración; los documentos de `docs/design/penpot-*.md` y los scripts
+`npm run design:env` quedan como referencia histórica.
 
 ## Documentación
 
