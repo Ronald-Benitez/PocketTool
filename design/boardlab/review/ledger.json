@@ -422,7 +422,7 @@
       "group": "registros",
       "status": "in-review",
       "parity": {
-        "light": 10.8,
+        "light": 9.91,
         "dark": null
       },
       "divergences": [
@@ -430,36 +430,49 @@
           "id": "13-registros-001",
           "type": "DATA",
           "severity": "P1",
-          "status": "open",
+          "status": "accepted",
           "summary": "Datos dinamicos distintos: hora 7:40 vs 7:08 PM, grupo Noviembre vs Diciembre, fechas Dom 29 Nov vs Mié 9 Dic.",
           "evidence": "/tmp/opencode/parity-13-es/report.json",
-          "resolution": null
+          "resolution": "Datos dinamicos (hora, periodo, fechas) propios del grupo; fecha del tablero actualizada a Diciembre/Mié 9 Dic.",
+          "fixedAt": "2026-12-14"
         },
         {
           "id": "13-registros-002",
           "type": "LAYOUT",
           "severity": "P1",
-          "status": "open",
+          "status": "fixed",
           "summary": "La app agrupa balance y filtros dentro de la misma tarjeta; el tablero separa los chips en una fila fuera de la tarjeta.",
           "evidence": "/tmp/opencode/parity-13-es/diff.png",
-          "resolution": null
+          "resolution": "Balance y chips agrupados en la misma tarjeta reg.balance.card.",
+          "fixedAt": "2026-12-14"
         },
         {
           "id": "13-registros-003",
           "type": "LAYOUT",
           "severity": "P1",
-          "status": "open",
+          "status": "fixed",
           "summary": "Barra inferior del tablero tiene 5 iconos; la app muestra 2 pestañas.",
           "evidence": "/tmp/opencode/parity-13-es/app.png",
-          "resolution": null
+          "resolution": "Tabbar reducida a 2 iconos como la app.",
+          "fixedAt": "2026-12-14"
         },
         {
           "id": "13-registros-004",
           "type": "COLOR",
           "severity": "P2",
-          "status": "open",
+          "status": "fixed",
           "summary": "Tarjetas de registro: fondo blanco con borde en tablero vs superficie gris sin borde en app.",
           "evidence": "/tmp/opencode/parity-13-es/diff.png",
+          "resolution": "Filas de registro con fondo c-f9f9f9, radio 12 y sin borde.",
+          "fixedAt": "2026-12-14"
+        },
+        {
+          "id": "13-registros-005",
+          "type": "LAYOUT",
+          "severity": "P1",
+          "status": "open",
+          "summary": "Paridad 9.91%: quedan diferencias finas de alturas/espaciado y tipografia entre tarjetas; chips creditos se recortan intencionalmente como scroll horizontal.",
+          "evidence": "/tmp/opencode/parity-13-es2/report.json",
           "resolution": null
         }
       ]
@@ -468,62 +481,107 @@
       "title": "13b · Métodos",
       "kind": "view",
       "group": "registros",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "13b-copy",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Periodo/fecha/copy de ejemplo desactualizado (Noviembre 29).",
+          "resolution": "Fechas actualizadas y nota ajustada al ancho; audit 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo actualizado a Diciembre 2026; textos de fecha de corte ajustados al ancho; audit 0."
     },
     "13c-categorias": {
       "title": "13c · Categorías",
       "kind": "view",
       "group": "registros",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "13c-copy",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Periodo/fecha/copy de ejemplo desactualizado (Noviembre 29).",
+          "resolution": "Fechas actualizadas y nota ajustada al ancho; audit 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo actualizado a Diciembre 2026; audit 0."
     },
     "13d-tipos-de-pago": {
       "title": "13d · Tipos de pago",
       "kind": "view",
       "group": "registros",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "13d-copy",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Periodo/fecha/copy de ejemplo desactualizado (Noviembre 29).",
+          "resolution": "Fechas actualizadas y nota ajustada al ancho; audit 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo actualizado a Diciembre 2026; audit 0."
     },
     "13e-tipos-de-registro": {
       "title": "13e · Tipos de registro",
       "kind": "view",
       "group": "registros",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "13e-copy",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Periodo/fecha/copy de ejemplo desactualizado (Noviembre 29).",
+          "resolution": "Fechas actualizadas y nota ajustada al ancho; audit 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo actualizado a Diciembre 2026; audit 0."
     },
     "13f-filtros": {
       "title": "13f · Filtros",
       "kind": "modal",
       "group": "registros",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [],
+      "notes": "Copy y estructura revisados; audit 0."
     },
     "13g-editar-registro": {
       "title": "13g · Editar registro",
       "kind": "modal",
       "group": "registros",
-      "status": "in-review",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
@@ -538,25 +596,46 @@
           "evidence": null,
           "resolution": "Asterisco movido a x145; audit 0.",
           "fixedAt": "2026-12-14"
+        },
+        {
+          "id": "13g-copy",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Periodo/fecha/copy de ejemplo desactualizado (Noviembre 29).",
+          "resolution": "Fechas actualizadas y nota ajustada al ancho; audit 0.",
+          "fixedAt": "2026-12-14"
         }
-      ]
+      ],
+      "notes": "Titulo Editar registro, fecha/periodo actualizados, asterisco movido; audit 0."
     },
     "13h-metodo": {
       "title": "13h · Método",
       "kind": "view",
       "group": "registros",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "13h-copy",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Periodo/fecha/copy de ejemplo desactualizado (Noviembre 29).",
+          "resolution": "Fechas actualizadas y nota ajustada al ancho; audit 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Copy Agregar método de pago; audit 0."
     },
     "13i-categoria": {
       "title": "13i · Categoría",
       "kind": "view",
       "group": "registros",
-      "status": "in-review",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
@@ -572,40 +651,54 @@
           "resolution": "Tablero ampliado a 340x376; HEX y swatches dentro; footer separado; botones Cancelar/Aceptar movidos tras swatches; #000000 separado de Cancelar; audit 0.",
           "fixedAt": "2026-12-14"
         }
-      ]
+      ],
+      "notes": "Layout corregido (377px, HEX/swatches dentro, footer y botones separados); audit 0."
     },
     "13j-tipo-de-pago": {
       "title": "13j · Tipo de pago",
       "kind": "view",
       "group": "registros",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [],
+      "notes": "Copy y estructura revisados; audit 0."
     },
     "13k-tipo-de-registro": {
       "title": "13k · Tipo de registro",
       "kind": "view",
       "group": "registros",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [],
+      "notes": "Copy y estructura revisados; audit 0."
     },
     "13l-swipe-registro": {
       "title": "13l · Swipe registro",
       "kind": "view",
       "group": "registros",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "13l-copy",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Periodo/fecha/copy de ejemplo desactualizado (Noviembre 29).",
+          "resolution": "Fechas actualizadas y nota ajustada al ancho; audit 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Fechas actualizadas y nota ajustada al ancho; audit 0."
     },
     "14-compromisos": {
       "title": "14 · Compromisos",

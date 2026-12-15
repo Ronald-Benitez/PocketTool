@@ -27,7 +27,7 @@
         "w": 262,
         "h": 30,
         "type": "text",
-        "text": "Agregar Método de Pago",
+        "text": "Agregar método de pago",
         "style": {
           "color": "c-1f2933",
           "font": "f-roboto-20-600",
@@ -565,5 +565,5 @@
     ]
   },
   "interactions": [],
-  "rev": 1
+  "rev": 2
 }

@@ -39,8 +39,8 @@
         "name": "El gesto revela editar o elimina",
         "x": 24,
         "y": 50,
-        "w": 438,
-        "h": 19,
+        "w": 363,
+        "h": 38,
         "type": "text",
         "text": "El gesto revela editar o eliminar; eliminar pide confirmación.",
         "style": {
@@ -100,7 +100,7 @@
             "w": 27,
             "h": 19,
             "type": "text",
-            "text": "Dom",
+            "text": "Mié",
             "style": {
               "color": "c-6b7280",
               "font": "f-roboto-12-400",
@@ -115,7 +115,7 @@
             "w": 25,
             "h": 25,
             "type": "text",
-            "text": "29",
+            "text": "9",
             "style": {
               "color": "c-1f2933",
               "font": "f-roboto-16-400",
@@ -130,7 +130,7 @@
             "w": 27,
             "h": 19,
             "type": "text",
-            "text": "Nov",
+            "text": "Dic",
             "style": {
               "color": "c-6b7280",
               "font": "f-roboto-12-400",
@@ -247,7 +247,7 @@
             "w": 27,
             "h": 19,
             "type": "text",
-            "text": "Dom",
+            "text": "Mié",
             "style": {
               "color": "c-6b7280",
               "font": "f-roboto-12-400",
@@ -262,7 +262,7 @@
             "w": 25,
             "h": 25,
             "type": "text",
-            "text": "29",
+            "text": "9",
             "style": {
               "color": "c-1f2933",
               "font": "f-roboto-16-400",
@@ -277,7 +277,7 @@
             "w": 27,
             "h": 19,
             "type": "text",
-            "text": "Nov",
+            "text": "Dic",
             "style": {
               "color": "c-6b7280",
               "font": "f-roboto-12-400",
@@ -394,7 +394,7 @@
             "w": 27,
             "h": 19,
             "type": "text",
-            "text": "Dom",
+            "text": "Mié",
             "style": {
               "color": "c-6b7280",
               "font": "f-roboto-12-400",
@@ -409,7 +409,7 @@
             "w": 25,
             "h": 25,
             "type": "text",
-            "text": "29",
+            "text": "9",
             "style": {
               "color": "c-1f2933",
               "font": "f-roboto-16-400",
@@ -424,7 +424,7 @@
             "w": 27,
             "h": 19,
             "type": "text",
-            "text": "Nov",
+            "text": "Dic",
             "style": {
               "color": "c-6b7280",
               "font": "f-roboto-12-400",
@@ -466,5 +466,5 @@
     ]
   },
   "interactions": [],
-  "rev": 1
+  "rev": 2
 }
