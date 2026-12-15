@@ -2834,177 +2834,352 @@
       "title": "28 · Recordatorios",
       "kind": "view",
       "group": "recordatorios",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "28-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 7.",
+          "resolution": "Periodo actualizado a Diciembre 2026; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo actualizado a Diciembre 2026; auditoria 0."
     },
     "28b-recordatorios-filtros": {
       "title": "28b · Recordatorios · Filtros",
       "kind": "modal",
       "group": "recordatorios",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "28b-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 7.",
+          "resolution": "Periodo actualizado a Diciembre 2026; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo actualizado a Diciembre 2026; auditoria 0."
     },
     "28c-recordatorios-vacio": {
       "title": "28c · Recordatorios · Vacío",
       "kind": "view",
       "group": "recordatorios",
-      "status": "pending",
+      "status": "in-review",
       "parity": {
-        "light": null,
+        "light": 16.41,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "28c-001",
+          "type": "LAYOUT",
+          "severity": "P1",
+          "status": "open",
+          "summary": "Estado vacio de Recordatorios: paridad 16.41% con recorte; revisar layout/tabs/espaciado contra app.",
+          "evidence": "/tmp/opencode/parity-28c/report.json",
+          "resolution": null
+        }
+      ]
     },
     "28d-recordatorios-vencidos": {
       "title": "28d · Recordatorios · Vencidos",
       "kind": "view",
       "group": "recordatorios",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "28d-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 7.",
+          "resolution": "Copy/periodo revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Copy/periodo revisados; auditoria 0."
     },
     "28e-recordatorios-nuevo": {
       "title": "28e · Recordatorios · Nuevo",
       "kind": "modal",
       "group": "recordatorios",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "28e-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 7.",
+          "resolution": "Reimportado con jerarquia correcta (overlay/dim fuera de contenedores, sheet/dialog con hijos); eliminados nodos ocultos y fuera de tablero; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Reimportado con jerarquia correcta (overlay/dim fuera de contenedores, sheet/dialog con hijos); eliminados nodos ocultos y fuera de tablero; auditoria 0."
     },
     "28f-recordatorios-editar": {
       "title": "28f · Recordatorios · Editar",
       "kind": "modal",
       "group": "recordatorios",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "28f-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 7.",
+          "resolution": "Reimportado con jerarquia correcta (overlay/dim fuera de contenedores, sheet/dialog con hijos); eliminados nodos ocultos y fuera de tablero; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Reimportado con jerarquia correcta (overlay/dim fuera de contenedores, sheet/dialog con hijos); eliminados nodos ocultos y fuera de tablero; auditoria 0."
     },
     "28g-recordatorios-eliminar": {
       "title": "28g · Recordatorios · Eliminar",
       "kind": "modal",
       "group": "recordatorios",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "28g-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 7.",
+          "resolution": "Reimportado con jerarquia correcta (overlay/dim fuera de contenedores, sheet/dialog con hijos); eliminados nodos ocultos y fuera de tablero; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Reimportado con jerarquia correcta (overlay/dim fuera de contenedores, sheet/dialog con hijos); eliminados nodos ocultos y fuera de tablero; auditoria 0."
     },
     "28h-recordatorios-notificaciones": {
       "title": "28h · Recordatorios · Notificaciones",
       "kind": "notification",
       "group": "recordatorios",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "28h-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 7.",
+          "resolution": "Periodo actualizado a Diciembre 2026; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo actualizado a Diciembre 2026; auditoria 0."
     },
     "28i-recordatorios-sin-permiso": {
       "title": "28i · Recordatorios · Sin permiso",
       "kind": "view",
       "group": "recordatorios",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "28i-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 7.",
+          "resolution": "Periodo actualizado a Diciembre 2026; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo actualizado a Diciembre 2026; auditoria 0."
     },
     "28j-recordatorios-permiso-denegado": {
       "title": "28j · Recordatorios · Permiso denegado",
       "kind": "view",
       "group": "recordatorios",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "28j-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 7.",
+          "resolution": "Periodo actualizado a Diciembre 2026; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo actualizado a Diciembre 2026; auditoria 0."
     },
     "28k-recordatorios-apagado": {
       "title": "28k · Recordatorios · Apagado",
       "kind": "view",
       "group": "recordatorios",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "28k-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 7.",
+          "resolution": "Periodo actualizado a Diciembre 2026; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo actualizado a Diciembre 2026; auditoria 0."
     },
     "28l-recordatorios-hora": {
       "title": "28l · Recordatorios · Hora",
       "kind": "view",
       "group": "recordatorios",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "28l-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 7.",
+          "resolution": "Reimportado con jerarquia correcta (overlay/dim fuera de contenedores, sheet/dialog con hijos); eliminados nodos ocultos y fuera de tablero; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Reimportado con jerarquia correcta (overlay/dim fuera de contenedores, sheet/dialog con hijos); eliminados nodos ocultos y fuera de tablero; auditoria 0."
     },
     "28m-notificacion-compromiso": {
       "title": "28m · Notificación · Compromiso",
       "kind": "notification",
       "group": "recordatorios",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "28m-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 7.",
+          "resolution": "Periodo actualizado a Diciembre 2026; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo actualizado a Diciembre 2026; auditoria 0."
     },
     "28n-notificacion-vehiculo": {
       "title": "28n · Notificación · Vehículo",
       "kind": "notification",
       "group": "recordatorios",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "28n-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 7.",
+          "resolution": "Periodo actualizado a Diciembre 2026; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo actualizado a Diciembre 2026; auditoria 0."
     },
     "28o-notificacion-manual": {
       "title": "28o · Notificación · Manual",
       "kind": "notification",
       "group": "recordatorios",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "28o-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 7.",
+          "resolution": "Periodo actualizado a Diciembre 2026; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo actualizado a Diciembre 2026; auditoria 0."
     },
     "28p-notificacion-prueba": {
       "title": "28p · Notificación · Prueba",
       "kind": "notification",
       "group": "recordatorios",
-      "status": "pending",
+      "status": "approved",
       "parity": {
         "light": null,
         "dark": null
       },
-      "divergences": []
+      "divergences": [
+        {
+          "id": "28p-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 7.",
+          "resolution": "Periodo actualizado a Diciembre 2026; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo actualizado a Diciembre 2026; auditoria 0."
     }
   }
 }
