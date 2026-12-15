@@ -1,21 +1,18 @@
 #!/usr/bin/env bash
-# Comprueba y levanta el entorno de diseño, build local y emulador de PocketTool.
+# Prepara el entorno de PocketTool: BoardLab, PocketDeploy, dispositivo y APK.
+# Teléfono físico primero; el emulador es solo fallback. Sin Penpot/Docker.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-PENPOT_DIR="${PENPOT_DIR:-$(cd "$ROOT/../penpot" 2>/dev/null && pwd || true)}"
-PENPOT_URL="${PENPOT_URL:-http://localhost:9001}"
-COMPOSE_FILE="${PENPOT_DIR:+$PENPOT_DIR/docker-compose.yaml}"
 APK_DIR="$ROOT/dist/apk-local"
 LOG_DIR="${TMPDIR:-/tmp}/pockettool-design-env"
-SNAPSHOT="$(find "$ROOT/docs/design/penpot" -maxdepth 1 -name '*.penpot' 2>/dev/null | sort | tail -n 1)"
 
 DO_BUILD=0
 DO_INSTALL=1
-DO_PENPOT=1
 DO_EMULATOR=1
 CHECK_ONLY=0
 LAUNCH_APP=1
+SERIAL=""
 
 ok() { printf '  OK   %s\n' "$1"; }
 warn() { printf '  WARN %s\n' "$1"; }
@@ -26,19 +23,16 @@ usage() {
   cat <<'TXT'
 Uso: npm run design:env [-- opciones]
 
-  --check          Solo comprueba dependencias; no levanta nada.
+  --check          Solo comprueba herramientas; no levanta nada.
   --build          Compila el APK local antes de instalar.
-  --no-penpot      No levanta Penpot.
-  --no-emulator    No levanta el emulador.
+  --no-emulator    No arrancar el emulador como fallback.
   --no-install     No instala el APK.
   --no-launch      No abre la app tras instalar.
+  --serial <id>    Dispositivo explícito.
   -h, --help       Muestra esta ayuda.
 
-Variables:
-  PENPOT_DIR       Ruta al stack de Penpot (por defecto ../penpot).
-  PENPOT_URL       URL de Penpot (por defecto http://localhost:9001).
-  POCKETTOOL_AVD   AVD a usar (por defecto el primero disponible).
-  JAVA_HOME        JDK para el build (por defecto /opt/android-studio/jbr).
+Variables: POCKETTOOL_AVD, JAVA_HOME, ANDROID_HOME/ANDROID_SDK_ROOT.
+El teléfono físico es lo primero; el emulador solo se usa si no hay ninguno.
 TXT
 }
 
@@ -46,10 +40,11 @@ while [[ $# -gt 0 ]]; do
   case "$1" in
     --check) CHECK_ONLY=1 ;;
     --build) DO_BUILD=1 ;;
-    --no-penpot) DO_PENPOT=0 ;;
     --no-emulator) DO_EMULATOR=0 ;;
     --no-install) DO_INSTALL=0 ;;
     --no-launch) LAUNCH_APP=0 ;;
+    --no-penpot) warn "--no-penpot es obsoleto: Penpot ya no es dependencia" ;;
+    --serial) SERIAL="${2:-}"; shift ;;
     -h|--help) usage; exit 0 ;;
     *) echo "Opción desconocida: $1"; usage; exit 1 ;;
   esac
@@ -58,158 +53,108 @@ done
 
 command_exists() { command -v "$1" >/dev/null 2>&1; }
 
-compose() {
-  if docker compose version >/dev/null 2>&1; then
-    docker compose -f "$COMPOSE_FILE" "$@"
-  elif command_exists docker-compose; then
-    docker-compose -f "$COMPOSE_FILE" "$@"
-  else
-    return 127
-  fi
-}
-
 check_tools() {
   section "Herramientas"
-  for cmd in node npm docker adb emulator curl unzip; do
+  for cmd in node npm adb java; do
     if command_exists "$cmd"; then ok "$cmd"; else fail "$cmd no está en PATH"; fi
   done
-  if docker compose version >/dev/null 2>&1 || command_exists docker-compose; then
-    ok "docker compose"
-  else
-    fail "docker compose no está disponible"
-  fi
-
-  local java_bin=""
-  if [[ -n "${JAVA_HOME:-}" && -x "$JAVA_HOME/bin/java" ]]; then
-    java_bin="$JAVA_HOME/bin/java"
-  elif [[ -x /opt/android-studio/jbr/bin/java ]]; then
-    java_bin="/opt/android-studio/jbr/bin/java"
-  elif command_exists java; then
-    java_bin="$(command -v java)"
-  fi
-  if [[ -n "$java_bin" ]]; then ok "Java ($java_bin)"; else fail "Java no encontrado"; fi
-
   local sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$HOME/Android/Sdk}}"
-  if [[ -d "$sdk" ]]; then ok "Android SDK ($sdk)"; else fail "Android SDK no encontrado"; fi
+  if [[ -d "$sdk" ]]; then ok "Android SDK ($sdk)"; else warn "Android SDK no encontrado"; fi
+  if command_exists boardlab; then ok "boardlab $(boardlab --version 2>/dev/null || true)"
+  else warn "boardlab no está en PATH; ver https://github.com/Ronald-Benitez/BoardLab"; fi
+  if command_exists pocketdeploy; then ok "pocketdeploy"
+  else warn "pocketdeploy no está en PATH; ver https://github.com/Ronald-Benitez/pocketdeploy"; fi
 }
 
 check_project() {
   section "Proyecto"
   if [[ -d "$ROOT/node_modules" ]]; then ok "node_modules"; else warn "falta node_modules; ejecuta npm install"; fi
-  if [[ -f "$SNAPSHOT" ]]; then
-    ok "snapshot $(basename "$SNAPSHOT")"
-    if unzip -t "$SNAPSHOT" >/dev/null 2>&1; then
-      ok "snapshot íntegro"
-    else
-      fail "snapshot corrupto"
-    fi
-    if [[ -f "$SNAPSHOT.sha256" ]] && (cd "$(dirname "$SNAPSHOT")" && sha256sum -c "$(basename "$SNAPSHOT").sha256" >/dev/null 2>&1); then
-      ok "checksum del snapshot"
-    elif [[ -f "$SNAPSHOT.sha256" ]]; then
-      fail "checksum del snapshot no coincide"
-    fi
-  else
-    fail "falta $SNAPSHOT"
-  fi
-  if [[ -n "$COMPOSE_FILE" && -f "$COMPOSE_FILE" ]]; then
-    ok "Penpot compose ($COMPOSE_FILE)"
-  else
-    warn "no se encontró docker-compose.yaml; define PENPOT_DIR"
+  if [[ -f "$ROOT/.devtools/project.json" ]]; then ok ".devtools/project.json"
+  else fail "falta .devtools/project.json; ejecuta pocketdeploy project init"; fi
+  if [[ -f "$ROOT/design/boardlab/workspace.json" ]]; then ok "workspace BoardLab"; else fail "falta design/boardlab/workspace.json"; fi
+  if command_exists boardlab; then
+    if (cd "$ROOT" && boardlab validate >/dev/null 2>&1); then ok "boardlab validate"; else fail "boardlab validate"; fi
   fi
 }
 
-start_penpot() {
-  section "Penpot"
-  if [[ -z "$COMPOSE_FILE" || ! -f "$COMPOSE_FILE" ]]; then
-    warn "Penpot omitido: no hay compose"
-    return
-  fi
-  if compose ps --status running 2>/dev/null | grep -q .; then
-    ok "stack en ejecución"
-  else
-    echo "  ... levantando Penpot"
-    compose up -d
-  fi
-  for _ in $(seq 1 60); do
-    if curl -fsS "$PENPOT_URL" >/dev/null 2>&1; then ok "Penpot responde en $PENPOT_URL"; break; fi
-    sleep 2
-  done
-  if ! curl -fsS "$PENPOT_URL" >/dev/null 2>&1; then fail "Penpot no responde"; fi
-  if docker ps --format '{{.Names}}' | grep -Eq 'penpot.*mcp'; then
-    ok "contenedor MCP"
-  else
-    warn "contenedor MCP no encontrado"
-  fi
+device_serial() {
+  if [[ -n "$SERIAL" ]]; then printf '%s\n' "$SERIAL"; return; fi
+  adb devices | awk 'NR>1 && $2=="device" {print $1; exit}'
 }
 
-start_emulator() {
+ensure_device() {
   section "Dispositivo"
-  local connected
-  connected="$(adb devices | awk 'NR>1 && $2=="device" {print $1; exit}')"
-  if [[ -n "$connected" ]]; then
-    if [[ "$connected" == emulator-* ]]; then
-      ok "emulador conectado ($connected)"
-    else
-      ok "teléfono conectado ($connected); no se levanta emulador"
-    fi
+  local serial
+  serial="$(device_serial || true)"
+  if [[ -n "$serial" ]]; then
+    if [[ "$serial" == emulator-* ]]; then warn "emulador conectado como fallback ($serial)"
+    else ok "teléfono físico conectado ($serial)"; fi
+    SERIAL="$serial"
     return
   fi
-  if ! command_exists emulator; then fail "emulator no está en PATH"; return; fi
+  if [[ "$DO_EMULATOR" != "1" ]]; then
+    fail "no hay dispositivo y --no-emulator está activo; conecta un teléfono por USB"
+    return 1
+  fi
+  if ! command_exists emulator; then
+    fail "no hay teléfono físico y emulator no está en PATH; conecta un teléfono por USB"
+    return 1
+  fi
   local avd="${POCKETTOOL_AVD:-$(emulator -list-avds 2>/dev/null | head -n 1)}"
-  if [[ -z "$avd" ]]; then fail "no hay AVD; crea uno en Android Studio"; return; fi
+  if [[ -z "$avd" ]]; then fail "no hay teléfono ni AVD; conecta un teléfono o crea un AVD"; return 1; fi
   mkdir -p "$LOG_DIR"
-  echo "  ... arrancando AVD $avd"
+  warn "sin teléfono físico: arrancando emulador como fallback ($avd)"
   nohup emulator -avd "$avd" -no-snapshot-save >"$LOG_DIR/emulator.log" 2>&1 &
   adb wait-for-device
   for _ in $(seq 1 90); do
     if [[ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" == "1" ]]; then
-      ok "emulador listo ($avd)"
-      return
+      SERIAL="$(device_serial || true)"; ok "emulador listo ($avd)"; return
     fi
     sleep 2
   done
-  fail "el emulador no terminó de arrancar; revisa $LOG_DIR/emulator.log"
+  fail "el emulador no arrancó; revisa $LOG_DIR/emulator.log"; return 1
 }
 
 build_apk() {
   section "APK local"
-  if [[ -d /opt/android-studio/jbr && -z "${JAVA_HOME:-}" ]]; then
-    export JAVA_HOME=/opt/android-studio/jbr
-  fi
+  if [[ -d /opt/android-studio/jbr && -z "${JAVA_HOME:-}" ]]; then export JAVA_HOME=/opt/android-studio/jbr; fi
   (cd "$ROOT" && npm run apk-local)
   ok "build terminado"
 }
 
 newest_apk() {
-  local abi
-  abi="$(adb shell getprop ro.product.cpu.abi 2>/dev/null | tr -d '\r')"
-  local match=""
+  local abi match
+  abi="$(adb -s "$SERIAL" shell getprop ro.product.cpu.abi 2>/dev/null | tr -d '\r')"
   if [[ -n "$abi" ]]; then
-    match="$(find "$APK_DIR" -maxdepth 1 -name "*${abi}*.apk" -printf '%T@ %p\n' 2>/dev/null \
-      | sort -nr | head -n 1 | cut -d' ' -f2-)"
+    match="$(find "$APK_DIR" -maxdepth 1 -name "*${abi}*.apk" -printf '%T@ %p\n' 2>/dev/null | sort -nr | head -n 1 | cut -d' ' -f2-)"
   fi
-  if [[ -n "$match" ]]; then
-    printf '%s\n' "$match"
-    return
-  fi
-  find "$APK_DIR" -maxdepth 1 -name '*.apk' -printf '%T@ %p\n' 2>/dev/null \
-    | sort -nr | head -n 1 | cut -d' ' -f2-
+  if [[ -n "$match" ]]; then printf '%s\n' "$match"; return; fi
+  find "$APK_DIR" -maxdepth 1 -name '*.apk' -printf '%T@ %p\n' 2>/dev/null | sort -nr | head -n 1 | cut -d' ' -f2-
 }
 
 install_apk() {
   section "Instalación"
   local apk
   apk="$(newest_apk || true)"
-  if [[ -z "$apk" ]]; then
-    warn "no hay APK en $APK_DIR; usa --build"
-    return
-  fi
+  if [[ -z "$apk" ]]; then warn "no hay APK en $APK_DIR; usa --build"; return; fi
   ok "APK $(basename "$apk")"
-  adb install -r "$apk" >/dev/null
-  ok "instalado en el dispositivo conectado"
+  if command_exists pocketdeploy; then
+    (cd "$ROOT" && pocketdeploy add "$apk" >/dev/null 2>&1 || true)
+    if (cd "$ROOT" && pocketdeploy install --latest --serial "$SERIAL"); then
+      ok "instalado con PocketDeploy en $SERIAL"
+      if [[ "$LAUNCH_APP" == "1" ]]; then
+        (cd "$ROOT" && pocketdeploy launch --serial "$SERIAL" >/dev/null 2>&1) && ok "app lanzada" || true
+      fi
+      return
+    fi
+    warn "PocketDeploy install falló; probando adb install -r"
+  fi
+  adb -s "$SERIAL" install -r "$apk" >/dev/null
+  ok "instalado con adb en $SERIAL"
   if [[ "$LAUNCH_APP" == "1" ]]; then
-    adb shell monkey -p com.empanada.PoketTool -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1 || true
-    ok "app lanzada"
+    local pkg
+    pkg="$(node -e "const m=require(process.argv[1]); const p=m.builds?.packages?.[0]?.package; if(p) console.log(p)" "$ROOT/.devtools/project.json" 2>/dev/null || true)"
+    if [[ -n "$pkg" ]]; then adb -s "$SERIAL" shell monkey -p "$pkg" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1 || true; ok "app lanzada"; fi
   fi
 }
 
@@ -218,17 +163,16 @@ main() {
   check_project
   if [[ "$CHECK_ONLY" == "1" ]]; then
     section "Resultado"
-    echo "  Verificación terminada. Usa npm run design:env para levantar el entorno."
+    echo "  Verificación terminada. Usa npm run design:env para preparar dispositivo e instalar."
     return
   fi
-  [[ "$DO_PENPOT" == "1" ]] && start_penpot
-  [[ "$DO_EMULATOR" == "1" ]] && start_emulator
+  ensure_device
   [[ "$DO_BUILD" == "1" ]] && build_apk
   [[ "$DO_INSTALL" == "1" ]] && install_apk
   section "Siguiente"
-  echo "  1. Abre $PENPOT_URL y el archivo Pockettool."
-  echo "  2. Abre el plugin de Penpot para reconectar el MCP."
-  echo "  3. Restaura el snapshot con docs/design/penpot-backup.md si hace falta."
+  echo "  1. BoardLab: boardlab serve --port 8788 → http://127.0.0.1:8788"
+  echo "  2. Propuestas: boardlab work status / boardlab work diff"
+  echo "  3. PocketDeploy: pocketdeploy serve --port 8787 (QR/PWA)"
 }
 
 main "$@"

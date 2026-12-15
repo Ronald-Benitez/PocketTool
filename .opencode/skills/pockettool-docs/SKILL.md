@@ -26,7 +26,8 @@ description: Mantiene y audita la documentación de PocketTool sin duplicar regl
 - **Procedimiento repetible:** skill.
 - **Atajo de invocación:** comando.
 - **Explicación larga o histórica:** `docs/` o `docs/legacy/`.
-- **Diseño y Penpot:** `docs/design/` y skill `pockettool-design`.
+- **Diseño y builds:** `design/boardlab/` (BoardLab, skill `pockettool-design`)
+  y PocketDeploy (skill `pockettool-builds`). Penpot queda como archivo histórico.
 - **Estado y fase activa:** `docs/phases.md`.
 - **Esquema:** `docs/schema.md` generado; no editar.
 

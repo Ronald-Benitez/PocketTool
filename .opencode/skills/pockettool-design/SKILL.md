@@ -1,66 +1,68 @@
 ---
 name: pockettool-design
-description: Mantiene el espejo de diseño en Penpot, audita paridad con la app y prepara propuestas visuales antes de que el builder implemente. Úsala para bloques de diseño, cambios visibles, tokens/componentes, flows o mantenimiento de docs/design.
+description: Mantiene el diseño activo de PocketTool en BoardLab (design/boardlab), prepara propuestas comparables actual vs propuesto y audita paridad con la app usando PocketDeploy/ADB. Úsala para cambios visibles, tableros, tokens, componentes, interacciones, ledger o inventario.
 ---
 
 # PocketTool Design
 
 ## Modo plan
 
-1. Lee `docs/design/AGENTS.md`, `overview.md` e `board-inventory.md`; busca el
-   bloque y las pantallas afectadas.
-2. Recorre la app en emulador (claro/oscuro) y lee la pantalla, tabs, modales y
-   textos reales.
-3. Define tableros nuevos, nombres, estados, datos de ejemplo y si toca tokens o
-   componentes del kit.
-4. Enumera interacciones/flows y qué enlaces quedarán pendientes.
-5. Entrega el plan y espera aprobación; no edites Penpot ni código.
+1. Lee `docs/design/AGENTS.md`, `design/boardlab/review/ledger.json` e
+   `design/boardlab/review/inventory.md`; ubica el bloque y las pantallas.
+2. Observa la app real en el **teléfono físico** conectado (`pocketdeploy
+   devices` / `adb devices`) en claro y oscuro, con datos representativos. Si no
+   hay teléfono, usa el emulador solo como fallback.
+3. Define tableros nuevos o cambios: ids existentes, estados, datos de ejemplo,
+   tokens, componentes del kit e interacciones.
+4. Escribe el plan: tableros afectados, cambios de copy/UI, interacciones,
+   pruebas de paridad y ayuda visible.
+5. Entrega el plan y espera aprobación; no edites tableros ni código todavía.
 
 ## Modo build
 
-1. Verifica Docker/Penpot/MCP y que el archivo `Pockettool` esté abierto en el
-   plugin. Comprueba `adb devices`: si hay un teléfono conectado, úsalo antes
-   de levantar el emulador.
-2. Ejecuta la API **solo** con `tools.penpot.execute_code({ code })`; si usas
-   `penpot` suelto en Code Mode verás `undefined` y no es un plugin caído.
-3. Trabaja en `Bright` y `Dark`; usa la página `Propuestas` solo para propuestas.
-4. Construye el tablero con tokens, textos reales y el kit de `src/ui`; respeta
-   la convención `NN · Sección`, `NNb · Tab`, `NNc · Modal`, `NNd · Estado`.
-5. Conecta drawer, tabs, botones, overlays y cierres; deja un flow por página.
-6. Exporta PNG y compara con la captura; corrige jerarquía, espaciado, color y
-   truncamientos.
-7. Actualiza `docs/design/board-inventory.md`, el plan de la fase vigente y la
-   ayuda si cambió algo visible.
-8. Registra defectos de app en la sección Hallazgos del plan de la fase vigente;
-   no los corrijas desde el diseño.
-9. Ejecuta `npm run docs:audit` y recorre el flow en visualización.
-10. Al cerrar fase o antes de un cambio grande, exporta el `.penpot` a
-    `docs/design/penpot/` y valídalo con `unzip -t`; ver `penpot-backup.md`.
-
-## Paridad y builder
-
-- El diseño aprobado es la referencia del builder; el código sigue siendo la
-  fuente de verdad y el builder actualiza app, pruebas y ayuda.
-- Verifica con `docs/design/parity-checklist.md` antes de autorizar la
-  implementación.
-- Un cambio visual debe actualizar diseño y app en la misma fase; si no, queda
-  como deuda explícita.
+1. Verifica las herramientas: `boardlab validate` y `boardlab work status`.
+   BoardLab se descarga de <https://github.com/Ronald-Benitez/BoardLab>;
+   PocketDeploy de <https://github.com/Ronald-Benitez/pocketdeploy>.
+2. Abre una propuesta revisable antes de editar:
+   `boardlab work start --title "..." --note "..."` y marca el foco con
+   `boardlab work focus <boardId> [nodeId]`.
+3. Edita el workspace `design/boardlab/` por JSON/CLI/API/MCP o con
+   `boardlab serve --port 8788` (editor visual). Un tablero existe una vez:
+   claro/oscuro son temas de tokens (`themes/*.json`), no tableros duplicados.
+4. Reutiliza tokens y el kit `design/boardlab/components/` (botones, campo,
+   card, badge, list.row) con props/overrides; evita estilos duplicados.
+5. Conecta interacciones con destinos existentes: `navigate`,
+   `open-overlay`, `close-overlay`, `back`; sin duplicados. Actualiza drawer,
+   tabs, formularios, modales y cierres cuando aplique.
+6. Valida con `boardlab validate` y `boardlab audit <boardId>`; corrige
+   ocultos/fuera de tablero/superposiciones reales o justifica el aceptado.
+7. Compara con la app: captura en teléfono físico con `pocketdeploy shot
+   --serial <serial>` o `boardlab app-shot --serial <serial>` y ejecuta
+   `boardlab parity <boardId> --serial <serial> --theme light` (y `dark`).
+   Revisa `report.json`/`diff.png` y corrige o documenta.
+8. Actualiza `design/boardlab/review/ledger.json` (divergencias `fixed` o
+   `accepted` con motivo/evidencia) y `boardlab inventory --out
+   design/boardlab/review/inventory.md` si cambió el inventario.
+9. El builder implementa el cambio en la app con plan aprobado; el código es la
+   fuente de verdad y actualiza pruebas/ayuda en el mismo cambio.
+10. Si hay propuesta en curso, revisa `boardlab work status` / `work diff` y el
+    panel **En desarrollo** / modal **Actual vs propuesto** antes de cerrar.
+    `boardlab work stop` al terminar.
+11. Ejecuta `npm run docs:audit` y reporta tableros, auditoría, paridad y
+    pendientes.
 
 ## Reglas
 
-- No inventes campos, cuentas ni datos; usa solo columnas existentes.
-- No uses glass; superficies sólidas y tokens.
-- La pill de grupo global vive en la cabecera; no dupliques selectores.
-- `removeInteraction` solo actúa en la página activa; abre la página antes de
-  limpiar y verifica aparte.
-- Limpia interacciones heredadas al clonar y deja solo los flows de producto.
+- No uses Penpot ni Docker/Penpot/MCP; el snapshot histórico no es dependencia.
+- No inventes campos, cuentas ni estados; el código y la app mandan.
+- Superficies sólidas, sin glass; pill de grupo en cabecera.
+- Un cambio visual aprobado se implementa en la app; si no, queda deuda en el
+  plan/ledger.
 
 ## Referencias
 
 - `docs/design/AGENTS.md`
-- `docs/design/overview.md`
-- `docs/design/penpot-workflow.md`
-- `docs/design/board-inventory.md`
-- `docs/design/parity-checklist.md`
-- `docs/design/penpot-backup.md`
-- `docs/legacy/fase-25-penpot.md`
+- `design/boardlab/review/ledger.json`
+- `design/boardlab/review/inventory.md`
+- `design/boardlab/components/README.md`
+- BoardLab: <https://github.com/Ronald-Benitez/BoardLab>

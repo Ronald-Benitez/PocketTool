@@ -11,7 +11,7 @@ zona segura, guion, Moderación y pitfalls) antes de empezar.
 1. FableCut: `~/Documents/projects/FableCut/FableCut`, editor en 7777 y MCP
    `mcp-server.js`. Comprueba `fablecut_status`.
 2. Proyecto 1080×1920@30 con PNG de `docs/design/playstore/en|es`; datos
-   inventados, nunca el backup real. V1 fondos, V2 teléfonos, V3 textos, A1
+   ficticios, nunca datos reales del usuario. V1 fondos, V2 teléfonos, V3 textos, A1
    música. Texto dentro de 120…780 bajo y=840; teléfono a la izquierda.
 3. Moderación: en español evita “crédito”, “límite”, “disponible”, “préstamo”,
    “Gratis”, “sin rastreo” y “nada se comparte”; sin VISA/Mastercard. Usa

@@ -15,10 +15,11 @@ El estado vigente, la fase activa y el histórico viven en
 
 ## Mapa de contexto
 
-| Necesitas | Lee | Skill / comando |
+| Necesitas | Lee | Herramienta / skill / comando |
 | --- | --- | --- |
 | Nueva funcionalidad o cambio grande | `docs/README.md` | `/nueva-funcionalidad` |
-| Diseño, Penpot, paridad o inventario | `docs/design/AGENTS.md`, `docs/design/overview.md` | `pockettool-design` |
+| Diseño, propuestas, paridad o inventario | `docs/design/AGENTS.md`, `design/boardlab/` | BoardLab · `pockettool-design` · `/paridad-diseno` |
+| Builds, APK, dispositivo, LAN y QA | `.devtools/project.json`, `dist/pocketdeploy/AGENTS.md` | PocketDeploy · `pockettool-builds` · `/publicar-apk` |
 | UI, tema, formularios, modales, filtros | `src/ui/AGENTS.md`, `docs/architecture/ui.md` | `pockettool-ui` |
 | Esquema, migraciones, ORM, repositorios | `src/db/AGENTS.md`, `docs/database.md` | `pockettool-db` |
 | Dominio, dinero, presupuestos, créditos | `src/domain/AGENTS.md`, `docs/architecture/domains.md` | `pockettool-domain` |
@@ -27,20 +28,28 @@ El estado vigente, la fase activa y el histórico viven en
 | Registros y operaciones con dinero | `src/db/AGENTS.md` | `pockettool-records` |
 | Notas de Play y novedades in-app | `src/release-notes/AGENTS.md` | `pockettool-release` |
 | Experiencia, flags y dependencias | `docs/architecture/features.md`, `docs/architecture/dependencies.md` | `pockettool-ui` |
-| Entorno, emulador, build y APK | `docs/design/penpot-backup.md` | `npm run design:env` |
-| Builds con PocketDeploy y diseño con BoardLab | `.devtools/project.json` | `dist/AGENTS.md` de cada tool |
+| Entorno local, build y fallback | `scripts/design-env.sh` | `/entorno-diseno` · `npm run design:env` |
 | Verificación y cierre | `docs/README.md` | `/verificar`, `/cerrar-fase` |
 | Auditar documentación | `docs/README.md` | `/docs-audit` |
 | Histórico de fases | `docs/legacy/AGENTS.md` | — |
 
 ## Herramientas conectadas
 
-- `.devtools/project.json` conecta PocketTool con PocketDeploy (builds) y
-  BoardLab (diseño). Es el único archivo de herramientas versionado.
-- El estado local de ambas herramientas vive en `.devtools/local/` (ignorado
-  por Git). El diseño de BoardLab vive en `design/boardlab/`.
-- Un agente puede trabajar desde esta carpeta usando los CLI `pocketdeploy` y
-  `boardlab` con `--json`, sin entrar a los repos de las herramientas.
+- `.devtools/project.json` conecta PocketTool con **PocketDeploy** (builds,
+  LAN/QR/PWA y ADB: <https://github.com/Ronald-Benitez/pocketdeploy>) y
+  **BoardLab** (diseño, propuestas, paridad y presentación:
+  <https://github.com/Ronald-Benitez/BoardLab>). Es el único archivo de
+  herramientas versionado.
+- El diseño activo vive en `design/boardlab/` (workspace JSON, temas,
+  componentes, interacciones, ledger e inventario). El estado local de ambas
+  herramientas vive en `.devtools/local/` (ignorado por Git).
+- Usa `boardlab` y `pocketdeploy` con `--json` desde esta carpeta; ambos tienen
+  MCP opcional (`boardlab mcp`, `pocketdeploy mcp`).
+- **Dispositivo primero:** para QA visual, capturas o instalación usa el
+  teléfono físico conectado (`adb devices` / `pocketdeploy devices`). El
+  emulador es solo fallback si no hay dispositivo físico y no es requisito.
+- **Penpot está retirado del flujo activo:** su snapshot y documentos
+  `docs/design/penpot-*` son archivo histórico; no requieras Docker/Penpot/MCP.
 
 ## Reglas globales
 
@@ -57,8 +66,12 @@ El estado vigente, la fase activa y el histórico viven en
 - **Errores:** envuelve con `mapDatabaseError` y lanza `DatabaseMappedError` con
   código explícito. La UI traduce `dbErrors.<code>` y muestra el detalle real en
   `__DEV__`; nunca muestres “la acción no se pudo completar”.
-- **Cambios visibles:** actualiza la ayuda bilingüe y el diseño
-  (`board-inventory.md`/paridad) en el mismo cambio.
+- **Cambios visibles:** actualiza la ayuda bilingüe y el diseño en BoardLab
+  (`design/boardlab/`, ledger/inventario, `boardlab validate`) en el mismo
+  cambio. Si el código y el diseño discrepan, gana el código.
+- **Propuestas de diseño:** usa `boardlab work start/focus/status/diff`; el
+  editor resalta cambios y compara actual vs propuesto. No inventes campos ni
+  estados: el código de la app manda.
 - **Plataformas:** Android e iOS. Web no es objetivo de soporte; no agregues
   ramas, polyfills ni fallbacks para web.
 - **Parches:** `patches/` contiene el workaround de Expo Router para
@@ -75,8 +88,9 @@ El estado vigente, la fase activa y el histórico viven en
 
 Antes de cerrar o entregar: `npm run typecheck`, `npm run test:db`, `npm test`,
 `npm run lint` y `npm run docs:audit`; `npm run doctor` en cierres y cambios de
-Expo. `npm run db:generate` es obligatorio tras editar
-`src/db/schema/tables.ts`. Detalle: `/verificar` y skill
+Expo. Si tocas diseño: `boardlab validate` y `boardlab audit`; si tocas builds o
+dispositivo: `pocketdeploy doctor --serial <serial>`. `npm run db:generate` es
+obligatorio tras editar `src/db/schema/tables.ts`. Detalle: `/verificar` y skill
 `pockettool-phase-close`.
 
 El índice completo de documentación vive en [`docs/README.md`](docs/README.md).
