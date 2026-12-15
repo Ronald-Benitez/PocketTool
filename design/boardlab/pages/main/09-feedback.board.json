@@ -514,6 +514,19 @@
       }
     ]
   },
-  "interactions": [],
-  "rev": 1
+  "interactions": [
+    {
+      "from": "n32",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "09b-dialogo"
+    },
+    {
+      "from": "n33",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "09b-dialogo"
+    }
+  ],
+  "rev": 2
 }

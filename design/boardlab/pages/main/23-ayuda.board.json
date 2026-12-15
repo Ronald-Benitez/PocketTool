@@ -997,6 +997,205 @@
       }
     ]
   },
-  "interactions": [],
-  "rev": 2
+  "interactions": [
+    {
+      "from": "n6",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "11-drawer"
+    },
+    {
+      "from": "n9",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n10",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n11",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n13",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n21",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "23d-ayuda-novedades"
+    },
+    {
+      "from": "n22",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "23d-ayuda-novedades"
+    },
+    {
+      "from": "n24",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "23d-ayuda-novedades"
+    },
+    {
+      "from": "n28",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "23b-ayuda-tema"
+    },
+    {
+      "from": "n29",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "23b-ayuda-tema"
+    },
+    {
+      "from": "n31",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "23b-ayuda-tema"
+    },
+    {
+      "from": "n34",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "23b-ayuda-tema"
+    },
+    {
+      "from": "n35",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "23b-ayuda-tema"
+    },
+    {
+      "from": "n37",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "23b-ayuda-tema"
+    },
+    {
+      "from": "n40",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "23b-ayuda-tema"
+    },
+    {
+      "from": "n41",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "23b-ayuda-tema"
+    },
+    {
+      "from": "n43",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "23b-ayuda-tema"
+    },
+    {
+      "from": "n47",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "23b-ayuda-tema"
+    },
+    {
+      "from": "n48",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "23b-ayuda-tema"
+    },
+    {
+      "from": "n50",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "23b-ayuda-tema"
+    },
+    {
+      "from": "n53",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "23b-ayuda-tema"
+    },
+    {
+      "from": "n54",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "23b-ayuda-tema"
+    },
+    {
+      "from": "n56",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "23b-ayuda-tema"
+    },
+    {
+      "from": "n59",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "23f-ayuda-flujo-ia"
+    },
+    {
+      "from": "n61",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "23f-ayuda-flujo-ia"
+    },
+    {
+      "from": "n62",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "23f-ayuda-flujo-ia"
+    },
+    {
+      "from": "n63",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "23f-ayuda-flujo-ia"
+    },
+    {
+      "from": "n64",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "23f-ayuda-flujo-ia"
+    },
+    {
+      "from": "n66",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "23g-ayuda-compartir-todo"
+    },
+    {
+      "from": "n67",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "23g-ayuda-compartir-todo"
+    },
+    {
+      "from": "n68",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "23g-ayuda-compartir-todo"
+    },
+    {
+      "from": "n69",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "23g-ayuda-compartir-todo"
+    },
+    {
+      "from": "n70",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "23g-ayuda-compartir-todo"
+    }
+  ],
+  "rev": 3
 }

@@ -836,6 +836,73 @@
       }
     ]
   },
-  "interactions": [],
-  "rev": 2
+  "interactions": [
+    {
+      "from": "n6",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "11-drawer"
+    },
+    {
+      "from": "n12",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "19b-nueva-lista"
+    },
+    {
+      "from": "n13",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "19b-nueva-lista"
+    },
+    {
+      "from": "n28",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "19e-escanear"
+    },
+    {
+      "from": "n29",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "19e-escanear"
+    },
+    {
+      "from": "n30",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "19e-escanear"
+    },
+    {
+      "from": "n34",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "19h-eliminar-lista"
+    },
+    {
+      "from": "n53",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n54",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n55",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n57",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    }
+  ],
+  "rev": 3
 }

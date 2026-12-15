@@ -1187,6 +1187,109 @@
       }
     ]
   },
-  "interactions": [],
-  "rev": 1
+  "interactions": [
+    {
+      "from": "n6",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "11-drawer"
+    },
+    {
+      "from": "n9",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n10",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n11",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n12",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n13",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n24",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26j-agente"
+    },
+    {
+      "from": "n56",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26j-agente"
+    },
+    {
+      "from": "n57",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26j-agente"
+    },
+    {
+      "from": "n59",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26l-agente-desactualizado"
+    },
+    {
+      "from": "n60",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26l-agente-desactualizado"
+    },
+    {
+      "from": "n63",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26-datos-e-ia-exportar"
+    },
+    {
+      "from": "n64",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26-datos-e-ia-exportar"
+    },
+    {
+      "from": "n65",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26e-importar"
+    },
+    {
+      "from": "n66",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26e-importar"
+    },
+    {
+      "from": "n67",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26j-agente"
+    },
+    {
+      "from": "n68",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26j-agente"
+    }
+  ],
+  "rev": 2
 }

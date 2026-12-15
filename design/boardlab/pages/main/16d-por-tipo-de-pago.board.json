@@ -681,6 +681,61 @@
       }
     ]
   },
-  "interactions": [],
-  "rev": 2
+  "interactions": [
+    {
+      "from": "n6",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "11-drawer"
+    },
+    {
+      "from": "n39",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "16-resumen"
+    },
+    {
+      "from": "n40",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "16b-por-metodo"
+    },
+    {
+      "from": "n41",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "16c-por-categoria"
+    },
+    {
+      "from": "n42",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "16d-por-tipo-de-pago"
+    },
+    {
+      "from": "n43",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n44",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n45",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n47",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    }
+  ],
+  "rev": 3
 }

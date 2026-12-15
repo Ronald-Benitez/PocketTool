@@ -571,6 +571,32 @@
       }
     ]
   },
-  "interactions": [],
-  "rev": 2
+  "interactions": [
+    {
+      "from": "n2",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "n34",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "n35",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "n36",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "n37",
+      "trigger": "click",
+      "action": "close-overlay"
+    }
+  ],
+  "rev": 3
 }

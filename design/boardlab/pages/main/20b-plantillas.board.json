@@ -612,6 +612,73 @@
       }
     ]
   },
-  "interactions": [],
-  "rev": 2
+  "interactions": [
+    {
+      "from": "n6",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "11-drawer"
+    },
+    {
+      "from": "n9",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n10",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n11",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n13",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n17",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "20d-plantilla"
+    },
+    {
+      "from": "n24",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "20d-plantilla"
+    },
+    {
+      "from": "n31",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "20d-plantilla"
+    },
+    {
+      "from": "n38",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "20d-plantilla"
+    },
+    {
+      "from": "n41",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "20d-plantilla"
+    },
+    {
+      "from": "n42",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "20d-plantilla"
+    }
+  ],
+  "rev": 3
 }

@@ -272,6 +272,34 @@
       }
     ]
   },
-  "interactions": [],
-  "rev": 1
+  "interactions": [
+    {
+      "from": "n2",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "n13",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "n14",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "n16",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26e-importar"
+    },
+    {
+      "from": "n17",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26e-importar"
+    }
+  ],
+  "rev": 2
 }

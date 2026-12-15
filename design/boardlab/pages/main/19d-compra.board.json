@@ -616,6 +616,34 @@
       }
     ]
   },
-  "interactions": [],
-  "rev": 2
+  "interactions": [
+    {
+      "from": "n2",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "n37",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "n38",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "n39",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "19j-compras-cerrada"
+    },
+    {
+      "from": "n40",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "19j-compras-cerrada"
+    }
+  ],
+  "rev": 3
 }

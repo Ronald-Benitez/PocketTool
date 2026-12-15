@@ -892,6 +892,55 @@
       }
     ]
   },
-  "interactions": [],
-  "rev": 4
+  "interactions": [
+    {
+      "from": "n6",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "11-drawer"
+    },
+    {
+      "from": "n8",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n9",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n10",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n12",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n77",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "28f-recordatorios-editar"
+    },
+    {
+      "from": "n95",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "28g-recordatorios-eliminar"
+    },
+    {
+      "from": "n97",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "28f-recordatorios-editar"
+    }
+  ],
+  "rev": 5
 }

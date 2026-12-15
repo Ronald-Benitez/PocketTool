@@ -893,6 +893,73 @@
       }
     ]
   },
-  "interactions": [],
-  "rev": 2
+  "interactions": [
+    {
+      "from": "n6",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "11-drawer"
+    },
+    {
+      "from": "n53",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "14-compromisos"
+    },
+    {
+      "from": "n54",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "14b-financiamientos"
+    },
+    {
+      "from": "n55",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "14c-por-tipo-de-registro"
+    },
+    {
+      "from": "n56",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "14d-por-metodo"
+    },
+    {
+      "from": "n57",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "14e-por-categoria"
+    },
+    {
+      "from": "n58",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "14f-por-tipo-de-pago"
+    },
+    {
+      "from": "n59",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n60",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n61",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n63",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    }
+  ],
+  "rev": 3
 }

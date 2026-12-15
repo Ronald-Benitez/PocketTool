@@ -672,6 +672,46 @@
       }
     ]
   },
-  "interactions": [],
-  "rev": 2
+  "interactions": [
+    {
+      "from": "n2",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "n38",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "19c-articulo"
+    },
+    {
+      "from": "n39",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "19c-articulo"
+    },
+    {
+      "from": "n41",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "n42",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "n43",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "19d-compra"
+    },
+    {
+      "from": "n44",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "19d-compra"
+    }
+  ],
+  "rev": 3
 }

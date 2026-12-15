@@ -407,6 +407,31 @@
       }
     ]
   },
-  "interactions": [],
-  "rev": 1
+  "interactions": [
+    {
+      "from": "n7",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n13",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "27g-ajustes-widgets"
+    },
+    {
+      "from": "n19",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "27g-ajustes-widgets"
+    },
+    {
+      "from": "n25",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "12-inicio"
+    }
+  ],
+  "rev": 2
 }

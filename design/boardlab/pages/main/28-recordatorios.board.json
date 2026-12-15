@@ -1048,6 +1048,97 @@
       }
     ]
   },
-  "interactions": [],
-  "rev": 2
+  "interactions": [
+    {
+      "from": "n6",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "11-drawer"
+    },
+    {
+      "from": "n8",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n9",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n10",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n12",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n14",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "28-recordatorios"
+    },
+    {
+      "from": "n16",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "28b-recordatorios-filtros"
+    },
+    {
+      "from": "n18",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "28b-recordatorios-filtros"
+    },
+    {
+      "from": "n20",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "28b-recordatorios-filtros"
+    },
+    {
+      "from": "n29",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "28h-recordatorios-notificaciones"
+    },
+    {
+      "from": "n30",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "28f-recordatorios-editar"
+    },
+    {
+      "from": "n67",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "28h-recordatorios-notificaciones"
+    },
+    {
+      "from": "n68",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "28h-recordatorios-notificaciones"
+    },
+    {
+      "from": "n69",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "28h-recordatorios-notificaciones"
+    },
+    {
+      "from": "n70",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "28e-recordatorios-nuevo"
+    }
+  ],
+  "rev": 3
 }

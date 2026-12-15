@@ -425,6 +425,67 @@
       }
     ]
   },
-  "interactions": [],
-  "rev": 2
+  "interactions": [
+    {
+      "from": "n6",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "11-drawer"
+    },
+    {
+      "from": "n9",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n10",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n11",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n13",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n20",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "22b-cierre-editor"
+    },
+    {
+      "from": "n24",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "22b-cierre-editor"
+    },
+    {
+      "from": "n25",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "22b-cierre-editor"
+    },
+    {
+      "from": "n28",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "22-cierre"
+    },
+    {
+      "from": "n29",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "22-cierre"
+    }
+  ],
+  "rev": 3
 }

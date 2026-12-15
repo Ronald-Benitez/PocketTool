@@ -830,6 +830,43 @@
       }
     ]
   },
-  "interactions": [],
-  "rev": 2
+  "interactions": [
+    {
+      "from": "n6",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "24-ajustes"
+    },
+    {
+      "from": "n8",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n36",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "23-ayuda"
+    },
+    {
+      "from": "n37",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "23-ayuda"
+    },
+    {
+      "from": "n51",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "27h-widget-recordatorios"
+    },
+    {
+      "from": "n56",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "27h-widget-recordatorios"
+    }
+  ],
+  "rev": 3
 }

@@ -617,6 +617,97 @@
       }
     ]
   },
-  "interactions": [],
-  "rev": 1
+  "interactions": [
+    {
+      "from": "n6",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "11-drawer"
+    },
+    {
+      "from": "n9",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n10",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n11",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n12",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n13",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n33",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26e-importar"
+    },
+    {
+      "from": "n34",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26e-importar"
+    },
+    {
+      "from": "n35",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26e-importar"
+    },
+    {
+      "from": "n38",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26-datos-e-ia-exportar"
+    },
+    {
+      "from": "n39",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26-datos-e-ia-exportar"
+    },
+    {
+      "from": "n40",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26e-importar"
+    },
+    {
+      "from": "n41",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26e-importar"
+    },
+    {
+      "from": "n42",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26j-agente"
+    },
+    {
+      "from": "n43",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26j-agente"
+    }
+  ],
+  "rev": 2
 }

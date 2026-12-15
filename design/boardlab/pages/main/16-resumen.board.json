@@ -1451,6 +1451,67 @@
       }
     ]
   },
-  "interactions": [],
-  "rev": 2
+  "interactions": [
+    {
+      "from": "n6",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "11-drawer"
+    },
+    {
+      "from": "n43",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "20-presupuestos"
+    },
+    {
+      "from": "n93",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "16-resumen"
+    },
+    {
+      "from": "n94",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "16b-por-metodo"
+    },
+    {
+      "from": "n95",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "16c-por-categoria"
+    },
+    {
+      "from": "n96",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "16d-por-tipo-de-pago"
+    },
+    {
+      "from": "n97",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n98",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n99",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n101",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    }
+  ],
+  "rev": 3
 }

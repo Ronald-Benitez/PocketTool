@@ -747,6 +747,73 @@
       }
     ]
   },
-  "interactions": [],
-  "rev": 2
+  "interactions": [
+    {
+      "from": "n6",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "11-drawer"
+    },
+    {
+      "from": "n11",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "13h-metodo"
+    },
+    {
+      "from": "n44",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "13-registros"
+    },
+    {
+      "from": "n45",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "13b-metodos"
+    },
+    {
+      "from": "n46",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "13c-categorias"
+    },
+    {
+      "from": "n47",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "13d-tipos-de-pago"
+    },
+    {
+      "from": "n48",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "13e-tipos-de-registro"
+    },
+    {
+      "from": "n49",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n50",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n51",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n53",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    }
+  ],
+  "rev": 3
 }

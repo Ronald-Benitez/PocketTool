@@ -1282,6 +1282,151 @@
       }
     ]
   },
-  "interactions": [],
-  "rev": 2
+  "interactions": [
+    {
+      "from": "n6",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "11-drawer"
+    },
+    {
+      "from": "n9",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n10",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n11",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n13",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n17",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "21h-vehiculo"
+    },
+    {
+      "from": "n18",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "21h-vehiculo"
+    },
+    {
+      "from": "n19",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "21h-vehiculo"
+    },
+    {
+      "from": "n37",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "21e-carga-de-combustible"
+    },
+    {
+      "from": "n38",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "21e-carga-de-combustible"
+    },
+    {
+      "from": "n39",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "21f-mantenimiento"
+    },
+    {
+      "from": "n40",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "21f-mantenimiento"
+    },
+    {
+      "from": "n41",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "21g-recordatorio"
+    },
+    {
+      "from": "n44",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "21f-mantenimiento"
+    },
+    {
+      "from": "n53",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "21e-carga-de-combustible"
+    },
+    {
+      "from": "n67",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "21g-recordatorio"
+    },
+    {
+      "from": "n80",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "21-vehiculo"
+    },
+    {
+      "from": "n81",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "21-vehiculo"
+    },
+    {
+      "from": "n82",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "21b-combustible"
+    },
+    {
+      "from": "n83",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "21b-combustible"
+    },
+    {
+      "from": "n84",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "21c-mantenimiento"
+    },
+    {
+      "from": "n85",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "21c-mantenimiento"
+    },
+    {
+      "from": "n86",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "21d-recordatorios"
+    },
+    {
+      "from": "n87",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "21d-recordatorios"
+    }
+  ],
+  "rev": 3
 }

@@ -591,6 +591,151 @@
       }
     ]
   },
-  "interactions": [],
-  "rev": 1
+  "interactions": [
+    {
+      "from": "n6",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "11-drawer"
+    },
+    {
+      "from": "n9",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "25e-selector-de-bolsa"
+    },
+    {
+      "from": "n10",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "25e-selector-de-bolsa"
+    },
+    {
+      "from": "n11",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "25e-selector-de-bolsa"
+    },
+    {
+      "from": "n12",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "25e-selector-de-bolsa"
+    },
+    {
+      "from": "n13",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "25e-selector-de-bolsa"
+    },
+    {
+      "from": "n17",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "25g-nueva-bolsa"
+    },
+    {
+      "from": "n18",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "25c-bolsa"
+    },
+    {
+      "from": "n19",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "25c-bolsa"
+    },
+    {
+      "from": "n20",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "25c-bolsa"
+    },
+    {
+      "from": "n22",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "25g-nueva-bolsa"
+    },
+    {
+      "from": "n23",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "25k-confirmar-eliminacion"
+    },
+    {
+      "from": "n24",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "25c-bolsa"
+    },
+    {
+      "from": "n25",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "25c-bolsa"
+    },
+    {
+      "from": "n26",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "25c-bolsa"
+    },
+    {
+      "from": "n28",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "25g-nueva-bolsa"
+    },
+    {
+      "from": "n29",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "25k-confirmar-eliminacion"
+    },
+    {
+      "from": "n30",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "25c-bolsa"
+    },
+    {
+      "from": "n31",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "25c-bolsa"
+    },
+    {
+      "from": "n32",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "25c-bolsa"
+    },
+    {
+      "from": "n34",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "25g-nueva-bolsa"
+    },
+    {
+      "from": "n35",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "25k-confirmar-eliminacion"
+    },
+    {
+      "from": "n36",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "25g-nueva-bolsa"
+    },
+    {
+      "from": "n37",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "25g-nueva-bolsa"
+    }
+  ],
+  "rev": 2
 }

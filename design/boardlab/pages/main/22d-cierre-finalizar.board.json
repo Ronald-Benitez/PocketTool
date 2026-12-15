@@ -148,6 +148,34 @@
       }
     ]
   },
-  "interactions": [],
-  "rev": 1
+  "interactions": [
+    {
+      "from": "n2",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "n6",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "n7",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "n8",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "22-cierre"
+    },
+    {
+      "from": "n9",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "22-cierre"
+    }
+  ],
+  "rev": 2
 }

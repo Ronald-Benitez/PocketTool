@@ -110,6 +110,13 @@
       }
     ]
   },
-  "interactions": [],
-  "rev": 1
+  "interactions": [
+    {
+      "from": "n1",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "28h-recordatorios-notificaciones"
+    }
+  ],
+  "rev": 2
 }

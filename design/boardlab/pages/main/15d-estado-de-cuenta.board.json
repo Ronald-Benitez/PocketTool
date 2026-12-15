@@ -512,6 +512,34 @@
       }
     ]
   },
-  "interactions": [],
-  "rev": 1
+  "interactions": [
+    {
+      "from": "n2",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "n30",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "15e-persona-pago"
+    },
+    {
+      "from": "n31",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "15e-persona-pago"
+    },
+    {
+      "from": "n32",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "n33",
+      "trigger": "click",
+      "action": "close-overlay"
+    }
+  ],
+  "rev": 2
 }

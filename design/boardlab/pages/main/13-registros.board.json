@@ -968,6 +968,247 @@
       }
     ]
   },
-  "interactions": [],
-  "rev": 3
+  "interactions": [
+    {
+      "from": "n6",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "11-drawer"
+    },
+    {
+      "from": "n9",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n15",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "13f-filtros"
+    },
+    {
+      "from": "n16",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "13f-filtros"
+    },
+    {
+      "from": "n17",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12d-nuevo-registro"
+    },
+    {
+      "from": "n24",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "13g-editar-registro"
+    },
+    {
+      "from": "n26",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "13g-editar-registro"
+    },
+    {
+      "from": "n27",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "13g-editar-registro"
+    },
+    {
+      "from": "n28",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "13g-editar-registro"
+    },
+    {
+      "from": "n29",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "13g-editar-registro"
+    },
+    {
+      "from": "n30",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "13g-editar-registro"
+    },
+    {
+      "from": "n31",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "13g-editar-registro"
+    },
+    {
+      "from": "n33",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "13g-editar-registro"
+    },
+    {
+      "from": "n34",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "13g-editar-registro"
+    },
+    {
+      "from": "n35",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "13g-editar-registro"
+    },
+    {
+      "from": "n36",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "13g-editar-registro"
+    },
+    {
+      "from": "n37",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "13g-editar-registro"
+    },
+    {
+      "from": "n38",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "13g-editar-registro"
+    },
+    {
+      "from": "n40",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "13g-editar-registro"
+    },
+    {
+      "from": "n41",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "13g-editar-registro"
+    },
+    {
+      "from": "n42",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "13g-editar-registro"
+    },
+    {
+      "from": "n43",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "13g-editar-registro"
+    },
+    {
+      "from": "n44",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "13g-editar-registro"
+    },
+    {
+      "from": "n45",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "13g-editar-registro"
+    },
+    {
+      "from": "n47",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "13g-editar-registro"
+    },
+    {
+      "from": "n48",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "13g-editar-registro"
+    },
+    {
+      "from": "n49",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "13g-editar-registro"
+    },
+    {
+      "from": "n50",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "13g-editar-registro"
+    },
+    {
+      "from": "n51",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "13g-editar-registro"
+    },
+    {
+      "from": "n52",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "13g-editar-registro"
+    },
+    {
+      "from": "n54",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "13g-editar-registro"
+    },
+    {
+      "from": "n55",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "13g-editar-registro"
+    },
+    {
+      "from": "n56",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "13g-editar-registro"
+    },
+    {
+      "from": "n57",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "13g-editar-registro"
+    },
+    {
+      "from": "n58",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "13g-editar-registro"
+    },
+    {
+      "from": "n61",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "13-registros"
+    },
+    {
+      "from": "n66",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n67",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n68",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n70",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    }
+  ],
+  "rev": 4
 }

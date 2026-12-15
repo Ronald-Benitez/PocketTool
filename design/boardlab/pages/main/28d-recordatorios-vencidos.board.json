@@ -683,6 +683,49 @@
       }
     ]
   },
-  "interactions": [],
-  "rev": 2
+  "interactions": [
+    {
+      "from": "n7",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "11-drawer"
+    },
+    {
+      "from": "n9",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n10",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n11",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n13",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n31",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "28f-recordatorios-editar"
+    },
+    {
+      "from": "n43",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "28e-recordatorios-nuevo"
+    }
+  ],
+  "rev": 3
 }

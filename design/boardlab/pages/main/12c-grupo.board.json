@@ -257,6 +257,18 @@
       }
     ]
   },
-  "interactions": [],
-  "rev": 3
+  "interactions": [
+    {
+      "from": "12c.close",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "12c.tab.bag.label",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "25e-selector-de-bolsa"
+    }
+  ],
+  "rev": 4
 }

@@ -148,6 +148,34 @@
       }
     ]
   },
-  "interactions": [],
-  "rev": 1
+  "interactions": [
+    {
+      "from": "n2",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "n6",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "n7",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "n8",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "19-compras"
+    },
+    {
+      "from": "n9",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "19-compras"
+    }
+  ],
+  "rev": 2
 }

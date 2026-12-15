@@ -458,6 +458,25 @@
       }
     ]
   },
-  "interactions": [],
-  "rev": 1
+  "interactions": [
+    {
+      "from": "n8",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "13g-editar-registro"
+    },
+    {
+      "from": "n14",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "10b-confirmar-eliminacion"
+    },
+    {
+      "from": "n15",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "10b-confirmar-eliminacion"
+    }
+  ],
+  "rev": 2
 }

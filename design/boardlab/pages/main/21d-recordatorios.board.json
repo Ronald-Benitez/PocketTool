@@ -725,6 +725,109 @@
       }
     ]
   },
-  "interactions": [],
-  "rev": 2
+  "interactions": [
+    {
+      "from": "n6",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "11-drawer"
+    },
+    {
+      "from": "n9",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n10",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n11",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n13",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n15",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "21g-recordatorio"
+    },
+    {
+      "from": "n24",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "21g-recordatorio"
+    },
+    {
+      "from": "n32",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "21g-recordatorio"
+    },
+    {
+      "from": "n40",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "21g-recordatorio"
+    },
+    {
+      "from": "n43",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "21-vehiculo"
+    },
+    {
+      "from": "n44",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "21-vehiculo"
+    },
+    {
+      "from": "n45",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "21b-combustible"
+    },
+    {
+      "from": "n46",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "21b-combustible"
+    },
+    {
+      "from": "n47",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "21c-mantenimiento"
+    },
+    {
+      "from": "n48",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "21c-mantenimiento"
+    },
+    {
+      "from": "n49",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "21d-recordatorios"
+    },
+    {
+      "from": "n50",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "21d-recordatorios"
+    }
+  ],
+  "rev": 3
 }

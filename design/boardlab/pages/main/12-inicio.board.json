@@ -1484,6 +1484,121 @@
       }
     ]
   },
-  "interactions": [],
-  "rev": 2
+  "interactions": [
+    {
+      "from": "n6",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "11-drawer"
+    },
+    {
+      "from": "n11",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "12b-inicio-editar"
+    },
+    {
+      "from": "n12",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "12b-inicio-editar"
+    },
+    {
+      "from": "n16",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12f-info-saldo"
+    },
+    {
+      "from": "n17",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "16-resumen"
+    },
+    {
+      "from": "n32",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12g-info-pendientes"
+    },
+    {
+      "from": "n33",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "14-compromisos"
+    },
+    {
+      "from": "n47",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12h-info-presupuesto"
+    },
+    {
+      "from": "n48",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "20-presupuestos"
+    },
+    {
+      "from": "n62",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12i-info-ahorros"
+    },
+    {
+      "from": "n63",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "18-ahorros"
+    },
+    {
+      "from": "n76",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12j-info-movimientos"
+    },
+    {
+      "from": "n77",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "13-registros"
+    },
+    {
+      "from": "n98",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12d-nuevo-registro"
+    },
+    {
+      "from": "n99",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12d-nuevo-registro"
+    },
+    {
+      "from": "n100",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n101",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n102",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n104",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    }
+  ],
+  "rev": 3
 }

@@ -851,6 +851,109 @@
       }
     ]
   },
-  "interactions": [],
-  "rev": 2
+  "interactions": [
+    {
+      "from": "n6",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "11-drawer"
+    },
+    {
+      "from": "n9",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n10",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n11",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n13",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n14",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "23-ayuda"
+    },
+    {
+      "from": "n15",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "23-ayuda"
+    },
+    {
+      "from": "n45",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "23b-ayuda-tema"
+    },
+    {
+      "from": "n46",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "23b-ayuda-tema"
+    },
+    {
+      "from": "n48",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "23b-ayuda-tema"
+    },
+    {
+      "from": "n50",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "23b-ayuda-tema"
+    },
+    {
+      "from": "n51",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "23b-ayuda-tema"
+    },
+    {
+      "from": "n53",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "23b-ayuda-tema"
+    },
+    {
+      "from": "n54",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "23e-ayuda-compartir"
+    },
+    {
+      "from": "n55",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "23e-ayuda-compartir"
+    },
+    {
+      "from": "n56",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "23e-ayuda-compartir"
+    },
+    {
+      "from": "n57",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "23e-ayuda-compartir"
+    }
+  ],
+  "rev": 3
 }

@@ -756,6 +756,73 @@
       }
     ]
   },
-  "interactions": [],
-  "rev": 2
+  "interactions": [
+    {
+      "from": "n6",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "11-drawer"
+    },
+    {
+      "from": "n8",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n9",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n10",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n12",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n14",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "28-recordatorios"
+    },
+    {
+      "from": "n16",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "28b-recordatorios-filtros"
+    },
+    {
+      "from": "n24",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "28f-recordatorios-editar"
+    },
+    {
+      "from": "n25",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "28-recordatorios"
+    },
+    {
+      "from": "n48",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "28-recordatorios"
+    },
+    {
+      "from": "n50",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "28e-recordatorios-nuevo"
+    }
+  ],
+  "rev": 3
 }

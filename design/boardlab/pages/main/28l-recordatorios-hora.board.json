@@ -611,6 +611,31 @@
       }
     ]
   },
-  "interactions": [],
-  "rev": 3
+  "interactions": [
+    {
+      "from": "n6",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "24-ajustes"
+    },
+    {
+      "from": "n7",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n76",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "28l-recordatorios-hora"
+    },
+    {
+      "from": "n77",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "28l-recordatorios-hora"
+    }
+  ],
+  "rev": 4
 }

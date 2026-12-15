@@ -1518,6 +1518,415 @@
       }
     ]
   },
-  "interactions": [],
-  "rev": 1
+  "interactions": [
+    {
+      "from": "n6",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "11-drawer"
+    },
+    {
+      "from": "n9",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n10",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n11",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n12",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n13",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n22",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26k-agente-vista-previa"
+    },
+    {
+      "from": "n23",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26k-agente-vista-previa"
+    },
+    {
+      "from": "n25",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26k-agente-vista-previa"
+    },
+    {
+      "from": "n26",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26k-agente-vista-previa"
+    },
+    {
+      "from": "n28",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26k-agente-vista-previa"
+    },
+    {
+      "from": "n29",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26k-agente-vista-previa"
+    },
+    {
+      "from": "n31",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26l-agente-desactualizado"
+    },
+    {
+      "from": "n32",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26l-agente-desactualizado"
+    },
+    {
+      "from": "n42",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26k-agente-vista-previa"
+    },
+    {
+      "from": "n43",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26k-agente-vista-previa"
+    },
+    {
+      "from": "n44",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26k-agente-vista-previa"
+    },
+    {
+      "from": "n45",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26k-agente-vista-previa"
+    },
+    {
+      "from": "n47",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26k-agente-vista-previa"
+    },
+    {
+      "from": "n48",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26k-agente-vista-previa"
+    },
+    {
+      "from": "n49",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26k-agente-vista-previa"
+    },
+    {
+      "from": "n50",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26k-agente-vista-previa"
+    },
+    {
+      "from": "n52",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26k-agente-vista-previa"
+    },
+    {
+      "from": "n53",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26k-agente-vista-previa"
+    },
+    {
+      "from": "n54",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26k-agente-vista-previa"
+    },
+    {
+      "from": "n55",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26k-agente-vista-previa"
+    },
+    {
+      "from": "n57",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26k-agente-vista-previa"
+    },
+    {
+      "from": "n58",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26k-agente-vista-previa"
+    },
+    {
+      "from": "n59",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26k-agente-vista-previa"
+    },
+    {
+      "from": "n60",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26k-agente-vista-previa"
+    },
+    {
+      "from": "n62",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26k-agente-vista-previa"
+    },
+    {
+      "from": "n63",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26k-agente-vista-previa"
+    },
+    {
+      "from": "n64",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26k-agente-vista-previa"
+    },
+    {
+      "from": "n65",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26k-agente-vista-previa"
+    },
+    {
+      "from": "n67",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26m-agente-compromisos"
+    },
+    {
+      "from": "n68",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26m-agente-compromisos"
+    },
+    {
+      "from": "n69",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26m-agente-compromisos"
+    },
+    {
+      "from": "n70",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26m-agente-compromisos"
+    },
+    {
+      "from": "n72",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26m-agente-compromisos"
+    },
+    {
+      "from": "n73",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26m-agente-compromisos"
+    },
+    {
+      "from": "n74",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26m-agente-compromisos"
+    },
+    {
+      "from": "n75",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26m-agente-compromisos"
+    },
+    {
+      "from": "n77",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26n-agente-vehiculo"
+    },
+    {
+      "from": "n78",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26n-agente-vehiculo"
+    },
+    {
+      "from": "n79",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26n-agente-vehiculo"
+    },
+    {
+      "from": "n80",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26n-agente-vehiculo"
+    },
+    {
+      "from": "n82",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26n-agente-vehiculo"
+    },
+    {
+      "from": "n83",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26n-agente-vehiculo"
+    },
+    {
+      "from": "n84",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26n-agente-vehiculo"
+    },
+    {
+      "from": "n85",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26n-agente-vehiculo"
+    },
+    {
+      "from": "n87",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26k-agente-vista-previa"
+    },
+    {
+      "from": "n88",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26k-agente-vista-previa"
+    },
+    {
+      "from": "n89",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26k-agente-vista-previa"
+    },
+    {
+      "from": "n90",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26k-agente-vista-previa"
+    },
+    {
+      "from": "n92",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26k-agente-vista-previa"
+    },
+    {
+      "from": "n93",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26k-agente-vista-previa"
+    },
+    {
+      "from": "n94",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26k-agente-vista-previa"
+    },
+    {
+      "from": "n95",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26k-agente-vista-previa"
+    },
+    {
+      "from": "n97",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26k-agente-vista-previa"
+    },
+    {
+      "from": "n98",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26k-agente-vista-previa"
+    },
+    {
+      "from": "n99",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26k-agente-vista-previa"
+    },
+    {
+      "from": "n100",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26k-agente-vista-previa"
+    },
+    {
+      "from": "n103",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26-datos-e-ia-exportar"
+    },
+    {
+      "from": "n104",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26-datos-e-ia-exportar"
+    },
+    {
+      "from": "n105",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26e-importar"
+    },
+    {
+      "from": "n106",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26e-importar"
+    },
+    {
+      "from": "n107",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26j-agente"
+    },
+    {
+      "from": "n108",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26j-agente"
+    }
+  ],
+  "rev": 2
 }

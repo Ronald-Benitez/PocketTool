@@ -285,6 +285,32 @@
       }
     ]
   },
-  "interactions": [],
-  "rev": 1
+  "interactions": [
+    {
+      "from": "n2",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "n15",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "n16",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "n17",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "n18",
+      "trigger": "click",
+      "action": "close-overlay"
+    }
+  ],
+  "rev": 2
 }

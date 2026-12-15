@@ -128,6 +128,13 @@
       }
     ]
   },
-  "interactions": [],
-  "rev": 1
+  "interactions": [
+    {
+      "from": "n7",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "20-presupuestos"
+    }
+  ],
+  "rev": 2
 }

@@ -549,6 +549,85 @@
       }
     ]
   },
-  "interactions": [],
-  "rev": 6
+  "interactions": [
+    {
+      "from": "n9",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "12-inicio"
+    },
+    {
+      "from": "drawer.active.icon",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "12-inicio"
+    },
+    {
+      "from": "drawer.active.label",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "12-inicio"
+    },
+    {
+      "from": "drawer.daily.icon",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "13-registros"
+    },
+    {
+      "from": "drawer.daily.item0.label",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "13-registros"
+    },
+    {
+      "from": "drawer.daily.item1.icon",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "14-compromisos"
+    },
+    {
+      "from": "drawer.daily.item1.label",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "14-compromisos"
+    },
+    {
+      "from": "drawer.daily.item4.label",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "19-compras"
+    },
+    {
+      "from": "drawer.footer.item0.label",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "23-ayuda"
+    },
+    {
+      "from": "drawer.footer.item2.label",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "24-ajustes"
+    },
+    {
+      "from": "drawer.daily.item3.label",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "25-bolsas"
+    },
+    {
+      "from": "drawer.footer.item1.label",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26-datos-e-ia-exportar"
+    },
+    {
+      "from": "drawer.daily.item2.label",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "28-recordatorios"
+    }
+  ],
+  "rev": 7
 }

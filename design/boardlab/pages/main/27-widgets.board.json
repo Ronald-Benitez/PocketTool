@@ -407,6 +407,25 @@
       }
     ]
   },
-  "interactions": [],
-  "rev": 1
+  "interactions": [
+    {
+      "from": "n6",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "27b-resumen"
+    },
+    {
+      "from": "n14",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "27c-compras"
+    },
+    {
+      "from": "n23",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "27g-ajustes-widgets"
+    }
+  ],
+  "rev": 2
 }

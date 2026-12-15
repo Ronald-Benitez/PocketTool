@@ -1354,6 +1354,133 @@
       }
     ]
   },
-  "interactions": [],
-  "rev": 1
+  "interactions": [
+    {
+      "from": "n6",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "11-drawer"
+    },
+    {
+      "from": "n9",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n10",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n11",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n13",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n47",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26-datos-e-ia-exportar"
+    },
+    {
+      "from": "n48",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "24d-ajustes-restaurar"
+    },
+    {
+      "from": "n49",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "24d-ajustes-restaurar"
+    },
+    {
+      "from": "n63",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "24b-ajustes-grupos"
+    },
+    {
+      "from": "n64",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "24b-ajustes-grupos"
+    },
+    {
+      "from": "n65",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "24b-ajustes-grupos"
+    },
+    {
+      "from": "n71",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "24c-ajustes-respaldo"
+    },
+    {
+      "from": "n72",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "24c-ajustes-respaldo"
+    },
+    {
+      "from": "n73",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "24c-ajustes-respaldo"
+    },
+    {
+      "from": "n86",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26-datos-e-ia-exportar"
+    },
+    {
+      "from": "n89",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "27g-ajustes-widgets"
+    },
+    {
+      "from": "n90",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "27g-ajustes-widgets"
+    },
+    {
+      "from": "n91",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "27g-ajustes-widgets"
+    },
+    {
+      "from": "n92",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "28h-recordatorios-notificaciones"
+    },
+    {
+      "from": "n93",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "28h-recordatorios-notificaciones"
+    },
+    {
+      "from": "n94",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "28h-recordatorios-notificaciones"
+    }
+  ],
+  "rev": 2
 }

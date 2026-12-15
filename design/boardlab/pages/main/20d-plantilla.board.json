@@ -771,6 +771,55 @@
       }
     ]
   },
-  "interactions": [],
-  "rev": 2
+  "interactions": [
+    {
+      "from": "n1",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "20b-plantillas"
+    },
+    {
+      "from": "n4",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "20b-plantillas"
+    },
+    {
+      "from": "n5",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "20b-plantillas"
+    },
+    {
+      "from": "n45",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "11-drawer"
+    },
+    {
+      "from": "n48",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n49",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n50",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n52",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    }
+  ],
+  "rev": 3
 }

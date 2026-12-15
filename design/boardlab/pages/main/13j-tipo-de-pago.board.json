@@ -363,6 +363,32 @@
       }
     ]
   },
-  "interactions": [],
-  "rev": 1
+  "interactions": [
+    {
+      "from": "n2",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "n21",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "n22",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "n23",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "n24",
+      "trigger": "click",
+      "action": "close-overlay"
+    }
+  ],
+  "rev": 2
 }

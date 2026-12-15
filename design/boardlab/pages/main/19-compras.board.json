@@ -921,6 +921,139 @@
       }
     ]
   },
-  "interactions": [],
-  "rev": 2
+  "interactions": [
+    {
+      "from": "n6",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "11-drawer"
+    },
+    {
+      "from": "n12",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "19b-nueva-lista"
+    },
+    {
+      "from": "n13",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "19b-nueva-lista"
+    },
+    {
+      "from": "n28",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "19e-escanear"
+    },
+    {
+      "from": "n29",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "19e-escanear"
+    },
+    {
+      "from": "n30",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "19e-escanear"
+    },
+    {
+      "from": "n34",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "19b-nueva-lista"
+    },
+    {
+      "from": "n35",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "19h-eliminar-lista"
+    },
+    {
+      "from": "n42",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "19c-articulo"
+    },
+    {
+      "from": "n43",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "19i-eliminar-articulo"
+    },
+    {
+      "from": "n48",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "19c-articulo"
+    },
+    {
+      "from": "n49",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "19i-eliminar-articulo"
+    },
+    {
+      "from": "n54",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "19c-articulo"
+    },
+    {
+      "from": "n55",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "19i-eliminar-articulo"
+    },
+    {
+      "from": "n56",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "19c-articulo"
+    },
+    {
+      "from": "n57",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "19c-articulo"
+    },
+    {
+      "from": "n58",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "19g-cerrar-lista"
+    },
+    {
+      "from": "n59",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "19g-cerrar-lista"
+    },
+    {
+      "from": "n60",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n61",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n62",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n64",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    }
+  ],
+  "rev": 3
 }

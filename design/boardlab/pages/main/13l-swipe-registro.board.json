@@ -465,6 +465,31 @@
       }
     ]
   },
-  "interactions": [],
-  "rev": 2
+  "interactions": [
+    {
+      "from": "n12",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "13g-editar-registro"
+    },
+    {
+      "from": "n13",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "13g-editar-registro"
+    },
+    {
+      "from": "n22",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "10b-confirmar-eliminacion"
+    },
+    {
+      "from": "n23",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "10b-confirmar-eliminacion"
+    }
+  ],
+  "rev": 3
 }

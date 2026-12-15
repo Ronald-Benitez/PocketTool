@@ -298,6 +298,49 @@
       }
     ]
   },
-  "interactions": [],
-  "rev": 2
+  "interactions": [
+    {
+      "from": "n6",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "11-drawer"
+    },
+    {
+      "from": "n9",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "25e-selector-de-bolsa"
+    },
+    {
+      "from": "n10",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "25e-selector-de-bolsa"
+    },
+    {
+      "from": "n11",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "25e-selector-de-bolsa"
+    },
+    {
+      "from": "n12",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "25e-selector-de-bolsa"
+    },
+    {
+      "from": "n13",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "25e-selector-de-bolsa"
+    },
+    {
+      "from": "25b.create.label",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "25g-nueva-bolsa"
+    }
+  ],
+  "rev": 3
 }

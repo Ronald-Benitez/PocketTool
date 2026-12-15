@@ -413,6 +413,117 @@
       }
     ]
   },
-  "interactions": [],
-  "rev": 1
+  "interactions": [
+    {
+      "from": "n2",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "n5",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "n6",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "n7",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "n8",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "n9",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "n10",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "n11",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "n12",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "n13",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "n14",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "n15",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "n16",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "n17",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "n18",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "n19",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "n20",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "25-bolsas"
+    },
+    {
+      "from": "n21",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "25g-nueva-bolsa"
+    },
+    {
+      "from": "n22",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "25g-nueva-bolsa"
+    },
+    {
+      "from": "n24",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n25",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    }
+  ],
+  "rev": 2
 }

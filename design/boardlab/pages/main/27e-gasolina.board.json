@@ -260,6 +260,13 @@
       }
     ]
   },
-  "interactions": [],
-  "rev": 1
+  "interactions": [
+    {
+      "from": "n8",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "21e-carga-de-combustible"
+    }
+  ],
+  "rev": 2
 }
