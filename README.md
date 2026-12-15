@@ -69,6 +69,29 @@ lo que se agrega o modifica a la app; la app y su código son la fuente de verda
 - **Ledger de paridad:** [`design/boardlab/review/ledger.json`](design/boardlab/review/ledger.json).
 - **Herramienta y documentación completa:** [`../boardlab/README.md`](../boardlab/README.md).
 
+### Descargar e instalar BoardLab
+
+El editor se descarga del repositorio:
+
+```bash
+git clone https://github.com/Ronald-Benitez/BoardLab.git ~/BoardLab
+cd ~/BoardLab
+npm install
+npm link                 # deja boardlab y boardlab-mcp en PATH
+# o sin npm link:
+npm run dist
+node dist/boardlab/bin/boardlab.js --version
+```
+
+Después, desde este repo (`PocketTool`):
+
+```bash
+boardlab serve --port 8788     # abrir http://127.0.0.1:8788
+```
+
+Repositorio: <https://github.com/Ronald-Benitez/BoardLab> ·
+Documentación completa: <https://github.com/Ronald-Benitez/BoardLab/blob/main/README.md>.
+
 ### Penpot (archivo histórico)
 
 Penpot está retirado del flujo activo. El snapshot versionado

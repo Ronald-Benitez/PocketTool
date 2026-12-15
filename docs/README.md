@@ -57,6 +57,11 @@ vive en una sola capa. El procedimiento y los límites están en la skill
   aceptación app ↔ Penpot.
 - [`design/penpot-backup.md`](design/penpot-backup.md): snapshot `.penpot`,
   restauración, validación y comando `design:env`.
+- **Diseño activo:** workspace `design/boardlab/` (BoardLab). Editor:
+  <https://github.com/Ronald-Benitez/BoardLab> · documentación:
+  [`design/boardlab/components/README.md`](../design/boardlab/components/README.md)
+  y [`design/boardlab/review/inventory.md`](../design/boardlab/review/inventory.md).
+  Los documentos `design/penpot-*.md` quedan como archivo histórico.
 - [`design/playstore/README.md`](design/playstore/README.md): capturas y banner
   de Google Play en inglés y español, con datos inventados y foco en privacidad.
 - [`design/tiktok-video.md`](design/tiktok-video.md): estándares 2026, zona
