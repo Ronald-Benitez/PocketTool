@@ -141,7 +141,7 @@
       "group": "navegacion",
       "status": "in-review",
       "parity": {
-        "light": 9.36,
+        "light": 5.96,
         "dark": null
       },
       "divergences": [
@@ -160,8 +160,8 @@
           "type": "LAYOUT",
           "severity": "P1",
           "status": "open",
-          "summary": "Paridad 9.36% con app en espanol: diferencias restantes por estructura de secciones del drawer y colores/estado.",
-          "evidence": "/tmp/opencode/parity-11-es4/report.json",
+          "summary": "Paridad 5.96% con app en espanol: quedan diferencias finas de layout/tipografia/colores a clasificar.",
+          "evidence": "/tmp/opencode/parity-11-es5/report.json",
           "resolution": null
         },
         {
@@ -186,10 +186,11 @@
           "id": "11-drawer-005",
           "type": "LAYOUT",
           "severity": "P1",
-          "status": "open",
-          "summary": "Estructura del drawer desactualizada: la app agrupa en Movimiento diario / Planificacion y control / Modulos especializados con pie fijo; el tablero mantiene lista plana antigua.",
+          "status": "fixed",
+          "summary": "Estructura del drawer actualizada a secciones Movimiento diario / Planificacion y control / Modulos especializados con pie fijo.",
           "evidence": "/tmp/opencode/parity-11-es4/report.json",
-          "resolution": null
+          "resolution": "Reconstruido drawer.panel: pill activo, 5 items, 2 secciones colapsadas, pie Ayuda/Datos e IA/Configuraciones, overlay 59px; audit 0.",
+          "fixedAt": "2026-12-14"
         }
       ]
     },
