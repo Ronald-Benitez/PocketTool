@@ -482,7 +482,8 @@
           "resolution": "Estructura corregida (balance+chips, 2 tabs, filas grises); residual 9.91% por tipografia, barras de sistema y espaciado fino; chips recortados intencionalmente.",
           "fixedAt": "2026-12-14"
         }
-      ]
+      ],
+      "notes": "Barra inferior de 2 pestañas (Registros y Catálogos) con interacciones; Catálogos agrupa los 4 catálogos internos."
     },
     "13b-metodos": {
       "title": "13b · Métodos",
@@ -504,7 +505,7 @@
           "fixedAt": "2026-12-14"
         }
       ],
-      "notes": "Periodo actualizado a Diciembre 2026; textos de fecha de corte ajustados al ancho; audit 0."
+      "notes": "Header Catálogos, selector interno de 4 catálogos (Métodos de pago activo), barra de 2 pestañas e interacciones en todas las opciones."
     },
     "13c-categorias": {
       "title": "13c · Categorías",
@@ -526,7 +527,7 @@
           "fixedAt": "2026-12-14"
         }
       ],
-      "notes": "Periodo actualizado a Diciembre 2026; audit 0."
+      "notes": "Header Catálogos, selector interno de 4 catálogos (Categorías activo), barra de 2 pestañas e interacciones en todas las opciones."
     },
     "13d-tipos-de-pago": {
       "title": "13d · Tipos de pago",
@@ -548,7 +549,7 @@
           "fixedAt": "2026-12-14"
         }
       ],
-      "notes": "Periodo actualizado a Diciembre 2026; audit 0."
+      "notes": "Header Catálogos, selector interno de 4 catálogos (Tipos de pago activo), barra de 2 pestañas e interacciones en todas las opciones."
     },
     "13e-tipos-de-registro": {
       "title": "13e · Tipos de registro",
@@ -570,7 +571,7 @@
           "fixedAt": "2026-12-14"
         }
       ],
-      "notes": "Periodo actualizado a Diciembre 2026; audit 0."
+      "notes": "Header Catálogos, selector interno de 4 catálogos (Tipos de registro activo), barra de 2 pestañas e interacciones en todas las opciones."
     },
     "13f-filtros": {
       "title": "13f · Filtros",
@@ -727,7 +728,8 @@
           "resolution": "Diferencia de datos: grupo Default sin fijos en app vs ejemplo Rent; aceptado como estado ilustrativo.",
           "fixedAt": "2026-12-14"
         }
-      ]
+      ],
+      "notes": "Transacciones fijas con barra de 3 pestañas (Transacciones fijas, Financiamientos, Análisis) e interacciones."
     },
     "14b-financiamientos": {
       "title": "14b · Financiamientos",
@@ -749,7 +751,7 @@
           "fixedAt": "2026-12-14"
         }
       ],
-      "notes": "Periodo actualizado; textos Agregar financiamiento y 12 Meses ajustados al ancho; audit 0."
+      "notes": "Financiamientos con barra de 3 pestañas (Transacciones fijas, Financiamientos, Análisis) e interacciones."
     },
     "14c-por-tipo-de-registro": {
       "title": "14c · Por tipo de registro",
@@ -771,7 +773,7 @@
           "fixedAt": "2026-12-14"
         }
       ],
-      "notes": "Periodo actualizado y titulo ajustado para no solapar el group pill; audit 0."
+      "notes": "Análisis de Compromisos con selector de dimensión (Por tipo de registro activo, Por categoría, Por método de pago, Por tipo de pago) y barra de 3 pestañas."
     },
     "14d-por-metodo": {
       "title": "14d · Por método",
@@ -793,7 +795,7 @@
           "fixedAt": "2026-12-14"
         }
       ],
-      "notes": "Periodo/fechas y copy actualizados a Diciembre 2026; auditoria 0."
+      "notes": "Análisis de Compromisos con selector de dimensión (Por método de pago activo) y barra de 3 pestañas."
     },
     "14e-por-categoria": {
       "title": "14e · Por categoría",
@@ -815,7 +817,7 @@
           "fixedAt": "2026-12-14"
         }
       ],
-      "notes": "Periodo/fechas y copy actualizados a Diciembre 2026; auditoria 0."
+      "notes": "Análisis de Compromisos con selector de dimensión (Por categoría activo) y barra de 3 pestañas."
     },
     "14f-por-tipo-de-pago": {
       "title": "14f · Por tipo de pago",
@@ -837,7 +839,7 @@
           "fixedAt": "2026-12-14"
         }
       ],
-      "notes": "Periodo/fechas y copy actualizados a Diciembre 2026; auditoria 0."
+      "notes": "Análisis de Compromisos con selector de dimensión (Por tipo de pago activo) y barra de 3 pestañas."
     },
     "14g-nuevo-fijo": {
       "title": "14g · Nuevo fijo",
@@ -1013,7 +1015,7 @@
           "fixedAt": "2026-12-14"
         }
       ],
-      "notes": "Periodo/fechas y copy actualizados a Diciembre 2026; auditoria 0."
+      "notes": "Resumen con barra de 3 pestañas (Resumen, Análisis, Evolución) e interacciones."
     },
     "16b-por-metodo": {
       "title": "16b · Por método",
@@ -1035,7 +1037,7 @@
           "fixedAt": "2026-12-14"
         }
       ],
-      "notes": "Periodo/fechas y copy actualizados a Diciembre 2026; auditoria 0."
+      "notes": "Análisis de Resumen con selector de dimensión (Por método de pago activo) y barra de 3 pestañas."
     },
     "16c-por-categoria": {
       "title": "16c · Por categoría",
@@ -1057,7 +1059,7 @@
           "fixedAt": "2026-12-14"
         }
       ],
-      "notes": "Periodo/fechas y copy actualizados a Diciembre 2026; auditoria 0."
+      "notes": "Análisis de Resumen con selector de dimensión (Por categoría activo) y barra de 3 pestañas."
     },
     "16d-por-tipo-de-pago": {
       "title": "16d · Por tipo de pago",
@@ -1079,7 +1081,7 @@
           "fixedAt": "2026-12-14"
         }
       ],
-      "notes": "Periodo/fechas y copy actualizados a Diciembre 2026; auditoria 0."
+      "notes": "Análisis de Resumen con selector de dimensión (Por tipo de pago activo) y barra de 3 pestañas."
     },
     "17-creditos": {
       "title": "17 · Créditos",
@@ -1431,7 +1433,7 @@
           "fixedAt": "2026-12-14"
         }
       ],
-      "notes": "Periodo/fechas actualizados a Diciembre 2026; auditoria 0."
+      "notes": "Presupuestos con barra de 2 pestañas (Presupuestos y Plantillas) e interacciones."
     },
     "20b-plantillas": {
       "title": "20b · Plantillas",
@@ -1453,7 +1455,7 @@
           "fixedAt": "2026-12-14"
         }
       ],
-      "notes": "Periodo/fechas actualizados a Diciembre 2026; auditoria 0."
+      "notes": "Plantillas de presupuesto con barra de 2 pestañas (Presupuestos y Plantillas) e interacciones."
     },
     "20c-agregar-categoria": {
       "title": "20c · Agregar categoría",
@@ -3216,6 +3218,18 @@
       },
       "divergences": [],
       "notes": "Estado expandido de Modulos especializados con Personas y Vehiculo interactivos."
+    },
+    "16e-evolucion": {
+      "title": "16e · Evolución",
+      "kind": "view",
+      "group": "resumen",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [],
+      "notes": "Vista Evolución de Resumen: subtítulo, modos Consumo/Caja, parte Tu parte/Compartido/Total/Propio bruto, Elegir grupos, Flujo de caja por grupo y tarjetas plegadas; barra de 3 pestañas e interacciones."
     }
   }
 }

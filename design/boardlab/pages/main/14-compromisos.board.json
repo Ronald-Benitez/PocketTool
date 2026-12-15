@@ -326,7 +326,7 @@
         ]
       },
       {
-        "id": "n18",
+        "id": "14-compromisos.tabbar",
         "name": "tabbar.bg",
         "x": 0,
         "y": 858,
@@ -338,22 +338,22 @@
         },
         "children": [
           {
-            "id": "n19",
+            "id": "14-compromisos.tabbar.border",
             "name": "tabbar.border",
+            "type": "rect",
             "x": 0,
             "y": 0,
             "w": 411,
             "h": 1,
-            "type": "rect",
             "style": {
               "fill": "c-e5e7eb"
             }
           },
           {
-            "id": "n20",
+            "id": "fix.tab.fixeds",
             "name": "repeat",
             "type": "icon",
-            "x": 23,
+            "x": 55.3,
             "y": 16,
             "w": 26.4,
             "h": 26.4,
@@ -362,10 +362,10 @@
             }
           },
           {
-            "id": "n21",
+            "id": "fix.tab.financings",
             "name": "account_balance",
             "type": "icon",
-            "x": 91,
+            "x": 192.3,
             "y": 16,
             "w": 26.4,
             "h": 26.4,
@@ -374,46 +374,10 @@
             }
           },
           {
-            "id": "n22",
-            "name": "list",
+            "id": "fix.tab.analysis",
+            "name": "analytics",
             "type": "icon",
-            "x": 159,
-            "y": 16,
-            "w": 26.4,
-            "h": 26.4,
-            "style": {
-              "color": "c-6b7280"
-            }
-          },
-          {
-            "id": "n23",
-            "name": "payments",
-            "type": "icon",
-            "x": 227,
-            "y": 16,
-            "w": 26.4,
-            "h": 26.4,
-            "style": {
-              "color": "c-6b7280"
-            }
-          },
-          {
-            "id": "n24",
-            "name": "tune",
-            "type": "icon",
-            "x": 295,
-            "y": 16,
-            "w": 26.4,
-            "h": 26.4,
-            "style": {
-              "color": "c-6b7280"
-            }
-          },
-          {
-            "id": "n25",
-            "name": "receipt_long",
-            "type": "icon",
-            "x": 363,
+            "x": 329.3,
             "y": 16,
             "w": 26.4,
             "h": 26.4,
@@ -439,42 +403,6 @@
       "to": "14g-nuevo-fijo"
     },
     {
-      "from": "n20",
-      "trigger": "click",
-      "action": "navigate",
-      "to": "14-compromisos"
-    },
-    {
-      "from": "n21",
-      "trigger": "click",
-      "action": "navigate",
-      "to": "14b-financiamientos"
-    },
-    {
-      "from": "n22",
-      "trigger": "click",
-      "action": "navigate",
-      "to": "14c-por-tipo-de-registro"
-    },
-    {
-      "from": "n23",
-      "trigger": "click",
-      "action": "navigate",
-      "to": "14d-por-metodo"
-    },
-    {
-      "from": "n24",
-      "trigger": "click",
-      "action": "navigate",
-      "to": "14e-por-categoria"
-    },
-    {
-      "from": "n25",
-      "trigger": "click",
-      "action": "navigate",
-      "to": "14f-por-tipo-de-pago"
-    },
-    {
       "from": "n26",
       "trigger": "click",
       "action": "open-overlay",
@@ -497,7 +425,25 @@
       "trigger": "click",
       "action": "open-overlay",
       "to": "12c-grupo"
+    },
+    {
+      "from": "fix.tab.fixeds",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "14-compromisos"
+    },
+    {
+      "from": "fix.tab.financings",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "14b-financiamientos"
+    },
+    {
+      "from": "fix.tab.analysis",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "14c-por-tipo-de-registro"
     }
   ],
-  "rev": 3
+  "rev": 4
 }

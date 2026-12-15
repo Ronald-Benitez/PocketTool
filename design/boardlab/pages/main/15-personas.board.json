@@ -689,7 +689,13 @@
       "trigger": "click",
       "action": "open-overlay",
       "to": "12c-grupo"
+    },
+    {
+      "from": "n37",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "15-personas"
     }
   ],
-  "rev": 3
+  "rev": 4
 }

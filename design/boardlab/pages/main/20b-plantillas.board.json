@@ -5,7 +5,7 @@
   "page": "main",
   "size": {
     "w": 411,
-    "h": 760
+    "h": 780
   },
   "root": {
     "id": "root",
@@ -14,7 +14,7 @@
     "x": 0,
     "y": 0,
     "w": 411,
-    "h": 760,
+    "h": 780,
     "style": {
       "fill": "c-ffffff"
     },
@@ -609,6 +609,56 @@
             }
           }
         ]
+      },
+      {
+        "id": "20b-plantillas.tabbar",
+        "name": "tabbar.bg",
+        "x": 0,
+        "y": 724,
+        "w": 411,
+        "h": 56,
+        "type": "frame",
+        "style": {
+          "fill": "c-ffffff"
+        },
+        "children": [
+          {
+            "id": "20b-plantillas.tabbar.border",
+            "name": "tabbar.border",
+            "type": "rect",
+            "x": 0,
+            "y": 0,
+            "w": 411,
+            "h": 1,
+            "style": {
+              "fill": "c-e5e7eb"
+            }
+          },
+          {
+            "id": "budget.tab.plan",
+            "name": "pie_chart",
+            "type": "icon",
+            "x": 89.55,
+            "y": 16,
+            "w": 26.4,
+            "h": 26.4,
+            "style": {
+              "color": "c-6b7280"
+            }
+          },
+          {
+            "id": "budget.tab.templates",
+            "name": "dashboard_customize",
+            "type": "icon",
+            "x": 295.05,
+            "y": 16,
+            "w": 26.4,
+            "h": 26.4,
+            "style": {
+              "color": "c-45adbf"
+            }
+          }
+        ]
       }
     ]
   },
@@ -678,7 +728,19 @@
       "trigger": "click",
       "action": "navigate",
       "to": "20d-plantilla"
+    },
+    {
+      "from": "budget.tab.plan",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "20-presupuestos"
+    },
+    {
+      "from": "budget.tab.templates",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "20b-plantillas"
     }
   ],
-  "rev": 3
+  "rev": 4
 }

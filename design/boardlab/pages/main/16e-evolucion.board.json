@@ -1,0 +1,1125 @@
+{
+  "schema": 2,
+  "id": "16e-evolucion",
+  "title": "16e · Evolución",
+  "page": "main",
+  "size": {
+    "w": 411,
+    "h": 1236
+  },
+  "root": {
+    "id": "root",
+    "name": "16e · Evolución",
+    "type": "frame",
+    "x": 0,
+    "y": 0,
+    "w": 411,
+    "h": 1236,
+    "children": [
+      {
+        "id": "ev.time",
+        "name": "7:40",
+        "type": "text",
+        "x": 18,
+        "y": 6,
+        "w": 34,
+        "h": 19,
+        "text": "7:40",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-12-500",
+          "align": "left"
+        }
+      },
+      {
+        "id": "ev.signal",
+        "name": "signal_cellular_alt",
+        "type": "icon",
+        "x": 307,
+        "y": 5,
+        "w": 17.6,
+        "h": 17.6,
+        "style": {
+          "color": "c-1f2933"
+        }
+      },
+      {
+        "id": "ev.wifi",
+        "name": "wifi",
+        "type": "icon",
+        "x": 327,
+        "y": 5,
+        "w": 17.6,
+        "h": 17.6,
+        "style": {
+          "color": "c-1f2933"
+        }
+      },
+      {
+        "id": "ev.battery",
+        "name": "battery_full",
+        "type": "icon",
+        "x": 347,
+        "y": 5,
+        "w": 17.6,
+        "h": 17.6,
+        "style": {
+          "color": "c-1f2933"
+        }
+      },
+      {
+        "id": "ev.header",
+        "name": "header.bg",
+        "type": "frame",
+        "x": 0,
+        "y": 24,
+        "w": 411,
+        "h": 56,
+        "style": {
+          "fill": "c-ffffff"
+        },
+        "children": [
+          {
+            "id": "ev.menu",
+            "name": "menu",
+            "type": "icon",
+            "x": 16,
+            "y": 16,
+            "w": 26.4,
+            "h": 26.4,
+            "style": {
+              "color": "c-1f2933"
+            }
+          },
+          {
+            "id": "ev.title",
+            "name": "Evolución",
+            "type": "text",
+            "x": 60,
+            "y": 15,
+            "w": 180,
+            "h": 33,
+            "text": "Evolución",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-22-700",
+              "align": "left"
+            }
+          },
+          {
+            "id": "ev.group",
+            "name": "group.pill",
+            "type": "frame",
+            "x": 222,
+            "y": 16,
+            "w": 173,
+            "h": 40,
+            "style": {
+              "fill": "c-eff5f5",
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 20
+            },
+            "children": [
+              {
+                "id": "ev.group.folder",
+                "name": "folder",
+                "type": "icon",
+                "x": 10,
+                "y": 11,
+                "w": 18,
+                "h": 18,
+                "style": {
+                  "color": "c-45adbf"
+                }
+              },
+              {
+                "id": "ev.group.name",
+                "name": "group.name",
+                "type": "text",
+                "x": 34,
+                "y": 6,
+                "w": 115,
+                "h": 16,
+                "text": "Default Group",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-11-600",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "ev.group.period",
+                "name": "group.period",
+                "type": "text",
+                "x": 34,
+                "y": 22,
+                "w": 115,
+                "h": 14,
+                "text": "Diciembre 2026",
+                "style": {
+                  "color": "c-6b7280",
+                  "font": "f-roboto-9-400",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "ev.group.chevron",
+                "name": "expand_more",
+                "type": "icon",
+                "x": 151,
+                "y": 11,
+                "w": 16,
+                "h": 16,
+                "style": {
+                  "color": "c-6b7280"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ev.divider",
+        "name": "header.divider",
+        "type": "rect",
+        "x": 0,
+        "y": 80,
+        "w": 411,
+        "h": 1,
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "ev.subtitle",
+        "name": "ev.subtitle",
+        "type": "text",
+        "x": 16,
+        "y": 96,
+        "w": 380,
+        "h": 22,
+        "text": "Así se movió tu dinero en el tiempo.",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-14-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "ev.mode.consume",
+        "name": "ev.mode.consume",
+        "type": "frame",
+        "x": 16,
+        "y": 130,
+        "w": 84,
+        "h": 40,
+        "style": {
+          "fill": "c-45adbf",
+          "radius": 20
+        },
+        "children": [
+          {
+            "id": "ev.mode.consume.label",
+            "name": "Consumo",
+            "type": "text",
+            "x": 12,
+            "y": 8,
+            "w": 70,
+            "h": 22,
+            "text": "Consumo",
+            "style": {
+              "color": "c-0f172a",
+              "font": "f-roboto-14-600",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "ev.mode.cash",
+        "name": "ev.mode.cash",
+        "type": "frame",
+        "x": 108,
+        "y": 130,
+        "w": 64,
+        "h": 40,
+        "style": {
+          "stroke": "c-45adbf",
+          "strokeWidth": 1,
+          "radius": 20
+        },
+        "children": [
+          {
+            "id": "ev.mode.cash.label",
+            "name": "Caja",
+            "type": "text",
+            "x": 12,
+            "y": 8,
+            "w": 44,
+            "h": 22,
+            "text": "Caja",
+            "style": {
+              "color": "c-45adbf",
+              "font": "f-roboto-14-600",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "ev.part.mine",
+        "name": "ev.part.mine",
+        "type": "frame",
+        "x": 16,
+        "y": 182,
+        "w": 84,
+        "h": 40,
+        "style": {
+          "fill": "c-45adbf",
+          "radius": 20
+        },
+        "children": [
+          {
+            "id": "ev.part.mine.label",
+            "name": "Tu parte",
+            "type": "text",
+            "x": 12,
+            "y": 8,
+            "w": 68,
+            "h": 22,
+            "text": "Tu parte",
+            "style": {
+              "color": "c-0f172a",
+              "font": "f-roboto-14-600",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "ev.part.shared",
+        "name": "ev.part.shared",
+        "type": "frame",
+        "x": 106,
+        "y": 182,
+        "w": 106,
+        "h": 40,
+        "style": {
+          "stroke": "c-45adbf",
+          "strokeWidth": 1,
+          "radius": 20
+        },
+        "children": [
+          {
+            "id": "ev.part.shared.label",
+            "name": "Compartido",
+            "type": "text",
+            "x": 12,
+            "y": 8,
+            "w": 90,
+            "h": 22,
+            "text": "Compartido",
+            "style": {
+              "color": "c-45adbf",
+              "font": "f-roboto-14-600",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "ev.part.total",
+        "name": "ev.part.total",
+        "type": "frame",
+        "x": 218,
+        "y": 182,
+        "w": 64,
+        "h": 40,
+        "style": {
+          "stroke": "c-45adbf",
+          "strokeWidth": 1,
+          "radius": 20
+        },
+        "children": [
+          {
+            "id": "ev.part.total.label",
+            "name": "Total",
+            "type": "text",
+            "x": 12,
+            "y": 8,
+            "w": 48,
+            "h": 22,
+            "text": "Total",
+            "style": {
+              "color": "c-45adbf",
+              "font": "f-roboto-14-600",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "ev.part.gross",
+        "name": "ev.part.gross",
+        "type": "frame",
+        "x": 288,
+        "y": 182,
+        "w": 107,
+        "h": 40,
+        "style": {
+          "stroke": "c-45adbf",
+          "strokeWidth": 1,
+          "radius": 20
+        },
+        "children": [
+          {
+            "id": "ev.part.gross.label",
+            "name": "Propio bruto",
+            "type": "text",
+            "x": 12,
+            "y": 8,
+            "w": 91,
+            "h": 22,
+            "text": "Propio bruto",
+            "style": {
+              "color": "c-45adbf",
+              "font": "f-roboto-14-600",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "ev.choose.card",
+        "name": "ev.choose.card",
+        "type": "frame",
+        "x": 16,
+        "y": 238,
+        "w": 379,
+        "h": 262,
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 20
+        },
+        "children": [
+          {
+            "id": "ev.choose.title",
+            "name": "Elegir grupos",
+            "type": "text",
+            "x": 16,
+            "y": 16,
+            "w": 200,
+            "h": 26,
+            "text": "Elegir grupos",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-18-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "ev.choose.3",
+            "name": "ev.choose.3",
+            "type": "frame",
+            "x": 16,
+            "y": 52,
+            "w": 146,
+            "h": 40,
+            "style": {
+              "fill": "c-45adbf",
+              "radius": 20
+            },
+            "children": [
+              {
+                "id": "ev.choose.3.label",
+                "name": "Últimos 3 grupos",
+                "type": "text",
+                "x": 12,
+                "y": 8,
+                "w": 130,
+                "h": 22,
+                "text": "Últimos 3 grupos",
+                "style": {
+                  "color": "c-0f172a",
+                  "font": "f-roboto-14-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "ev.choose.6",
+            "name": "ev.choose.6",
+            "type": "frame",
+            "x": 170,
+            "y": 52,
+            "w": 140,
+            "h": 40,
+            "style": {
+              "fill": "c-45adbf",
+              "radius": 20
+            },
+            "children": [
+              {
+                "id": "ev.choose.6.label",
+                "name": "Últimos 6 grupos",
+                "type": "text",
+                "x": 12,
+                "y": 8,
+                "w": 124,
+                "h": 22,
+                "text": "Últimos 6 grupos",
+                "style": {
+                  "color": "c-0f172a",
+                  "font": "f-roboto-14-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "ev.choose.12",
+            "name": "ev.choose.12",
+            "type": "frame",
+            "x": 16,
+            "y": 100,
+            "w": 146,
+            "h": 40,
+            "style": {
+              "fill": "c-45adbf",
+              "radius": 20
+            },
+            "children": [
+              {
+                "id": "ev.choose.12.label",
+                "name": "Últimos 12 grupos",
+                "type": "text",
+                "x": 12,
+                "y": 8,
+                "w": 130,
+                "h": 22,
+                "text": "Últimos 12 grupos",
+                "style": {
+                  "color": "c-0f172a",
+                  "font": "f-roboto-14-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "ev.choose.select",
+            "name": "Elegir grupos",
+            "type": "text",
+            "x": 16,
+            "y": 148,
+            "w": 150,
+            "h": 18,
+            "text": "Elegir grupos",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-12-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "ev.picker",
+            "name": "ev.picker",
+            "type": "frame",
+            "x": 16,
+            "y": 172,
+            "w": 347,
+            "h": 44,
+            "style": {
+              "fill": "c-ffffff",
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 8
+            },
+            "children": [
+              {
+                "id": "ev.picker.label",
+                "name": "Default Group · 01/12/2026",
+                "type": "text",
+                "x": 12,
+                "y": 11,
+                "w": 300,
+                "h": 22,
+                "text": "Default Group · 01/12/2026",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-14-400",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "ev.picker.chevron",
+                "name": "expand_more",
+                "type": "icon",
+                "x": 316,
+                "y": 12,
+                "w": 20,
+                "h": 20,
+                "style": {
+                  "color": "c-6b7280"
+                }
+              }
+            ]
+          },
+          {
+            "id": "ev.choose.count",
+            "name": "Grupos: 1",
+            "type": "text",
+            "x": 16,
+            "y": 228,
+            "w": 120,
+            "h": 18,
+            "text": "Grupos: 1",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-12-400",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "ev.chart.card",
+        "name": "ev.chart.card",
+        "type": "frame",
+        "x": 16,
+        "y": 516,
+        "w": 379,
+        "h": 348,
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 20
+        },
+        "children": [
+          {
+            "id": "ev.chart.title",
+            "name": "Flujo de caja por grupo",
+            "type": "text",
+            "x": 16,
+            "y": 16,
+            "w": 300,
+            "h": 26,
+            "text": "Flujo de caja por grupo",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-18-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "ev.chart.subtitle",
+            "name": "Ingresos y gastos por grupo",
+            "type": "text",
+            "x": 16,
+            "y": 44,
+            "w": 280,
+            "h": 18,
+            "text": "Ingresos y gastos por grupo",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-12-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "ev.chart.chevron",
+            "name": "expand_less",
+            "type": "icon",
+            "x": 336,
+            "y": 20,
+            "w": 20,
+            "h": 20,
+            "style": {
+              "color": "c-45adbf"
+            }
+          },
+          {
+            "id": "ev.chart.label0",
+            "name": "ev.chart.label0",
+            "type": "text",
+            "x": 16,
+            "y": 102,
+            "w": 42,
+            "h": 14,
+            "text": "$2.0k",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-9-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "ev.chart.grid0",
+            "name": "ev.chart.grid0",
+            "type": "rect",
+            "x": 66,
+            "y": 108,
+            "w": 296,
+            "h": 1,
+            "style": {
+              "fill": "c-e5e7eb"
+            }
+          },
+          {
+            "id": "ev.chart.label1",
+            "name": "ev.chart.label1",
+            "type": "text",
+            "x": 16,
+            "y": 152,
+            "w": 42,
+            "h": 14,
+            "text": "$1.5k",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-9-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "ev.chart.grid1",
+            "name": "ev.chart.grid1",
+            "type": "rect",
+            "x": 66,
+            "y": 158,
+            "w": 296,
+            "h": 1,
+            "style": {
+              "fill": "c-e5e7eb"
+            }
+          },
+          {
+            "id": "ev.chart.label2",
+            "name": "ev.chart.label2",
+            "type": "text",
+            "x": 16,
+            "y": 202,
+            "w": 42,
+            "h": 14,
+            "text": "$1.0k",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-9-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "ev.chart.grid2",
+            "name": "ev.chart.grid2",
+            "type": "rect",
+            "x": 66,
+            "y": 208,
+            "w": 296,
+            "h": 1,
+            "style": {
+              "fill": "c-e5e7eb"
+            }
+          },
+          {
+            "id": "ev.chart.label3",
+            "name": "ev.chart.label3",
+            "type": "text",
+            "x": 16,
+            "y": 252,
+            "w": 42,
+            "h": 14,
+            "text": "$500",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-9-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "ev.chart.grid3",
+            "name": "ev.chart.grid3",
+            "type": "rect",
+            "x": 66,
+            "y": 258,
+            "w": 296,
+            "h": 1,
+            "style": {
+              "fill": "c-e5e7eb"
+            }
+          },
+          {
+            "id": "ev.chart.label4",
+            "name": "ev.chart.label4",
+            "type": "text",
+            "x": 16,
+            "y": 302,
+            "w": 42,
+            "h": 14,
+            "text": "$0",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-9-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "ev.chart.grid4",
+            "name": "ev.chart.grid4",
+            "type": "rect",
+            "x": 66,
+            "y": 308,
+            "w": 296,
+            "h": 1,
+            "style": {
+              "fill": "c-e5e7eb"
+            }
+          },
+          {
+            "id": "ev.chart.bar.income",
+            "name": "ev.chart.bar.income",
+            "type": "rect",
+            "x": 120,
+            "y": 228,
+            "w": 72,
+            "h": 80,
+            "style": {
+              "fill": "c-2bc281",
+              "radius": 4
+            }
+          },
+          {
+            "id": "ev.chart.bar.expense",
+            "name": "ev.chart.bar.expense",
+            "type": "rect",
+            "x": 214,
+            "y": 178,
+            "w": 72,
+            "h": 130,
+            "style": {
+              "fill": "c-d22626",
+              "radius": 4
+            }
+          },
+          {
+            "id": "ev.chart.xlabel",
+            "name": "Grupos",
+            "type": "text",
+            "x": 150,
+            "y": 318,
+            "w": 120,
+            "h": 16,
+            "text": "Default Group",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-10-400",
+              "align": "center"
+            }
+          }
+        ]
+      },
+      {
+        "id": "ev.top.card",
+        "name": "ev.top.card",
+        "type": "frame",
+        "x": 16,
+        "y": 880,
+        "w": 379,
+        "h": 80,
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 20
+        },
+        "children": [
+          {
+            "id": "ev.top.card.title",
+            "name": "Principales categorías",
+            "type": "text",
+            "x": 16,
+            "y": 16,
+            "w": 290,
+            "h": 26,
+            "text": "Principales categorías",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-18-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "ev.top.card.subtitle",
+            "name": "Dónde se concentró el gasto",
+            "type": "text",
+            "x": 16,
+            "y": 44,
+            "w": 290,
+            "h": 18,
+            "text": "Dónde se concentró el gasto",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-12-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "ev.top.card.chevron",
+            "name": "expand_more",
+            "type": "icon",
+            "x": 336,
+            "y": 22,
+            "w": 20,
+            "h": 20,
+            "style": {
+              "color": "c-6b7280"
+            }
+          }
+        ]
+      },
+      {
+        "id": "ev.heatmap.card",
+        "name": "ev.heatmap.card",
+        "type": "frame",
+        "x": 16,
+        "y": 976,
+        "w": 379,
+        "h": 80,
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 20
+        },
+        "children": [
+          {
+            "id": "ev.heatmap.card.title",
+            "name": "Mapa de calor",
+            "type": "text",
+            "x": 16,
+            "y": 16,
+            "w": 290,
+            "h": 26,
+            "text": "Mapa de calor",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-18-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "ev.heatmap.card.subtitle",
+            "name": "Intensidad de gasto por periodo",
+            "type": "text",
+            "x": 16,
+            "y": 44,
+            "w": 290,
+            "h": 18,
+            "text": "Intensidad de gasto por periodo",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-12-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "ev.heatmap.card.chevron",
+            "name": "expand_more",
+            "type": "icon",
+            "x": 336,
+            "y": 22,
+            "w": 20,
+            "h": 20,
+            "style": {
+              "color": "c-6b7280"
+            }
+          }
+        ]
+      },
+      {
+        "id": "ev.calendar.card",
+        "name": "ev.calendar.card",
+        "type": "frame",
+        "x": 16,
+        "y": 1072,
+        "w": 379,
+        "h": 80,
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 20
+        },
+        "children": [
+          {
+            "id": "ev.calendar.card.title",
+            "name": "Calendario de evolución",
+            "type": "text",
+            "x": 16,
+            "y": 16,
+            "w": 290,
+            "h": 26,
+            "text": "Calendario de evolución",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-18-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "ev.calendar.card.subtitle",
+            "name": "Gasto por día",
+            "type": "text",
+            "x": 16,
+            "y": 44,
+            "w": 290,
+            "h": 18,
+            "text": "Gasto por día",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-12-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "ev.calendar.card.chevron",
+            "name": "expand_more",
+            "type": "icon",
+            "x": 336,
+            "y": 22,
+            "w": 20,
+            "h": 20,
+            "style": {
+              "color": "c-6b7280"
+            }
+          }
+        ]
+      },
+      {
+        "id": "16e-evolucion.tabbar",
+        "name": "tabbar.bg",
+        "x": 0,
+        "y": 1180,
+        "w": 411,
+        "h": 56,
+        "type": "frame",
+        "style": {
+          "fill": "c-ffffff"
+        },
+        "children": [
+          {
+            "id": "16e-evolucion.tabbar.border",
+            "name": "tabbar.border",
+            "type": "rect",
+            "x": 0,
+            "y": 0,
+            "w": 411,
+            "h": 1,
+            "style": {
+              "fill": "c-e5e7eb"
+            }
+          },
+          {
+            "id": "sum.tab.home",
+            "name": "home",
+            "type": "icon",
+            "x": 55.3,
+            "y": 16,
+            "w": 26.4,
+            "h": 26.4,
+            "style": {
+              "color": "c-6b7280"
+            }
+          },
+          {
+            "id": "sum.tab.analysis",
+            "name": "analytics",
+            "type": "icon",
+            "x": 192.3,
+            "y": 16,
+            "w": 26.4,
+            "h": 26.4,
+            "style": {
+              "color": "c-6b7280"
+            }
+          },
+          {
+            "id": "sum.tab.evolution",
+            "name": "trending_up",
+            "type": "icon",
+            "x": 329.3,
+            "y": 16,
+            "w": 26.4,
+            "h": 26.4,
+            "style": {
+              "color": "c-45adbf"
+            }
+          }
+        ]
+      }
+    ],
+    "style": {
+      "fill": "c-ffffff"
+    }
+  },
+  "interactions": [
+    {
+      "from": "ev.menu",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "11-drawer"
+    },
+    {
+      "from": "ev.group",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "ev.choose.3",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "16e-evolucion"
+    },
+    {
+      "from": "ev.choose.6",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "16e-evolucion"
+    },
+    {
+      "from": "ev.choose.12",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "16e-evolucion"
+    },
+    {
+      "from": "ev.picker",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "sum.tab.home",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "16-resumen"
+    },
+    {
+      "from": "sum.tab.analysis",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "16c-por-categoria"
+    },
+    {
+      "from": "sum.tab.evolution",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "16e-evolucion"
+    }
+  ],
+  "rev": 2
+}

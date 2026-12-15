@@ -1376,10 +1376,10 @@
         ]
       },
       {
-        "id": "n91",
+        "id": "16-resumen.tabbar",
         "name": "tabbar.bg",
         "x": 0,
-        "y": 1560,
+        "y": 1624,
         "w": 411,
         "h": 56,
         "type": "frame",
@@ -1388,22 +1388,22 @@
         },
         "children": [
           {
-            "id": "n92",
+            "id": "16-resumen.tabbar.border",
             "name": "tabbar.border",
+            "type": "rect",
             "x": 0,
             "y": 0,
             "w": 411,
             "h": 1,
-            "type": "rect",
             "style": {
               "fill": "c-e5e7eb"
             }
           },
           {
-            "id": "n93",
+            "id": "sum.tab.home",
             "name": "home",
             "type": "icon",
-            "x": 41,
+            "x": 55.3,
             "y": 16,
             "w": 26.4,
             "h": 26.4,
@@ -1412,10 +1412,10 @@
             }
           },
           {
-            "id": "n94",
-            "name": "payments",
+            "id": "sum.tab.analysis",
+            "name": "analytics",
             "type": "icon",
-            "x": 143,
+            "x": 192.3,
             "y": 16,
             "w": 26.4,
             "h": 26.4,
@@ -1424,22 +1424,10 @@
             }
           },
           {
-            "id": "n95",
-            "name": "tune",
+            "id": "sum.tab.evolution",
+            "name": "trending_up",
             "type": "icon",
-            "x": 245,
-            "y": 16,
-            "w": 26.4,
-            "h": 26.4,
-            "style": {
-              "color": "c-6b7280"
-            }
-          },
-          {
-            "id": "n96",
-            "name": "receipt_long",
-            "type": "icon",
-            "x": 347,
+            "x": 329.3,
             "y": 16,
             "w": 26.4,
             "h": 26.4,
@@ -1465,30 +1453,6 @@
       "to": "20-presupuestos"
     },
     {
-      "from": "n93",
-      "trigger": "click",
-      "action": "navigate",
-      "to": "16-resumen"
-    },
-    {
-      "from": "n94",
-      "trigger": "click",
-      "action": "navigate",
-      "to": "16b-por-metodo"
-    },
-    {
-      "from": "n95",
-      "trigger": "click",
-      "action": "navigate",
-      "to": "16c-por-categoria"
-    },
-    {
-      "from": "n96",
-      "trigger": "click",
-      "action": "navigate",
-      "to": "16d-por-tipo-de-pago"
-    },
-    {
       "from": "n97",
       "trigger": "click",
       "action": "open-overlay",
@@ -1511,7 +1475,25 @@
       "trigger": "click",
       "action": "open-overlay",
       "to": "12c-grupo"
+    },
+    {
+      "from": "sum.tab.home",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "16-resumen"
+    },
+    {
+      "from": "sum.tab.analysis",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "16c-por-categoria"
+    },
+    {
+      "from": "sum.tab.evolution",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "16e-evolucion"
     }
   ],
-  "rev": 3
+  "rev": 4
 }

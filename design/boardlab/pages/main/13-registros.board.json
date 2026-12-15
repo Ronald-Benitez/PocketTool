@@ -929,7 +929,7 @@
         }
       },
       {
-        "id": "n59",
+        "id": "13-registros.tabbar",
         "name": "tabbar.bg",
         "x": 0,
         "y": 858,
@@ -941,27 +941,39 @@
         },
         "children": [
           {
-            "id": "n60",
+            "id": "13-registros.tabbar.border",
             "name": "tabbar.border",
+            "type": "rect",
             "x": 0,
             "y": 0,
             "w": 411,
             "h": 1,
-            "type": "rect",
             "style": {
               "fill": "c-e5e7eb"
             }
           },
           {
-            "id": "n61",
+            "id": "fin.tab.registros",
             "name": "wallet",
             "type": "icon",
-            "x": 80,
+            "x": 89.55,
             "y": 16,
             "w": 26.4,
             "h": 26.4,
             "style": {
               "color": "c-45adbf"
+            }
+          },
+          {
+            "id": "fin.tab.catalogos",
+            "name": "collections",
+            "type": "icon",
+            "x": 295.05,
+            "y": 16,
+            "w": 26.4,
+            "h": 26.4,
+            "style": {
+              "color": "c-6b7280"
             }
           }
         ]
@@ -1180,12 +1192,6 @@
       "to": "13g-editar-registro"
     },
     {
-      "from": "n61",
-      "trigger": "click",
-      "action": "navigate",
-      "to": "13-registros"
-    },
-    {
       "from": "n66",
       "trigger": "click",
       "action": "open-overlay",
@@ -1208,7 +1214,19 @@
       "trigger": "click",
       "action": "open-overlay",
       "to": "12c-grupo"
+    },
+    {
+      "from": "fin.tab.registros",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "13-registros"
+    },
+    {
+      "from": "fin.tab.catalogos",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "13b-metodos"
     }
   ],
-  "rev": 4
+  "rev": 5
 }

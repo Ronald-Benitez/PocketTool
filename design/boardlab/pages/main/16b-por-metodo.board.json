@@ -5,7 +5,7 @@
   "page": "main",
   "size": {
     "w": 411,
-    "h": 800
+    "h": 878
   },
   "root": {
     "id": "root",
@@ -14,7 +14,7 @@
     "x": 0,
     "y": 0,
     "w": 411,
-    "h": 800,
+    "h": 878,
     "style": {
       "fill": "c-ffffff"
     },
@@ -96,13 +96,13 @@
           },
           {
             "id": "n7",
-            "name": "Por método de pago",
+            "name": "Análisis",
             "x": 60,
             "y": 15,
-            "w": 236,
+            "w": 120,
             "h": 33,
             "type": "text",
-            "text": "Por método de pago",
+            "text": "Análisis",
             "style": {
               "color": "c-1f2933",
               "font": "f-roboto-22-700",
@@ -198,7 +198,7 @@
         "id": "n9",
         "name": "sum.group",
         "x": 80,
-        "y": 96,
+        "y": 200,
         "w": 250,
         "h": 48,
         "type": "frame",
@@ -227,7 +227,7 @@
         "id": "n10",
         "name": "Default Group (Noviembre...",
         "x": 96,
-        "y": 112,
+        "y": 216,
         "w": 257,
         "h": 25,
         "type": "text",
@@ -242,7 +242,7 @@
         "id": "n12",
         "name": "method.card",
         "x": 16,
-        "y": 160,
+        "y": 264,
         "w": 379,
         "h": 510,
         "type": "frame",
@@ -656,7 +656,7 @@
         "id": "n40",
         "name": "grp.Bank Transfer",
         "x": 32,
-        "y": 600,
+        "y": 704,
         "w": 347,
         "h": 90,
         "type": "frame",
@@ -755,10 +755,102 @@
         ]
       },
       {
-        "id": "n47",
+        "id": "choice.categories",
+        "name": "choice.categories",
+        "type": "frame",
+        "x": 16,
+        "y": 96,
+        "w": 122,
+        "h": 40,
+        "style": {
+          "stroke": "c-45adbf",
+          "strokeWidth": 1,
+          "radius": 20
+        },
+        "children": [
+          {
+            "id": "choice.categories.label",
+            "name": "Por categoría",
+            "type": "text",
+            "x": 12,
+            "y": 8,
+            "w": 106,
+            "h": 22,
+            "text": "Por categoría",
+            "style": {
+              "color": "c-45adbf",
+              "font": "f-roboto-14-600",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "choice.payments",
+        "name": "choice.payments",
+        "type": "frame",
+        "x": 146,
+        "y": 96,
+        "w": 166,
+        "h": 40,
+        "style": {
+          "fill": "c-45adbf",
+          "radius": 20
+        },
+        "children": [
+          {
+            "id": "choice.payments.label",
+            "name": "Por método de pago",
+            "type": "text",
+            "x": 12,
+            "y": 8,
+            "w": 150,
+            "h": 22,
+            "text": "Por método de pago",
+            "style": {
+              "color": "c-0f172a",
+              "font": "f-roboto-14-600",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "choice.types",
+        "name": "choice.types",
+        "type": "frame",
+        "x": 16,
+        "y": 144,
+        "w": 140,
+        "h": 40,
+        "style": {
+          "stroke": "c-45adbf",
+          "strokeWidth": 1,
+          "radius": 20
+        },
+        "children": [
+          {
+            "id": "choice.types.label",
+            "name": "Por tipo de pago",
+            "type": "text",
+            "x": 12,
+            "y": 8,
+            "w": 124,
+            "h": 22,
+            "text": "Por tipo de pago",
+            "style": {
+              "color": "c-45adbf",
+              "font": "f-roboto-14-600",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "16b-por-metodo.tabbar",
         "name": "tabbar.bg",
         "x": 0,
-        "y": 744,
+        "y": 822,
         "w": 411,
         "h": 56,
         "type": "frame",
@@ -767,22 +859,22 @@
         },
         "children": [
           {
-            "id": "n48",
+            "id": "16b-por-metodo.tabbar.border",
             "name": "tabbar.border",
+            "type": "rect",
             "x": 0,
             "y": 0,
             "w": 411,
             "h": 1,
-            "type": "rect",
             "style": {
               "fill": "c-e5e7eb"
             }
           },
           {
-            "id": "n49",
+            "id": "sum.tab.home",
             "name": "home",
             "type": "icon",
-            "x": 41,
+            "x": 55.3,
             "y": 16,
             "w": 26.4,
             "h": 26.4,
@@ -791,10 +883,10 @@
             }
           },
           {
-            "id": "n50",
-            "name": "payments",
+            "id": "sum.tab.analysis",
+            "name": "analytics",
             "type": "icon",
-            "x": 143,
+            "x": 192.3,
             "y": 16,
             "w": 26.4,
             "h": 26.4,
@@ -803,22 +895,10 @@
             }
           },
           {
-            "id": "n51",
-            "name": "tune",
+            "id": "sum.tab.evolution",
+            "name": "trending_up",
             "type": "icon",
-            "x": 245,
-            "y": 16,
-            "w": 26.4,
-            "h": 26.4,
-            "style": {
-              "color": "c-6b7280"
-            }
-          },
-          {
-            "id": "n52",
-            "name": "receipt_long",
-            "type": "icon",
-            "x": 347,
+            "x": 329.3,
             "y": 16,
             "w": 26.4,
             "h": 26.4,
@@ -836,30 +916,6 @@
       "trigger": "click",
       "action": "navigate",
       "to": "11-drawer"
-    },
-    {
-      "from": "n49",
-      "trigger": "click",
-      "action": "navigate",
-      "to": "16-resumen"
-    },
-    {
-      "from": "n50",
-      "trigger": "click",
-      "action": "navigate",
-      "to": "16b-por-metodo"
-    },
-    {
-      "from": "n51",
-      "trigger": "click",
-      "action": "navigate",
-      "to": "16c-por-categoria"
-    },
-    {
-      "from": "n52",
-      "trigger": "click",
-      "action": "navigate",
-      "to": "16d-por-tipo-de-pago"
     },
     {
       "from": "n53",
@@ -884,7 +940,43 @@
       "trigger": "click",
       "action": "open-overlay",
       "to": "12c-grupo"
+    },
+    {
+      "from": "sum.tab.home",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "16-resumen"
+    },
+    {
+      "from": "sum.tab.analysis",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "16c-por-categoria"
+    },
+    {
+      "from": "sum.tab.evolution",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "16e-evolucion"
+    },
+    {
+      "from": "choice.categories",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "16c-por-categoria"
+    },
+    {
+      "from": "choice.payments",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "16b-por-metodo"
+    },
+    {
+      "from": "choice.types",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "16d-por-tipo-de-pago"
     }
   ],
-  "rev": 3
+  "rev": 4
 }

@@ -5,7 +5,7 @@
   "page": "main",
   "size": {
     "w": 411,
-    "h": 914
+    "h": 1002
   },
   "root": {
     "id": "root",
@@ -14,7 +14,7 @@
     "x": 0,
     "y": 0,
     "w": 411,
-    "h": 914,
+    "h": 1002,
     "style": {
       "fill": "c-ffffff"
     },
@@ -96,13 +96,13 @@
           },
           {
             "id": "n7",
-            "name": "Por tipo de registro",
+            "name": "Análisis",
             "x": 60,
             "y": 15,
-            "w": 160,
+            "w": 120,
             "h": 33,
             "type": "text",
-            "text": "Por tipo de registro",
+            "text": "Análisis",
             "style": {
               "color": "c-1f2933",
               "font": "f-roboto-16-700",
@@ -198,7 +198,7 @@
         "id": "n9",
         "name": "chip.mine",
         "x": 32,
-        "y": 96,
+        "y": 200,
         "w": 84,
         "h": 40,
         "type": "frame",
@@ -228,7 +228,7 @@
         "id": "n11",
         "name": "chip.shared",
         "x": 124,
-        "y": 96,
+        "y": 200,
         "w": 96,
         "h": 40,
         "type": "rect",
@@ -242,7 +242,7 @@
         "id": "n12",
         "name": "Compartido",
         "x": 136,
-        "y": 104,
+        "y": 208,
         "w": 88,
         "h": 22,
         "type": "text",
@@ -257,7 +257,7 @@
         "id": "n13",
         "name": "chip.total",
         "x": 228,
-        "y": 96,
+        "y": 200,
         "w": 64,
         "h": 40,
         "type": "frame",
@@ -288,7 +288,7 @@
         "id": "n15",
         "name": "chip.gross",
         "x": 32,
-        "y": 144,
+        "y": 248,
         "w": 100,
         "h": 40,
         "type": "rect",
@@ -302,7 +302,7 @@
         "id": "n16",
         "name": "Propio bruto",
         "x": 44,
-        "y": 152,
+        "y": 256,
         "w": 104,
         "h": 22,
         "type": "text",
@@ -317,7 +317,7 @@
         "id": "n17",
         "name": "sum.balance.card",
         "x": 16,
-        "y": 204,
+        "y": 308,
         "w": 379,
         "h": 190,
         "type": "frame",
@@ -490,7 +490,7 @@
         "id": "n29",
         "name": "sum.types.card",
         "x": 16,
-        "y": 410,
+        "y": 514,
         "w": 379,
         "h": 404,
         "type": "frame",
@@ -794,10 +794,133 @@
         ]
       },
       {
-        "id": "n51",
+        "id": "choice.recordTypes",
+        "name": "choice.recordTypes",
+        "type": "frame",
+        "x": 16,
+        "y": 96,
+        "w": 218,
+        "h": 40,
+        "style": {
+          "fill": "c-45adbf",
+          "radius": 20
+        },
+        "children": [
+          {
+            "id": "choice.recordTypes.label",
+            "name": "Resumen por tipo de registro",
+            "type": "text",
+            "x": 12,
+            "y": 8,
+            "w": 202,
+            "h": 22,
+            "text": "Resumen por tipo de registro",
+            "style": {
+              "color": "c-0f172a",
+              "font": "f-roboto-14-600",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "choice.categories",
+        "name": "choice.categories",
+        "type": "frame",
+        "x": 242,
+        "y": 96,
+        "w": 117,
+        "h": 40,
+        "style": {
+          "stroke": "c-45adbf",
+          "strokeWidth": 1,
+          "radius": 20
+        },
+        "children": [
+          {
+            "id": "choice.categories.label",
+            "name": "Por categoría",
+            "type": "text",
+            "x": 12,
+            "y": 8,
+            "w": 101,
+            "h": 22,
+            "text": "Por categoría",
+            "style": {
+              "color": "c-45adbf",
+              "font": "f-roboto-14-600",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "choice.payments",
+        "name": "choice.payments",
+        "type": "frame",
+        "x": 16,
+        "y": 144,
+        "w": 164,
+        "h": 40,
+        "style": {
+          "stroke": "c-45adbf",
+          "strokeWidth": 1,
+          "radius": 20
+        },
+        "children": [
+          {
+            "id": "choice.payments.label",
+            "name": "Por método de pago",
+            "type": "text",
+            "x": 12,
+            "y": 8,
+            "w": 148,
+            "h": 22,
+            "text": "Por método de pago",
+            "style": {
+              "color": "c-45adbf",
+              "font": "f-roboto-14-600",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "choice.types",
+        "name": "choice.types",
+        "type": "frame",
+        "x": 188,
+        "y": 144,
+        "w": 140,
+        "h": 40,
+        "style": {
+          "stroke": "c-45adbf",
+          "strokeWidth": 1,
+          "radius": 20
+        },
+        "children": [
+          {
+            "id": "choice.types.label",
+            "name": "Por tipo de pago",
+            "type": "text",
+            "x": 12,
+            "y": 8,
+            "w": 124,
+            "h": 22,
+            "text": "Por tipo de pago",
+            "style": {
+              "color": "c-45adbf",
+              "font": "f-roboto-14-600",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "14c-por-tipo-de-registro.tabbar",
         "name": "tabbar.bg",
         "x": 0,
-        "y": 858,
+        "y": 946,
         "w": 411,
         "h": 56,
         "type": "frame",
@@ -806,22 +929,22 @@
         },
         "children": [
           {
-            "id": "n52",
+            "id": "14c-por-tipo-de-registro.tabbar.border",
             "name": "tabbar.border",
+            "type": "rect",
             "x": 0,
             "y": 0,
             "w": 411,
             "h": 1,
-            "type": "rect",
             "style": {
               "fill": "c-e5e7eb"
             }
           },
           {
-            "id": "n53",
+            "id": "fix.tab.fixeds",
             "name": "repeat",
             "type": "icon",
-            "x": 23,
+            "x": 55.3,
             "y": 16,
             "w": 26.4,
             "h": 26.4,
@@ -830,10 +953,10 @@
             }
           },
           {
-            "id": "n54",
+            "id": "fix.tab.financings",
             "name": "account_balance",
             "type": "icon",
-            "x": 91,
+            "x": 192.3,
             "y": 16,
             "w": 26.4,
             "h": 26.4,
@@ -842,51 +965,15 @@
             }
           },
           {
-            "id": "n55",
-            "name": "list",
+            "id": "fix.tab.analysis",
+            "name": "analytics",
             "type": "icon",
-            "x": 159,
+            "x": 329.3,
             "y": 16,
             "w": 26.4,
             "h": 26.4,
             "style": {
               "color": "c-45adbf"
-            }
-          },
-          {
-            "id": "n56",
-            "name": "payments",
-            "type": "icon",
-            "x": 227,
-            "y": 16,
-            "w": 26.4,
-            "h": 26.4,
-            "style": {
-              "color": "c-6b7280"
-            }
-          },
-          {
-            "id": "n57",
-            "name": "tune",
-            "type": "icon",
-            "x": 295,
-            "y": 16,
-            "w": 26.4,
-            "h": 26.4,
-            "style": {
-              "color": "c-6b7280"
-            }
-          },
-          {
-            "id": "n58",
-            "name": "receipt_long",
-            "type": "icon",
-            "x": 363,
-            "y": 16,
-            "w": 26.4,
-            "h": 26.4,
-            "style": {
-              "color": "c-6b7280"
             }
           }
         ]
@@ -899,42 +986,6 @@
       "trigger": "click",
       "action": "navigate",
       "to": "11-drawer"
-    },
-    {
-      "from": "n53",
-      "trigger": "click",
-      "action": "navigate",
-      "to": "14-compromisos"
-    },
-    {
-      "from": "n54",
-      "trigger": "click",
-      "action": "navigate",
-      "to": "14b-financiamientos"
-    },
-    {
-      "from": "n55",
-      "trigger": "click",
-      "action": "navigate",
-      "to": "14c-por-tipo-de-registro"
-    },
-    {
-      "from": "n56",
-      "trigger": "click",
-      "action": "navigate",
-      "to": "14d-por-metodo"
-    },
-    {
-      "from": "n57",
-      "trigger": "click",
-      "action": "navigate",
-      "to": "14e-por-categoria"
-    },
-    {
-      "from": "n58",
-      "trigger": "click",
-      "action": "navigate",
-      "to": "14f-por-tipo-de-pago"
     },
     {
       "from": "n59",
@@ -959,7 +1010,49 @@
       "trigger": "click",
       "action": "open-overlay",
       "to": "12c-grupo"
+    },
+    {
+      "from": "fix.tab.fixeds",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "14-compromisos"
+    },
+    {
+      "from": "fix.tab.financings",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "14b-financiamientos"
+    },
+    {
+      "from": "fix.tab.analysis",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "14c-por-tipo-de-registro"
+    },
+    {
+      "from": "choice.recordTypes",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "14c-por-tipo-de-registro"
+    },
+    {
+      "from": "choice.categories",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "14e-por-categoria"
+    },
+    {
+      "from": "choice.payments",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "14d-por-metodo"
+    },
+    {
+      "from": "choice.types",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "14f-por-tipo-de-pago"
     }
   ],
-  "rev": 3
+  "rev": 4
 }

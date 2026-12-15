@@ -5,7 +5,7 @@
   "page": "main",
   "size": {
     "w": 411,
-    "h": 700
+    "h": 764
   },
   "root": {
     "id": "root",
@@ -14,7 +14,7 @@
     "x": 0,
     "y": 0,
     "w": 411,
-    "h": 700,
+    "h": 764,
     "style": {
       "fill": "c-ffffff"
     },
@@ -96,13 +96,13 @@
           },
           {
             "id": "n7",
-            "name": "Tipos de registro",
+            "name": "Catálogos",
             "x": 60,
             "y": 15,
-            "w": 223,
+            "w": 150,
             "h": 33,
             "type": "text",
-            "text": "Tipos de registro",
+            "text": "Catálogos",
             "style": {
               "color": "c-1f2933",
               "font": "f-roboto-22-700",
@@ -198,7 +198,7 @@
         "id": "n9",
         "name": "cat.card",
         "x": 16,
-        "y": 96,
+        "y": 196,
         "w": 379,
         "h": 484,
         "type": "frame",
@@ -430,7 +430,7 @@
         "id": "n11",
         "name": "Agregar tipo de registro",
         "x": 200,
-        "y": 118,
+        "y": 218,
         "w": 201,
         "h": 22,
         "type": "text",
@@ -442,10 +442,133 @@
         }
       },
       {
-        "id": "n27",
+        "id": "choice.payments",
+        "name": "choice.payments",
+        "type": "frame",
+        "x": 16,
+        "y": 96,
+        "w": 140,
+        "h": 40,
+        "style": {
+          "stroke": "c-45adbf",
+          "strokeWidth": 1,
+          "radius": 20
+        },
+        "children": [
+          {
+            "id": "choice.payments.label",
+            "name": "Métodos de pago",
+            "type": "text",
+            "x": 12,
+            "y": 8,
+            "w": 124,
+            "h": 22,
+            "text": "Métodos de pago",
+            "style": {
+              "color": "c-45adbf",
+              "font": "f-roboto-14-600",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "choice.categories",
+        "name": "choice.categories",
+        "type": "frame",
+        "x": 164,
+        "y": 96,
+        "w": 102,
+        "h": 40,
+        "style": {
+          "stroke": "c-45adbf",
+          "strokeWidth": 1,
+          "radius": 20
+        },
+        "children": [
+          {
+            "id": "choice.categories.label",
+            "name": "Categorías",
+            "type": "text",
+            "x": 12,
+            "y": 8,
+            "w": 86,
+            "h": 22,
+            "text": "Categorías",
+            "style": {
+              "color": "c-45adbf",
+              "font": "f-roboto-14-600",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "choice.paymentTypes",
+        "name": "choice.paymentTypes",
+        "type": "frame",
+        "x": 274,
+        "y": 96,
+        "w": 121,
+        "h": 40,
+        "style": {
+          "stroke": "c-45adbf",
+          "strokeWidth": 1,
+          "radius": 20
+        },
+        "children": [
+          {
+            "id": "choice.paymentTypes.label",
+            "name": "Tipos de pago",
+            "type": "text",
+            "x": 12,
+            "y": 8,
+            "w": 105,
+            "h": 22,
+            "text": "Tipos de pago",
+            "style": {
+              "color": "c-45adbf",
+              "font": "f-roboto-14-600",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "choice.recordTypes",
+        "name": "choice.recordTypes",
+        "type": "frame",
+        "x": 16,
+        "y": 144,
+        "w": 142,
+        "h": 40,
+        "style": {
+          "fill": "c-45adbf",
+          "radius": 20
+        },
+        "children": [
+          {
+            "id": "choice.recordTypes.label",
+            "name": "Tipos de registro",
+            "type": "text",
+            "x": 12,
+            "y": 8,
+            "w": 126,
+            "h": 22,
+            "text": "Tipos de registro",
+            "style": {
+              "color": "c-0f172a",
+              "font": "f-roboto-14-600",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "13e-tipos-de-registro.tabbar",
         "name": "tabbar.bg",
         "x": 0,
-        "y": 644,
+        "y": 708,
         "w": 411,
         "h": 56,
         "type": "frame",
@@ -454,22 +577,22 @@
         },
         "children": [
           {
-            "id": "n28",
+            "id": "13e-tipos-de-registro.tabbar.border",
             "name": "tabbar.border",
+            "type": "rect",
             "x": 0,
             "y": 0,
             "w": 411,
             "h": 1,
-            "type": "rect",
             "style": {
               "fill": "c-e5e7eb"
             }
           },
           {
-            "id": "n29",
+            "id": "fin.tab.registros",
             "name": "wallet",
             "type": "icon",
-            "x": 29,
+            "x": 89.55,
             "y": 16,
             "w": 26.4,
             "h": 26.4,
@@ -478,46 +601,10 @@
             }
           },
           {
-            "id": "n30",
-            "name": "payments",
+            "id": "fin.tab.catalogos",
+            "name": "collections",
             "type": "icon",
-            "x": 111,
-            "y": 16,
-            "w": 26.4,
-            "h": 26.4,
-            "style": {
-              "color": "c-6b7280"
-            }
-          },
-          {
-            "id": "n31",
-            "name": "tune",
-            "type": "icon",
-            "x": 193,
-            "y": 16,
-            "w": 26.4,
-            "h": 26.4,
-            "style": {
-              "color": "c-6b7280"
-            }
-          },
-          {
-            "id": "n32",
-            "name": "receipt_long",
-            "type": "icon",
-            "x": 275,
-            "y": 16,
-            "w": 26.4,
-            "h": 26.4,
-            "style": {
-              "color": "c-6b7280"
-            }
-          },
-          {
-            "id": "n33",
-            "name": "list",
-            "type": "icon",
-            "x": 357,
+            "x": 295.05,
             "y": 16,
             "w": 26.4,
             "h": 26.4,
@@ -543,36 +630,6 @@
       "to": "13k-tipo-de-registro"
     },
     {
-      "from": "n29",
-      "trigger": "click",
-      "action": "navigate",
-      "to": "13-registros"
-    },
-    {
-      "from": "n30",
-      "trigger": "click",
-      "action": "navigate",
-      "to": "13b-metodos"
-    },
-    {
-      "from": "n31",
-      "trigger": "click",
-      "action": "navigate",
-      "to": "13c-categorias"
-    },
-    {
-      "from": "n32",
-      "trigger": "click",
-      "action": "navigate",
-      "to": "13d-tipos-de-pago"
-    },
-    {
-      "from": "n33",
-      "trigger": "click",
-      "action": "navigate",
-      "to": "13e-tipos-de-registro"
-    },
-    {
       "from": "n34",
       "trigger": "click",
       "action": "open-overlay",
@@ -595,7 +652,43 @@
       "trigger": "click",
       "action": "open-overlay",
       "to": "12c-grupo"
+    },
+    {
+      "from": "fin.tab.registros",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "13-registros"
+    },
+    {
+      "from": "fin.tab.catalogos",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "13b-metodos"
+    },
+    {
+      "from": "choice.payments",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "13b-metodos"
+    },
+    {
+      "from": "choice.categories",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "13c-categorias"
+    },
+    {
+      "from": "choice.paymentTypes",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "13d-tipos-de-pago"
+    },
+    {
+      "from": "choice.recordTypes",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "13e-tipos-de-registro"
     }
   ],
-  "rev": 3
+  "rev": 4
 }
