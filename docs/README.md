@@ -114,6 +114,8 @@ vive en una sola capa. El procedimiento y los límites están en la skill
 - [`legacy/fase-33-navegacion-menu.md`](legacy/fase-33-navegacion-menu.md):
   drawer por secciones, configuración del menú y hubs de catálogos/análisis
   (Fase 33).
+- [`legacy/fase-35-revision-notificaciones-evolucion-vehiculo.md`](legacy/fase-35-revision-notificaciones-evolucion-vehiculo.md):
+  revisión de recordatorios, evolución y vehículo (Fase 35).
 
 ### Contexto para agentes
 

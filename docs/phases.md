@@ -6,7 +6,7 @@ histórico de PocketTool.
 la arquitectura. Las reglas no viven aquí.
 **Secciones:** Estado · Fase activa · Histórico · Decisiones.
 
-**Última actualización:** 2026-12-09
+**Última actualización:** 2026-12-15
 
 ## Estado
 
@@ -50,30 +50,28 @@ la arquitectura. Las reglas no viven aquí.
 | Fase 32.2 — Widgets de mapa de valor y calendario | ✅ Finalizada | 2026-12-08 |
 | Fase 33 — Navegación y menú | ✅ Finalizada | 2026-12-09 |
 | Fase 34 — Estabilidad de arranque | ✅ Finalizada | 2026-12-09 |
+| Fase 35 — Revisión de notificaciones, evolución y vehículo | ✅ Finalizada | 2026-12-15 |
 
 ## Fase activa
 
 No hay fase activa.
 
-## Resultado Fase 34
+## Resultado Fase 35
 
-- Corregida la pantalla blanca tras `adb install -r`/`force-stop` por
-  `SafeAreaProvider` sin `initialMetrics` en native.
-- Arreglo: parche `patches/expo-router+58.0.35.patch` con
-  `initialWindowMetrics` y fallback a cero, aplicado por `postinstall`.
-- Arranque endurecido: overlay con timeout, error boundary, features y SQLite.
-- Verificación: 10/10 `force-stop` con UI, 609 tests, typecheck y lint.
-- Detalle: [`legacy/fase-34-arranque.md`](legacy/fase-34-arranque.md).
+- Recordatorios: scroll, configuración arriba y filtros con conteo.
+- Evolución: transferencias `=` visibles, retornos neteados, serie neta y
+  selectores recordados.
+- Vehículo: presets puntuales y constructor A/B/manual con unidades coherentes.
+- Verificación: typecheck, `test:db`, 630 tests, lint, `docs:audit`,
+  `expo export` y PocketDeploy doctor; APK vc94 instalado. `expo doctor`
+  reporta 4 dependencias desactualizadas preexistentes.
+- Continuación post-QA: monto visible de `=` con nota en resumen,
+  transferencias por categoría en flujo, top configurable con acción de
+  detalle, series del flujo seleccionables y búsqueda automática en selectores
+  largos. APK vc101 y 635 tests.
+- Detalle: [`legacy/fase-35-revision-notificaciones-evolucion-vehiculo.md`](legacy/fase-35-revision-notificaciones-evolucion-vehiculo.md).
 
-## Resultado Fase 33
-
-- Drawer: tres secciones colapsables, autoexpansión de la activa y pie fijo.
-- Ajustes → Menú: sección inicial y visibilidad persistidas en
-  `drawerPreferences`.
-- Tabs: Finanzas 5→2, Compromisos 6→3 y Resumen 5→3 con hubs de análisis.
-- Verificación: typecheck, 609 tests, `test:db`, lint, `doctor`, `docs:audit` y
-  `expo export`; APK vc84 arm64/x86_64.
-- Detalle: [`legacy/fase-33-navegacion-menu.md`](legacy/fase-33-navegacion-menu.md).
+Commits de la fase: bd10a50 · de08a50 · 1fed73d · 1bccd47.
 
 ## Resumen histórico
 

@@ -86,8 +86,9 @@ kilómetros.
 
 - `app/(reminders)/index.tsx` y `app/reminders.tsx` (deep link del widget).
 - `src/components/reminders/RemindersScreen.tsx`: grupos Hoy/Mañana/Semana,
-  filtros por fuente (incluye financiamientos, corte y pago de tarjeta),
-  alta/edición manual.
+  filtros por fuente en una fila horizontal desplazable con conteo (incluye
+  financiamientos, corte y pago de tarjeta), configuración de notificaciones
+  arriba y alta/edición manual; la pantalla completa hace scroll.
 - `src/components/reminders/ReminderForm.tsx`: título, nota, fecha y hora.
 - `app/(settings)/reminders.tsx`: permiso, maestro, hora, fuentes, montos,
   próximos y prueba.
@@ -110,7 +111,7 @@ kilómetros.
    `ReminderItem[]` con clave estable y canal.
 3. Carga sus datos en `src/reminders/sync.tsx` respetando el flag del módulo.
 4. Suma su interruptor, textos bilingües y prueba.
-5. Refleja el bloque en Penpot y actualiza este documento.
+5. Refleja el bloque en BoardLab y actualiza este documento.
 
 ## Pruebas
 

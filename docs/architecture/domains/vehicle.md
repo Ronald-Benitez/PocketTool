@@ -13,8 +13,13 @@
 - Costos de segmento en centavos enteros (`segmentCostCents`); las métricas y
   la simulación usan precisión completa y solo la UI redondea al mostrar.
 - `src/domain/vehicle/comparison.ts`: filas comparables por segmento,
-  destacados (mejor consumo, menor costo, menor precio) y simulación de misma
-  distancia, mismo consumo o mismo gasto.
+  destacados (mejor consumo, menor costo, menor precio), simulación de misma
+  distancia, mismo consumo o mismo gasto y constructor libre que elige el
+  origen (segmento A, segmento B o manual) de distancia, consumo y precio. La
+  base se normaliza a la misma distancia y la UI solo redondea al mostrar.
+- `src/domain/vehicle/units.ts`: conversiones de unidades y de consumo en los
+  formatos de visualización (`fromKmPerL`/`toKmPerL`) para que el constructor
+  reciba y muestre el mismo formato que el resto de la sección.
 - `src/domain/vehicle/charts.ts`: builders de rendimiento, volumen, precio,
   total gastado y comparativa de movilidad por segmento de tanque lleno.
 - `app/(vehicle)/fuel.tsx`: segmentos, selector de unidad de volumen/precio y
