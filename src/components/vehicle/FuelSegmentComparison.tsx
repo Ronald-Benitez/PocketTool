@@ -2,13 +2,18 @@ import React, { useMemo, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import type {
+  ScenarioOrigin,
+  SegmentComparisonPreset,
   SegmentComparisonRow,
+  SegmentScenarioInputs,
   SegmentSimulationMode,
   SimulationSource,
 } from '@/src/domain/vehicle/comparison';
 import {
   rankSegmentRows,
+  scenarioPresetInputs,
   simulateSegment,
+  simulateSegmentScenario,
 } from '@/src/domain/vehicle/comparison';
 import type {
   ConsumptionFormat,
@@ -20,6 +25,9 @@ import {
   convertPricePerUnit,
   convertVolume,
   fromKm,
+  fromKmPerL,
+  toKm,
+  toKmPerL,
 } from '@/src/domain/vehicle/units';
 import { useFormatDate } from '@/src/hooks/useFormatDate';
 import { useLanguage } from '@/src/lang/LanguageContext';
@@ -30,6 +38,7 @@ import {
 import { Button } from '@/src/ui/actions/Button';
 import { InlineMessage } from '@/src/ui/feedback/InlineMessage';
 import { SelectField } from '@/src/ui/forms/SelectField';
+import { TextField } from '@/src/ui/forms/TextField';
 import { InfoHint } from '@/src/ui/overlays/InfoHint';
 import { Modal } from '@/src/ui/overlays/Modal';
 import { AppText } from '@/src/ui/primitives/AppText';
@@ -41,6 +50,9 @@ import { useTheme } from '@/src/ui/theme/ThemeProvider';
 
 const LABEL_WIDTH = 128;
 const COLUMN_WIDTH = 92;
+
+type ScenarioMetricKey = 'distance' | 'consumption' | 'price';
+type PresetKey = SegmentComparisonPreset | 'custom';
 
 type FuelSegmentComparisonProps = {
   visible: boolean;
@@ -73,7 +85,13 @@ export const FuelSegmentComparison = ({
   const { colors } = useTheme();
   const [referenceId, setReferenceId] = useState<number | null>(null);
   const [targetId, setTargetId] = useState<number | null>(null);
-  const [mode, setMode] = useState<SegmentSimulationMode>('sameDistance');
+  const [preset, setPreset] = useState<PresetKey>('sameDistance');
+  const [customInputs, setCustomInputs] =
+    useState<SegmentScenarioInputs | null>(null);
+  const [builderOpen, setBuilderOpen] = useState(false);
+  const [manualText, setManualText] = useState<
+    Record<ScenarioMetricKey, string>
+  >({ distance: '', consumption: '', price: '' });
   const formatters = useMemo(
     () => ({
       money: (
@@ -180,15 +198,34 @@ export const FuelSegmentComparison = ({
     usable.find((row) => row.id === targetId && row.id !== reference?.id) ??
     usable.find((row) => row.id !== reference?.id) ??
     null;
+  const presetInputs = useMemo(
+    () =>
+      preset !== 'sameSpend' && preset !== 'custom'
+        ? scenarioPresetInputs(preset)
+        : null,
+    [preset]
+  );
+  const scenarioInputs = preset === 'custom' ? customInputs : presetInputs;
+  const scenario =
+    reference && target && scenarioInputs
+      ? simulateSegmentScenario({ reference, target, inputs: scenarioInputs })
+      : null;
+
+  const simulationMode: SegmentSimulationMode =
+    preset === 'sameConsumption'
+      ? 'sameConsumption'
+      : preset === 'sameSpend'
+        ? 'sameSpend'
+        : 'sameDistance';
   const simulation =
     reference && target
-      ? simulateSegment({ reference, target, mode })
+      ? simulateSegment({ reference, target, mode: simulationMode })
       : null;
   const options = usable.map((row) => ({
     label: `${letterOf(row.id)} · ${formatDate(row.startDate)}`,
     value: row.id,
   }));
-  const modes: { key: SegmentSimulationMode; label: string }[] = [
+  const presets: { key: PresetKey; label: string }[] = [
     {
       key: 'sameDistance',
       label: t('vehicle.fuel.comparison.sameDistance'),
@@ -198,6 +235,14 @@ export const FuelSegmentComparison = ({
       label: t('vehicle.fuel.comparison.sameConsumption'),
     },
     { key: 'sameSpend', label: t('vehicle.fuel.comparison.sameSpend') },
+    {
+      key: 'sameDistancePriceB',
+      label: t('vehicle.fuel.comparison.sameDistancePriceB'),
+    },
+    {
+      key: 'distanceAConsumptionB',
+      label: t('vehicle.fuel.comparison.distanceAConsumptionB'),
+    },
   ];
 
   const sourceLetter = (source: SimulationSource | null) => {
@@ -212,16 +257,139 @@ export const FuelSegmentComparison = ({
     const letter = sourceLetter(source);
     return letter ? `${value} · ${letter}` : value;
   };
+  const originLetter = (origin: ScenarioOrigin) =>
+    origin === 'manual'
+      ? t('vehicle.fuel.comparison.manualLetter')
+      : letterOf(origin === 'reference' ? reference?.id : target?.id);
   const scenarioHint =
-    mode === 'sameDistance'
-      ? t('vehicle.fuel.comparison.scenarioDistanceHint')
-      : mode === 'sameConsumption'
-        ? t('vehicle.fuel.comparison.scenarioConsumptionHint')
-        : t('vehicle.fuel.comparison.scenarioSpendHint');
+    preset === 'sameSpend'
+      ? t('vehicle.fuel.comparison.scenarioSpendHint')
+      : t('vehicle.fuel.comparison.builderHint');
   const baseCostSource: SimulationSource =
-    mode === 'sameDistance' ? 'reference' : 'target';
+    simulationMode === 'sameDistance' ? 'reference' : 'target';
   const baseCostLetter = sourceLetter(baseCostSource) ?? '';
   const baseDistanceLetter = sourceLetter('target') ?? '';
+
+  const displayMetric = (
+    key: ScenarioMetricKey,
+    value: number | null | undefined
+  ) => {
+    if (value == null) return null;
+    if (key === 'distance') return fromKm(value, distanceUnit);
+    if (key === 'price') return convertPricePerUnit(value, 'L', volumeUnit);
+    if (key === 'consumption') return fromKmPerL(value, format);
+    return value;
+  };
+
+  const resolvedMetric = (
+    key: ScenarioMetricKey,
+    origin: ScenarioOrigin
+  ) => {
+    const row =
+      origin === 'reference'
+        ? reference
+        : origin === 'target'
+          ? target
+          : null;
+    if (!row) return null;
+    if (key === 'distance') return row.distanceKm;
+    if (key === 'consumption') return row.kmPerL;
+    return row.pricePerL;
+  };
+
+  const changeOrigin = (key: ScenarioMetricKey, origin: ScenarioOrigin) => {
+    if (!scenarioInputs) return;
+    const current = scenarioInputs[key];
+    if (origin === 'manual' && current.origin !== 'manual') {
+      const fallback = displayMetric(key, resolvedMetric(key, current.origin));
+      setManualText((texts) =>
+        texts[key] === '' && fallback != null
+          ? { ...texts, [key]: String(fallback) }
+          : texts
+      );
+    }
+    setCustomInputs({ ...scenarioInputs, [key]: { ...current, origin } });
+    setPreset('custom');
+  };
+
+  const changeManualValue = (key: ScenarioMetricKey, text: string) => {
+    setManualText((texts) => ({ ...texts, [key]: text }));
+    if (!scenarioInputs) return;
+    const normalized = text.replace(',', '.').trim();
+    const parsed = normalized === '' ? null : Number(normalized);
+    const value =
+      parsed == null || !Number.isFinite(parsed)
+        ? null
+        : key === 'distance'
+          ? toKm(parsed, distanceUnit)
+          : key === 'price'
+            ? convertPricePerUnit(parsed, volumeUnit, 'L')
+            : toKmPerL(parsed, format);
+    setCustomInputs({
+      ...scenarioInputs,
+      [key]: { ...scenarioInputs[key], origin: 'manual', value },
+    });
+    setPreset('custom');
+  };
+
+  const originOptions = [
+    {
+      label: letterOf(reference?.id) || 'A',
+      value: 'reference' as ScenarioOrigin,
+    },
+    {
+      label: letterOf(target?.id) || 'B',
+      value: 'target' as ScenarioOrigin,
+    },
+    {
+      label: t('vehicle.fuel.comparison.manual'),
+      value: 'manual' as ScenarioOrigin,
+    },
+  ];
+
+  const builderRows: {
+    key: ScenarioMetricKey;
+    label: string;
+    unit: string;
+  }[] = [
+    {
+      key: 'distance',
+      label: t('vehicle.fuel.comparison.builderDistance'),
+      unit: distanceLabel,
+    },
+    {
+      key: 'consumption',
+      label: t('vehicle.fuel.comparison.builderConsumption'),
+      unit: consumptionUnits(format),
+    },
+    {
+      key: 'price',
+      label: t('vehicle.fuel.comparison.builderPrice'),
+      unit: `/${volumeUnit}`,
+    },
+  ];
+
+  const renderScenarioDifference = (
+    difference: number | null,
+    letter: string
+  ) => {
+    if (difference == null) return null;
+    const sign = difference > 0 ? '+' : difference < 0 ? '−' : '';
+    return (
+      <Row justify='space-between'>
+        <AppText variant='caption' color='muted'>
+          {t('vehicle.fuel.comparison.differenceAgainstBase', { letter })}
+        </AppText>
+        <AppText
+          color={
+            difference > 0 ? 'danger' : difference < 0 ? 'success' : 'muted'
+          }
+        >
+          {`${sign}${formatters.money(Math.abs(difference), decimals)}`}
+        </AppText>
+      </Row>
+    );
+  };
 
   const renderCostDifference = () => {
     if (!simulation) return null;
@@ -439,17 +607,18 @@ export const FuelSegmentComparison = ({
                   />
                 </Row>
                 <Row gap='sm' wrap>
-                  {modes.map((item) => (
+                  {presets.map((item) => (
                     <Button
                       key={item.key}
                       label={item.label}
                       size='sm'
-                      variant={mode === item.key ? 'primary' : 'outline'}
-                      onPress={() => setMode(item.key)}
+                      variant={preset === item.key ? 'primary' : 'outline'}
+                      onPress={() => setPreset(item.key)}
                     />
                   ))}
                 </Row>
-                {simulation ? (
+                {preset === 'sameSpend' ? (
+                  simulation ? (
                   <Surface variant='muted' padding='md'>
                     <Stack gap='xs'>
                       <AppText weight='600'>
@@ -607,11 +776,211 @@ export const FuelSegmentComparison = ({
                       {renderDistanceDifference()}
                     </Stack>
                   </Surface>
+                  ) : (
+                    <InlineMessage
+                      variant='info'
+                      message={t('vehicle.fuel.comparison.noMetrics')}
+                    />
+                  )
                 ) : (
-                  <InlineMessage
-                    variant='info'
-                    message={t('vehicle.fuel.comparison.noMetrics')}
-                  />
+                  <>
+                    <Row justify='space-between' align='center'>
+                      <AppText variant='subtitle'>
+                        {t('vehicle.fuel.comparison.builder')}
+                      </AppText>
+                      <Button
+                        label={
+                          builderOpen
+                            ? t('vehicle.fuel.comparison.hideBuilder')
+                            : t('vehicle.fuel.comparison.showBuilder')
+                        }
+                        size='sm'
+                        variant={builderOpen ? 'primary' : 'outline'}
+                        onPress={() => setBuilderOpen((open) => !open)}
+                      />
+                    </Row>
+                    <AppText variant='caption' color='muted'>
+                      {t('vehicle.fuel.comparison.builderHint')}
+                    </AppText>
+                    {builderOpen && scenarioInputs ? (
+                      <Stack gap='sm'>
+                        {builderRows.map((item) => {
+                          const input = scenarioInputs[item.key];
+                          return (
+                            <Stack key={item.key} gap='xxs'>
+                              <AppText variant='caption' color='muted'>
+                                {`${item.label} · ${item.unit}`}
+                              </AppText>
+                              <Row gap='sm'>
+                                <SelectField<ScenarioOrigin>
+                                  value={input.origin}
+                                  options={originOptions}
+                                  onChange={(origin) =>
+                                    changeOrigin(item.key, origin)
+                                  }
+                                  containerStyle={styles.select}
+                                  accessibilityLabel={item.label}
+                                />
+                                {input.origin === 'manual' ? (
+                                  <TextField
+                                    value={manualText[item.key]}
+                                    onChangeText={(text) =>
+                                      changeManualValue(item.key, text)
+                                    }
+                                    keyboardType='decimal-pad'
+                                    placeholder='0'
+                                    containerStyle={styles.select}
+                                    accessibilityLabel={`${item.label} ${item.unit}`}
+                                  />
+                                ) : null}
+                              </Row>
+                            </Stack>
+                          );
+                        })}
+                      </Stack>
+                    ) : null}
+                    {scenario ? (
+                      <Surface variant='muted' padding='md'>
+                        <Stack gap='xs'>
+                          <AppText weight='600'>
+                            {t('vehicle.fuel.comparison.calculationTitle')}
+                          </AppText>
+                          <Row justify='space-between'>
+                            <AppText variant='caption' color='muted'>
+                              {t('vehicle.fuel.comparison.inputDistance')}
+                            </AppText>
+                            <AppText>
+                              {`${formatters.number(
+                                fromKm(scenario.distanceKm, distanceUnit),
+                                decimals
+                              )} ${distanceLabel} · ${originLetter(
+                                scenario.distanceOrigin
+                              )}`}
+                            </AppText>
+                          </Row>
+                          <Row justify='space-between'>
+                            <AppText variant='caption' color='muted'>
+                              {t('vehicle.fuel.comparison.inputConsumption')}
+                            </AppText>
+                            <AppText>
+                              {`${formatters.number(
+                                fromKmPerL(
+                                  scenario.consumptionKmPerL,
+                                  format
+                                ),
+                                decimals
+                              )} ${consumptionUnits(format)} · ${originLetter(
+                                scenario.consumptionOrigin
+                              )}`}
+                            </AppText>
+                          </Row>
+                          <Row justify='space-between'>
+                            <AppText variant='caption' color='muted'>
+                              {t('vehicle.fuel.comparison.inputPrice')}
+                            </AppText>
+                            <AppText>
+                              {`${formatters.money(
+                                (convertPrice(
+                                  scenario.pricePerL,
+                                  volumeUnit
+                                ) ?? 0) * 100,
+                                decimals
+                              )} /${volumeUnit} · ${originLetter(
+                                scenario.priceOrigin
+                              )}`}
+                            </AppText>
+                          </Row>
+                          <Row justify='space-between'>
+                            <AppText variant='caption' color='muted'>
+                              {t('vehicle.fuel.comparison.volumeResult')}
+                            </AppText>
+                            <AppText>
+                              {`${formatters.number(
+                                convertVolume(
+                                  scenario.volumeL,
+                                  'L',
+                                  volumeUnit
+                                ),
+                                decimals
+                              )} ${volumeLabel}`}
+                            </AppText>
+                          </Row>
+                          <Row justify='space-between'>
+                            <AppText variant='caption' color='muted'>
+                              {t('vehicle.fuel.comparison.estimatedCost')}
+                            </AppText>
+                            <AppText>
+                              {formatters.money(scenario.costCents, decimals)}
+                            </AppText>
+                          </Row>
+                          {scenario.base ? (
+                            <>
+                              <Row justify='space-between'>
+                                <AppText variant='caption' color='muted'>
+                                  {t('vehicle.fuel.comparison.baseCostAt', {
+                                    letter: originLetter(scenario.base.origin),
+                                    distance: `${formatters.number(
+                                      fromKm(
+                                        scenario.base.distanceKm,
+                                        distanceUnit
+                                      ),
+                                      decimals
+                                    )} ${distanceLabel}`,
+                                  })}
+                                </AppText>
+                                <AppText>
+                                  {scenario.base.costCents != null
+                                    ? formatters.money(
+                                        scenario.base.costCents,
+                                        decimals
+                                      )
+                                    : '—'}
+                                </AppText>
+                              </Row>
+                              {renderScenarioDifference(
+                                scenario.base.differenceCents,
+                                originLetter(scenario.base.origin)
+                              )}
+                            </>
+                          ) : null}
+                          {scenario.normalizedBases?.map((base) => (
+                            <React.Fragment key={base.origin}>
+                              <Row justify='space-between'>
+                                <AppText variant='caption' color='muted'>
+                                  {t('vehicle.fuel.comparison.baseCostAt', {
+                                    letter: originLetter(base.origin),
+                                    distance: `${formatters.number(
+                                      fromKm(base.distanceKm, distanceUnit),
+                                      decimals
+                                    )} ${distanceLabel}`,
+                                  })}
+                                </AppText>
+                                <AppText>
+                                  {base.costCents != null
+                                    ? formatters.money(
+                                        base.costCents,
+                                        decimals
+                                      )
+                                    : '—'}
+                                </AppText>
+                              </Row>
+                              {renderScenarioDifference(
+                                base.differenceCents,
+                                originLetter(base.origin)
+                              )}
+                            </React.Fragment>
+                          ))}
+                        </Stack>
+                      </Surface>
+                    ) : (
+                      <InlineMessage
+                        variant='info'
+                        message={t(
+                          'vehicle.fuel.comparison.noScenarioMetrics'
+                        )}
+                      />
+                    )}
+                  </>
                 )}
               </>
             )}

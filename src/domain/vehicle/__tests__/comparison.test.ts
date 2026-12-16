@@ -2,7 +2,11 @@ import { groupFuelSegments } from '../fuel';
 import {
   buildSegmentComparison,
   rankSegmentRows,
+  scenarioPresetInputs,
   simulateSegment,
+  simulateSegmentScenario,
+  type ScenarioOrigin,
+  type SegmentScenarioInputs,
 } from '../comparison';
 
 const base = {
@@ -263,5 +267,238 @@ describe('vehicle segment comparison', () => {
         mode: 'sameDistance',
       })
     ).toBeNull();
+  });
+});
+
+describe('vehicle scenario builder', () => {
+  const inputs = (
+    distance: ScenarioOrigin,
+    consumption: ScenarioOrigin,
+    price: ScenarioOrigin,
+    values: Partial<
+      Record<'distance' | 'consumption' | 'price', number | null>
+    > = {}
+  ): SegmentScenarioInputs => ({
+    distance: { origin: distance, value: values.distance },
+    consumption: { origin: consumption, value: values.consumption },
+    price: { origin: price, value: values.price },
+  });
+
+  const rowsFor = () =>
+    buildSegmentComparison(groupFuelSegments(entries), 'km_l');
+
+  it('maps every preset to its builder sources', () => {
+    expect(scenarioPresetInputs('sameDistance')).toEqual({
+      distance: { origin: 'reference' },
+      consumption: { origin: 'target' },
+      price: { origin: 'target' },
+    });
+    expect(scenarioPresetInputs('sameConsumption')).toEqual({
+      distance: { origin: 'target' },
+      consumption: { origin: 'reference' },
+      price: { origin: 'target' },
+    });
+    expect(scenarioPresetInputs('sameDistancePriceB')).toEqual({
+      distance: { origin: 'reference' },
+      consumption: { origin: 'reference' },
+      price: { origin: 'target' },
+    });
+    expect(scenarioPresetInputs('distanceAConsumptionB')).toEqual({
+      distance: { origin: 'reference' },
+      consumption: { origin: 'target' },
+      price: { origin: 'reference' },
+    });
+    expect(scenarioPresetInputs('sameSpend')).toBeNull();
+  });
+
+  it('mixes A distance with B consumption and A price', () => {
+    const [reference, target] = rowsFor();
+    const scenario = simulateSegmentScenario({
+      reference,
+      target,
+      inputs: inputs('reference', 'target', 'reference'),
+    });
+
+    // A: 200 km, 20 km/L, $2/L · B: 300 km, 15 km/L, $3/L.
+    expect(scenario).toMatchObject({
+      distanceKm: 200,
+      distanceOrigin: 'reference',
+      consumptionKmPerL: 15,
+      consumptionOrigin: 'target',
+      pricePerL: 2,
+      priceOrigin: 'reference',
+      base: {
+        origin: 'reference',
+        distanceKm: 200,
+        costCents: 2000,
+      },
+    });
+    expect(scenario?.volumeL).toBeCloseTo(13.3333, 3);
+    expect(scenario?.costCents).toBeCloseTo(2666.6667, 3);
+    expect(scenario?.base?.differenceCents).toBeCloseTo(666.6667, 3);
+  });
+
+  it('uses the target base when B provides the distance', () => {
+    const [reference, target] = rowsFor();
+    const scenario = simulateSegmentScenario({
+      reference,
+      target,
+      inputs: inputs('target', 'reference', 'target'),
+    });
+
+    expect(scenario).toMatchObject({
+      distanceKm: 300,
+      distanceOrigin: 'target',
+      consumptionKmPerL: 20,
+      pricePerL: 3,
+      volumeL: 15,
+      costCents: 4500,
+      base: {
+        origin: 'target',
+        distanceKm: 300,
+        costCents: 6000,
+        differenceCents: -1500,
+      },
+      normalizedBases: null,
+    });
+  });
+
+  it('normalizes both bases at a manual distance', () => {
+    const [reference, target] = rowsFor();
+    const scenario = simulateSegmentScenario({
+      reference,
+      target,
+      inputs: inputs('manual', 'reference', 'target', { distance: 100 }),
+    });
+
+    expect(scenario).toMatchObject({
+      distanceKm: 100,
+      distanceOrigin: 'manual',
+      consumptionKmPerL: 20,
+      pricePerL: 3,
+      volumeL: 5,
+      costCents: 1500,
+      base: null,
+    });
+    expect(scenario?.normalizedBases).toEqual([
+      {
+        origin: 'reference',
+        distanceKm: 100,
+        costCents: 1000,
+        differenceCents: 500,
+      },
+      {
+        origin: 'target',
+        distanceKm: 100,
+        costCents: 2000,
+        differenceCents: -500,
+      },
+    ]);
+  });
+
+  it('accepts a fully manual scenario', () => {
+    const [reference, target] = rowsFor();
+    const scenario = simulateSegmentScenario({
+      reference,
+      target,
+      inputs: inputs('manual', 'manual', 'manual', {
+        distance: 100,
+        consumption: 25,
+        price: 4,
+      }),
+    });
+
+    expect(scenario).toMatchObject({
+      distanceKm: 100,
+      consumptionKmPerL: 25,
+      pricePerL: 4,
+      volumeL: 4,
+      costCents: 1600,
+    });
+    expect(scenario?.normalizedBases?.[0].differenceCents).toBe(600);
+    expect(scenario?.normalizedBases?.[1].differenceCents).toBe(-400);
+  });
+
+  it('returns null when a selected metric is missing', () => {
+    const [reference, target] = rowsFor();
+    const missingConsumption = { ...target, kmPerL: null };
+
+    expect(
+      simulateSegmentScenario({
+        reference,
+        target: missingConsumption,
+        inputs: inputs('reference', 'target', 'reference'),
+      })
+    ).toBeNull();
+    expect(
+      simulateSegmentScenario({
+        reference: { ...reference, pricePerL: null },
+        target,
+        inputs: inputs('reference', 'target', 'reference'),
+      })
+    ).toBeNull();
+    expect(
+      simulateSegmentScenario({
+        reference,
+        target: missingConsumption,
+        inputs: inputs('manual', 'target', 'reference', {
+          distance: 100,
+        }),
+      })
+    ).toBeNull();
+  });
+
+  it('rejects zero and negative values', () => {
+    const [reference, target] = rowsFor();
+
+    expect(
+      simulateSegmentScenario({
+        reference,
+        target,
+        inputs: inputs('manual', 'reference', 'target', { distance: 0 }),
+      })
+    ).toBeNull();
+    expect(
+      simulateSegmentScenario({
+        reference,
+        target,
+        inputs: inputs('manual', 'reference', 'target', {
+          distance: -5,
+        }),
+      })
+    ).toBeNull();
+    expect(
+      simulateSegmentScenario({
+        reference,
+        target,
+        inputs: inputs('reference', 'manual', 'target', {
+          consumption: 0,
+        }),
+      })
+    ).toBeNull();
+    expect(
+      simulateSegmentScenario({
+        reference,
+        target,
+        inputs: inputs('reference', 'target', 'manual', { price: -1 }),
+      })
+    ).toBeNull();
+  });
+
+  it('keeps fractional cents for display rounding to decide', () => {
+    const [reference, target] = rowsFor();
+    const scenario = simulateSegmentScenario({
+      reference,
+      target,
+      inputs: inputs('manual', 'manual', 'manual', {
+        distance: 10,
+        consumption: 3,
+        price: 1.111,
+      }),
+    });
+
+    expect(scenario?.volumeL).toBeCloseTo(10 / 3, 10);
+    expect(scenario?.costCents).toBeCloseTo(370.333333, 5);
+    expect(Number.isInteger(scenario?.costCents)).toBe(false);
   });
 });

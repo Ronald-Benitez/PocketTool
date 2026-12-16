@@ -246,3 +246,210 @@ export const simulateSegment = ({
     differenceDistanceKm: distanceKm - target.distanceKm,
   };
 };
+
+/** Where a builder value comes from: segment A, segment B or a manual value. */
+export type ScenarioOrigin = 'reference' | 'target' | 'manual';
+
+export type ScenarioMetricInput = {
+  origin: ScenarioOrigin;
+  /**
+   * Manual value, only used when origin is 'manual'. Distance in km,
+   * consumption in km/L and price per liter.
+   */
+  value?: number | null;
+};
+
+/** Sources for the free scenario builder, one per metric. */
+export type SegmentScenarioInputs = {
+  distance: ScenarioMetricInput;
+  consumption: ScenarioMetricInput;
+  price: ScenarioMetricInput;
+};
+
+export type SegmentComparisonPreset =
+  | SegmentSimulationMode
+  | 'sameDistancePriceB'
+  | 'distanceAConsumptionB';
+
+export type ScenarioBase = {
+  origin: Exclude<ScenarioOrigin, 'manual'>;
+  distanceKm: number;
+  costCents: number | null;
+  /** Scenario cost minus this base cost; negative is a saving. */
+  differenceCents: number | null;
+};
+
+export type SegmentScenario = {
+  distanceKm: number;
+  distanceOrigin: ScenarioOrigin;
+  consumptionKmPerL: number;
+  consumptionOrigin: ScenarioOrigin;
+  pricePerL: number;
+  priceOrigin: ScenarioOrigin;
+  volumeL: number;
+  costCents: number;
+  /** Base of the segment that provides the distance. Null for a manual distance. */
+  base: ScenarioBase | null;
+  /** Both segments normalized at a manual distance. Null otherwise. */
+  normalizedBases: ScenarioBase[] | null;
+};
+
+const resolveScenarioMetric = (
+  input: ScenarioMetricInput,
+  referenceValue: number | null,
+  targetValue: number | null
+) => {
+  if (input.origin === 'manual') {
+    return input.value != null && Number.isFinite(input.value)
+      ? input.value
+      : null;
+  }
+  return input.origin === 'reference' ? referenceValue : targetValue;
+};
+
+const normalizeScenarioBase = (
+  segment: SegmentComparisonRow,
+  origin: ScenarioBase['origin'],
+  distanceKm: number,
+  scenarioCostCents: number
+): ScenarioBase => {
+  const costCents =
+    segment.kmPerL != null &&
+    segment.kmPerL > 0 &&
+    segment.pricePerL != null &&
+    segment.pricePerL > 0
+      ? (distanceKm / segment.kmPerL) * segment.pricePerL * 100
+      : null;
+  return {
+    origin,
+    distanceKm,
+    costCents,
+    differenceCents:
+      costCents != null ? scenarioCostCents - costCents : null,
+  };
+};
+
+/**
+ * Free scenario: distance, consumption and price can each come from A, B or a
+ * manual value. Volume = distance / consumption and cost = volume * price.
+ * The comparison base comes from the segment that provides the distance; with
+ * a manual distance both segments are normalized at that distance instead.
+ */
+export const simulateSegmentScenario = ({
+  reference,
+  target,
+  inputs,
+}: {
+  reference: SegmentComparisonRow;
+  target: SegmentComparisonRow;
+  inputs: SegmentScenarioInputs;
+}): SegmentScenario | null => {
+  const distanceKm = resolveScenarioMetric(
+    inputs.distance,
+    reference.distanceKm,
+    target.distanceKm
+  );
+  const consumptionKmPerL = resolveScenarioMetric(
+    inputs.consumption,
+    reference.kmPerL,
+    target.kmPerL
+  );
+  const pricePerL = resolveScenarioMetric(
+    inputs.price,
+    reference.pricePerL,
+    target.pricePerL
+  );
+  if (
+    distanceKm == null ||
+    !(distanceKm > 0) ||
+    consumptionKmPerL == null ||
+    !(consumptionKmPerL > 0) ||
+    pricePerL == null ||
+    !(pricePerL > 0)
+  ) {
+    return null;
+  }
+
+  const volumeL = distanceKm / consumptionKmPerL;
+  // Keep full precision; the UI rounds cents only for display.
+  const costCents = volumeL * pricePerL * 100;
+
+  if (inputs.distance.origin === 'manual') {
+    return {
+      distanceKm,
+      distanceOrigin: 'manual',
+      consumptionKmPerL,
+      consumptionOrigin: inputs.consumption.origin,
+      pricePerL,
+      priceOrigin: inputs.price.origin,
+      volumeL,
+      costCents,
+      base: null,
+      normalizedBases: [
+        normalizeScenarioBase(reference, 'reference', distanceKm, costCents),
+        normalizeScenarioBase(target, 'target', distanceKm, costCents),
+      ],
+    };
+  }
+
+  const origin = inputs.distance.origin;
+  const base = normalizeScenarioBase(
+    origin === 'reference' ? reference : target,
+    origin,
+    distanceKm,
+    costCents
+  );
+  // Without the distance segment metrics there is no comparison base.
+  if (base.costCents == null) return null;
+
+  return {
+    distanceKm,
+    distanceOrigin: origin,
+    consumptionKmPerL,
+    consumptionOrigin: inputs.consumption.origin,
+    pricePerL,
+    priceOrigin: inputs.price.origin,
+    volumeL,
+    costCents,
+    base,
+    normalizedBases: null,
+  };
+};
+
+/**
+ * Sources each preset fills in the builder. `sameSpend` is the inverse
+ * calculation (it estimates distance) and stays outside the builder.
+ */
+export const scenarioPresetInputs = (
+  preset: SegmentComparisonPreset
+): SegmentScenarioInputs | null => {
+  switch (preset) {
+    case 'sameDistance':
+      return {
+        distance: { origin: 'reference' },
+        consumption: { origin: 'target' },
+        price: { origin: 'target' },
+      };
+    case 'sameConsumption':
+      return {
+        distance: { origin: 'target' },
+        consumption: { origin: 'reference' },
+        price: { origin: 'target' },
+      };
+    case 'sameDistancePriceB':
+      return {
+        distance: { origin: 'reference' },
+        consumption: { origin: 'reference' },
+        price: { origin: 'target' },
+      };
+    case 'distanceAConsumptionB':
+      return {
+        distance: { origin: 'reference' },
+        consumption: { origin: 'target' },
+        price: { origin: 'reference' },
+      };
+    case 'sameSpend':
+    default:
+      return null;
+  }
+};

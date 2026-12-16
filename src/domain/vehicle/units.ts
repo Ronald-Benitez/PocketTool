@@ -142,6 +142,44 @@ export const selectConsumption = (
   }
 };
 
+/**
+ * Inverse of `selectConsumption` for a normalized km/L value: expresses it in
+ * the selected format and back. Used by the scenario builder so manual values
+ * are entered in the same unit the rest of the section displays.
+ */
+export const fromKmPerL = (kmPerL: number, format: ConsumptionFormat) =>
+  selectConsumption(
+    buildFuelMetrics({ distanceKm: 1, volumeL: 1 / kmPerL, totalCost: 0 }),
+    format
+  ) ?? kmPerL;
+
+export const toKmPerL = (
+  value: number,
+  format: ConsumptionFormat
+): number | null => {
+  if (!Number.isFinite(value) || value <= 0) return null;
+  switch (format) {
+    case 'mi_gal':
+      return (value * KM_PER_MILE) / LITERS_PER_GALLON;
+    case 'km_gal':
+      return value / LITERS_PER_GALLON;
+    case 'mi_l':
+      return value * KM_PER_MILE;
+    case 'km_l':
+      return value;
+    case 'l_100km':
+      return 100 / value;
+    case 'gal_100km':
+      return 100 / (value * LITERS_PER_GALLON);
+    case 'l_60mi':
+      return (60 * KM_PER_MILE) / value;
+    case 'gal_60mi':
+      return (60 * KM_PER_MILE) / LITERS_PER_GALLON / value;
+    default:
+      return value;
+  }
+};
+
 export const consumptionUnits = (format: ConsumptionFormat) => {
   switch (format) {
     case 'mi_gal':
