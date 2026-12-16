@@ -8,7 +8,8 @@ description: Prepara una versión de PocketTool con notas de Google Play, noveda
 ## En modo plan
 
 1. Confirma la versión y si ya existe un archivo en `docs/release-notes/`.
-2. Identifica los cambios visibles desde la versión anterior con git log.
+2. Identifica los cambios visibles desde la versión anterior con git log y pesa
+   si toca mayor, menor o parche (regla en modo build).
 3. Agrupa por tema: Ahorros, Personas, Registros, Vehículo, Créditos,
    Presupuestos, Compromisos, UI, correcciones.
 4. No incluyas detalles internos, nombres de tablas, commits ni datos reales.
@@ -19,8 +20,19 @@ description: Prepara una versión de PocketTool con notas de Google Play, noveda
 `/notas-version <versión>` prepara la entrega completa. Si el usuario solo pide
 un borrador, no edites archivos ni subas la versión.
 
-1. Confirma la versión objetivo y los cambios visibles desde la anterior con
-   `git log`/tags. Si falta la versión, pregúntala.
+1. Decide la versión objetivo:
+   - Si el usuario la indica (`/notas-version 4.4.0`), úsala.
+   - Si no, parte de la última versión liberada y pesa los cambios visibles
+     desde entonces:
+     - **Mayor** (`X+1.0.0`): se rompe un flujo o la compatibilidad, cambia el
+       modelo de datos de forma que el usuario deba migrar, o hay un rediseño
+       global.
+     - **Menor** (`X.Y+1.0`): funciones nuevas visibles, módulos o pantallas
+       nuevas, o mejoras grandes de experiencia. Compatible hacia atrás.
+     - **Parche** (`X.Y.Z+1`): correcciones, textos, ajustes visuales menores,
+       dependencias o parches técnicos, sin funciones nuevas.
+   - Con cambios mezclados gana el peso mayor; sin cambios visibles, parche.
+   - Reporta la versión elegida y el motivo, no lo metas en las notas.
 2. Sube la versión en `package.json`, `package-lock.json` (raíz y
    `packages[""]`) y `app.json`.
 3. Crea o actualiza `docs/release-notes/<versión>-google-play.md`:
