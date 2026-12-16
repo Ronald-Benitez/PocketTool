@@ -69,7 +69,7 @@ export const SelectField = <T extends string | number,>({
   renderOption,
   renderTrigger,
   extra,
-  searchable = false,
+  searchable,
   searchPlaceholder,
   accessibilityLabel,
 }: SelectFieldProps<T>) => {
@@ -82,7 +82,9 @@ export const SelectField = <T extends string | number,>({
   const [search, setSearch] = useState('');
   const selected = options.find((option) => option.value === value);
   const normalizedSearch = search.trim().toLowerCase();
-  const visibleOptions = searchable && normalizedSearch
+  // Long lists get search automatically; callers can still opt out.
+  const canSearch = searchable ?? options.length > 5;
+  const visibleOptions = canSearch && normalizedSearch
     ? options.filter((option) => option.label.toLowerCase().includes(normalizedSearch))
     : options;
 
@@ -158,7 +160,7 @@ export const SelectField = <T extends string | number,>({
         closeLabel={closeLabel}
         scrollable
       >
-        {searchable ? (
+        {canSearch ? (
           <TextField
             value={search}
             onChangeText={setSearch}

@@ -11,6 +11,7 @@ import { useTheme } from '@/src/ui/theme/ThemeProvider';
 import { Chart } from './Chart';
 import { useChartPreferences } from './ChartPreferencesProvider';
 import { ChartLegend, legendSeriesForSpec } from './legend';
+import type { ChartActivePoint, ChartTooltipEntry } from './types';
 
 export type ChartCardProps = {
   chartKey: string;
@@ -23,6 +24,7 @@ export type ChartCardProps = {
   showDataToggle?: boolean;
   zoomable?: boolean;
   actions?: React.ReactNode;
+  onPointPress?: (point: ChartActivePoint, entry?: ChartTooltipEntry) => void;
 };
 
 export const ChartCard = ({
@@ -36,6 +38,7 @@ export const ChartCard = ({
   showDataToggle = true,
   zoomable = true,
   actions,
+  onPointPress,
 }: ChartCardProps) => {
   const { t } = useLanguage();
   const { colors } = useTheme();
@@ -87,6 +90,7 @@ export const ChartCard = ({
               chartKey={chartKey}
               showDataToggle={showDataToggle}
               zoomable={zoomable}
+              onPointPress={onPointPress}
             />
           </>
         )}

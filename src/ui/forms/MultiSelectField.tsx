@@ -58,7 +58,7 @@ export const MultiSelectField = <T extends string | number,>({
   containerStyle,
   renderValue,
   renderOption,
-  searchable = false,
+  searchable,
   searchPlaceholder = 'Search',
 }: MultiSelectFieldProps<T>) => {
   const { colors } = useTheme();
@@ -67,7 +67,9 @@ export const MultiSelectField = <T extends string | number,>({
 
   const selectedOptions = options.filter((option) => values.includes(option.value));
   const normalizedSearch = search.trim().toLowerCase();
-  const visibleOptions = searchable && normalizedSearch
+  // Long lists get search automatically; callers can still opt out.
+  const canSearch = searchable ?? options.length > 5;
+  const visibleOptions = canSearch && normalizedSearch
     ? options.filter((option) => option.label.toLowerCase().includes(normalizedSearch))
     : options;
 
@@ -143,7 +145,7 @@ export const MultiSelectField = <T extends string | number,>({
           </View>
         }
       >
-        {searchable ? (
+        {canSearch ? (
           <TextField
             value={search}
             onChangeText={setSearch}

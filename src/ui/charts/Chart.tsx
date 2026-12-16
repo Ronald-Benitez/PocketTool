@@ -22,7 +22,7 @@ import { useChartPreferences } from './ChartPreferencesProvider';
 import { ChartLegend, legendSeriesForSpec } from './legend';
 import { getChartRenderer } from './registry';
 import { formatChartTooltipValue, formatChartValue, formatChartXValue } from './format';
-import type { ChartActivePoint } from './types';
+import type { ChartActivePoint, ChartTooltipEntry } from './types';
 
 export type ChartProps = {
   spec: ChartSpec | null;
@@ -33,6 +33,8 @@ export type ChartProps = {
   showDataToggle?: boolean;
   zoomable?: boolean;
   showLegend?: boolean;
+  /** Optional drill-down offered as an action inside the tooltip. */
+  onPointPress?: (point: ChartActivePoint, entry?: ChartTooltipEntry) => void;
 };
 
 type ChartErrorBoundaryState = { hasError: boolean };
@@ -123,6 +125,7 @@ export const Chart = ({
   showDataToggle = true,
   zoomable = true,
   showLegend = true,
+  onPointPress,
 }: ChartProps) => {
   const { t, language } = useLanguage();
   const { colors } = useTheme();
@@ -398,6 +401,44 @@ export const Chart = ({
           <View style={{ height }} />
         )}
       </View>
+
+      {active && onPointPress ? (
+        <Row gap='xs' wrap>
+          {tooltipEntries ? (
+            <>
+              {tooltipEntries.map((entry) => (
+                <Button
+                  key={entry.seriesKey}
+                  label={t('charts.viewSeries', { label: entry.seriesLabel })}
+                  variant='outline'
+                  size='sm'
+                  onPress={() => {
+                    onPointPress(active, entry);
+                    setActive(null);
+                  }}
+                />
+              ))}
+              <Button
+                label={t('charts.viewTotal')}
+                size='sm'
+                onPress={() => {
+                  onPointPress(active);
+                  setActive(null);
+                }}
+              />
+            </>
+          ) : (
+            <Button
+              label={t('charts.viewRecords')}
+              size='sm'
+              onPress={() => {
+                onPointPress(active);
+                setActive(null);
+              }}
+            />
+          )}
+        </Row>
+      ) : null}
 
       {showLegend ? (
         <ChartLegend series={legendSeriesForSpec(rendererSpec ?? spec)} />
