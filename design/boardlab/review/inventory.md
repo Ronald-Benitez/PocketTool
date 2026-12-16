@@ -2,9 +2,9 @@
 
 - Schema: 2
 - Temas: light, dark (por defecto light)
-- Tableros: 151
-- Nodos: 6393
-- Interacciones: 1382
+- Tableros: 152
+- Nodos: 6501
+- Interacciones: 1387
 
 ## Principal (main)
 
@@ -27,7 +27,7 @@
 | 11 · Drawer | `11-drawer` | 411×968 | 40 | 22 | 7 |
 | 12 · Inicio | `12-inicio` | 411×1640 | 104 | 19 | 3 |
 | 12b · Inicio · Editar | `12b-inicio-editar` | 411×1200 | 81 | 8 | 3 |
-| 12c · Grupo | `12c-grupo` | 411×270 | 17 | 2 | 5 |
+| 12c · Grupo | `12c-grupo` | 411×270 | 16 | 2 | 4 |
 | 12d · Nuevo registro | `12d-nuevo-registro` | 360×632 | 37 | 5 | 4 |
 | 12e · Reiniciar panel | `12e-reiniciar-panel` | 340×256 | 9 | 5 | 3 |
 | 12f · Info Saldo | `12f-info-saldo` | 320×170 | 3 | 1 | 2 |
@@ -64,7 +64,7 @@
 | 16b · Por método | `16b-por-metodo` | 411×878 | 62 | 11 | 4 |
 | 16c · Por categoría | `16c-por-categoria` | 411×1100 | 76 | 11 | 4 |
 | 16d · Por tipo de pago | `16d-por-tipo-de-pago` | 411×716 | 52 | 11 | 4 |
-| 16e · Evolución | `16e-evolucion` | 411×1236 | 73 | 9 | 2 |
+| 16e · Evolución | `16e-evolucion` | 411×1420 | 108 | 9 | 6 |
 | 17 · Créditos | `17-creditos` | 411×1430 | 80 | 5 | 3 |
 | 18 · Ahorros | `18-ahorros` | 411×1800 | 114 | 9 | 3 |
 | 18b · Movimiento | `18b-movimiento` | 340×520 | 24 | 5 | 3 |
@@ -86,13 +86,14 @@
 | 20d · Plantilla | `20d-plantilla` | 411×960 | 52 | 8 | 3 |
 | 20e · Aplicar plantilla | `20e-aplicar-plantilla` | 340×400 | 20 | 5 | 2 |
 | 21 · Vehículo | `21-vehiculo` | 411×1500 | 87 | 24 | 3 |
-| 21b · Combustible | `21b-combustible` | 411×1100 | 67 | 15 | 3 |
+| 21b · Combustible | `21b-combustible` | 411×1100 | 70 | 16 | 4 |
 | 21c · Mantenimiento | `21c-mantenimiento` | 411×1000 | 49 | 17 | 3 |
 | 21d · Recordatorios | `21d-recordatorios` | 411×900 | 50 | 17 | 3 |
 | 21e · Carga de combustible | `21e-carga-de-combustible` | 340×860 | 37 | 1 | 2 |
 | 21f · Mantenimiento | `21f-mantenimiento` | 340×780 | 32 | 5 | 3 |
 | 21g · Recordatorio | `21g-recordatorio` | 340×640 | 25 | 5 | 3 |
 | 21h · Vehículo | `21h-vehiculo` | 340×820 | 33 | 5 | 2 |
+| 21i · Combustible · Comparación | `21i-comparacion-combustible` | 411×940 | 67 | 2 | 3 |
 | 22 · Cierre | `22-cierre` | 411×1000 | 46 | 20 | 3 |
 | 22b · Cierre · Editor | `22b-cierre-editor` | 411×1900 | 79 | 11 | 3 |
 | 22c · Cierre · Línea | `22c-cierre-linea` | 340×760 | 29 | 5 | 2 |
@@ -145,8 +146,8 @@
 | 27g · Ajustes · Widgets | `27g-ajustes-widgets` | 411×1054 | 56 | 6 | 3 |
 | 27h · Widget · Recordatorios | `27h-widget-recordatorios` | 360×180 | 22 | 1 | 2 |
 | 27i · Widget · Recordatorios vacío | `27i-widget-recordatorios-vacio` | 360×180 | 7 | 1 | 2 |
-| 28 · Recordatorios | `28-recordatorios` | 411×940 | 72 | 15 | 3 |
-| 28b · Recordatorios · Filtros | `28b-recordatorios-filtros` | 411×610 | 52 | 11 | 3 |
+| 28 · Recordatorios | `28-recordatorios` | 411×940 | 74 | 16 | 5 |
+| 28b · Recordatorios · Filtros | `28b-recordatorios-filtros` | 411×610 | 54 | 12 | 5 |
 | 28c · Recordatorios · Vacío | `28c-recordatorios-vacio` | 411×913 | 37 | 6 | 4 |
 | 28d · Recordatorios · Vencidos | `28d-recordatorios-vencidos` | 411×560 | 46 | 7 | 3 |
 | 28e · Recordatorios · Nuevo | `28e-recordatorios-nuevo` | 411×820 | 64 | 8 | 5 |

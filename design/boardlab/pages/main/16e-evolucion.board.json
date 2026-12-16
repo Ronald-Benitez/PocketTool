@@ -5,7 +5,7 @@
   "page": "main",
   "size": {
     "w": 411,
-    "h": 1236
+    "h": 1420
   },
   "root": {
     "id": "root",
@@ -622,9 +622,9 @@
             "type": "text",
             "x": 16,
             "y": 44,
-            "w": 280,
+            "w": 320,
             "h": 18,
-            "text": "Ingresos y gastos por grupo",
+            "text": "Ingresos, gastos, neto y transferencias",
             "style": {
               "color": "c-6b7280",
               "font": "f-roboto-12-400",
@@ -783,9 +783,9 @@
             "name": "ev.chart.bar.income",
             "type": "rect",
             "x": 120,
-            "y": 228,
+            "y": 178,
             "w": 72,
-            "h": 80,
+            "h": 130,
             "style": {
               "fill": "c-2bc281",
               "radius": 4
@@ -796,9 +796,9 @@
             "name": "ev.chart.bar.expense",
             "type": "rect",
             "x": 214,
-            "y": 178,
+            "y": 228,
             "w": 72,
-            "h": 130,
+            "h": 80,
             "style": {
               "fill": "c-d22626",
               "radius": 4
@@ -818,6 +818,154 @@
               "font": "f-roboto-10-400",
               "align": "center"
             }
+          },
+          {
+            "id": "ev.chart.bar.net",
+            "name": "bar.net",
+            "type": "rect",
+            "x": 308,
+            "y": 258,
+            "w": 40,
+            "h": 50,
+            "style": {
+              "fill": "c-45adbf",
+              "radius": 4
+            }
+          },
+          {
+            "id": "ev.chart.net.label",
+            "name": "bar.net.label",
+            "type": "text",
+            "x": 300,
+            "y": 240,
+            "w": 56,
+            "h": 14,
+            "text": "$500",
+            "style": {
+              "color": "c-45adbf",
+              "font": "f-roboto-9-400",
+              "align": "center"
+            }
+          },
+          {
+            "id": "ev.chart.toggle.income",
+            "name": "toggle.income",
+            "type": "frame",
+            "x": 16,
+            "y": 70,
+            "w": 72,
+            "h": 24,
+            "style": {
+              "fill": "c-45adbf",
+              "radius": 12
+            },
+            "children": [
+              {
+                "id": "ev.chart.toggle.income.label",
+                "name": "toggle.income.label",
+                "type": "text",
+                "x": 0,
+                "y": 5,
+                "w": 72,
+                "h": 14,
+                "text": "Ingresos",
+                "style": {
+                  "color": "c-ffffff",
+                  "font": "f-roboto-9-400",
+                  "align": "center"
+                }
+              }
+            ]
+          },
+          {
+            "id": "ev.chart.toggle.expense",
+            "name": "toggle.expense",
+            "type": "frame",
+            "x": 96,
+            "y": 70,
+            "w": 64,
+            "h": 24,
+            "style": {
+              "fill": "c-45adbf",
+              "radius": 12
+            },
+            "children": [
+              {
+                "id": "ev.chart.toggle.expense.label",
+                "name": "toggle.expense.label",
+                "type": "text",
+                "x": 0,
+                "y": 5,
+                "w": 64,
+                "h": 14,
+                "text": "Gastos",
+                "style": {
+                  "color": "c-ffffff",
+                  "font": "f-roboto-9-400",
+                  "align": "center"
+                }
+              }
+            ]
+          },
+          {
+            "id": "ev.chart.toggle.transfers",
+            "name": "toggle.transfers",
+            "type": "frame",
+            "x": 168,
+            "y": 70,
+            "w": 96,
+            "h": 24,
+            "style": {
+              "fill": "c-45adbf",
+              "radius": 12
+            },
+            "children": [
+              {
+                "id": "ev.chart.toggle.transfers.label",
+                "name": "toggle.transfers.label",
+                "type": "text",
+                "x": 0,
+                "y": 5,
+                "w": 96,
+                "h": 14,
+                "text": "Transferencias",
+                "style": {
+                  "color": "c-ffffff",
+                  "font": "f-roboto-9-400",
+                  "align": "center"
+                }
+              }
+            ]
+          },
+          {
+            "id": "ev.chart.toggle.net",
+            "name": "toggle.net",
+            "type": "frame",
+            "x": 272,
+            "y": 70,
+            "w": 52,
+            "h": 24,
+            "style": {
+              "fill": "c-45adbf",
+              "radius": 12
+            },
+            "children": [
+              {
+                "id": "ev.chart.toggle.net.label",
+                "name": "toggle.net.label",
+                "type": "text",
+                "x": 0,
+                "y": 5,
+                "w": 52,
+                "h": 14,
+                "text": "Neto",
+                "style": {
+                  "color": "c-ffffff",
+                  "font": "f-roboto-9-400",
+                  "align": "center"
+                }
+              }
+            ]
           }
         ]
       },
@@ -826,9 +974,9 @@
         "name": "ev.top.card",
         "type": "frame",
         "x": 16,
-        "y": 880,
+        "y": 1046,
         "w": 379,
-        "h": 80,
+        "h": 110,
         "style": {
           "fill": "c-ffffff",
           "stroke": "c-e5e7eb",
@@ -859,7 +1007,7 @@
             "y": 44,
             "w": 290,
             "h": 18,
-            "text": "Dónde se concentró el gasto",
+            "text": "Dónde se concentró el gasto · Top 5",
             "style": {
               "color": "c-6b7280",
               "font": "f-roboto-12-400",
@@ -877,6 +1025,144 @@
             "style": {
               "color": "c-6b7280"
             }
+          },
+          {
+            "id": "ev.top.limit.label",
+            "name": "limit.label",
+            "type": "text",
+            "x": 16,
+            "y": 78,
+            "w": 50,
+            "h": 16,
+            "text": "Mostrar",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-10-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "ev.top.limit.5",
+            "name": "limit.5",
+            "type": "frame",
+            "x": 70,
+            "y": 72,
+            "w": 36,
+            "h": 24,
+            "style": {
+              "fill": "c-45adbf",
+              "radius": 12
+            },
+            "children": [
+              {
+                "id": "ev.top.limit.5.label",
+                "name": "limit.5.label",
+                "type": "text",
+                "x": 0,
+                "y": 4,
+                "w": 36,
+                "h": 16,
+                "text": "5",
+                "style": {
+                  "color": "c-ffffff",
+                  "font": "f-roboto-10-400",
+                  "align": "center"
+                }
+              }
+            ]
+          },
+          {
+            "id": "ev.top.limit.10",
+            "name": "limit.10",
+            "type": "frame",
+            "x": 114,
+            "y": 72,
+            "w": 36,
+            "h": 24,
+            "style": {
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 12
+            },
+            "children": [
+              {
+                "id": "ev.top.limit.10.label",
+                "name": "limit.10.label",
+                "type": "text",
+                "x": 0,
+                "y": 4,
+                "w": 36,
+                "h": 16,
+                "text": "10",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-10-400",
+                  "align": "center"
+                }
+              }
+            ]
+          },
+          {
+            "id": "ev.top.limit.15",
+            "name": "limit.15",
+            "type": "frame",
+            "x": 158,
+            "y": 72,
+            "w": 36,
+            "h": 24,
+            "style": {
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 12
+            },
+            "children": [
+              {
+                "id": "ev.top.limit.15.label",
+                "name": "limit.15.label",
+                "type": "text",
+                "x": 0,
+                "y": 4,
+                "w": 36,
+                "h": 16,
+                "text": "15",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-10-400",
+                  "align": "center"
+                }
+              }
+            ]
+          },
+          {
+            "id": "ev.top.limit.20",
+            "name": "limit.20",
+            "type": "frame",
+            "x": 202,
+            "y": 72,
+            "w": 36,
+            "h": 24,
+            "style": {
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 12
+            },
+            "children": [
+              {
+                "id": "ev.top.limit.20.label",
+                "name": "limit.20.label",
+                "type": "text",
+                "x": 0,
+                "y": 4,
+                "w": 36,
+                "h": 16,
+                "text": "20",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-10-400",
+                  "align": "center"
+                }
+              }
+            ]
           }
         ]
       },
@@ -885,7 +1171,7 @@
         "name": "ev.heatmap.card",
         "type": "frame",
         "x": 16,
-        "y": 976,
+        "y": 1172,
         "w": 379,
         "h": 80,
         "style": {
@@ -944,7 +1230,7 @@
         "name": "ev.calendar.card",
         "type": "frame",
         "x": 16,
-        "y": 1072,
+        "y": 1268,
         "w": 379,
         "h": 80,
         "style": {
@@ -1002,7 +1288,7 @@
         "id": "16e-evolucion.tabbar",
         "name": "tabbar.bg",
         "x": 0,
-        "y": 1180,
+        "y": 1364,
         "w": 411,
         "h": 56,
         "type": "frame",
@@ -1056,6 +1342,233 @@
             "h": 26.4,
             "style": {
               "color": "c-45adbf"
+            }
+          }
+        ]
+      },
+      {
+        "id": "ev.transfers.card",
+        "name": "transfers.card",
+        "type": "frame",
+        "x": 16,
+        "y": 880,
+        "w": 379,
+        "h": 150,
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 20
+        },
+        "children": [
+          {
+            "id": "ev.transfers.title",
+            "name": "transfers.title",
+            "type": "text",
+            "x": 16,
+            "y": 16,
+            "w": 290,
+            "h": 26,
+            "text": "Transferencias por categoría",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-18-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "ev.transfers.subtitle",
+            "name": "transfers.subtitle",
+            "type": "text",
+            "x": 16,
+            "y": 44,
+            "w": 290,
+            "h": 18,
+            "text": "Sin efecto en el balance",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-12-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "ev.transfers.chevron",
+            "name": "expand_less",
+            "type": "icon",
+            "x": 336,
+            "y": 20,
+            "w": 20,
+            "h": 20,
+            "style": {
+              "color": "c-6b7280"
+            }
+          },
+          {
+            "id": "ev.transfers.row0.label",
+            "name": "row.label",
+            "type": "text",
+            "x": 16,
+            "y": 68,
+            "w": 72,
+            "h": 14,
+            "text": "Comida",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-10-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "ev.transfers.row0.track",
+            "name": "row.track",
+            "type": "rect",
+            "x": 92,
+            "y": 70,
+            "w": 200,
+            "h": 10,
+            "style": {
+              "fill": "c-eff5f5",
+              "radius": 5
+            }
+          },
+          {
+            "id": "ev.transfers.row0.bar",
+            "name": "row.bar",
+            "type": "rect",
+            "x": 92,
+            "y": 70,
+            "w": 170,
+            "h": 10,
+            "style": {
+              "fill": "c-45adbf",
+              "radius": 5
+            }
+          },
+          {
+            "id": "ev.transfers.row0.value",
+            "name": "row.value",
+            "type": "text",
+            "x": 300,
+            "y": 66,
+            "w": 60,
+            "h": 14,
+            "text": "$500.00",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-10-600",
+              "align": "right"
+            }
+          },
+          {
+            "id": "ev.transfers.row1.label",
+            "name": "row.label",
+            "type": "text",
+            "x": 16,
+            "y": 92,
+            "w": 72,
+            "h": 14,
+            "text": "Transporte",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-10-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "ev.transfers.row1.track",
+            "name": "row.track",
+            "type": "rect",
+            "x": 92,
+            "y": 94,
+            "w": 200,
+            "h": 10,
+            "style": {
+              "fill": "c-eff5f5",
+              "radius": 5
+            }
+          },
+          {
+            "id": "ev.transfers.row1.bar",
+            "name": "row.bar",
+            "type": "rect",
+            "x": 92,
+            "y": 94,
+            "w": 60,
+            "h": 10,
+            "style": {
+              "fill": "c-45adbf",
+              "radius": 5
+            }
+          },
+          {
+            "id": "ev.transfers.row1.value",
+            "name": "row.value",
+            "type": "text",
+            "x": 300,
+            "y": 90,
+            "w": 60,
+            "h": 14,
+            "text": "$100.00",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-10-600",
+              "align": "right"
+            }
+          },
+          {
+            "id": "ev.transfers.row2.label",
+            "name": "row.label",
+            "type": "text",
+            "x": 16,
+            "y": 116,
+            "w": 72,
+            "h": 14,
+            "text": "Sin categoría",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-10-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "ev.transfers.row2.track",
+            "name": "row.track",
+            "type": "rect",
+            "x": 92,
+            "y": 118,
+            "w": 200,
+            "h": 10,
+            "style": {
+              "fill": "c-eff5f5",
+              "radius": 5
+            }
+          },
+          {
+            "id": "ev.transfers.row2.bar",
+            "name": "row.bar",
+            "type": "rect",
+            "x": 92,
+            "y": 118,
+            "w": 30,
+            "h": 10,
+            "style": {
+              "fill": "c-45adbf",
+              "radius": 5
+            }
+          },
+          {
+            "id": "ev.transfers.row2.value",
+            "name": "row.value",
+            "type": "text",
+            "x": 300,
+            "y": 114,
+            "w": 60,
+            "h": 14,
+            "text": "$50.00",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-10-600",
+              "align": "right"
             }
           }
         ]
@@ -1121,5 +1634,5 @@
       "to": "16e-evolucion"
     }
   ],
-  "rev": 2
+  "rev": 6
 }
