@@ -80,9 +80,13 @@ const toGroupItems = (
         .map(({ item, amount }) => ({
             key: item.id ?? item.type_name,
             label: item.type_name,
-            cents: signsWithEffect(mode)
-                ? applyEffectSign(item.effect, amount)
-                : amount,
+            cents:
+                item.effect === '='
+                    ? amount
+                    : signsWithEffect(mode)
+                        ? applyEffectSign(item.effect, amount)
+                        : amount,
+            muted: item.effect === '=',
             color: item.record_color,
             onPress: () => onSummarySelected(value.id, item.id),
             source: {
@@ -100,6 +104,7 @@ const SummaryList = ({
     mode,
     scope,
     onSummarySelected,
+    transferNote,
     showTitle = true,
 }: {
     title: string,
@@ -107,26 +112,34 @@ const SummaryList = ({
     mode: SummaryMode,
     scope: ReturnType<typeof scopeFor>,
     onSummarySelected: props['onSummarySelected'],
+    transferNote: string,
     showTitle?: boolean,
 }) => (
     <Stack gap='md'>
         {showTitle ? <AppText variant='title'>{title}</AppText> : null}
         <SummaryModeToggle />
-        {values.map((value, index) => (
-            <SummaryGroup
-                key={value.id ?? index}
-                title={summaryTitle(value)}
-                totalCents={signedSummaryAmount(value, mode)}
-                items={toGroupItems(value, mode, onSummarySelected, scope)}
-                source={{
-                    kind: 'summary',
-                    id: value.id ?? null,
-                    name: summaryTitle(value),
-                    scope,
-                }}
-                onPress={() => onSummarySelected(value.id, undefined)}
-            />
-        ))}
+        {values.map((value, index) => {
+            const hasTransfer = (value.totalPerRecordType ?? []).some(
+                (item) =>
+                    item.effect === '=' && pickSummaryAmount(mode, item) > 0
+            )
+            return (
+                <SummaryGroup
+                    key={value.id ?? index}
+                    title={summaryTitle(value)}
+                    totalCents={signedSummaryAmount(value, mode)}
+                    note={hasTransfer ? transferNote : undefined}
+                    items={toGroupItems(value, mode, onSummarySelected, scope)}
+                    source={{
+                        kind: 'summary',
+                        id: value.id ?? null,
+                        name: summaryTitle(value),
+                        scope,
+                    }}
+                    onPress={() => onSummarySelected(value.id, undefined)}
+                />
+            )
+        })}
     </Stack>
 )
 
@@ -145,6 +158,7 @@ const FinnanceTableBlock = ({ render, fixed, showTitle = true, onSummarySelected
                 mode={mode}
                 scope={scopeFor(render)}
                 onSummarySelected={onSummarySelected}
+                transferNote={t('resume.transferNoEffect')}
                 showTitle={showTitle}
             />
         )
@@ -158,6 +172,7 @@ const FinnanceTableBlock = ({ render, fixed, showTitle = true, onSummarySelected
                 mode={mode}
                 scope={scopeFor(render)}
                 onSummarySelected={onSummarySelected}
+                transferNote={t('resume.transferNoEffect')}
                 showTitle={showTitle}
             />
         )
@@ -171,6 +186,7 @@ const FinnanceTableBlock = ({ render, fixed, showTitle = true, onSummarySelected
                 mode={mode}
                 scope={scopeFor(render)}
                 onSummarySelected={onSummarySelected}
+                transferNote={t('resume.transferNoEffect')}
                 showTitle={showTitle}
             />
         )

@@ -2,7 +2,7 @@ import React from 'react';
 import { View } from 'react-native';
 
 import { SummaryModeToggle } from '@/src/components/summaries/SummaryModeToggle';
-import { pickSummaryAmount, useSummaryMode } from '@/src/hooks/useSummaryMode';
+import { pickSummaryDisplayAmount, useSummaryMode } from '@/src/hooks/useSummaryMode';
 import { useLanguage } from '@/src/lang/LanguageContext';
 import useFixedsResumesStore from '@/src/stores/FixedsResumesStore';
 import { AppText } from '@/src/ui/primitives/AppText';
@@ -69,6 +69,11 @@ const RecordTypeSummaryScreen = () => {
                             <ListItem
                                 key={item?.id ?? index}
                                 title={item.type_name}
+                                subtitle={
+                                    item.effect === '='
+                                        ? t('resume.transferNoEffect')
+                                        : undefined
+                                }
                                 leading={
                                     <View
                                         style={{
@@ -81,9 +86,13 @@ const RecordTypeSummaryScreen = () => {
                                 }
                                 trailing={
                                     <FinanceValue
-                                        cents={pickSummaryAmount(mode, item)}
+                                        cents={pickSummaryDisplayAmount(mode, item)}
                                         size='lg'
-                                        color={colors.text}
+                                        color={
+                                            item.effect === '='
+                                                ? colors.textMuted
+                                                : colors.text
+                                        }
                                     />
                                 }
                                 showDivider={index < balanceByRecordType.length - 1}

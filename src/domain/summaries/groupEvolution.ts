@@ -1,4 +1,5 @@
 import type { ChartSpec } from '@/src/domain/charts/types';
+import { getEffectMap } from './aggregate';
 import {
   getRecordPaidByMeCents,
   getRecordReceivableCents,
@@ -62,6 +63,8 @@ export type GroupEvolutionPoint = {
   start: number;
   end: number;
   recordCount: number;
+  transferCount: number;
+  transferCents: number;
   buckets: EvolutionBuckets;
   balanceCents: number;
   incomeCents: number;
@@ -149,12 +152,21 @@ export const buildGroupEvolution = ({
     const start = group.period_start ?? (dates.length ? Math.min(...dates) : 0);
     const end = group.period_end ?? (dates.length ? Math.max(...dates) : 0);
     let recordCount = 0;
+    let transferCount = 0;
+    let transferCents = 0;
 
     for (const record of groupRecords) {
       if (record.record_type_id == null) continue;
       if (!allowedTypeIds.has(record.record_type_id)) continue;
       if (!isMonthlyCashRecord(record)) continue;
       const effect = effectMap.get(record.record_type_id);
+      if (effect === '=') {
+        // Transfers are visible but never touch balance, income, expense or
+        // the accumulated net.
+        transferCount += 1;
+        transferCents += record.own_amount_cents ?? record.amount ?? 0;
+        continue;
+      }
       if (effect !== '+' && effect !== '-') continue;
       recordCount += 1;
       const own = record.own_amount_cents ?? record.amount ?? 0;
@@ -196,6 +208,8 @@ export const buildGroupEvolution = ({
       start,
       end,
       recordCount,
+      transferCount,
+      transferCents,
       buckets,
       balanceCents: evolutionBalanceForMode(buckets, balanceMode, summaryMode),
       incomeCents,
@@ -209,6 +223,8 @@ export type EvolutionChartLabels = {
   balance: string;
   income: string;
   expense: string;
+  net: string;
+  transfers: string;
   cumulative: string;
 };
 
@@ -223,7 +239,7 @@ export const buildGroupEvolutionCharts = (
   const series = (
     key: string,
     label: string,
-    tone: 'primary' | 'success' | 'danger',
+    tone: 'primary' | 'success' | 'danger' | 'muted',
     value: (point: GroupEvolutionPoint) => number
   ) => ({
     key,
@@ -246,6 +262,18 @@ export const buildGroupEvolutionCharts = (
       series: [
         series('income', labels.income, 'success', (point) => point.incomeCents),
         series('expense', labels.expense, 'danger', (point) => point.expenseCents),
+        series(
+          'net',
+          labels.net,
+          'primary',
+          (point) => point.incomeCents - point.expenseCents
+        ),
+        series(
+          'transfers',
+          labels.transfers,
+          'muted',
+          (point) => point.transferCents
+        ),
       ],
     },
     accumulated: {
@@ -282,6 +310,16 @@ export type EvolutionHeatmap = {
   max: number;
 };
 
+/**
+ * Sign of a record inside an expense aggregate: a purchase (`-`) adds and a
+ * return (`+`) subtracts. A purchase and its return are never added as two
+ * positives, and transfers (`=`) never contribute.
+ */
+export const signedExpenseCents = (
+  effect: string | null | undefined,
+  amount: number
+) => (effect === '-' ? amount : effect === '+' ? -amount : 0);
+
 const expenseAmountForRecord = (
   record: EvolutionRecord,
   summaryMode: EvolutionSummaryMode,
@@ -296,17 +334,14 @@ const expenseAmountForRecord = (
   return own;
 };
 
-export const buildGroupTopCategories = ({
-  records,
-  groupIds,
-  names,
-  allowedTypeIds,
-  recordTypes,
-  summaryMode,
-  cashMode,
-  othersLabel,
-  seriesLabel,
-}: {
+export type CategoryExpenseRow = {
+  categoryId: number | null;
+  label: string;
+  cents: number;
+  records: EvolutionRecord[];
+};
+
+type CategoryExpenseArgs = {
   records: readonly EvolutionRecord[];
   groupIds: ReadonlySet<number>;
   names: Map<number, string>;
@@ -314,35 +349,79 @@ export const buildGroupTopCategories = ({
   recordTypes: readonly EvolutionRecordType[];
   summaryMode: EvolutionSummaryMode;
   cashMode: boolean;
-  othersLabel: string;
-  seriesLabel: string;
-}): ChartSpec | null => {
+};
+
+/**
+ * Net expense per category with the records behind each total, so a chart
+ * point can open its detail. Returns leaves net to `+` returns and never adds
+ * both signs as positives; only positive nets are kept.
+ */
+export const buildCategoryExpenseRows = ({
+  records,
+  groupIds,
+  names,
+  allowedTypeIds,
+  recordTypes,
+  summaryMode,
+  cashMode,
+}: CategoryExpenseArgs): CategoryExpenseRow[] => {
   const effectMap = new Map(
     recordTypes.flatMap((type) =>
       type.id === undefined ? [] : [[type.id, type.effect ?? ''] as const]
     )
   );
-  const totals = new Map<number, number>();
+  const rows = new Map<number, CategoryExpenseRow>();
   for (const record of records) {
     if (record.group_id == null || !groupIds.has(record.group_id)) continue;
     if (record.record_type_id == null) continue;
     if (!allowedTypeIds.has(record.record_type_id)) continue;
     if (!isMonthlyCashRecord(record)) continue;
-    if (effectMap.get(record.record_type_id) !== '-') continue;
+    const effect = effectMap.get(record.record_type_id);
+    if (effect !== '-' && effect !== '+') continue;
     if (record.category_id == null) continue;
     const amount = expenseAmountForRecord(record, summaryMode, cashMode);
     if (amount <= 0) continue;
-    totals.set(record.category_id, (totals.get(record.category_id) ?? 0) + amount);
+    const row = rows.get(record.category_id) ?? {
+      categoryId: record.category_id,
+      label: names.get(record.category_id) ?? String(record.category_id),
+      cents: 0,
+      records: [],
+    };
+    row.cents += signedExpenseCents(effect, amount);
+    row.records.push(record);
+    rows.set(record.category_id, row);
   }
-  if (totals.size === 0) return null;
-  const ranked = [...totals.entries()].sort((left, right) => right[1] - left[1]);
-  const top = ranked.slice(0, 5);
-  const rest = ranked.slice(5).reduce((total, [, cents]) => total + cents, 0);
-  const points = top.map(([id, cents]) => ({
-    x: names.get(id) ?? String(id),
-    y: cents,
-  }));
-  if (rest > 0) points.push({ x: othersLabel, y: rest });
+  return [...rows.values()]
+    .filter((row) => row.cents > 0)
+    .sort((left, right) => right.cents - left.cents);
+};
+
+/** Slices the ranked rows and folds the rest into a single Others row. */
+export const limitCategoryExpenseRows = (
+  rows: readonly CategoryExpenseRow[],
+  limit: number,
+  othersLabel: string
+): CategoryExpenseRow[] => {
+  const count = Math.max(1, Math.round(limit));
+  const top = rows.slice(0, count);
+  const rest = rows.slice(count);
+  if (rest.length === 0) return [...top];
+  return [
+    ...top,
+    {
+      categoryId: null,
+      label: othersLabel,
+      cents: rest.reduce((total, row) => total + row.cents, 0),
+      records: rest.flatMap((row) => row.records),
+    },
+  ];
+};
+
+export const buildCategoryExpenseChart = (
+  rows: readonly CategoryExpenseRow[],
+  seriesLabel: string
+): ChartSpec | null => {
+  if (rows.length === 0) return null;
   return {
     kind: 'bar',
     xAxis: { type: 'category', format: 'text' },
@@ -352,11 +431,30 @@ export const buildGroupTopCategories = ({
         key: 'expense',
         label: seriesLabel,
         tone: 'danger',
-        points,
+        points: rows.map((row) => ({ x: row.label, y: row.cents })),
       },
     ],
   };
 };
+
+export const buildGroupTopCategories = ({
+  othersLabel,
+  seriesLabel,
+  limit = 5,
+  ...args
+}: CategoryExpenseArgs & {
+  othersLabel: string;
+  seriesLabel: string;
+  limit?: number;
+}): ChartSpec | null =>
+  buildCategoryExpenseChart(
+    limitCategoryExpenseRows(
+      buildCategoryExpenseRows(args),
+      limit,
+      othersLabel
+    ),
+    seriesLabel
+  );
 
 
 export const buildEvolutionHeatmap = ({
@@ -407,22 +505,8 @@ export const buildEvolutionHeatmap = ({
     const effect = effectMap.get(record.record_type_id);
     if (effect !== '+' && effect !== '-') continue;
 
-    const own = record.own_amount_cents ?? record.amount ?? 0;
-    const sharedSnapshot = record.shared_amount_cents ?? 0;
-    const paid = getRecordPaidByMeCents(record);
-    const receivable = getRecordReceivableCents(record);
-    const amount =
-      effect === '+'
-        ? own
-        : cashMode
-          ? paid
-          : summaryMode === 'total'
-            ? own + sharedSnapshot
-            : summaryMode === 'shared'
-              ? receivable
-              : summaryMode === 'paid'
-                ? paid
-                : own;
+    const amount = expenseAmountForRecord(record, summaryMode, cashMode);
+    const signedAmount = signedExpenseCents(effect, amount);
 
     const rawId =
       dimension === 'type'
@@ -444,14 +528,22 @@ export const buildEvolutionHeatmap = ({
       total: 0,
       records: points.map(() => [] as EvolutionRecord[]),
     };
-    row.values[index] += amount;
-    row.total += amount;
+    row.values[index] += signedAmount;
+    row.total += signedAmount;
     row.records[index].push(record);
     rows.set(key, row);
   }
 
   const sorted = [...rows.values()]
     .filter((row) => row.total > 0)
+    .map((row) => {
+      const values = row.values.map((value) => Math.max(0, value));
+      return {
+        ...row,
+        values,
+        total: values.reduce((total, value) => total + value, 0),
+      };
+    })
     .sort((left, right) => right.total - left.total);
   const max = sorted.reduce(
     (value, row) => Math.max(value, ...row.values),
@@ -462,5 +554,79 @@ export const buildEvolutionHeatmap = ({
     columns: points.map((point) => point.label),
     rows: sorted,
     max,
+  };
+};
+
+export type TransferCategoryRow = {
+  categoryId: number | null;
+  label: string;
+  count: number;
+  cents: number;
+  records: EvolutionRecord[];
+};
+
+/**
+ * Transfers (`=`) grouped by category. They never enter the balance, but the
+ * user can inspect their gross amount and open the underlying records.
+ */
+export const buildTransferCategories = ({
+  records,
+  groupIds,
+  names,
+  allowedTypeIds,
+  recordTypes,
+  uncategorizedLabel,
+}: {
+  records: readonly EvolutionRecord[];
+  groupIds: ReadonlySet<number>;
+  names: Map<number, string>;
+  allowedTypeIds: ReadonlySet<number>;
+  recordTypes: readonly EvolutionRecordType[];
+  uncategorizedLabel: string;
+}): TransferCategoryRow[] => {
+  const effectMap = getEffectMap([...recordTypes]);
+  const rows = new Map<string, TransferCategoryRow>();
+  for (const record of records) {
+    if (record.group_id == null || !groupIds.has(record.group_id)) continue;
+    if (record.record_type_id == null) continue;
+    if (!allowedTypeIds.has(record.record_type_id)) continue;
+    if (!isMonthlyCashRecord(record)) continue;
+    if (effectMap.get(record.record_type_id) !== '=') continue;
+    const key = record.category_id == null ? 'none' : String(record.category_id);
+    const row = rows.get(key) ?? {
+      categoryId: record.category_id ?? null,
+      label:
+        record.category_id == null
+          ? uncategorizedLabel
+          : names.get(record.category_id) ?? String(record.category_id),
+      count: 0,
+      cents: 0,
+      records: [],
+    };
+    row.count += 1;
+    row.cents += record.own_amount_cents ?? record.amount ?? 0;
+    row.records.push(record);
+    rows.set(key, row);
+  }
+  return [...rows.values()].sort((left, right) => right.cents - left.cents);
+};
+
+export const buildTransferCategoriesChart = (
+  rows: readonly TransferCategoryRow[],
+  label: string
+): ChartSpec | null => {
+  if (rows.length === 0) return null;
+  return {
+    kind: 'bar',
+    xAxis: { type: 'category', format: 'text' },
+    yAxis: { format: 'money' },
+    series: [
+      {
+        key: 'transfers',
+        label,
+        tone: 'primary',
+        points: rows.map((row) => ({ x: row.label, y: row.cents })),
+      },
+    ],
   };
 };

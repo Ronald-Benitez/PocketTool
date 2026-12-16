@@ -12,7 +12,7 @@ import { useRecords } from '@/src/db';
 import useRecordsStore from '@/src/stores/RecordsStore';
 import { useFeature } from '@/src/features';
 import { useLanguage } from '@/src/lang/LanguageContext';
-import { pickSummaryAmount, useSummaryMode } from '@/src/hooks/useSummaryMode';
+import { pickSummaryDisplayAmount, useSummaryMode } from '@/src/hooks/useSummaryMode';
 import { useBalanceMode } from '@/src/hooks/useBalanceMode';
 import { useGroupRefresh } from '@/src/hooks/useGroupRefresh';
 import useResumesStore from '@/src/stores/ResumesStore';
@@ -234,6 +234,11 @@ const Index = () => {
                             <ListItem
                                 key={item?.id ?? index}
                                 title={item.type_name}
+                                subtitle={
+                                    item.effect === '='
+                                        ? t('resume.transferNoEffect')
+                                        : undefined
+                                }
                                 leading={
                                     <View
                                         style={{
@@ -254,13 +259,17 @@ const Index = () => {
                                         }}
                                     >
                                         <FinanceValue
-                                            cents={
+                                            cents={pickSummaryDisplayAmount(
+                                                mode,
+                                                item,
                                                 effectiveBalanceMode === 'cash'
-                                                    ? item.cash
-                                                    : pickSummaryAmount(mode, item)
-                                            }
+                                            )}
                                             size='lg'
-                                            color={colors.text}
+                                            color={
+                                                item.effect === '='
+                                                    ? colors.textMuted
+                                                    : colors.text
+                                            }
                                         />
                                     </MoneySourceProvider>
                                 }

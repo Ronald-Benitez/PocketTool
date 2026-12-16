@@ -15,23 +15,34 @@ import {
 } from '@/src/db';
 import { mapDatabaseError } from '@/src/db/errors';
 import {
+  buildCategoryExpenseChart,
+  buildCategoryExpenseRows,
   buildEvolutionHeatmap,
   buildGroupEvolution,
   buildGroupEvolutionCharts,
-  buildGroupTopCategories,
-  type EvolutionHeatmapDimension,
+  buildTransferCategories,
+  buildTransferCategoriesChart,
+  limitCategoryExpenseRows,
   type EvolutionRecord,
 } from '@/src/domain/summaries/groupEvolution';
 import { useFeature } from '@/src/features';
 import { useBalanceMode } from '@/src/hooks/useBalanceMode';
 import { useConfigs } from '@/src/hooks/useConfigs';
+import {
+  EVOLUTION_TOP_LIMITS,
+  useEvolutionSelectors,
+  type EvolutionRange,
+} from '@/src/hooks/useEvolutionSelectors';
 import { useSummaryMode } from '@/src/hooks/useSummaryMode';
 import type { Group } from '@/src/interfaces/schema';
 import { useLanguage } from '@/src/lang/LanguageContext';
 import { useDataStore } from '@/src/stores';
 import { formatDate } from '@/src/utils/date';
 import { Button } from '@/src/ui/actions/Button';
-import { ChartCard } from '@/src/ui/charts';
+import { ChartCard, useChartPreferences } from '@/src/ui/charts';
+import { FinanceValue } from '@/src/ui/data-display/FinanceValue';
+import { ListItem } from '@/src/ui/data-display/ListItem';
+import { SectionCard } from '@/src/ui/data-display/SectionCard';
 import { EmptyState } from '@/src/ui/feedback/EmptyState';
 import { LoadingState } from '@/src/ui/feedback/LoadingState';
 import { useToast } from '@/src/ui/feedback/ToastProvider';
@@ -41,9 +52,6 @@ import { AppText } from '@/src/ui/primitives/AppText';
 import { Row, Stack } from '@/src/ui/primitives/Stack';
 import { Screen } from '@/src/ui/primitives/Screen';
 import { Surface } from '@/src/ui/primitives/Surface';
-
-type GroupRange = 3 | 6 | 12;
-type ChartMode = 'balance' | 'accumulated';
 
 const EvolutionScreen = () => {
   const { language, t } = useLanguage();
@@ -67,18 +75,13 @@ const EvolutionScreen = () => {
   const effectiveBalanceMode = showSavings ? balanceMode : 'consumption';
 
   const [groups, setGroups] = useState<Group[]>([]);
-  const [range, setRange] = useState<GroupRange>(6);
-  const [selectedGroupIds, setSelectedGroupIds] = useState<number[]>([]);
   const [records, setRecords] = useState<EvolutionRecord[]>([]);
   const [settlements, setSettlements] = useState<
     Awaited<ReturnType<typeof settlementsRepository.fetchForGroups>>
   >([]);
   const [loading, setLoading] = useState(true);
-  const [chartMode, setChartMode] = useState<ChartMode>('balance');
-  const [heatmapDimension, setHeatmapDimension] =
-    useState<EvolutionHeatmapDimension>('type');
-  const [calendarMode, setCalendarMode] = useState<'group' | 'month'>('group');
   const recordsModalRef = useRef<RecordsModalRef | null>(null);
+  const chartPreferences = useChartPreferences();
 
   const sortedGroups = useMemo(
     () =>
@@ -91,6 +94,26 @@ const EvolutionScreen = () => {
       }),
     [groups]
   );
+  const sortedGroupIds = useMemo(
+    () =>
+      sortedGroups.flatMap((group) =>
+        typeof group.id === 'number' ? [group.id] : []
+      ),
+    [sortedGroups]
+  );
+  const {
+    selectedGroupIds,
+    chartMode,
+    heatmapDimension,
+    calendarMode,
+    topLimit,
+    setSelectedGroupIds,
+    setChartMode,
+    setHeatmapDimension,
+    setCalendarMode,
+    setTopLimit,
+    applyLastRange,
+  } = useEvolutionSelectors(sortedGroupIds);
 
   const loadGroups = useCallback(async () => {
     try {
@@ -112,27 +135,7 @@ const EvolutionScreen = () => {
     }, [loadGroups, showCharts])
   );
 
-  useEffect(() => {
-    if (!sortedGroups.length) return;
-    setSelectedGroupIds((current) => {
-      const valid = current.filter((id) =>
-        sortedGroups.some((group) => group.id === id)
-      );
-      if (valid.length > 0) return valid;
-      return sortedGroups.slice(-range).flatMap((group) =>
-        typeof group.id === 'number' ? [group.id] : []
-      );
-    });
-  }, [range, sortedGroups]);
-
-  const allGroupIds = useMemo(
-    () =>
-      sortedGroups.flatMap((group) =>
-        typeof group.id === 'number' ? [group.id] : []
-      ),
-    [sortedGroups]
-  );
-  const allGroupKey = allGroupIds.join(',');
+  const allGroupKey = sortedGroupIds.join(',');
   useEffect(() => {
     const groupIds = allGroupKey
       ? allGroupKey.split(',').map((value) => Number(value))
@@ -228,16 +231,60 @@ const EvolutionScreen = () => {
     ]
   );
 
+  const recordEffectById = useMemo(
+    () =>
+      new Map(
+        (RecordTypes ?? []).flatMap((type) =>
+          type.id === undefined ? [] : [[type.id, type.effect ?? ''] as const]
+        )
+      ),
+    [RecordTypes]
+  );
+  const recordsByGroupId = useMemo(() => {
+    const byGroup = new Map<number, EvolutionRecord[]>();
+    for (const record of records) {
+      if (record.group_id == null) continue;
+      const list = byGroup.get(record.group_id) ?? [];
+      list.push(record);
+      byGroup.set(record.group_id, list);
+    }
+    return byGroup;
+  }, [records]);
+  const groupForLabel = useCallback(
+    (label: string) => points.find((point) => point.label === label)?.group,
+    [points]
+  );
+
   const charts = useMemo(
     () =>
       buildGroupEvolutionCharts(points, {
         balance: t('resume.evolution.balanceTitle'),
         income: t('resume.evolution.income'),
         expense: t('resume.evolution.expense'),
+        net: t('resume.evolution.netSeries'),
+        transfers: t('resume.evolution.transfersTitle'),
         cumulative: t('resume.evolution.net'),
       }),
     [points, t]
   );
+
+  const cashflowSeries = useMemo(
+    () => [
+      { key: 'income', label: t('resume.evolution.income') },
+      { key: 'expense', label: t('resume.evolution.expense') },
+      { key: 'transfers', label: t('resume.evolution.transfersTitle') },
+      { key: 'net', label: t('resume.evolution.netSeries') },
+    ],
+    [t]
+  );
+  const hiddenCashflowSeries =
+    chartPreferences.get('summaries.cashflow', {}).hiddenSeries ?? [];
+  const toggleCashflowSeries = (key: string) => {
+    const hidden = new Set(hiddenCashflowSeries);
+    if (hidden.has(key)) hidden.delete(key);
+    else hidden.add(key);
+    chartPreferences.setHiddenSeries('summaries.cashflow', [...hidden]);
+  };
 
   const categoryNames = useMemo(
     () =>
@@ -251,9 +298,38 @@ const EvolutionScreen = () => {
     [Categories]
   );
 
-  const topCategories = useMemo(
+  const transferCategories = useMemo(
     () =>
-      buildGroupTopCategories({
+      buildTransferCategories({
+        records,
+        groupIds: selectedGroupIdSet,
+        names: categoryNames,
+        allowedTypeIds,
+        recordTypes: RecordTypes ?? [],
+        uncategorizedLabel: t('resume.evolution.uncategorized'),
+      }),
+    [
+      allowedTypeIds,
+      categoryNames,
+      RecordTypes,
+      records,
+      selectedGroupIdSet,
+      t,
+    ]
+  );
+
+  const transferChart = useMemo(
+    () =>
+      buildTransferCategoriesChart(
+        transferCategories,
+        t('resume.evolution.transfersTitle')
+      ),
+    [transferCategories, t]
+  );
+
+  const topCategoryRows = useMemo(
+    () =>
+      buildCategoryExpenseRows({
         records,
         groupIds: selectedGroupIdSet,
         names: categoryNames,
@@ -261,8 +337,6 @@ const EvolutionScreen = () => {
         recordTypes: RecordTypes ?? [],
         summaryMode,
         cashMode: effectiveBalanceMode === 'cash',
-        othersLabel: t('resume.evolution.others'),
-        seriesLabel: t('resume.evolution.expense'),
       }),
     [
       allowedTypeIds,
@@ -272,8 +346,24 @@ const EvolutionScreen = () => {
       RecordTypes,
       selectedGroupIdSet,
       summaryMode,
-      t,
     ]
+  );
+  const displayedTopCategoryRows = useMemo(
+    () =>
+      limitCategoryExpenseRows(
+        topCategoryRows,
+        topLimit,
+        t('resume.evolution.others')
+      ),
+    [topCategoryRows, topLimit, t]
+  );
+  const topCategories = useMemo(
+    () =>
+      buildCategoryExpenseChart(
+        displayedTopCategoryRows,
+        t('resume.evolution.expense')
+      ),
+    [displayedTopCategoryRows, t]
   );
 
   const paymentTypeByMethod = useMemo(
@@ -341,16 +431,11 @@ const EvolutionScreen = () => {
     ]
   );
 
-  const applyLast = (count: GroupRange) => {
-    setRange(count);
-    setSelectedGroupIds(
-      sortedGroups
-        .slice(-count)
-        .flatMap((group) => (typeof group.id === 'number' ? [group.id] : []))
-    );
+  const applyLast = (count: EvolutionRange) => {
+    applyLastRange(count);
   };
 
-  const isLastRange = (count: GroupRange) => {
+  const isLastRange = (count: EvolutionRange) => {
     const ids = sortedGroups
       .slice(-count)
       .flatMap((group) => (typeof group.id === 'number' ? [group.id] : []));
@@ -393,7 +478,9 @@ const EvolutionScreen = () => {
 
   if (!showCharts) return null;
 
-  const hasData = points.some((point) => point.recordCount > 0);
+  const hasData = points.some(
+    (point) => point.recordCount > 0 || point.transferCount > 0
+  );
   const empty = (
     <EmptyState
       title={t('resume.evolution.empty')}
@@ -429,7 +516,7 @@ const EvolutionScreen = () => {
             <Stack gap='sm'>
               <AppText variant='subtitle'>{t('resume.evolution.selectGroups')}</AppText>
               <Row gap='xs' wrap>
-                {([3, 6, 12] as GroupRange[]).map((count) => (
+                {([3, 6, 12] as EvolutionRange[]).map((count) => (
                   <Button
                     key={count}
                     label={t(
@@ -483,6 +570,50 @@ const EvolutionScreen = () => {
                   spec={charts.cashflow}
                   height={230}
                   empty={empty}
+                  onPointPress={(point, entry) => {
+                    const group = groupForLabel(point.label);
+                    if (!group || typeof group.id !== 'number') return;
+                    const groupRecords = recordsByGroupId.get(group.id) ?? [];
+                    if (!entry) {
+                      void openDay(groupRecords);
+                      return;
+                    }
+                    const effect =
+                      entry.seriesKey === 'income'
+                        ? '+'
+                        : entry.seriesKey === 'expense'
+                          ? '-'
+                          : entry.seriesKey === 'transfers'
+                            ? '='
+                            : null;
+                    const filtered =
+                      effect == null
+                        ? groupRecords
+                        : groupRecords.filter(
+                            (record) =>
+                              record.record_type_id != null &&
+                              recordEffectById.get(record.record_type_id) ===
+                                effect
+                          );
+                    void openDay(filtered);
+                  }}
+                  actions={
+                    <Row gap='xs' wrap>
+                      {cashflowSeries.map((item) => {
+                        const active =
+                          !hiddenCashflowSeries.includes(item.key);
+                        return (
+                          <Button
+                            key={item.key}
+                            label={item.label}
+                            size='sm'
+                            variant={active ? 'primary' : 'outline'}
+                            onPress={() => toggleCashflowSeries(item.key)}
+                          />
+                        );
+                      })}
+                    </Row>
+                  }
                 />
                 <Stack gap='xs'>
                   <Row gap='xs' wrap>
@@ -520,6 +651,11 @@ const EvolutionScreen = () => {
                     }
                     height={230}
                     empty={empty}
+                    onPointPress={(point) => {
+                      const group = groupForLabel(point.label);
+                      if (!group || typeof group.id !== 'number') return;
+                      void openDay(recordsByGroupId.get(group.id) ?? []);
+                    }}
                   />
                   {chartMode === 'accumulated' ? (
                     <AppText variant='caption' color='muted'>
@@ -527,14 +663,80 @@ const EvolutionScreen = () => {
                     </AppText>
                   ) : null}
                 </Stack>
-                <ChartCard
-                  chartKey='summaries.topCategories'
-                  title={t('resume.evolution.topTitle')}
-                  subtitle={t('resume.evolution.topSubtitle')}
-                  spec={topCategories}
-                  height={240}
-                  empty={empty}
-                />
+                {transferChart ? (
+                  <ChartCard
+                    chartKey='summaries.transfers'
+                    title={t('resume.evolution.transfersTitle')}
+                    subtitle={t('resume.evolution.transfersHint')}
+                    spec={transferChart}
+                    height={220}
+                    empty={empty}
+                  />
+                ) : null}
+                {transferCategories.length > 0 ? (
+                  <SectionCard
+                    title={t('resume.evolution.transfersByCategory')}
+                    variant='muted'
+                    padded={false}
+                    collapsible
+                  >
+                    {transferCategories.map((row, index) => (
+                      <ListItem
+                        key={row.categoryId ?? 'none'}
+                        title={row.label}
+                        subtitle={t('resume.evolution.transferCount', {
+                          count: row.count,
+                        })}
+                        trailing={
+                          <FinanceValue
+                            cents={row.cents}
+                            tone='transfer'
+                            size='sm'
+                          />
+                        }
+                        showDivider={index < transferCategories.length - 1}
+                        onPress={() => {
+                          void openDay(row.records);
+                        }}
+                      />
+                    ))}
+                  </SectionCard>
+                ) : null}
+                <Stack gap='xs'>
+                  <Row gap='xs' wrap>
+                    <AppText variant='caption' color='muted'>
+                      {t('resume.evolution.topLimit')}
+                    </AppText>
+                    {EVOLUTION_TOP_LIMITS.map((count) => (
+                      <Button
+                        key={count}
+                        label={String(count)}
+                        size='sm'
+                        variant={topLimit === count ? 'primary' : 'outline'}
+                        onPress={() => setTopLimit(count)}
+                      />
+                    ))}
+                  </Row>
+                  <ChartCard
+                    chartKey='summaries.topCategories'
+                    title={t('resume.evolution.topTitle')}
+                    subtitle={t('resume.evolution.topSubtitle', {
+                      count: topLimit,
+                    })}
+                    spec={topCategories}
+                    height={topLimit <= 5 ? 240 : 240 + (topLimit - 5) * 14}
+                    empty={empty}
+                    onPointPress={(point) => {
+                      const row = displayedTopCategoryRows.find(
+                        (entry) => entry.label === point.label
+                      );
+                      if (row) void openDay(row.records);
+                    }}
+                  />
+                  <AppText variant='caption' color='muted'>
+                    {t('resume.evolution.topDrillHint')}
+                  </AppText>
+                </Stack>
                 <EvolutionHeatmapCard
                   heatmap={heatmap}
                   dimension={heatmapDimension}

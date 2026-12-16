@@ -1,10 +1,11 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Pressable, View } from 'react-native';
 
-import type {
-  EvolutionRecord,
-  EvolutionRecordType,
-  GroupEvolutionPoint,
+import {
+  signedExpenseCents,
+  type EvolutionRecord,
+  type EvolutionRecordType,
+  type GroupEvolutionPoint,
 } from '@/src/domain/summaries/groupEvolution';
 import { useLanguage } from '@/src/lang/LanguageContext';
 import { formatDate } from '@/src/utils/date';
@@ -208,8 +209,9 @@ export const EvolutionCalendar = ({
           : null;
       const amount = Math.abs(record.amount ?? 0);
       if (effect === '+') current.incomeCents += amount;
-      else if (effect === '-') current.expenseCents += amount;
-      current.totalCents += amount;
+      // Expense aggregates net returns: `-` adds and `+` subtracts.
+      current.expenseCents += signedExpenseCents(effect, amount);
+      current.totalCents = Math.max(0, current.expenseCents);
       if (record.record_type_id != null) {
         const previousType = current.dominantTypeId;
         if (previousType == null) {
@@ -311,7 +313,7 @@ export const EvolutionCalendar = ({
           <AppText variant='caption' color={hasRecords ? 'default' : 'muted'}>
             {dayNumber}
           </AppText>
-          {data && data.totalCents > 0 ? (
+          {data && (data.incomeCents > 0 || data.expenseCents > 0) ? (
             <View
               style={{
                 position: 'absolute',
@@ -322,26 +324,30 @@ export const EvolutionCalendar = ({
                 gap: 2,
               }}
             >
-              <View
-                style={{
-                  height: 2,
-                  backgroundColor: colors.success,
-                  width: `${Math.max(
-                    4,
-                    (data.incomeCents / maxDayTotal) * 100
-                  )}%`,
-                }}
-              />
-              <View
-                style={{
-                  height: 2,
-                  backgroundColor: colors.danger,
-                  width: `${Math.max(
-                    4,
-                    (data.expenseCents / maxDayTotal) * 100
-                  )}%`,
-                }}
-              />
+              {data.incomeCents > 0 ? (
+                <View
+                  style={{
+                    height: 2,
+                    backgroundColor: colors.success,
+                    width: `${Math.min(
+                      100,
+                      Math.max(4, (data.incomeCents / maxDayTotal) * 100)
+                    )}%`,
+                  }}
+                />
+              ) : null}
+              {data.expenseCents > 0 ? (
+                <View
+                  style={{
+                    height: 2,
+                    backgroundColor: colors.danger,
+                    width: `${Math.min(
+                      100,
+                      Math.max(4, (data.expenseCents / maxDayTotal) * 100)
+                    )}%`,
+                  }}
+                />
+              ) : null}
             </View>
           ) : null}
         </View>
