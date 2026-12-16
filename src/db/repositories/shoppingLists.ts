@@ -1,9 +1,10 @@
 import { useSQLiteContext } from 'expo-sqlite';
 
 import { mapDatabaseError } from '@/src/db/errors';
+import { notifyDataChanged } from '@/src/db/dataEvents';
 import { withExclusiveTransaction } from '@/src/db/transaction';
-import { groupPeriodContains } from '@/src/domain/groups/period';
 import { calculateShoppingTotal } from '@/src/domain/shopping/totals';
+import { normalizeShoppingUnit } from '@/src/domain/shopping/units';
 import { ORM, useORM } from '@/src/orm';
 import type {
   FinancingPayment,
@@ -23,11 +24,27 @@ import {
   shoppingListInputSchema,
   shoppingListUpdateSchema,
 } from '@/src/validation/entities';
+import { applySavingWithdrawal } from './savings';
 
 export type ShoppingListFilter = 'open' | 'closed' | 'all';
 export type ShoppingPurchaseMode = 'create' | 'link' | 'none';
 
 export type ShoppingListItemView = ShoppingListItem;
+
+export type ShoppingListDraftItem = {
+  item_name: string;
+  price_cents?: number | null;
+  quantity?: number | null;
+  unit?: string | null;
+  is_checked?: boolean;
+};
+
+export type ShoppingListWithItemsInput = {
+  list_name: string;
+  items: ShoppingListDraftItem[];
+  status?: 'open' | 'closed';
+  purchase_date?: number | null;
+};
 
 export type ShoppingListView = ShoppingList & {
   items: ShoppingListItemView[];
@@ -68,6 +85,7 @@ export type ShoppingPurchaseInput = {
   paymentMethodId?: number | null;
   recordId?: number | null;
   recordName?: string | null;
+  savingId?: number | null;
 };
 
 const SHOPPING_ERROR_PREFIX = 'SHOPPING_';
@@ -78,21 +96,13 @@ const shoppingError = (code: string) =>
 const rethrowShoppingError = (error: unknown, fallback: string): never => {
   if (
     error instanceof Error &&
-    error.message.startsWith(SHOPPING_ERROR_PREFIX)
+    (error.message.startsWith(SHOPPING_ERROR_PREFIX) ||
+      error.message.startsWith('SAVING_') ||
+      error.message === 'CREDIT_CARD_SAVING_CONFLICT')
   ) {
     throw error;
   }
   throw mapDatabaseError(error, fallback);
-};
-
-const sameDay = (left: number, right: number) => {
-  const a = new Date(left);
-  const b = new Date(right);
-  return (
-    a.getFullYear() === b.getFullYear() &&
-    a.getMonth() === b.getMonth() &&
-    a.getDate() === b.getDate()
-  );
 };
 
 const loadItems = async (
@@ -104,7 +114,11 @@ const loadItems = async (
   if (listIds) {
     query = query.where('shopping_list_id', listIds as never, 'IN');
   }
-  return (await query.getAll()) as ShoppingListItem[];
+  const items = (await query.getAll()) as ShoppingListItem[];
+  return items.map((item) => ({
+    ...item,
+    unit: normalizeShoppingUnit(item.unit),
+  }));
 };
 
 export const useShoppingListsRepository = () => {
@@ -201,13 +215,30 @@ export const useShoppingListsRepository = () => {
     }
   };
 
+  const fetchLatest = async (
+    filter: ShoppingListFilter = 'all'
+  ): Promise<ShoppingListView | null> => {
+    try {
+      let query = listsOrm.order('id', 'DESC');
+      if (filter !== 'all') query = query.where('status', filter);
+      const list = (await query.first()) as ShoppingList | null;
+      if (!list) return null;
+      const items = await loadItems(itemsOrm, [list.id as number]);
+      return await buildView(list, items);
+    } catch (error) {
+      throw mapDatabaseError(error, 'Could not load the latest shopping list');
+    }
+  };
+
   const createList = async (listName: string): Promise<number> => {
     try {
       const payload = shoppingListInputSchema.parse({
         list_name: listName.trim(),
         status: 'open',
       });
-      return await listsOrm.insert(payload as Insertable<ShoppingList>);
+      const id = await listsOrm.insert(payload as Insertable<ShoppingList>);
+      notifyDataChanged();
+      return id;
     } catch (error) {
       throw rethrowShoppingError(error, 'Could not create the shopping list');
     }
@@ -222,6 +253,7 @@ export const useShoppingListsRepository = () => {
         list_name: listName.trim(),
       });
       await listsOrm.update(id, payload);
+      notifyDataChanged();
     } catch (error) {
       throw rethrowShoppingError(error, 'Could not rename the shopping list');
     }
@@ -256,6 +288,8 @@ export const useShoppingListsRepository = () => {
     shopping_list_id: number;
     item_name: string;
     price_cents?: number | null;
+    quantity?: number | null;
+    unit?: string | null;
   }): Promise<number> => {
     try {
       return await withExclusiveTransaction(db, async (txn) => {
@@ -273,6 +307,11 @@ export const useShoppingListsRepository = () => {
             input.price_cents != null && input.price_cents > 0
               ? input.price_cents
               : null,
+          quantity:
+            input.quantity != null && input.quantity > 0
+              ? input.quantity
+              : null,
+          unit: normalizeShoppingUnit(input.unit),
           is_checked: false,
           sort_order: (last?.sort_order ?? -1) + 1,
         });
@@ -283,9 +322,62 @@ export const useShoppingListsRepository = () => {
     }
   };
 
+  const createListWithItems = async (
+    input: ShoppingListWithItemsInput
+  ): Promise<number> => {
+    try {
+      return await withExclusiveTransaction(db, async (txn) => {
+        if (input.items.length === 0) throw shoppingError('LIST_EMPTY');
+
+        const lists = new ORM(txn, 'ShoppingLists');
+        const items = new ORM(txn, 'ShoppingListItems');
+        const closed = input.status === 'closed';
+        const listPayload = shoppingListInputSchema.parse({
+          list_name: input.list_name.trim(),
+          status: closed ? 'closed' : 'open',
+          closed_at: closed ? Date.now() : null,
+          purchase_date: input.purchase_date ?? null,
+        });
+        const listId = await lists.insert(
+          listPayload as Insertable<ShoppingList>
+        );
+
+        for (let index = 0; index < input.items.length; index += 1) {
+          const item = input.items[index];
+          if (!item) continue;
+          const payload = shoppingListItemInputSchema.parse({
+            shopping_list_id: listId,
+            item_name: item.item_name.trim(),
+            price_cents:
+              item.price_cents != null && item.price_cents > 0
+                ? item.price_cents
+                : null,
+            quantity:
+              item.quantity != null && item.quantity > 0
+                ? item.quantity
+                : null,
+            unit: normalizeShoppingUnit(item.unit),
+            is_checked: item.is_checked ?? false,
+            sort_order: index,
+          });
+          await items.insert(payload as Insertable<ShoppingListItem>);
+        }
+
+        return listId;
+      });
+    } catch (error) {
+      throw rethrowShoppingError(error, 'Could not create the shopping list');
+    }
+  };
+
   const updateItem = async (
     id: number,
-    input: { item_name?: string; price_cents?: number | null }
+    input: {
+      item_name?: string;
+      price_cents?: number | null;
+      quantity?: number | null;
+      unit?: string | null;
+    }
   ): Promise<void> => {
     try {
       await withExclusiveTransaction(db, async (txn) => {
@@ -304,6 +396,16 @@ export const useShoppingListsRepository = () => {
               : input.price_cents != null && input.price_cents > 0
                 ? input.price_cents
                 : null,
+          quantity:
+            input.quantity === undefined
+              ? undefined
+              : input.quantity != null && input.quantity > 0
+                ? input.quantity
+                : null,
+          unit:
+            input.unit === undefined
+              ? undefined
+              : normalizeShoppingUnit(input.unit),
         });
         await items.update(id, payload);
       });
@@ -388,25 +490,12 @@ export const useShoppingListsRepository = () => {
     }
   };
 
-  const listGroupsForDate = async (date: number): Promise<Group[]> => {
-    try {
-      const groups = (await new ORM(db, 'Groups').getAll()) as Group[];
-      return groups.filter((group) => groupPeriodContains(group, date));
-    } catch (error) {
-      throw mapDatabaseError(error, 'Could not load groups for the date');
-    }
-  };
-
   const searchRecords = async ({
     groupId,
-    from,
-    to,
     amount,
     search,
   }: {
     groupId?: number | null;
-    from?: number | null;
-    to?: number | null;
     amount?: number | null;
     search?: string;
   }): Promise<ShoppingRecordOption[]> => {
@@ -443,8 +532,6 @@ export const useShoppingListsRepository = () => {
         .joinMany(['Categories', 'PaymentMethods', 'RecordTypes', 'Groups'])
         .where('RecordTypes.effect', '-');
       if (groupId) query = query.where('group_id', groupId);
-      if (from != null) query = query.where('date', from, '>=');
-      if (to != null) query = query.where('date', to, '<=');
       if (amount != null) query = query.where('amount', amount);
       if (search?.trim()) {
         query = query.where('record_name', `%${search.trim()}%`, 'LIKE');
@@ -536,18 +623,14 @@ export const useShoppingListsRepository = () => {
     };
   };
 
-  const assertGroupForDate = async (
+  const assertGroupExists = async (
     txn: Parameters<typeof withExclusiveTransaction>[0],
-    groupId: number,
-    date: number
+    groupId: number
   ) => {
     const group = (await new ORM(txn, 'Groups').getById(groupId)) as
       | Group
       | null;
     if (!group) throw shoppingError('GROUP_NOT_FOUND');
-    if (!groupPeriodContains(group, date)) {
-      throw shoppingError('GROUP_DATE_MISMATCH');
-    }
   };
 
   const registerPurchase = async (
@@ -565,11 +648,15 @@ export const useShoppingListsRepository = () => {
           throw shoppingError('ALREADY_RECORDED');
         }
 
-        const fields = requirePurchaseFields(input);
-        await assertGroupForDate(txn, fields.groupId, fields.date);
+        if (!input.amountCents || input.amountCents <= 0) {
+          throw shoppingError('AMOUNT_REQUIRED');
+        }
+        if (!input.date) throw shoppingError('DATE_REQUIRED');
 
         let recordId: number | null = null;
         if (input.mode === 'create') {
+          const fields = requirePurchaseFields(input);
+          await assertGroupExists(txn, fields.groupId);
           const payload = recordInputSchema.parse({
             amount: fields.amountCents,
             own_amount_cents: fields.amountCents,
@@ -585,6 +672,19 @@ export const useShoppingListsRepository = () => {
           recordId = await new ORM(txn, 'Records').insert(
             payload as Insertable<RecordEntry>
           );
+          if (input.savingId) {
+            await new ORM(txn, 'Records').update(recordId, {
+              saving_id: input.savingId,
+            });
+            await applySavingWithdrawal(txn, {
+              savingId: input.savingId,
+              amountCents: fields.amountCents,
+              date: fields.date,
+              groupId: fields.groupId,
+              recordTypeId: fields.recordTypeId,
+              recordId,
+            });
+          }
         } else {
           if (!input.recordId) throw shoppingError('RECORD_REQUIRED');
           const linkedRecordId = input.recordId;
@@ -598,13 +698,7 @@ export const useShoppingListsRepository = () => {
           if (recordType?.effect !== '-') {
             throw shoppingError('RECORD_NOT_EXPENSE');
           }
-          if (record.amount !== fields.amountCents) {
-            throw shoppingError('RECORD_MISMATCH');
-          }
-          if (!sameDay(record.date, fields.date)) {
-            throw shoppingError('RECORD_MISMATCH');
-          }
-          if (record.group_id && record.group_id !== fields.groupId) {
+          if (record.amount !== input.amountCents) {
             throw shoppingError('RECORD_MISMATCH');
           }
           if (record.paid_credit_id != null || record.saving_id != null) {
@@ -616,8 +710,8 @@ export const useShoppingListsRepository = () => {
 
         await lists.update(listId, {
           record_id: recordId,
-          record_total_cents: fields.amountCents,
-          purchase_date: fields.date,
+          record_total_cents: input.amountCents,
+          purchase_date: input.date,
         });
         return recordId;
       });
@@ -653,7 +747,9 @@ export const useShoppingListsRepository = () => {
   return {
     fetchLists,
     fetchList,
+    fetchLatest,
     createList,
+    createListWithItems,
     renameList,
     deleteList,
     addItem,
@@ -662,7 +758,6 @@ export const useShoppingListsRepository = () => {
     deleteItem,
     reorderItems,
     closeList,
-    listGroupsForDate,
     searchRecords,
     registerPurchase,
     unlinkRecord,

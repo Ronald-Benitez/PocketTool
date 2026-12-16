@@ -5,6 +5,7 @@ import { useLanguage } from '@/src/lang/LanguageContext';
 import { FinanceValue } from '@/src/ui/data-display/FinanceValue';
 import { SectionCard } from '@/src/ui/data-display/SectionCard';
 import { InlineMessage } from '@/src/ui/feedback/InlineMessage';
+import { MoneySourceProvider } from '@/src/ui/money';
 import { AppText } from '@/src/ui/primitives/AppText';
 import { Divider } from '@/src/ui/primitives/Divider';
 import { Row, Stack } from '@/src/ui/primitives/Stack';
@@ -28,6 +29,13 @@ export const BudgetBalanceCard = ({
     balance.expectedExpenseCents > balance.expectedIncomeCents;
 
   return (
+    <MoneySourceProvider
+      source={{
+        kind: 'summary',
+        name: t('budget.expectedBalance'),
+        scope: 'budget',
+      }}
+    >
     <SectionCard
       title={t('budget.expectedBalance')}
       tooltip={{
@@ -102,5 +110,6 @@ export const BudgetBalanceCard = ({
         ) : null}
       </Stack>
     </SectionCard>
+    </MoneySourceProvider>
   );
 };

@@ -1,0 +1,641 @@
+{
+  "schema": 2,
+  "id": "28l-recordatorios-hora",
+  "title": "28l · Recordatorios · Hora",
+  "page": "main",
+  "size": {
+    "w": 411,
+    "h": 820
+  },
+  "root": {
+    "id": "root",
+    "name": "28l · Recordatorios · Hora",
+    "type": "frame",
+    "x": 0,
+    "y": 0,
+    "w": 411,
+    "h": 820,
+    "style": {
+      "fill": "c-ffffff"
+    },
+    "children": [
+      {
+        "id": "n1",
+        "name": "status.time",
+        "x": 18,
+        "y": 6,
+        "w": 40,
+        "h": 16,
+        "type": "text",
+        "text": "7:40",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-10-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n2",
+        "name": "signal_cellular_alt",
+        "type": "icon",
+        "x": 345,
+        "y": 5,
+        "w": 16,
+        "h": 16,
+        "style": {
+          "color": "c-1f2933"
+        }
+      },
+      {
+        "id": "n3",
+        "name": "wifi",
+        "type": "icon",
+        "x": 365,
+        "y": 5,
+        "w": 16,
+        "h": 16,
+        "style": {
+          "color": "c-1f2933"
+        }
+      },
+      {
+        "id": "n4",
+        "name": "battery_full",
+        "type": "icon",
+        "x": 385,
+        "y": 5,
+        "w": 16,
+        "h": 16,
+        "style": {
+          "color": "c-1f2933"
+        }
+      },
+      {
+        "id": "n5",
+        "name": "header.bg",
+        "x": 0,
+        "y": 24,
+        "w": 411,
+        "h": 56,
+        "type": "frame",
+        "style": {
+          "fill": "c-ffffff"
+        },
+        "children": [
+          {
+            "id": "n6",
+            "name": "arrow_back",
+            "type": "icon",
+            "x": 16,
+            "y": 16,
+            "w": 24,
+            "h": 24,
+            "style": {
+              "color": "c-1f2933"
+            }
+          },
+          {
+            "id": "n7",
+            "name": "group.pill",
+            "x": 244,
+            "y": 8,
+            "w": 151,
+            "h": 40,
+            "type": "frame",
+            "style": {
+              "fill": "c-f9f9f9",
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 20
+            },
+            "children": [
+              {
+                "id": "n8",
+                "name": "folder",
+                "type": "icon",
+                "x": 10,
+                "y": 12,
+                "w": 16,
+                "h": 16,
+                "style": {
+                  "color": "c-45adbf"
+                }
+              },
+              {
+                "id": "n9",
+                "name": "group.name",
+                "x": 32,
+                "y": 6,
+                "w": 110,
+                "h": 16,
+                "type": "text",
+                "text": "Casa",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-11-600",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "n10",
+                "name": "group.period",
+                "x": 32,
+                "y": 22,
+                "w": 110,
+                "h": 12,
+                "type": "text",
+                "text": "Diciembre 2026",
+                "style": {
+                  "color": "c-6b7280",
+                  "font": "f-roboto-9-400",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "n11",
+                "name": "expand_more",
+                "type": "icon",
+                "x": 126,
+                "y": 12,
+                "w": 16,
+                "h": 16,
+                "style": {
+                  "color": "c-6b7280"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n13",
+            "name": "header.title",
+            "x": 60,
+            "y": 15,
+            "w": 142,
+            "h": 27,
+            "type": "text",
+            "text": "Notificaciones",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-22-400",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n12",
+        "name": "header.divider",
+        "x": 0,
+        "y": 80,
+        "w": 411,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "n14",
+        "name": "intro",
+        "x": 16,
+        "y": 96,
+        "w": 199,
+        "h": 16,
+        "type": "text",
+        "text": "Elige qué te recordamos y cuándo.",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-13-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n15",
+        "name": "perm.card",
+        "x": 16,
+        "y": 128,
+        "w": 379,
+        "h": 150,
+        "type": "frame",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 20
+        },
+        "children": [
+          {
+            "id": "n16",
+            "name": "perm.title",
+            "x": 16,
+            "y": 20,
+            "w": 174,
+            "h": 18,
+            "type": "text",
+            "text": "Permiso de notificaciones",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-15-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n17",
+            "name": "perm.value",
+            "x": 16,
+            "y": 44,
+            "w": 58,
+            "h": 15,
+            "type": "text",
+            "text": "Concedido",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-12-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n18",
+            "name": "perm.switch",
+            "x": 315,
+            "y": 18,
+            "w": 44,
+            "h": 26,
+            "type": "rect",
+            "style": {
+              "fill": "c-45adbf",
+              "radius": 13
+            }
+          },
+          {
+            "id": "n19",
+            "name": "perm.btn",
+            "x": 16,
+            "y": 80,
+            "w": 170,
+            "h": 40,
+            "type": "frame",
+            "style": {
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 12
+            },
+            "children": [
+              {
+                "id": "n20",
+                "name": "perm.btn.label",
+                "x": 20,
+                "y": 10,
+                "w": 79,
+                "h": 16,
+                "type": "text",
+                "text": "Enviar prueba",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-13-400",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n21",
+            "name": "perm.hint",
+            "x": 196,
+            "y": 90,
+            "w": 119,
+            "h": 14,
+            "type": "text",
+            "text": "Llega en unos segundos",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-11-400",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n22",
+        "name": "hour.card",
+        "x": 16,
+        "y": 294,
+        "w": 379,
+        "h": 76,
+        "type": "frame",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 20
+        },
+        "children": [
+          {
+            "id": "n23",
+            "name": "hour.title",
+            "x": 16,
+            "y": 16,
+            "w": 169,
+            "h": 17,
+            "type": "text",
+            "text": "Recordatorios automáticos",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-14-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n24",
+            "name": "hour.desc",
+            "x": 16,
+            "y": 38,
+            "w": 214,
+            "h": 14,
+            "type": "text",
+            "text": "Hora del aviso para fijos, créditos y vehículo",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-11-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n25",
+            "name": "hour.value",
+            "x": 314,
+            "y": 22,
+            "w": 35,
+            "h": 17,
+            "type": "text",
+            "text": "09:00",
+            "style": {
+              "color": "c-45adbf",
+              "font": "f-roboto-14-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n26",
+            "name": "chevron_right",
+            "type": "icon",
+            "x": 340,
+            "y": 42,
+            "w": 22,
+            "h": 22,
+            "style": {
+              "color": "c-6b7280"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n27",
+        "name": "src.card",
+        "x": 16,
+        "y": 386,
+        "w": 379,
+        "h": 332,
+        "type": "frame",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 20
+        },
+        "children": [
+          {
+            "id": "n28",
+            "name": "src.title",
+            "x": 16,
+            "y": 16,
+            "w": 50,
+            "h": 17,
+            "type": "text",
+            "text": "Fuentes",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-14-400",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n70",
+        "name": "overlay.dim",
+        "x": 0,
+        "y": 0,
+        "w": 411,
+        "h": 820,
+        "type": "rect",
+        "style": {
+          "fill": "c-000000",
+          "fillOpacity": 0.5
+        }
+      },
+      {
+        "id": "n71",
+        "name": "sheet",
+        "x": 0,
+        "y": 420,
+        "w": 411,
+        "h": 400,
+        "type": "frame",
+        "style": {
+          "fill": "c-ffffff",
+          "radius": 20
+        },
+        "children": [
+          {
+            "id": "n72",
+            "name": "sheet.handle",
+            "x": 183,
+            "y": 10,
+            "w": 45,
+            "h": 4,
+            "type": "rect",
+            "style": {
+              "fill": "c-e5e7eb",
+              "radius": 2
+            }
+          },
+          {
+            "id": "n73",
+            "name": "sheet.title",
+            "x": 24,
+            "y": 32,
+            "w": 114,
+            "h": 22,
+            "type": "text",
+            "text": "Hora del aviso",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-18-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n74",
+            "name": "time.0",
+            "x": 40,
+            "y": 76,
+            "w": 38,
+            "h": 18,
+            "type": "text",
+            "text": "08:00",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-15-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n75",
+            "name": "time.1.bg",
+            "x": 24,
+            "y": 114,
+            "w": 363,
+            "h": 40,
+            "type": "frame",
+            "style": {
+              "fill": "c-e8f5f7",
+              "radius": 12
+            },
+            "children": [
+              {
+                "id": "n76",
+                "name": "time.1",
+                "x": 16,
+                "y": 6,
+                "w": 38,
+                "h": 18,
+                "type": "text",
+                "text": "09:00",
+                "style": {
+                  "color": "c-45adbf",
+                  "font": "f-roboto-15-400",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "n77",
+                "name": "check",
+                "type": "icon",
+                "x": 326,
+                "y": 6,
+                "w": 26,
+                "h": 26,
+                "style": {
+                  "color": "c-45adbf"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n78",
+            "name": "time.2",
+            "x": 40,
+            "y": 164,
+            "w": 38,
+            "h": 18,
+            "type": "text",
+            "text": "10:00",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-15-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n79",
+            "name": "time.3",
+            "x": 40,
+            "y": 208,
+            "w": 38,
+            "h": 18,
+            "type": "text",
+            "text": "12:00",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-15-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n80",
+            "name": "time.4",
+            "x": 40,
+            "y": 252,
+            "w": 38,
+            "h": 18,
+            "type": "text",
+            "text": "18:00",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-15-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n81",
+            "name": "time.5",
+            "x": 40,
+            "y": 296,
+            "w": 38,
+            "h": 18,
+            "type": "text",
+            "text": "20:00",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-15-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n82",
+            "name": "sheet.note",
+            "x": 24,
+            "y": 352,
+            "w": 200,
+            "h": 14,
+            "type": "text",
+            "text": "Aplica a fijos, financiamientos y vehículo.",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-11-400",
+              "align": "left"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "interactions": [
+    {
+      "from": "n6",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "24-ajustes"
+    },
+    {
+      "from": "n7",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n76",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "28l-recordatorios-hora"
+    },
+    {
+      "from": "n77",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "28l-recordatorios-hora"
+    }
+  ],
+  "rev": 4
+}

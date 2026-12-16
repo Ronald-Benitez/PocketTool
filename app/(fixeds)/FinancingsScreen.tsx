@@ -18,14 +18,15 @@ import type {
   FinancingWithRelations,
 } from '@/src/interfaces/schema';
 import { useLanguage } from '@/src/lang/LanguageContext';
+import { useFormatDate } from '@/src/hooks/useFormatDate';
 import { useDataStore } from '@/src/stores';
 import { formatMoneyWithSymbol } from '@/src/utils';
 import { SwipeAction } from '@/src/ui/actions/SwipeAction';
 import { Button } from '@/src/ui/actions/Button';
 import { LinkButton } from '@/src/ui/actions/LinkButton';
-import { Badge } from '@/src/ui/data-display/Badge';
 import { SectionCard } from '@/src/ui/data-display/SectionCard';
 import { SummaryBlock } from '@/src/ui/data-display/SummaryBlock';
+import { MoneySourceProvider } from '@/src/ui/money';
 import { EmptyState } from '@/src/ui/feedback/EmptyState';
 import { useToast } from '@/src/ui/feedback/ToastProvider';
 import { AppText } from '@/src/ui/primitives/AppText';
@@ -40,6 +41,7 @@ type FinancingRow = {
 
 const FinancingsScreen = () => {
   const { t } = useLanguage();
+  const { formatDate } = useFormatDate();
   const { colors } = useTheme();
   const { showToast } = useToast();
   const repository = useFinancingsRepository();
@@ -171,9 +173,7 @@ const FinancingsScreen = () => {
     }
     if (summary.adjustment) {
       lines.push(
-        `${t('financings.lastAdjustment')}: ${new Date(
-          summary.adjustment.date
-        ).toLocaleDateString()} · ${t(
+        `${t('financings.lastAdjustment')}: ${formatDate(summary.adjustment.date)} · ${t(
           `financings.adjustmentKinds.${summary.adjustment.kind}` as never
         )}`
       );
@@ -213,20 +213,36 @@ const FinancingsScreen = () => {
         >
           <Stack gap='md'>
         <Row gap='md'>
-          <SummaryBlock
-            label={t('financings.totalDebt')}
-            cents={totalDebt}
-            size='md'
-            accentColor={colors.expense}
-            style={{ flex: 1 }}
-          />
-          <SummaryBlock
-            label={t('financings.monthlyPayment')}
-            cents={totalMonthly}
-            size='md'
-            accentColor={colors.chartMaintenanceCost}
-            style={{ flex: 1 }}
-          />
+          <MoneySourceProvider
+            source={{
+              kind: 'summary',
+              name: t('financings.totalDebt'),
+              scope: 'financing',
+            }}
+          >
+            <SummaryBlock
+              label={t('financings.totalDebt')}
+              cents={totalDebt}
+              size='md'
+              accentColor={colors.expense}
+              style={{ flex: 1 }}
+            />
+          </MoneySourceProvider>
+          <MoneySourceProvider
+            source={{
+              kind: 'summary',
+              name: t('financings.monthlyPayment'),
+              scope: 'financing',
+            }}
+          >
+            <SummaryBlock
+              label={t('financings.monthlyPayment')}
+              cents={totalMonthly}
+              size='md'
+              accentColor={colors.chartMaintenanceCost}
+              style={{ flex: 1 }}
+            />
+          </MoneySourceProvider>
         </Row>
         <Row gap='md'>
           <SummaryBlock
@@ -257,6 +273,15 @@ const FinancingsScreen = () => {
                 accessibilityRole='button'
                 accessibilityLabel={row.financing.name}
               >
+                <MoneySourceProvider
+                  source={{
+                    kind: 'financing',
+                    id: row.financing.id ?? null,
+                    name: row.financing.name,
+                    date: row.next.date,
+                    scope: 'financingPayment',
+                  }}
+                >
                 <Row
                   justify='space-between'
                   align='center'
@@ -266,7 +291,7 @@ const FinancingsScreen = () => {
                   <Stack gap='xxs' style={{ flex: 1 }}>
                     <AppText numberOfLines={1}>{row.financing.name}</AppText>
                     <AppText variant='caption' color='muted'>
-                      {new Date(row.next.date).toLocaleDateString()} ·{' '}
+                      {formatDate(row.next.date)} ·{' '}
                       {t('financings.payment')} #{row.next.number}
                     </AppText>
                   </Stack>
@@ -285,6 +310,7 @@ const FinancingsScreen = () => {
                     ) : null}
                   </Stack>
                 </Row>
+                </MoneySourceProvider>
               </Pressable>
             ))}
           </Stack>
@@ -314,18 +340,19 @@ const FinancingsScreen = () => {
                   setFormVisible(true);
                 }}
               >
+                <MoneySourceProvider
+                  source={{
+                    kind: 'financing',
+                    id: financing.id ?? null,
+                    name: financing.name,
+                    scope: 'financing',
+                  }}
+                >
                 <SectionCard
                   title={financing.name}
                   subtitle={`${t(
                     `financings.kinds.${financing.kind}` as never
                   )}${financing.lender ? ` · ${financing.lender}` : ''}`}
-                  action={
-                    <Badge
-                      label={t(`financings.kinds.${financing.kind}` as never)}
-                      tone='info'
-                      size='sm'
-                    />
-                  }
                   tooltip={financingTooltip(financing, summary)}
                   variant='outlined'
                 >
@@ -354,9 +381,7 @@ const FinancingsScreen = () => {
                       {' · '}
                       {`${(summary.effectiveRateBps / 100).toFixed(2)}%`}
                       {summary.payoffDate
-                        ? ` · ${t('financings.payoffDate')}: ${new Date(
-                            summary.payoffDate
-                          ).toLocaleDateString()}`
+                        ? ` · ${t('financings.payoffDate')}: ${formatDate(summary.payoffDate)}`
                         : ''}
                     </AppText>
                     <Row gap='sm' wrap>
@@ -423,6 +448,7 @@ const FinancingsScreen = () => {
                     </Row>
                   </Stack>
                 </SectionCard>
+                </MoneySourceProvider>
               </SwipeAction>
             ))}
           </Stack>

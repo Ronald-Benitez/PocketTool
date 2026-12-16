@@ -1,0 +1,431 @@
+{
+  "schema": 2,
+  "id": "27-widgets",
+  "title": "27 · Widgets",
+  "page": "main",
+  "size": {
+    "w": 411,
+    "h": 720
+  },
+  "root": {
+    "id": "root",
+    "name": "27 · Widgets",
+    "type": "frame",
+    "x": 0,
+    "y": 0,
+    "w": 411,
+    "h": 720,
+    "style": {
+      "fill": "c-ffffff"
+    },
+    "children": [
+      {
+        "id": "n1",
+        "name": "title",
+        "x": 24,
+        "y": 26,
+        "w": 360,
+        "h": 34,
+        "type": "text",
+        "text": "Widgets de Android",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-24-700",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n2",
+        "name": "subtitle",
+        "x": 24,
+        "y": 66,
+        "w": 360,
+        "h": 40,
+        "type": "text",
+        "text": "Resúmenes y accesos desde la pantalla de inicio.",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-13-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n3",
+        "name": "badge",
+        "x": 24,
+        "y": 112,
+        "w": 104,
+        "h": 24,
+        "type": "frame",
+        "style": {
+          "fill": "c-eff5f5",
+          "radius": 12
+        },
+        "children": [
+          {
+            "id": "n4",
+            "name": "badge.text",
+            "x": 8,
+            "y": 5,
+            "w": 90,
+            "h": 16,
+            "type": "text",
+            "text": "Solo Android",
+            "style": {
+              "color": "c-45adbf",
+              "font": "f-roboto-10-600",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n5",
+        "name": "section",
+        "x": 24,
+        "y": 158,
+        "w": 300,
+        "h": 20,
+        "type": "text",
+        "text": "Tres widgets",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-11-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n6",
+        "name": "preview.0",
+        "x": 24,
+        "y": 186,
+        "w": 178,
+        "h": 88,
+        "type": "frame",
+        "style": {
+          "fill": "c-f9f9f9",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 16
+        },
+        "children": [
+          {
+            "id": "n7",
+            "name": "dashboard",
+            "type": "icon",
+            "x": 12,
+            "y": 12,
+            "w": 20,
+            "h": 20,
+            "style": {
+              "color": "c-45adbf"
+            }
+          },
+          {
+            "id": "n8",
+            "name": "preview.0.title",
+            "x": 12,
+            "y": 38,
+            "w": 154,
+            "h": 18,
+            "type": "text",
+            "text": "Resumen",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-12-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n9",
+            "name": "preview.0.desc",
+            "x": 12,
+            "y": 58,
+            "w": 154,
+            "h": 24,
+            "type": "text",
+            "text": "Saldo, mes y próximo pago",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-9-400",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n10",
+        "name": "preview.1",
+        "x": 209,
+        "y": 186,
+        "w": 178,
+        "h": 88,
+        "type": "frame",
+        "style": {
+          "fill": "c-f9f9f9",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 16
+        },
+        "children": [
+          {
+            "id": "n11",
+            "name": "shopping_cart",
+            "type": "icon",
+            "x": 12,
+            "y": 12,
+            "w": 20,
+            "h": 20,
+            "style": {
+              "color": "c-45adbf"
+            }
+          },
+          {
+            "id": "n12",
+            "name": "preview.1.title",
+            "x": 12,
+            "y": 38,
+            "w": 154,
+            "h": 18,
+            "type": "text",
+            "text": "Compras",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-12-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n13",
+            "name": "preview.1.desc",
+            "x": 12,
+            "y": 58,
+            "w": 154,
+            "h": 24,
+            "type": "text",
+            "text": "Última compra y nueva compra",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-9-400",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n14",
+        "name": "preview.2",
+        "x": 24,
+        "y": 286,
+        "w": 178,
+        "h": 88,
+        "type": "frame",
+        "style": {
+          "fill": "c-f9f9f9",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 16
+        },
+        "children": [
+          {
+            "id": "n15",
+            "name": "local_gas_station",
+            "type": "icon",
+            "x": 12,
+            "y": 12,
+            "w": 20,
+            "h": 20,
+            "style": {
+              "color": "c-45adbf"
+            }
+          },
+          {
+            "id": "n16",
+            "name": "preview.2.title",
+            "x": 12,
+            "y": 38,
+            "w": 154,
+            "h": 18,
+            "type": "text",
+            "text": "Gasolina",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-12-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n17",
+            "name": "preview.2.desc",
+            "x": 12,
+            "y": 58,
+            "w": 154,
+            "h": 24,
+            "type": "text",
+            "text": "Consumo, precio y registro",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-9-400",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n18",
+        "name": "how.card",
+        "x": 24,
+        "y": 398,
+        "w": 363,
+        "h": 150,
+        "type": "frame",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 20
+        },
+        "children": [
+          {
+            "id": "n19",
+            "name": "how.title",
+            "x": 16,
+            "y": 16,
+            "w": 300,
+            "h": 20,
+            "type": "text",
+            "text": "Cómo agregar",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-13-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n20",
+            "name": "how.1",
+            "x": 16,
+            "y": 44,
+            "w": 330,
+            "h": 18,
+            "type": "text",
+            "text": "1. Mantén pulsado un espacio en la pantalla de inicio.",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-10-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n21",
+            "name": "how.2",
+            "x": 16,
+            "y": 66,
+            "w": 330,
+            "h": 18,
+            "type": "text",
+            "text": "2. Toca Widgets y busca PocketTool.",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-10-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n22",
+            "name": "how.3",
+            "x": 16,
+            "y": 88,
+            "w": 330,
+            "h": 18,
+            "type": "text",
+            "text": "3. Elige el widget y arrástralo a su lugar.",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-10-400",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n23",
+        "name": "open.settings",
+        "x": 24,
+        "y": 566,
+        "w": 363,
+        "h": 44,
+        "type": "frame",
+        "style": {
+          "fill": "c-45adbf",
+          "radius": 12
+        },
+        "children": [
+          {
+            "id": "n24",
+            "name": "open.settings.label",
+            "x": 16,
+            "y": 12,
+            "w": 331,
+            "h": 20,
+            "type": "text",
+            "text": "Abrir ajustes de widgets",
+            "style": {
+              "color": "c-0f172a",
+              "font": "f-roboto-12-600",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n25",
+        "name": "lock",
+        "type": "icon",
+        "x": 24,
+        "y": 632,
+        "w": 18,
+        "h": 18,
+        "style": {
+          "color": "c-6b7280"
+        }
+      },
+      {
+        "id": "n26",
+        "name": "privacy",
+        "x": 48,
+        "y": 632,
+        "w": 330,
+        "h": 36,
+        "type": "text",
+        "text": "Los montos se pueden ocultar en Ajustes → Widgets.",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-10-400",
+          "align": "left"
+        }
+      }
+    ]
+  },
+  "interactions": [
+    {
+      "from": "n6",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "27b-resumen"
+    },
+    {
+      "from": "n14",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "27c-compras"
+    },
+    {
+      "from": "n23",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "27g-ajustes-widgets"
+    }
+  ],
+  "rev": 2
+}

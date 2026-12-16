@@ -23,10 +23,8 @@ describe('vehicle fuel charts', () => {
   it('builds a volume chart by segment in the selected unit', () => {
     const chart = buildVolumeChart(entries, 'L', 'Volume');
     expect(chart?.kind).toBe('bar');
-    expect(chart?.series[0].points.map((point) => point.y)).toEqual([
-      37.854,
-      37.854,
-    ]);
+    expect(chart?.series[0].points[0].y).toBeCloseTo(37.85411784, 6);
+    expect(chart?.series[0].points[1].y).toBeCloseTo(37.85411784, 6);
     expect(buildVolumeChart(entries, 'gal', 'Volume')?.series[0].points.map((point) => point.y)).toEqual([
       10,
       10,
@@ -40,7 +38,7 @@ describe('vehicle fuel charts', () => {
     expect(chart?.series[0].points.map((point) => point.y)).toEqual([400, 450]);
     expect(
       buildPriceChart(entries, 'L', 'Price')?.series[0].points[0].y
-    ).toBe(106);
+    ).toBeCloseTo(105.6688, 2);
   });
 
   it('builds a total spend chart by segment in cents', () => {
@@ -62,9 +60,9 @@ describe('vehicle fuel charts', () => {
     expect(chart?.kind).toBe('line');
     expect(chart?.yAxis?.format).toBe('index');
     expect(chart?.series).toHaveLength(3);
-    expect(chart?.series[0].points[0].tooltipValue).toBe(37.854);
+    expect(chart?.series[0].points[0].tooltipValue).toBeCloseTo(37.85411784, 6);
     expect(chart?.series[0].points[0].tooltipFormat).toBe('unit');
-    expect(chart?.series[1].points[0].tooltipValue).toBe(300);
+    expect(chart?.series[1].points[0].tooltipValue).toBeCloseTo(300, 6);
     expect(chart?.series[2].points[0].tooltipValue).toBe(40);
     expect(chart?.series[2].points[0].tooltipFormat).toBe('currency_units');
   });
@@ -79,8 +77,8 @@ describe('vehicle fuel charts', () => {
       'real'
     );
     expect(chart?.yAxis?.format).toBe('number');
-    expect(chart?.series[0].points[0].y).toBe(37.854);
-    expect(chart?.series[1].points[0].y).toBe(300);
+    expect(chart?.series[0].points[0].y).toBeCloseTo(37.85411784, 6);
+    expect(chart?.series[1].points[0].y).toBeCloseTo(300, 6);
     expect(chart?.series[2].points[0].y).toBe(40);
   });
 

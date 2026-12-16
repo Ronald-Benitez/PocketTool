@@ -1,0 +1,534 @@
+{
+  "schema": 2,
+  "id": "21h-vehiculo",
+  "title": "21h · Vehículo",
+  "page": "main",
+  "size": {
+    "w": 340,
+    "h": 820
+  },
+  "root": {
+    "id": "root",
+    "name": "21h · Vehículo",
+    "type": "frame",
+    "x": 0,
+    "y": 0,
+    "w": 340,
+    "h": 820,
+    "style": {
+      "fill": "c-ffffff"
+    },
+    "children": [
+      {
+        "id": "n1",
+        "name": "veh.f.title",
+        "x": 20,
+        "y": 16,
+        "w": 280,
+        "h": 30,
+        "type": "text",
+        "text": "Agregar vehículo",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-20-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n2",
+        "name": "close",
+        "type": "icon",
+        "x": 300,
+        "y": 18,
+        "w": 22,
+        "h": 22,
+        "style": {
+          "color": "c-1f2933"
+        }
+      },
+      {
+        "id": "n3",
+        "name": "veh.f.div",
+        "x": 0,
+        "y": 56,
+        "w": 340,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "n4",
+        "name": "directions_car",
+        "type": "icon",
+        "x": 138,
+        "y": 74,
+        "w": 64,
+        "h": 64,
+        "style": {
+          "color": "c-45adbf"
+        }
+      },
+      {
+        "id": "n5",
+        "name": "veh.f.Nombre.label",
+        "x": 20,
+        "y": 156,
+        "w": 240,
+        "h": 18,
+        "type": "text",
+        "text": "Nombre",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-12-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n6",
+        "name": "veh.f.Nombre.field",
+        "x": 20,
+        "y": 176,
+        "w": 300,
+        "h": 42,
+        "type": "frame",
+        "style": {
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 10
+        },
+        "children": [
+          {
+            "id": "n7",
+            "name": "veh.f.Nombre.value",
+            "x": 14,
+            "y": 10,
+            "w": 250,
+            "h": 20,
+            "type": "text",
+            "text": "Mi carro",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-13-400",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n8",
+        "name": "veh.f.Tipo de vehículo.label",
+        "x": 20,
+        "y": 232,
+        "w": 240,
+        "h": 18,
+        "type": "text",
+        "text": "Tipo de vehículo",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-12-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n9",
+        "name": "veh.f.Tipo de vehículo.field",
+        "x": 20,
+        "y": 252,
+        "w": 300,
+        "h": 42,
+        "type": "frame",
+        "style": {
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 10
+        },
+        "children": [
+          {
+            "id": "n10",
+            "name": "expand_more",
+            "type": "icon",
+            "x": 274,
+            "y": 10,
+            "w": 18,
+            "h": 18,
+            "style": {
+              "color": "c-6b7280"
+            }
+          },
+          {
+            "id": "n11",
+            "name": "veh.f.Tipo de vehículo.value",
+            "x": 14,
+            "y": 10,
+            "w": 250,
+            "h": 20,
+            "type": "text",
+            "text": "Otro",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-13-400",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n12",
+        "name": "veh.f.Marca.label",
+        "x": 20,
+        "y": 308,
+        "w": 240,
+        "h": 18,
+        "type": "text",
+        "text": "Marca",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-12-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n13",
+        "name": "veh.f.Marca.field",
+        "x": 20,
+        "y": 328,
+        "w": 300,
+        "h": 42,
+        "type": "frame",
+        "style": {
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 10
+        },
+        "children": [
+          {
+            "id": "n14",
+            "name": "veh.f.Marca.value",
+            "x": 14,
+            "y": 10,
+            "w": 250,
+            "h": 20,
+            "type": "text",
+            "text": "Genérica",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-13-400",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n15",
+        "name": "veh.f.Modelo.label",
+        "x": 20,
+        "y": 384,
+        "w": 240,
+        "h": 18,
+        "type": "text",
+        "text": "Modelo",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-12-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n16",
+        "name": "veh.f.Modelo.field",
+        "x": 20,
+        "y": 404,
+        "w": 300,
+        "h": 42,
+        "type": "frame",
+        "style": {
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 10
+        },
+        "children": [
+          {
+            "id": "n17",
+            "name": "veh.f.Modelo.value",
+            "x": 14,
+            "y": 10,
+            "w": 250,
+            "h": 20,
+            "type": "text",
+            "text": "Genérico",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-13-400",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n18",
+        "name": "veh.f.Año.label",
+        "x": 20,
+        "y": 460,
+        "w": 240,
+        "h": 18,
+        "type": "text",
+        "text": "Año",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-12-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n19",
+        "name": "veh.f.Año.field",
+        "x": 20,
+        "y": 480,
+        "w": 300,
+        "h": 42,
+        "type": "frame",
+        "style": {
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 10
+        },
+        "children": [
+          {
+            "id": "n20",
+            "name": "veh.f.Año.value",
+            "x": 14,
+            "y": 10,
+            "w": 250,
+            "h": 20,
+            "type": "text",
+            "text": "2022",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-13-400",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n21",
+        "name": "veh.f.Unidad de distancia.label",
+        "x": 20,
+        "y": 536,
+        "w": 240,
+        "h": 18,
+        "type": "text",
+        "text": "Unidad de distancia",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-12-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n22",
+        "name": "veh.f.Unidad de distancia.field",
+        "x": 20,
+        "y": 556,
+        "w": 300,
+        "h": 42,
+        "type": "frame",
+        "style": {
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 10
+        },
+        "children": [
+          {
+            "id": "n23",
+            "name": "expand_more",
+            "type": "icon",
+            "x": 274,
+            "y": 10,
+            "w": 18,
+            "h": 18,
+            "style": {
+              "color": "c-6b7280"
+            }
+          },
+          {
+            "id": "n24",
+            "name": "veh.f.Unidad de distancia.value",
+            "x": 14,
+            "y": 10,
+            "w": 250,
+            "h": 20,
+            "type": "text",
+            "text": "Millas",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-13-400",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n25",
+        "name": "veh.f.Unidad de volumen.label",
+        "x": 20,
+        "y": 612,
+        "w": 240,
+        "h": 18,
+        "type": "text",
+        "text": "Unidad de volumen",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-12-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n26",
+        "name": "veh.f.Unidad de volumen.field",
+        "x": 20,
+        "y": 632,
+        "w": 300,
+        "h": 42,
+        "type": "frame",
+        "style": {
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 10
+        },
+        "children": [
+          {
+            "id": "n27",
+            "name": "expand_more",
+            "type": "icon",
+            "x": 274,
+            "y": 10,
+            "w": 18,
+            "h": 18,
+            "style": {
+              "color": "c-6b7280"
+            }
+          },
+          {
+            "id": "n28",
+            "name": "veh.f.Unidad de volumen.value",
+            "x": 14,
+            "y": 10,
+            "w": 250,
+            "h": 20,
+            "type": "text",
+            "text": "Galones",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-13-400",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n29",
+        "name": "veh.f.footer.div",
+        "x": 0,
+        "y": 760,
+        "w": 340,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "n30",
+        "name": "veh.f.cancel",
+        "x": 20,
+        "y": 776,
+        "w": 144,
+        "h": 44,
+        "type": "frame",
+        "style": {
+          "stroke": "c-45adbf",
+          "strokeWidth": 1,
+          "radius": 12
+        },
+        "children": [
+          {
+            "id": "n31",
+            "name": "veh.f.cancel.label",
+            "x": 0,
+            "y": 11,
+            "w": 144,
+            "h": 22,
+            "type": "text",
+            "text": "Cancelar",
+            "style": {
+              "color": "c-45adbf",
+              "font": "f-roboto-14-600",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n32",
+        "name": "veh.f.accept",
+        "x": 176,
+        "y": 776,
+        "w": 144,
+        "h": 44,
+        "type": "frame",
+        "style": {
+          "fill": "c-45adbf",
+          "radius": 12
+        },
+        "children": [
+          {
+            "id": "n33",
+            "name": "veh.f.accept.label",
+            "x": 0,
+            "y": 11,
+            "w": 144,
+            "h": 22,
+            "type": "text",
+            "text": "Guardar",
+            "style": {
+              "color": "c-0f172a",
+              "font": "f-roboto-14-600",
+              "align": "left"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "interactions": [
+    {
+      "from": "n2",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "n30",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "n31",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "n32",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "n33",
+      "trigger": "click",
+      "action": "close-overlay"
+    }
+  ],
+  "rev": 2
+}

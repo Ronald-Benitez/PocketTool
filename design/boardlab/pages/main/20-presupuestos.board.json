@@ -1,0 +1,1647 @@
+{
+  "schema": 2,
+  "id": "20-presupuestos",
+  "title": "20 · Presupuestos",
+  "page": "main",
+  "size": {
+    "w": 411,
+    "h": 1478
+  },
+  "root": {
+    "id": "root",
+    "name": "20 · Presupuestos",
+    "type": "frame",
+    "x": 0,
+    "y": 0,
+    "w": 411,
+    "h": 1478,
+    "style": {
+      "fill": "c-ffffff"
+    },
+    "children": [
+      {
+        "id": "n1",
+        "name": "status.time",
+        "x": 18,
+        "y": 6,
+        "w": 34,
+        "h": 16,
+        "type": "text",
+        "text": "7:40",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-11-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n2",
+        "name": "signal_cellular_alt",
+        "type": "icon",
+        "x": 307,
+        "y": 5,
+        "w": 16,
+        "h": 16,
+        "style": {
+          "color": "c-1f2933"
+        }
+      },
+      {
+        "id": "n3",
+        "name": "wifi",
+        "type": "icon",
+        "x": 327,
+        "y": 5,
+        "w": 16,
+        "h": 16,
+        "style": {
+          "color": "c-1f2933"
+        }
+      },
+      {
+        "id": "n4",
+        "name": "battery_full",
+        "type": "icon",
+        "x": 347,
+        "y": 5,
+        "w": 16,
+        "h": 16,
+        "style": {
+          "color": "c-1f2933"
+        }
+      },
+      {
+        "id": "n5",
+        "name": "header.bg",
+        "x": 0,
+        "y": 24,
+        "w": 411,
+        "h": 56,
+        "type": "frame",
+        "style": {
+          "fill": "c-ffffff"
+        },
+        "children": [
+          {
+            "id": "n6",
+            "name": "menu",
+            "type": "icon",
+            "x": 16,
+            "y": 16,
+            "w": 24,
+            "h": 24,
+            "style": {
+              "color": "c-1f2933"
+            }
+          },
+          {
+            "id": "n7",
+            "name": "header.title",
+            "x": 60,
+            "y": 15,
+            "w": 150,
+            "h": 30,
+            "type": "text",
+            "text": "Presupuestos",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-20-700",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n9",
+            "name": "group.pill",
+            "x": 222,
+            "y": 16,
+            "w": 173,
+            "h": 40,
+            "type": "frame",
+            "style": {
+              "fill": "c-f9f9f9",
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 20
+            },
+            "children": [
+              {
+                "id": "n10",
+                "name": "folder",
+                "type": "icon",
+                "x": 10,
+                "y": 11,
+                "w": 18,
+                "h": 18,
+                "style": {
+                  "color": "c-45adbf"
+                }
+              },
+              {
+                "id": "n11",
+                "name": "group.name",
+                "x": 32,
+                "y": 5,
+                "w": 115,
+                "h": 16,
+                "type": "text",
+                "text": "Default Group",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-11-600",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "n12",
+                "name": "group.period",
+                "x": 32,
+                "y": 21,
+                "w": 115,
+                "h": 14,
+                "type": "text",
+                "text": "Diciembre 2026",
+                "style": {
+                  "color": "c-6b7280",
+                  "font": "f-roboto-9-400",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "n13",
+                "name": "expand_more",
+                "type": "icon",
+                "x": 151,
+                "y": 11,
+                "w": 16,
+                "h": 16,
+                "style": {
+                  "color": "c-6b7280"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "n8",
+        "name": "header.divider",
+        "x": 0,
+        "y": 80,
+        "w": 411,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "n14",
+        "name": "plan.card",
+        "x": 16,
+        "y": 96,
+        "w": 379,
+        "h": 580,
+        "type": "frame",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 20
+        },
+        "children": [
+          {
+            "id": "n15",
+            "name": "plan.title",
+            "x": 16,
+            "y": 12,
+            "w": 210,
+            "h": 28,
+            "type": "text",
+            "text": "Default Group",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-20-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n16",
+            "name": "plan.subtitle",
+            "x": 16,
+            "y": 40,
+            "w": 220,
+            "h": 18,
+            "type": "text",
+            "text": "Un plan por periodo del grupo.",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-12-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n17",
+            "name": "plan.templates.link",
+            "x": 234,
+            "y": 16,
+            "w": 130,
+            "h": 20,
+            "type": "text",
+            "text": "Gestionar plantillas",
+            "style": {
+              "color": "c-45adbf",
+              "font": "f-roboto-11-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n18",
+            "name": "plan.mode.mine",
+            "x": 16,
+            "y": 72,
+            "w": 80,
+            "h": 34,
+            "type": "frame",
+            "style": {
+              "fill": "c-45adbf",
+              "radius": 17
+            },
+            "children": [
+              {
+                "id": "n19",
+                "name": "plan.mode.mine.label",
+                "x": 0,
+                "y": 8,
+                "w": 80,
+                "h": 18,
+                "type": "text",
+                "text": "Tu parte",
+                "style": {
+                  "color": "c-0f172a",
+                  "font": "f-roboto-11-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n20",
+            "name": "plan.mode.shared",
+            "x": 104,
+            "y": 72,
+            "w": 92,
+            "h": 34,
+            "type": "frame",
+            "style": {
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 17
+            },
+            "children": [
+              {
+                "id": "n21",
+                "name": "plan.mode.shared.label",
+                "x": 0,
+                "y": 8,
+                "w": 92,
+                "h": 18,
+                "type": "text",
+                "text": "Compartido",
+                "style": {
+                  "color": "c-6b7280",
+                  "font": "f-roboto-11-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n22",
+            "name": "plan.mode.total",
+            "x": 204,
+            "y": 72,
+            "w": 70,
+            "h": 34,
+            "type": "frame",
+            "style": {
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 17
+            },
+            "children": [
+              {
+                "id": "n23",
+                "name": "plan.mode.total.label",
+                "x": 0,
+                "y": 8,
+                "w": 70,
+                "h": 18,
+                "type": "text",
+                "text": "Total",
+                "style": {
+                  "color": "c-6b7280",
+                  "font": "f-roboto-11-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n24",
+            "name": "plan.mode.gross",
+            "x": 16,
+            "y": 114,
+            "w": 100,
+            "h": 34,
+            "type": "frame",
+            "style": {
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 17
+            },
+            "children": [
+              {
+                "id": "n25",
+                "name": "plan.mode.gross.label",
+                "x": 0,
+                "y": 8,
+                "w": 100,
+                "h": 18,
+                "type": "text",
+                "text": "Propio bruto",
+                "style": {
+                  "color": "c-6b7280",
+                  "font": "f-roboto-11-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n26",
+            "name": "plan.l0",
+            "x": 16,
+            "y": 164,
+            "w": 150,
+            "h": 16,
+            "type": "text",
+            "text": "Ingreso planificado",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-10-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n27",
+            "name": "plan.lv0",
+            "x": 16,
+            "y": 182,
+            "w": 150,
+            "h": 22,
+            "type": "text",
+            "text": "$0.00",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-15-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n28",
+            "name": "plan.r0",
+            "x": 204,
+            "y": 164,
+            "w": 150,
+            "h": 16,
+            "type": "text",
+            "text": "Ingreso real",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-10-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n29",
+            "name": "plan.rv0",
+            "x": 204,
+            "y": 182,
+            "w": 150,
+            "h": 22,
+            "type": "text",
+            "text": "$0.00",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-15-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n30",
+            "name": "plan.l1",
+            "x": 16,
+            "y": 218,
+            "w": 150,
+            "h": 16,
+            "type": "text",
+            "text": "Gasto planificado",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-10-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n31",
+            "name": "plan.lv1",
+            "x": 16,
+            "y": 236,
+            "w": 150,
+            "h": 22,
+            "type": "text",
+            "text": "$1,600.00",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-15-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n32",
+            "name": "plan.r1",
+            "x": 204,
+            "y": 218,
+            "w": 150,
+            "h": 16,
+            "type": "text",
+            "text": "Gasto real",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-10-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n33",
+            "name": "plan.rv1",
+            "x": 204,
+            "y": 236,
+            "w": 150,
+            "h": 22,
+            "type": "text",
+            "text": "$1,650.00",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-15-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n34",
+            "name": "plan.l2",
+            "x": 16,
+            "y": 272,
+            "w": 150,
+            "h": 16,
+            "type": "text",
+            "text": "Neto planificado",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-10-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n35",
+            "name": "plan.lv2",
+            "x": 16,
+            "y": 290,
+            "w": 150,
+            "h": 22,
+            "type": "text",
+            "text": "-$1,600.00",
+            "style": {
+              "color": "c-d22626",
+              "font": "f-roboto-15-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n36",
+            "name": "plan.r2",
+            "x": 204,
+            "y": 272,
+            "w": 150,
+            "h": 16,
+            "type": "text",
+            "text": "Neto real",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-10-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n37",
+            "name": "plan.rv2",
+            "x": 204,
+            "y": 290,
+            "w": 150,
+            "h": 22,
+            "type": "text",
+            "text": "-$1,650.00",
+            "style": {
+              "color": "c-d22626",
+              "font": "f-roboto-15-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n38",
+            "name": "plan.l3",
+            "x": 16,
+            "y": 326,
+            "w": 150,
+            "h": 16,
+            "type": "text",
+            "text": "Variación",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-10-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n39",
+            "name": "plan.lv3",
+            "x": 16,
+            "y": 344,
+            "w": 150,
+            "h": 22,
+            "type": "text",
+            "text": "-$50.00",
+            "style": {
+              "color": "c-d22626",
+              "font": "f-roboto-15-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n40",
+            "name": "plan.r3",
+            "x": 204,
+            "y": 326,
+            "w": 150,
+            "h": 16,
+            "type": "text",
+            "text": "Fijos pendientes",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-10-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n41",
+            "name": "plan.rv3",
+            "x": 204,
+            "y": 344,
+            "w": 150,
+            "h": 22,
+            "type": "text",
+            "text": "$0.00",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-15-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n42",
+            "name": "plan.add",
+            "x": 16,
+            "y": 390,
+            "w": 347,
+            "h": 44,
+            "type": "frame",
+            "style": {
+              "fill": "c-45adbf",
+              "radius": 12
+            },
+            "children": [
+              {
+                "id": "n43",
+                "name": "plan.add.label",
+                "x": 0,
+                "y": 11,
+                "w": 347,
+                "h": 22,
+                "type": "text",
+                "text": "Agregar categoría",
+                "style": {
+                  "color": "c-0f172a",
+                  "font": "f-roboto-14-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n44",
+            "name": "plan.apply",
+            "x": 16,
+            "y": 442,
+            "w": 347,
+            "h": 44,
+            "type": "frame",
+            "style": {
+              "stroke": "c-45adbf",
+              "strokeWidth": 1,
+              "radius": 12
+            },
+            "children": [
+              {
+                "id": "n45",
+                "name": "plan.apply.label",
+                "x": 0,
+                "y": 11,
+                "w": 347,
+                "h": 22,
+                "type": "text",
+                "text": "Aplicar plantilla",
+                "style": {
+                  "color": "c-45adbf",
+                  "font": "f-roboto-14-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n46",
+            "name": "plan.edit",
+            "x": 16,
+            "y": 500,
+            "w": 130,
+            "h": 20,
+            "type": "text",
+            "text": "Editar plan",
+            "style": {
+              "color": "c-45adbf",
+              "font": "f-roboto-12-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n47",
+            "name": "plan.average",
+            "x": 184,
+            "y": 500,
+            "w": 150,
+            "h": 20,
+            "type": "text",
+            "text": "Media de grupos",
+            "style": {
+              "color": "c-45adbf",
+              "font": "f-roboto-12-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n48",
+            "name": "plan.save.template",
+            "x": 16,
+            "y": 532,
+            "w": 240,
+            "h": 20,
+            "type": "text",
+            "text": "Guardar como plantilla",
+            "style": {
+              "color": "c-45adbf",
+              "font": "f-roboto-12-600",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n49",
+        "name": "expected.card",
+        "x": 16,
+        "y": 692,
+        "w": 379,
+        "h": 120,
+        "type": "frame",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 20
+        },
+        "children": [
+          {
+            "id": "n50",
+            "name": "expected.title",
+            "x": 16,
+            "y": 14,
+            "w": 260,
+            "h": 24,
+            "type": "text",
+            "text": "Saldo esperado al cierre",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-15-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n51",
+            "name": "expected.value",
+            "x": 16,
+            "y": 42,
+            "w": 200,
+            "h": 30,
+            "type": "text",
+            "text": "-$401.73",
+            "style": {
+              "color": "c-d22626",
+              "font": "f-roboto-24-700",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n52",
+            "name": "expected.body",
+            "x": 16,
+            "y": 78,
+            "w": 330,
+            "h": 30,
+            "type": "text",
+            "text": "Planificado menos gasto real y obligaciones pendientes.",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-11-400",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n53",
+        "name": "chart.card",
+        "x": 16,
+        "y": 828,
+        "w": 379,
+        "h": 250,
+        "type": "frame",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 20
+        },
+        "children": [
+          {
+            "id": "n54",
+            "name": "chart.title",
+            "x": 16,
+            "y": 14,
+            "w": 200,
+            "h": 24,
+            "type": "text",
+            "text": "Comparación",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-15-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n55",
+            "name": "chart.subtitle",
+            "x": 16,
+            "y": 38,
+            "w": 200,
+            "h": 16,
+            "type": "text",
+            "text": "Planificado vs real",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-10-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n56",
+            "name": "chart.label0",
+            "x": 24,
+            "y": 192,
+            "w": 70,
+            "h": 14,
+            "type": "text",
+            "text": "Vivienda",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-9-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n57",
+            "name": "chart.plan0",
+            "x": 32,
+            "y": 102,
+            "w": 18,
+            "h": 60,
+            "type": "rect",
+            "style": {
+              "fill": "c-45adbf",
+              "radius": 4
+            }
+          },
+          {
+            "id": "n58",
+            "name": "chart.real0",
+            "x": 54,
+            "y": 102,
+            "w": 18,
+            "h": 60,
+            "type": "rect",
+            "style": {
+              "fill": "c-d22626",
+              "radius": 4
+            }
+          },
+          {
+            "id": "n59",
+            "name": "chart.label1",
+            "x": 106,
+            "y": 192,
+            "w": 70,
+            "h": 14,
+            "type": "text",
+            "text": "Comida",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-9-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n60",
+            "name": "chart.plan1",
+            "x": 114,
+            "y": 122,
+            "w": 18,
+            "h": 40,
+            "type": "rect",
+            "style": {
+              "fill": "c-45adbf",
+              "radius": 4
+            }
+          },
+          {
+            "id": "n61",
+            "name": "chart.real1",
+            "x": 136,
+            "y": 92,
+            "w": 18,
+            "h": 70,
+            "type": "rect",
+            "style": {
+              "fill": "c-d22626",
+              "radius": 4
+            }
+          },
+          {
+            "id": "n62",
+            "name": "chart.label2",
+            "x": 188,
+            "y": 192,
+            "w": 70,
+            "h": 14,
+            "type": "text",
+            "text": "Transporte",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-9-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n63",
+            "name": "chart.plan2",
+            "x": 196,
+            "y": 132,
+            "w": 18,
+            "h": 30,
+            "type": "rect",
+            "style": {
+              "fill": "c-45adbf",
+              "radius": 4
+            }
+          },
+          {
+            "id": "n64",
+            "name": "chart.real2",
+            "x": 218,
+            "y": 152,
+            "w": 18,
+            "h": 10,
+            "type": "rect",
+            "style": {
+              "fill": "c-d22626",
+              "radius": 4
+            }
+          },
+          {
+            "id": "n65",
+            "name": "chart.label3",
+            "x": 270,
+            "y": 192,
+            "w": 70,
+            "h": 14,
+            "type": "text",
+            "text": "Ocio",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-9-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n66",
+            "name": "chart.plan3",
+            "x": 278,
+            "y": 152,
+            "w": 18,
+            "h": 10,
+            "type": "rect",
+            "style": {
+              "fill": "c-45adbf",
+              "radius": 4
+            }
+          },
+          {
+            "id": "n67",
+            "name": "chart.real3",
+            "x": 300,
+            "y": 158,
+            "w": 18,
+            "h": 4,
+            "type": "rect",
+            "style": {
+              "fill": "c-d22626",
+              "radius": 4
+            }
+          },
+          {
+            "id": "n68",
+            "name": "chart.axis",
+            "x": 24,
+            "y": 162,
+            "w": 340,
+            "h": 1,
+            "type": "rect",
+            "style": {
+              "fill": "c-e5e7eb"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n69",
+        "name": "lines.card",
+        "x": 16,
+        "y": 1094,
+        "w": 379,
+        "h": 300,
+        "type": "frame",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 20
+        },
+        "children": [
+          {
+            "id": "n70",
+            "name": "lines.title",
+            "x": 16,
+            "y": 14,
+            "w": 200,
+            "h": 24,
+            "type": "text",
+            "text": "Categorías",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-15-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n71",
+            "name": "lines.add",
+            "x": 294,
+            "y": 16,
+            "w": 70,
+            "h": 18,
+            "type": "text",
+            "text": "Agregar",
+            "style": {
+              "color": "c-45adbf",
+              "font": "f-roboto-11-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n72",
+            "name": "drag_indicator",
+            "type": "icon",
+            "x": 16,
+            "y": 62,
+            "w": 18,
+            "h": 18,
+            "style": {
+              "color": "c-6b7280"
+            }
+          },
+          {
+            "id": "n73",
+            "name": "line.name0",
+            "x": 42,
+            "y": 52,
+            "w": 130,
+            "h": 22,
+            "type": "text",
+            "text": "Vivienda",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-13-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n74",
+            "name": "line.meta0",
+            "x": 42,
+            "y": 74,
+            "w": 130,
+            "h": 16,
+            "type": "text",
+            "text": "Gasto · Alta",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-9-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n75",
+            "name": "line.planned0",
+            "x": 174,
+            "y": 52,
+            "w": 90,
+            "h": 16,
+            "type": "text",
+            "text": "Plan $1,200.00",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-9-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n76",
+            "name": "line.actual0",
+            "x": 174,
+            "y": 74,
+            "w": 90,
+            "h": 16,
+            "type": "text",
+            "text": "Real $1,200.00",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-9-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n77",
+            "name": "line.badge0",
+            "x": 276,
+            "y": 62,
+            "w": 76,
+            "h": 24,
+            "type": "frame",
+            "style": {
+              "stroke": "c-2bc281",
+              "strokeWidth": 1,
+              "radius": 12
+            },
+            "children": [
+              {
+                "id": "n78",
+                "name": "line.badge.label0",
+                "x": 0,
+                "y": 5,
+                "w": 76,
+                "h": 14,
+                "type": "text",
+                "text": "En rango",
+                "style": {
+                  "color": "c-2bc281",
+                  "font": "f-roboto-8-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n79",
+            "name": "line.div0",
+            "x": 32,
+            "y": 102,
+            "w": 320,
+            "h": 1,
+            "type": "rect",
+            "style": {
+              "fill": "c-e5e7eb"
+            }
+          },
+          {
+            "id": "n80",
+            "name": "drag_indicator",
+            "type": "icon",
+            "x": 16,
+            "y": 122,
+            "w": 18,
+            "h": 18,
+            "style": {
+              "color": "c-6b7280"
+            }
+          },
+          {
+            "id": "n81",
+            "name": "line.name1",
+            "x": 42,
+            "y": 112,
+            "w": 130,
+            "h": 22,
+            "type": "text",
+            "text": "Comida",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-13-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n82",
+            "name": "line.meta1",
+            "x": 42,
+            "y": 134,
+            "w": 130,
+            "h": 16,
+            "type": "text",
+            "text": "Gasto · Media",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-9-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n83",
+            "name": "line.planned1",
+            "x": 174,
+            "y": 112,
+            "w": 90,
+            "h": 16,
+            "type": "text",
+            "text": "Plan $300.00",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-9-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n84",
+            "name": "line.actual1",
+            "x": 174,
+            "y": 134,
+            "w": 90,
+            "h": 16,
+            "type": "text",
+            "text": "Real $450.00",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-9-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n85",
+            "name": "line.badge1",
+            "x": 276,
+            "y": 122,
+            "w": 76,
+            "h": 24,
+            "type": "frame",
+            "style": {
+              "stroke": "c-d22626",
+              "strokeWidth": 1,
+              "radius": 12
+            },
+            "children": [
+              {
+                "id": "n86",
+                "name": "line.badge.label1",
+                "x": 0,
+                "y": 5,
+                "w": 76,
+                "h": 14,
+                "type": "text",
+                "text": "Excedido",
+                "style": {
+                  "color": "c-d22626",
+                  "font": "f-roboto-8-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n87",
+            "name": "line.div1",
+            "x": 32,
+            "y": 162,
+            "w": 320,
+            "h": 1,
+            "type": "rect",
+            "style": {
+              "fill": "c-e5e7eb"
+            }
+          },
+          {
+            "id": "n88",
+            "name": "drag_indicator",
+            "type": "icon",
+            "x": 16,
+            "y": 182,
+            "w": 18,
+            "h": 18,
+            "style": {
+              "color": "c-6b7280"
+            }
+          },
+          {
+            "id": "n89",
+            "name": "line.name2",
+            "x": 42,
+            "y": 172,
+            "w": 130,
+            "h": 22,
+            "type": "text",
+            "text": "Transporte",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-13-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n90",
+            "name": "line.meta2",
+            "x": 42,
+            "y": 194,
+            "w": 130,
+            "h": 16,
+            "type": "text",
+            "text": "Gasto · Media",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-9-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n91",
+            "name": "line.planned2",
+            "x": 174,
+            "y": 172,
+            "w": 90,
+            "h": 16,
+            "type": "text",
+            "text": "Plan $100.00",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-9-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n92",
+            "name": "line.actual2",
+            "x": 174,
+            "y": 194,
+            "w": 90,
+            "h": 16,
+            "type": "text",
+            "text": "Real $0.00",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-9-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n93",
+            "name": "line.badge2",
+            "x": 276,
+            "y": 182,
+            "w": 76,
+            "h": 24,
+            "type": "frame",
+            "style": {
+              "stroke": "c-2bc281",
+              "strokeWidth": 1,
+              "radius": 12
+            },
+            "children": [
+              {
+                "id": "n94",
+                "name": "line.badge.label2",
+                "x": 0,
+                "y": 5,
+                "w": 76,
+                "h": 14,
+                "type": "text",
+                "text": "En rango",
+                "style": {
+                  "color": "c-2bc281",
+                  "font": "f-roboto-8-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n95",
+            "name": "line.div2",
+            "x": 32,
+            "y": 222,
+            "w": 320,
+            "h": 1,
+            "type": "rect",
+            "style": {
+              "fill": "c-e5e7eb"
+            }
+          },
+          {
+            "id": "n96",
+            "name": "drag_indicator",
+            "type": "icon",
+            "x": 16,
+            "y": 242,
+            "w": 18,
+            "h": 18,
+            "style": {
+              "color": "c-6b7280"
+            }
+          },
+          {
+            "id": "n97",
+            "name": "line.name3",
+            "x": 42,
+            "y": 232,
+            "w": 130,
+            "h": 22,
+            "type": "text",
+            "text": "Ocio",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-13-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n98",
+            "name": "line.meta3",
+            "x": 42,
+            "y": 254,
+            "w": 130,
+            "h": 16,
+            "type": "text",
+            "text": "Gasto · Baja",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-9-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n99",
+            "name": "line.planned3",
+            "x": 174,
+            "y": 232,
+            "w": 90,
+            "h": 16,
+            "type": "text",
+            "text": "Plan $0.00",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-9-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n100",
+            "name": "line.actual3",
+            "x": 174,
+            "y": 254,
+            "w": 90,
+            "h": 16,
+            "type": "text",
+            "text": "Real $0.00",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-9-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n101",
+            "name": "line.badge3",
+            "x": 276,
+            "y": 242,
+            "w": 76,
+            "h": 24,
+            "type": "frame",
+            "style": {
+              "stroke": "c-6b7280",
+              "strokeWidth": 1,
+              "radius": 12
+            },
+            "children": [
+              {
+                "id": "n102",
+                "name": "line.badge.label3",
+                "x": 0,
+                "y": 5,
+                "w": 76,
+                "h": 14,
+                "type": "text",
+                "text": "Sin plan",
+                "style": {
+                  "color": "c-6b7280",
+                  "font": "f-roboto-8-600",
+                  "align": "left"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "20-presupuestos.tabbar",
+        "name": "tabbar.bg",
+        "x": 0,
+        "y": 1422,
+        "w": 411,
+        "h": 56,
+        "type": "frame",
+        "style": {
+          "fill": "c-ffffff"
+        },
+        "children": [
+          {
+            "id": "20-presupuestos.tabbar.border",
+            "name": "tabbar.border",
+            "type": "rect",
+            "x": 0,
+            "y": 0,
+            "w": 411,
+            "h": 1,
+            "style": {
+              "fill": "c-e5e7eb"
+            }
+          },
+          {
+            "id": "budget.tab.plan",
+            "name": "pie_chart",
+            "type": "icon",
+            "x": 89.55,
+            "y": 16,
+            "w": 26.4,
+            "h": 26.4,
+            "style": {
+              "color": "c-45adbf"
+            }
+          },
+          {
+            "id": "budget.tab.templates",
+            "name": "dashboard_customize",
+            "type": "icon",
+            "x": 295.05,
+            "y": 16,
+            "w": 26.4,
+            "h": 26.4,
+            "style": {
+              "color": "c-6b7280"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "interactions": [
+    {
+      "from": "n6",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "11-drawer"
+    },
+    {
+      "from": "n9",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n10",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n11",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n13",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n17",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "20b-plantillas"
+    },
+    {
+      "from": "n42",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "20c-agregar-categoria"
+    },
+    {
+      "from": "n43",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "20c-agregar-categoria"
+    },
+    {
+      "from": "n44",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "20e-aplicar-plantilla"
+    },
+    {
+      "from": "n45",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "20e-aplicar-plantilla"
+    },
+    {
+      "from": "n48",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "20b-plantillas"
+    },
+    {
+      "from": "n71",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "20c-agregar-categoria"
+    },
+    {
+      "from": "budget.tab.plan",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "20-presupuestos"
+    },
+    {
+      "from": "budget.tab.templates",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "20b-plantillas"
+    }
+  ],
+  "rev": 4
+}

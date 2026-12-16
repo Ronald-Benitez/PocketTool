@@ -4,6 +4,7 @@ import type { FinancingWithRelations } from '@/src/interfaces/schema';
 import type { FinancingSummary } from '@/src/domain/credits/summary';
 import type { FinancingScheduleRow } from '@/src/domain/credits/types';
 import { useLanguage } from '@/src/lang/LanguageContext';
+import { MoneySourceProvider, useMoneyCapture } from '@/src/ui/money';
 import { AppText } from '@/src/ui/primitives/AppText';
 import { RecordRow } from './RecordRow';
 
@@ -20,6 +21,7 @@ type FinancingsGroupProps = {
 
 const FinancingsGroup = ({ payments, onPress }: FinancingsGroupProps) => {
   const { t } = useLanguage();
+  const { handler } = useMoneyCapture();
 
   if (!payments || payments.length === 0) return null;
 
@@ -38,22 +40,50 @@ const FinancingsGroup = ({ payments, onPress }: FinancingsGroupProps) => {
           <Pressable
             key={`${item.financing.id}-${item.next.number}`}
             onPress={() => onPress(item)}
-          >
-            <RecordRow
-              date={item.next.date}
-              title={item.financing.name}
-              ownCents={
+            delayLongPress={400}
+            onLongPress={() => {
+              const cents = Math.abs(
                 item.summary.monthlyPaymentCents -
-                item.summary.sharedPaymentCents
-              }
-              totalCents={item.summary.monthlyPaymentCents}
-              sharedCents={item.summary.sharedPaymentCents}
-              showOwnLabel={Boolean(item.financing.is_shared)}
-              accentColor={item.financing.RecordTypes?.record_color}
-              bottomColor={
-                item.financing.PaymentMethods?.PaymentTypes?.payment_color
-              }
-            />
+                  item.summary.sharedPaymentCents
+              );
+              if (cents <= 0) return;
+              handler?.(
+                [{ cents, sign: 1, raw: '', index: 0 }],
+                {
+                  kind: 'financing',
+                  id: item.financing.id ?? null,
+                  name: item.financing.name,
+                  date: item.next.date,
+                  scope: 'financingPayment',
+                }
+              );
+            }}
+          >
+            <MoneySourceProvider
+              source={{
+                kind: 'financing',
+                id: item.financing.id ?? null,
+                name: item.financing.name,
+                date: item.next.date,
+                scope: 'financingPayment',
+              }}
+            >
+              <RecordRow
+                date={item.next.date}
+                title={item.financing.name}
+                ownCents={
+                  item.summary.monthlyPaymentCents -
+                  item.summary.sharedPaymentCents
+                }
+                totalCents={item.summary.monthlyPaymentCents}
+                sharedCents={item.summary.sharedPaymentCents}
+                showOwnLabel={Boolean(item.financing.is_shared)}
+                accentColor={item.financing.RecordTypes?.record_color}
+                bottomColor={
+                  item.financing.PaymentMethods?.PaymentTypes?.payment_color
+                }
+              />
+            </MoneySourceProvider>
           </Pressable>
         ))}
       </View>

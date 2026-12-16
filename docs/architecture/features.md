@@ -7,7 +7,7 @@ necesita. Los flags son visibilidad, no datos: ocultar un módulo no borra nada 
 cambia cálculos. El mapa detallado de pantallas, componentes y hooks vive en
 [`dependencies.md`](dependencies.md).
 **Secciones:** Catálogo · Presets · Storage · Normalización · Navegación ·
-Pantallas · Captura · Agregar una feature · Pruebas.
+Pantallas · Escaneo de facturas · Captura · Agregar una feature · Pruebas.
 
 ## Catálogo
 
@@ -24,18 +24,25 @@ Pantallas · Captura · Agregar una feature · Pruebas.
 | `closing` | modules | — | — | — | ✅ |
 | `people` | modules | — | — | — | ✅ |
 | `shared` | modules | `people` | — | — | ✅ |
+| `ai` | modules | — | ✅ | ✅ | ✅ |
+| `reminders` | modules | — | ✅ | ✅ | ✅ |
 | `charts` | advanced | — | — | ✅ | ✅ |
 | `filters` | advanced | — | — | ✅ | ✅ |
 | `advancedCatalogs` | advanced | — | — | — | ✅ |
 | `quickAdd` | capture | — | ✅ | ✅ | — |
 | `smartDefaults` | capture | — | ✅ | ✅ | — |
 
-Siempre visibles: Inicio, Registros, Grupos, Ajustes y Ayuda. Los flags viven en
+Siempre visibles: Inicio, Registros, Grupos, Bolsas, Ajustes y Ayuda. Los flags viven en
 `src/features/definitions.ts`; no dupliques esta tabla en componentes.
+
+`ai` muestra “Datos e IA” (Exportar, Importar y Agente). Sus bloques, tareas
+y prompts se filtran por los demás flags: una sección oculta no aparece ni se
+exporta. Apagarlo oculta la sección y conserva los datos y prompts guardados.
 
 ## Presets
 
-- **Esencial:** día a día. Registros, resumen, alta rápida y valores recordados.
+- **Esencial:** día a día. Registros, resumen, alta rápida, valores recordados y
+  recordatorios.
 - **Equilibrado:** añade compromisos, financiamientos, créditos, presupuestos,
   compras, gráficos, filtros y catálogos avanzados.
 - **Completo:** todos los módulos. `quickAdd` y `smartDefaults` quedan apagados
@@ -83,13 +90,35 @@ captura no cambian la etiqueta del preset.
   ahorros, personas, recientes, créditos, vehículo y cierre; cada bloque y acción
   respeta su flag. El FAB ofrece alta de registro y acciones configuradas.
 - Resumen: presupuesto, ahorros y compartidos/liquidaciones según flags; el modo
-  “Compartido” se oculta si `shared` está apagado.
+  “Compartido” se oculta si `shared` está apagado. Con `charts`, la pestaña
+  Evolución trabaja por grupos (últimos 3/6/12 o selección manual), reutiliza los
+  selectores de Resumen y `configs.recordTypes`, muestra balance por grupo,
+  flujo, top de categorías, mapa de calor y calendario.
 - Registros: filtros/orden, créditos, fijos y financiamientos según flags.
 - Compras: listas globales; crear, vincular u omitir el registro de compra usa
   el grupo y los catálogos disponibles.
 - Alta de registro: compartidos y origen en ahorros según flags; al editar un
   registro existente se conservan los vínculos aunque el módulo esté oculto.
+- Recordatorios: lista manuales y próximos avisos; Ajustes → Notificaciones
+  controla permiso, maestro, fuentes (incluye corte y pago de tarjeta) y hora.
+  Detalle en [`reminders.md`](reminders.md).
 - Ayuda: el hub filtra temas por feature; los temas núcleo siempre se muestran.
+
+## Escaneo de facturas
+
+- Solo Android; en iOS la acción se oculta y queda como deuda técnica.
+- OCR en el dispositivo con `expo-mlkit-ocr`; la imagen no sale del teléfono.
+- Requiere un build de desarrollo/APK; en Expo Go el import perezoso muestra un
+  aviso y el resto de la app sigue funcionando.
+- La revisión permite corregir nombres, precios y cantidades. La lista se crea
+  cerrada, con los ítems marcados, y abre el formulario de compra con el total y
+  la fecha de la factura.
+- Reglas de build: cambios JS/TS de Compras usan Metro; solo los cambios de
+  dependencias nativas, `app.json`, plugins o Gradle requieren prebuild + build.
+  Las pruebas del parser y del repositorio no requieren build; el OCR manual se
+  prueba únicamente sobre un build.
+- `expo-build-properties` mantiene las reglas ProGuard de ML Kit; sin ellas R8
+  elimina los registradores y el OCR falla en release.
 
 ## Captura
 
@@ -100,6 +129,19 @@ captura no cambian la etiqueta del preset.
   categoría, método de pago y método a pagar si siguen existiendo. Solo guarda
   valores después de un guardado correcto y nunca adivina con opciones ambiguas.
 - Ninguno de los dos cambia el payload ni las validaciones de `saveRecord`.
+
+## Widgets de Android
+
+- Solo Android; el módulo local `pocket-widgets` usa Jetpack Glance y recibe un
+  snapshot de la app. No abre SQLite ni escribe registros.
+- Seis widgets: Resumen, Compras, Gasolina, Recordatorios, Mapa de valor y
+  Calendario. El Resumen abre un registro nuevo; Compras resume la última compra
+  y abre una nueva; Gasolina abre el formulario de combustible; Mapa de valor y
+  Calendario abren Evolución y no editan datos.
+- Se publican al arrancar, al volver a primer plano y tras guardar; no hay
+  refresco en segundo plano.
+- Ajustes → Widgets controla privacidad y actualización manual. Detalle en
+  [`widgets.md`](widgets.md).
 
 ## Agregar una feature
 

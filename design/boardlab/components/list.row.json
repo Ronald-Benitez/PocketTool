@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "id": "list.row",
+  "description": "Fila de lista con título, detalle y valor (72 px, radio 8).",
+  "props": {
+    "title": {
+      "type": "string",
+      "default": "Elemento"
+    },
+    "subtitle": {
+      "type": "string",
+      "default": "Detalle"
+    },
+    "value": {
+      "type": "string",
+      "default": "$0.00"
+    },
+    "valueColor": {
+      "type": "token",
+      "default": "c-1f2933"
+    }
+  },
+  "root": {
+    "id": "root",
+    "name": "list.row",
+    "type": "frame",
+    "x": 0,
+    "y": 0,
+    "w": 347,
+    "h": 72,
+    "style": {
+      "fill": "c-ffffff",
+      "stroke": "c-e5e7eb",
+      "strokeWidth": 1,
+      "radius": 8
+    },
+    "children": [
+      {
+        "id": "title",
+        "name": "title",
+        "type": "text",
+        "x": 16,
+        "y": 12,
+        "w": 210,
+        "h": 24,
+        "text": "{{title}}",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-16-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "subtitle",
+        "name": "subtitle",
+        "type": "text",
+        "x": 16,
+        "y": 40,
+        "w": 210,
+        "h": 18,
+        "text": "{{subtitle}}",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-12-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "value",
+        "name": "value",
+        "type": "text",
+        "x": 232,
+        "y": 22,
+        "w": 99,
+        "h": 24,
+        "text": "{{value}}",
+        "style": {
+          "color": "{{valueColor}}",
+          "font": "f-roboto-16-600",
+          "align": "right"
+        }
+      }
+    ]
+  }
+}

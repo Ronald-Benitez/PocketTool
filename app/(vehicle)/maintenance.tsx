@@ -14,10 +14,12 @@ import type { VehicleMaintenanceView } from '@/src/db/repositories/vehicle';
 import { useVehicle } from '@/src/hooks/useVehicle';
 import { useGroupRefresh } from '@/src/hooks/useGroupRefresh';
 import { useLanguage } from '@/src/lang/LanguageContext';
+import { useFormatDate } from '@/src/hooks/useFormatDate';
 import useRecordsStore from '@/src/stores/RecordsStore';
 import { formatMoneyWithSymbol } from '@/src/utils';
 import { Badge } from '@/src/ui/data-display/Badge';
 import { ListItem } from '@/src/ui/data-display/ListItem';
+import { MoneySourceProvider } from '@/src/ui/money';
 import { SectionCard } from '@/src/ui/data-display/SectionCard';
 import { LinkButton } from '@/src/ui/actions/LinkButton';
 import { EmptyState } from '@/src/ui/feedback/EmptyState';
@@ -29,6 +31,7 @@ import { useTheme } from '@/src/ui/theme/ThemeProvider';
 
 const MaintenanceScreen = () => {
   const { t } = useLanguage();
+  const { formatDate } = useFormatDate();
   const { colors } = useTheme();
   const { vehicle } = useVehicle();
   const { group } = useRecordsStore();
@@ -103,10 +106,19 @@ const MaintenanceScreen = () => {
         ) : (
           <>
             {entries.map((entry, index) => (
-              <ListItem
+              <MoneySourceProvider
                 key={entry.id ?? index}
+                source={{
+                  kind: 'vehicle',
+                  id: entry.id ?? null,
+                  name: entry.title,
+                  date: entry.date,
+                  scope: 'vehicleMaintenance',
+                }}
+              >
+              <ListItem
                 title={entry.title}
-                subtitle={`${new Date(entry.date).toLocaleDateString()} · ${t(
+                subtitle={`${formatDate(entry.date)} · ${t(
                   `vehicle.serviceTypes.${entry.service_type}` as never
                 )}${entry.items.length ? ` · ${entry.items.length} ${t('vehicle.maintenance.items')}` : ''}`}
                 leading={<MaterialIcons name='build' size={20} color={colors.chartMaintenanceCost} />}
@@ -130,6 +142,7 @@ const MaintenanceScreen = () => {
                 }}
                 showDivider={index < entries.length - 1}
               />
+              </MoneySourceProvider>
             ))}
           </>
         )}

@@ -7,6 +7,7 @@ import {
 import { mapDatabaseError } from '@/src/db/errors';
 import type { Vehicle, VehicleReminder } from '@/src/interfaces/schema';
 import { useLanguage } from '@/src/lang/LanguageContext';
+import { useFormatDate } from '@/src/hooks/useFormatDate';
 import { useDashboardRefresh } from '@/src/components/dashboard/DashboardRefreshContext';
 import { useToast } from '@/src/ui/feedback/ToastProvider';
 import { LoadingState } from '@/src/ui/feedback/LoadingState';
@@ -15,6 +16,7 @@ import { AppText } from '@/src/ui/primitives/AppText';
 
 export const DashboardVehicleBlock = () => {
   const { t } = useLanguage();
+  const { formatDate } = useFormatDate();
   const { showToast } = useToast();
   const vehiclesRepository = useVehiclesRepository();
   const remindersRepository = useVehicleRemindersRepository();
@@ -76,7 +78,7 @@ export const DashboardVehicleBlock = () => {
   return (
     <StatTile
       label={t('dashboard.nextReminder')}
-      value={new Date(next.next_due_date).toLocaleDateString()}
+      value={formatDate(next.next_due_date)}
       hint={hint}
       size='md'
     />

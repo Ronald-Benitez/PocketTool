@@ -1,0 +1,34 @@
+diff --git a/node_modules/expo-router/build/ExpoRoot.js b/node_modules/expo-router/build/ExpoRoot.js
+index 3bace45..3efa32f 100644
+--- a/node_modules/expo-router/build/ExpoRoot.js
++++ b/node_modules/expo-router/build/ExpoRoot.js
+@@ -31,6 +31,7 @@ function _reactnative() {
+     return data;
+ }
+ const _SafeAreaProvider = require("./SafeAreaProvider");
++const _safeAreaContext = require("react-native-safe-area-context");
+ const _constants = require("./constants");
+ const _useDomComponentNavigation = require("./domComponents/useDomComponentNavigation");
+ const _NavigationContainer = require("./fork/NavigationContainer");
+@@ -103,7 +104,20 @@ const INITIAL_METRICS = _reactnative().Platform.OS === 'web' || isTestEnv ? {
+         right: 0,
+         bottom: 0
+     }
+-} : undefined;
++} : _safeAreaContext.initialWindowMetrics ?? {
++    frame: {
++        x: 0,
++        y: 0,
++        width: 0,
++        height: 0
++    },
++    insets: {
++        top: 0,
++        left: 0,
++        right: 0,
++        bottom: 0
++    }
++};
+ function ExpoRoot({ wrapper: ParentWrapper = _react().Fragment, ...props }) {
+     (0, _screensFeatureFlags.initScreensFeatureFlags)();
+     // On the server, the parent wrapper renders the HTML document and `<div id="root">`. It stays

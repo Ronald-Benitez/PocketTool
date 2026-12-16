@@ -14,6 +14,8 @@ const GROUP_FEATURES: Record<string, FeatureId> = {
   '(closing)': 'closing',
   '(people)': 'people',
   '(summaries)': 'summaries',
+  '(ai)': 'ai',
+  '(reminders)': 'reminders',
 };
 
 export const resolveRouteFeature = (
@@ -37,6 +39,10 @@ export const resolveRouteFeature = (
       return { feature: 'financings', redirect: '/' };
     }
     return { feature: 'fixeds', redirect: '/' };
+  }
+
+  if (group === 'reminders') {
+    return { feature: 'reminders', redirect: '/' };
   }
 
   const feature = GROUP_FEATURES[group];

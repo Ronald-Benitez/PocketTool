@@ -9,6 +9,7 @@ import {
   type FinancingSimulationScenario,
 } from '@/src/domain/credits/simulations';
 import { useLanguage } from '@/src/lang/LanguageContext';
+import { useFormatDate } from '@/src/hooks/useFormatDate';
 import { formatMoneyWithSymbol } from '@/src/utils';
 import { Button } from '@/src/ui/actions/Button';
 import { InlineMessage } from '@/src/ui/feedback/InlineMessage';
@@ -59,6 +60,7 @@ export const FinancingSimulationForm = ({
   onClose,
 }: FinancingSimulationFormProps) => {
   const { t } = useLanguage();
+  const { formatDate } = useFormatDate();
   const { showToast } = useToast();
   const storageKey = financing?.id
     ? `financingSimulations:${financing.id}`
@@ -286,7 +288,7 @@ export const FinancingSimulationForm = ({
                 <Stack gap='xs'>
                   <Row justify='space-between' align='center' gap='sm'>
                     <AppText variant='caption' color='muted'>
-                      {new Date(item.savedAt).toLocaleDateString()}
+                      {formatDate(item.savedAt)}
                     </AppText>
                     <Button
                       label={t('delete')}

@@ -95,15 +95,18 @@ export const summarizeFinancing = (
   const adjustment = latestAdjustment(adjustments);
   const paidInstallments =
     (financing.paid_installments_before_app ?? 0) + payments.length;
+  const extraTermCents = payments.reduce(
+    (total, payment) => total + (payment.extra_principal_cents ?? 0),
+    0
+  );
+  const extraPaymentCents = payments.reduce(
+    (total, payment) => total + (payment.extra_reduce_payment_cents ?? 0),
+    0
+  );
   const extraCapitalCents =
     (financing.capital_paid_before_app_cents ?? 0) +
-    payments.reduce(
-      (total, payment) =>
-        total +
-        (payment.extra_principal_cents ?? 0) +
-        (payment.extra_reduce_payment_cents ?? 0),
-      0
-    );
+    extraTermCents +
+    extraPaymentCents;
   const paidPrincipalCents =
     (financing.capital_paid_before_app_cents ?? 0) +
     payments.reduce(
@@ -210,11 +213,26 @@ export const summarizeFinancing = (
     };
   }
 
-  const scheduledPaymentCents = calculatePaymentCents({
-    principalCents: balanceCents,
-    annualRateBps: effectiveRateBps,
-    termMonths: remainingTermMonths,
-  });
+  // Recorded extras already reduced the balance. Reconstruct the balance
+  // before them so "reduce term" can keep the original payment and shorten
+  // the term instead of recalculating a lower payment.
+  const balanceBeforeExtras =
+    balanceCents + extraTermCents + extraPaymentCents;
+  const scheduledPaymentCents =
+    extraTermCents > 0
+      ? Math.max(
+          1,
+          calculatePaymentCents({
+            principalCents: balanceBeforeExtras,
+            annualRateBps: effectiveRateBps,
+            termMonths: remainingTermMonths,
+          }) - extraPaymentCents
+        )
+      : calculatePaymentCents({
+          principalCents: balanceCents,
+          annualRateBps: effectiveRateBps,
+          termMonths: remainingTermMonths,
+        });
   const agreedPaymentCents =
     !options.ignoreAgreedPayment &&
     adjustedPaymentCents != null &&
@@ -223,20 +241,20 @@ export const summarizeFinancing = (
       : scheduledPaymentCents;
   const useAgreedForSchedule =
     agreedPaymentCents > 0 && agreedPaymentCents < scheduledPaymentCents;
-  const schedulePaymentCents = useAgreedForSchedule
-    ? agreedPaymentCents
-    : scheduledPaymentCents;
-  const monthsWithAgreed = useAgreedForSchedule
-    ? monthsToAmortize({
-        balanceCents,
-        annualRateBps: effectiveRateBps,
-        paymentCents: agreedPaymentCents,
-      })
-    : 0;
+  const schedulePaymentCents =
+    extraTermCents > 0 || useAgreedForSchedule
+      ? agreedPaymentCents
+      : scheduledPaymentCents;
+  const monthsWithAgreed =
+    extraTermCents > 0 || useAgreedForSchedule
+      ? monthsToAmortize({
+          balanceCents,
+          annualRateBps: effectiveRateBps,
+          paymentCents: schedulePaymentCents,
+        })
+      : 0;
   const scheduleTermMonths =
-    useAgreedForSchedule && monthsWithAgreed > 0
-      ? monthsWithAgreed
-      : remainingTermMonths;
+    monthsWithAgreed > 0 ? monthsWithAgreed : remainingTermMonths;
 
   const schedule = buildSchedule({
     principalCents: balanceCents,

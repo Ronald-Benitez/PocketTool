@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
 
 import { BudgetTemplateItemForm } from '@/src/components/budgets/BudgetTemplateItemForm';
+import { mapDatabaseError } from '@/src/db/errors';
 import { useBudgetTemplates } from '@/src/hooks/useBudgetPlan';
 import type { BudgetTemplateItemView } from '@/src/domain/budgets/types';
 import { useLanguage } from '@/src/lang/LanguageContext';
@@ -69,8 +70,13 @@ export const BudgetTemplateEditor = ({
       await refresh();
       setCurrentId(id);
       showToast({ message: t('budget.toast.templateSaved'), type: 'success' });
-    } catch {
-      showToast({ message: t('budget.toast.error'), type: 'error' });
+    } catch (cause) {
+      if (__DEV__) console.warn('[budgets] template save failed', cause);
+      const mapped = mapDatabaseError(cause, t('budget.toast.error'));
+      showToast({
+        message: t(`dbErrors.${mapped.code}` as never),
+        type: 'error',
+      });
     } finally {
       setSaving(false);
     }

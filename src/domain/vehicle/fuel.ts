@@ -18,9 +18,18 @@ import {
   volumeUnitOf,
 } from './units';
 
+/** Local calendar day; fuel entries are day-level events even if stored with a time. */
+export const startOfFuelDay = (timestamp: number) => {
+  const date = new Date(timestamp);
+  date.setHours(0, 0, 0, 0);
+  return date.getTime();
+};
+
 const sortEntries = (entries: FuelEntryLike[]) =>
   [...entries].sort((a, b) => {
-    if (a.date !== b.date) return a.date - b.date;
+    const dayA = startOfFuelDay(a.date);
+    const dayB = startOfFuelDay(b.date);
+    if (dayA !== dayB) return dayA - dayB;
     // Entries recorded on the same day must keep their creation order. Sorting
     // by odometer placed distance-only entries (odometer null) before explicit
     // readings and broke odometer inference for mixed entries.
@@ -87,17 +96,24 @@ export const selectPreviousFuelReading = (
   date: number,
   excludeId?: number
 ) => {
+  const targetDay = startOfFuelDay(date);
   const points = fuelOdometerPoints(
     entries.filter((entry) => entry.id !== excludeId)
   ).filter((point) => {
-    if (point.date < date) return true;
-    if (point.date > date) return false;
+    const pointDay = startOfFuelDay(point.date);
+    if (pointDay < targetDay) return true;
+    if (pointDay > targetDay) return false;
+    // Same calendar day: a new entry is created after every existing row, so
+    // every same-day reading is a valid previous value. When editing, keep the
+    // creation order to avoid using a later entry.
     return excludeId === undefined || (point.id ?? 0) < excludeId;
   });
 
   return (
     points.sort(
-      (a, b) => b.date - a.date || (b.id ?? 0) - (a.id ?? 0)
+      (a, b) =>
+        startOfFuelDay(b.date) - startOfFuelDay(a.date) ||
+        (b.id ?? 0) - (a.id ?? 0)
     )[0] ?? null
   );
 };
@@ -169,6 +185,7 @@ export const analyzeFuelEntries = (entries: FuelEntryLike[]): FuelEntryAnalysis[
     const isBaseline = Boolean(entry.is_baseline ?? 0);
     const isFull = isBaseline || Boolean(entry.is_full_tank ?? 1);
     let segmentMetrics = null;
+    let segmentCostForEntry: number | null = null;
     let segmentStatus: FuelEntryAnalysis['segmentStatus'] =
       distanceKm == null ? 'accumulating' : 'estimated';
 
@@ -187,6 +204,7 @@ export const analyzeFuelEntries = (entries: FuelEntryLike[]): FuelEntryAnalysis[
 
       if (isFull) {
         if (hasBaselineFull && segmentDistanceKm > 0) {
+          segmentCostForEntry = segmentCostCents;
           segmentMetrics = buildFuelMetrics({
             distanceKm: segmentDistanceKm,
             volumeL: segmentVolumeL,
@@ -214,6 +232,7 @@ export const analyzeFuelEntries = (entries: FuelEntryLike[]): FuelEntryAnalysis[
       volumeL,
       metrics,
       segmentMetrics,
+      segmentCostCents: segmentCostForEntry,
       segmentStatus,
       previousEntry: previous,
     };
@@ -236,6 +255,50 @@ export const segmentDistanceKm = (segment: FuelSegment): number => {
     0
   );
 };
+
+export type FuelGroupFilter =
+  | { mode: 'all' }
+  | { mode: 'active'; activeGroupId: number | null }
+  | { mode: 'groups'; groupIds: number[] };
+
+/**
+ * Keeps whole segments so odometer inference and segment metrics stay intact.
+ * A segment matches when at least one of its fill-ups is linked to a selected
+ * group; unlinked fill-ups only show in "all".
+ */
+export const filterFuelSegments = (
+  segments: FuelSegment[],
+  filter: FuelGroupFilter
+): FuelSegment[] => {
+  if (filter.mode === 'all') return segments;
+  const ids = new Set(
+    filter.mode === 'active'
+      ? filter.activeGroupId != null
+        ? [filter.activeGroupId]
+        : []
+      : filter.groupIds
+  );
+  if (ids.size === 0) return [];
+  return segments.filter((segment) =>
+    segment.entries.some((item) => {
+      const groupId = item.entry.record_group_id;
+      return groupId != null && ids.has(groupId);
+    })
+  );
+};
+
+/**
+ * Money spent inside a segment. The fill that opens the segment (baseline or
+ * full tank) is not part of the distance it covers, so its cost is excluded.
+ * A prelude without baseline has no reference and sums everything.
+ */
+export const segmentCostCents = (segment: FuelSegment): number =>
+  segment.entries.reduce((total, item) => {
+    const isStart =
+      item.entry.id != null && item.entry.id === segment.startEntry.id;
+    if (isStart && segment.status !== 'no_baseline') return total;
+    return total + (item.entry.total_cost ?? 0);
+  }, 0);
 
 export type OdometerMode = 'odometer' | 'distance';
 
@@ -438,10 +501,10 @@ export const buildFuelStats = (
     (total, item) => total + (item.segmentMetrics?.volumeL ?? 0),
     0
   );
-  const completedCostCents = completed.reduce((total, item) => {
-    const metrics = item.segmentMetrics;
-    return total + (metrics?.pricePerL ?? 0) * (metrics?.volumeL ?? 0) * 100;
-  }, 0);
+  const completedCostCents = completed.reduce(
+    (total, item) => total + (item.segmentCostCents ?? 0),
+    0
+  );
   const averageMetrics =
     completed.length > 0
       ? buildFuelMetrics({

@@ -27,11 +27,16 @@ export type HelpTopicId =
   | 'settlements'
   | 'amountModes'
   | 'savings'
+  | 'bags'
   | 'shopping'
   | 'closing'
   | 'filters'
   | 'theme'
-  | 'experience';
+  | 'experience'
+  | 'widgets'
+  | 'reminders'
+  | 'backup'
+  | 'aiData';
 
 export type HelpTopicSection = {
   titleKey: TranslationKey;

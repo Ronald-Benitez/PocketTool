@@ -13,20 +13,27 @@ import { AppText } from '../primitives/AppText';
 import { Row, Stack } from '../primitives/Stack';
 import { Surface } from '../primitives/Surface';
 import { FinanceValue } from './FinanceValue';
+import { MoneySourceProvider, type MoneySource } from '../money';
 
 export type SummaryGroupItem = {
   key: string | number;
   label: string;
   cents: number;
   color?: string | null;
+  /** Informational rows (transfers) keep their amount but do not add up. */
+  muted?: boolean;
   onPress?: () => void;
+  source?: MoneySource | null;
 };
 
 export type SummaryGroupProps = {
   title: string;
   totalCents: number;
   items: SummaryGroupItem[];
+  /** Explains a total that does not include informational rows. */
+  note?: string;
   onPress?: () => void;
+  source?: MoneySource | null;
   style?: StyleProp<ViewStyle>;
 };
 
@@ -34,10 +41,32 @@ export const SummaryGroup = ({
   title,
   totalCents,
   items,
+  note,
   onPress,
+  source,
   style,
 }: SummaryGroupProps) => {
   const { colors } = useTheme();
+
+  const value = (
+    cents: number,
+    itemSource?: MoneySource | null,
+    muted = false
+  ) => {
+    const resolved = itemSource ?? source;
+    const finance = (
+      <FinanceValue
+        cents={cents}
+        size='md'
+        color={muted ? colors.textMuted : colors.text}
+      />
+    );
+    return resolved ? (
+      <MoneySourceProvider source={resolved}>{finance}</MoneySourceProvider>
+    ) : (
+      finance
+    );
+  };
 
   return (
     <Surface variant='outlined' padding='md' style={style}>
@@ -55,9 +84,15 @@ export const SummaryGroup = ({
           <AppText variant='label' numberOfLines={2} style={{ flex: 1 }}>
             {title}
           </AppText>
-          <FinanceValue cents={totalCents} size='md' color={colors.text} />
+          {value(totalCents)}
         </Row>
       </Pressable>
+
+      {note ? (
+        <AppText variant='caption' color='muted' style={styles.note}>
+          {note}
+        </AppText>
+      ) : null}
 
       {items.length > 0 ? (
         <Stack gap='xs' style={styles.items}>
@@ -81,7 +116,7 @@ export const SummaryGroup = ({
                     {item.label}
                   </AppText>
                 </Row>
-                <FinanceValue cents={item.cents} size='md' color={colors.text} />
+                {value(item.cents, item.source, item.muted)}
               </Row>
             </Pressable>
           ))}
@@ -99,6 +134,9 @@ const styles = StyleSheet.create({
   },
   items: {
     marginTop: spacing.sm,
+  },
+  note: {
+    marginTop: spacing.xs,
   },
   itemRow: {
     minHeight: 36,

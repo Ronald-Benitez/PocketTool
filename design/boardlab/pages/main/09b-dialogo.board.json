@@ -1,0 +1,164 @@
+{
+  "schema": 2,
+  "id": "09b-dialogo",
+  "title": "09b · Diálogo",
+  "page": "main",
+  "size": {
+    "w": 340,
+    "h": 256
+  },
+  "root": {
+    "id": "root",
+    "name": "09b · Diálogo",
+    "type": "frame",
+    "x": 0,
+    "y": 0,
+    "w": 340,
+    "h": 256,
+    "style": {
+      "fill": "c-ffffff"
+    },
+    "children": [
+      {
+        "id": "n1",
+        "name": "Confirmar acción",
+        "x": 20,
+        "y": 16,
+        "w": 192,
+        "h": 30,
+        "type": "text",
+        "text": "Confirmar acción",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-20-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n2",
+        "name": "close",
+        "type": "icon",
+        "x": 300,
+        "y": 18,
+        "w": 22,
+        "h": 22,
+        "style": {
+          "color": "c-6b7280"
+        }
+      },
+      {
+        "id": "n3",
+        "name": "dialog.divider",
+        "x": 0,
+        "y": 56,
+        "w": 340,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "n4",
+        "name": "Los diálogos usan el overlay, lo",
+        "x": 20,
+        "y": 76,
+        "w": 300,
+        "h": 70,
+        "type": "text",
+        "text": "Los diálogos usan el overlay, los botones y los tokens de texto compartidos.",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n5",
+        "name": "dialog.footer.divider",
+        "x": 0,
+        "y": 176,
+        "w": 340,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "n6",
+        "name": "dialog.cancel",
+        "x": 20,
+        "y": 192,
+        "w": 144,
+        "h": 44,
+        "type": "frame",
+        "style": {
+          "stroke": "c-45adbf",
+          "strokeWidth": 1,
+          "radius": 8
+        },
+        "children": [
+          {
+            "id": "n7",
+            "name": "Cancelar",
+            "x": 34.5,
+            "y": 10.8,
+            "w": 81,
+            "h": 25,
+            "type": "text",
+            "text": "Cancelar",
+            "style": {
+              "color": "c-45adbf",
+              "font": "f-roboto-16-600",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n8",
+        "name": "dialog.confirm",
+        "x": 176,
+        "y": 192,
+        "w": 144,
+        "h": 44,
+        "type": "frame",
+        "style": {
+          "fill": "c-45adbf",
+          "radius": 8
+        },
+        "children": [
+          {
+            "id": "n9",
+            "name": "Confirmar",
+            "x": 30,
+            "y": 10.8,
+            "w": 90,
+            "h": 25,
+            "type": "text",
+            "text": "Confirmar",
+            "style": {
+              "color": "c-0f172a",
+              "font": "f-roboto-16-600",
+              "align": "left"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "interactions": [
+    {
+      "from": "n7",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "n9",
+      "trigger": "click",
+      "action": "close-overlay"
+    }
+  ],
+  "rev": 2
+}

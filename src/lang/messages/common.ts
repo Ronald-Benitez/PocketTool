@@ -10,6 +10,9 @@ export const commonEn = {
     "formErrorTitle": "Complete the highlighted fields",
     "expandActions": "More actions",
     "collapseActions": "Close actions",
+    "selectPlaceholder": "Select an option",
+    "noOptions": "No options available",
+    "searchPlaceholder": "Search",
     "confirmDelete": "Are you sure you want to delete this?",
     "delete": "Delete",
     "dbErrors": {
@@ -62,6 +65,9 @@ export const commonEs: MessageShape<typeof commonEn> = {
     "formErrorTitle": "Completa los campos marcados",
     "expandActions": "Más acciones",
     "collapseActions": "Cerrar acciones",
+    "selectPlaceholder": "Selecciona una opción",
+    "noOptions": "No hay opciones disponibles",
+    "searchPlaceholder": "Buscar",
     "confirmDelete": "¿Estás seguro de que quieres eliminar esto?",
     "delete": "Eliminar",
     "dbErrors": {

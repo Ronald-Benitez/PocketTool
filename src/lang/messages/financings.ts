@@ -64,6 +64,21 @@ export const financingsEn = {
     expectedPayment: 'Calculated payment',
     extraPrincipal: 'Extra principal',
     extraReducePayment: 'Extra to reduce payment',
+    extraAmount: 'Extra payment',
+    extraAmountHint:
+      'Optional; it is additional to the scheduled payment and must be included in the amount paid',
+    extraAmountAvailable: 'Available for extra: {amount}',
+    extraSectionTitle: 'Extra payment (part of the amount paid)',
+    extraSectionHint:
+      'Use this only to separate how much of the amount paid is extra. The breakdown below adds it back.',
+    extraMode: 'Apply the extra to',
+    extraModeHint:
+      'Reduce term keeps the payment and shortens the term; reduce payment keeps the term and lowers the payment.',
+    paymentBelowInterest:
+      'The amount paid does not cover the interest for this period.',
+    paymentExtraExceeds:
+      'The extra payment exceeds the {amount} available after covering interest.',
+    paymentTotal: 'Breakdown total',
     insurance: 'Insurance',
     fees: 'Fees',
     paymentSaved: 'Payment saved',
@@ -233,6 +248,21 @@ export const financingsEs: MessageShape<typeof financingsEn> = {
     expectedPayment: 'Cuota calculada',
     extraPrincipal: 'Abono a capital',
     extraReducePayment: 'Extra para reducir cuota',
+    extraAmount: 'Abono extra',
+    extraAmountHint:
+      'Opcional; es adicional a la cuota y debe estar incluido en el monto pagado',
+    extraAmountAvailable: 'Disponible para abono: {amount}',
+    extraSectionTitle: 'Pago extra (parte del monto pagado)',
+    extraSectionHint:
+      'Úsalo solo para separar qué parte del monto pagado es abono. El desglose de abajo lo vuelve a sumar.',
+    extraMode: 'Aplicar el abono a',
+    extraModeHint:
+      'Reducir plazo conserva la cuota y acorta el plazo; reducir cuota conserva el plazo y baja la cuota.',
+    paymentBelowInterest:
+      'El monto pagado no cubre el interés de este periodo.',
+    paymentExtraExceeds:
+      'El abono extra supera los {amount} disponibles después de cubrir el interés.',
+    paymentTotal: 'Total del desglose',
     insurance: 'Seguro',
     fees: 'Honorarios',
     paymentSaved: 'Pago guardado',

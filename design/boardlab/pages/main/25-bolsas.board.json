@@ -1,0 +1,741 @@
+{
+  "schema": 2,
+  "id": "25-bolsas",
+  "title": "25 · Bolsas",
+  "page": "main",
+  "size": {
+    "w": 411,
+    "h": 760
+  },
+  "root": {
+    "id": "root",
+    "name": "25 · Bolsas",
+    "type": "frame",
+    "x": 0,
+    "y": 0,
+    "w": 411,
+    "h": 760,
+    "style": {
+      "fill": "c-ffffff"
+    },
+    "children": [
+      {
+        "id": "n1",
+        "name": "status.time",
+        "x": 18,
+        "y": 6,
+        "w": 34,
+        "h": 16,
+        "type": "text",
+        "text": "7:40",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-11-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n2",
+        "name": "signal_cellular_alt",
+        "type": "icon",
+        "x": 307,
+        "y": 5,
+        "w": 16,
+        "h": 16,
+        "style": {
+          "color": "c-1f2933"
+        }
+      },
+      {
+        "id": "n3",
+        "name": "wifi",
+        "type": "icon",
+        "x": 327,
+        "y": 5,
+        "w": 16,
+        "h": 16,
+        "style": {
+          "color": "c-1f2933"
+        }
+      },
+      {
+        "id": "n4",
+        "name": "battery_full",
+        "type": "icon",
+        "x": 347,
+        "y": 5,
+        "w": 16,
+        "h": 16,
+        "style": {
+          "color": "c-1f2933"
+        }
+      },
+      {
+        "id": "n5",
+        "name": "header.bg",
+        "x": 0,
+        "y": 24,
+        "w": 411,
+        "h": 56,
+        "type": "frame",
+        "style": {
+          "fill": "c-ffffff"
+        },
+        "children": [
+          {
+            "id": "n6",
+            "name": "menu",
+            "type": "icon",
+            "x": 16,
+            "y": 16,
+            "w": 24,
+            "h": 24,
+            "style": {
+              "color": "c-1f2933"
+            }
+          },
+          {
+            "id": "n7",
+            "name": "header.title",
+            "x": 60,
+            "y": 15,
+            "w": 150,
+            "h": 30,
+            "type": "text",
+            "text": "Bolsas",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-20-700",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n9",
+            "name": "group.pill",
+            "x": 222,
+            "y": 16,
+            "w": 173,
+            "h": 40,
+            "type": "frame",
+            "style": {
+              "fill": "c-f9f9f9",
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 20
+            },
+            "children": [
+              {
+                "id": "n10",
+                "name": "receipt_long",
+                "type": "icon",
+                "x": 10,
+                "y": 11,
+                "w": 18,
+                "h": 18,
+                "style": {
+                  "color": "c-45adbf"
+                }
+              },
+              {
+                "id": "n11",
+                "name": "group.name",
+                "x": 32,
+                "y": 5,
+                "w": 115,
+                "h": 16,
+                "type": "text",
+                "text": "Diciembre",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-11-600",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "n12",
+                "name": "group.period",
+                "x": 32,
+                "y": 21,
+                "w": 115,
+                "h": 14,
+                "type": "text",
+                "text": "3 valores",
+                "style": {
+                  "color": "c-6b7280",
+                  "font": "f-roboto-9-400",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "n13",
+                "name": "expand_more",
+                "type": "icon",
+                "x": 151,
+                "y": 11,
+                "w": 16,
+                "h": 16,
+                "style": {
+                  "color": "c-6b7280"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "n8",
+        "name": "header.divider",
+        "x": 0,
+        "y": 80,
+        "w": 411,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "n14",
+        "name": "tpl.card",
+        "x": 16,
+        "y": 96,
+        "w": 379,
+        "h": 600,
+        "type": "frame",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 20
+        },
+        "children": [
+          {
+            "id": "n15",
+            "name": "tpl.title",
+            "x": 16,
+            "y": 12,
+            "w": 280,
+            "h": 26,
+            "type": "text",
+            "text": "Bolsas",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-18-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n16",
+            "name": "tpl.subtitle",
+            "x": 16,
+            "y": 40,
+            "w": 260,
+            "h": 30,
+            "type": "text",
+            "text": "Tus bolsas y su total.",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-12-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n17",
+            "name": "tpl.new",
+            "x": 274,
+            "y": 16,
+            "w": 90,
+            "h": 20,
+            "type": "text",
+            "text": "Nueva bolsa",
+            "style": {
+              "color": "c-45adbf",
+              "font": "f-roboto-11-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n18",
+            "name": "tpl.row0",
+            "x": 16,
+            "y": 84,
+            "w": 347,
+            "h": 76,
+            "type": "frame",
+            "style": {
+              "fill": "c-f9f9f9",
+              "radius": 12
+            },
+            "children": [
+              {
+                "id": "n19",
+                "name": "receipt_long",
+                "type": "icon",
+                "x": 16,
+                "y": 24,
+                "w": 26,
+                "h": 26,
+                "style": {
+                  "color": "c-45adbf"
+                }
+              },
+              {
+                "id": "n20",
+                "name": "tpl.name0",
+                "x": 54,
+                "y": 14,
+                "w": 150,
+                "h": 22,
+                "type": "text",
+                "text": "Diciembre",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-15-600",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "n21",
+                "name": "tpl.meta0",
+                "x": 54,
+                "y": 40,
+                "w": 150,
+                "h": 18,
+                "type": "text",
+                "text": "3 valores · activa",
+                "style": {
+                  "color": "c-6b7280",
+                  "font": "f-roboto-10-400",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "n22",
+                "name": "edit",
+                "type": "icon",
+                "x": 268,
+                "y": 30,
+                "w": 18,
+                "h": 18,
+                "style": {
+                  "color": "c-1f2933"
+                }
+              },
+              {
+                "id": "n23",
+                "name": "delete",
+                "type": "icon",
+                "x": 328,
+                "y": 30,
+                "w": 18,
+                "h": 18,
+                "style": {
+                  "color": "c-d22626"
+                }
+              },
+              {
+                "id": "n39",
+                "name": "bag.amount0",
+                "x": 150,
+                "y": 26,
+                "w": 110,
+                "h": 24,
+                "type": "text",
+                "text": "+$2,929.50",
+                "style": {
+                  "color": "c-2bc281",
+                  "font": "f-roboto-15-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n24",
+            "name": "tpl.row1",
+            "x": 16,
+            "y": 180,
+            "w": 347,
+            "h": 76,
+            "type": "frame",
+            "style": {
+              "fill": "c-f9f9f9",
+              "radius": 12
+            },
+            "children": [
+              {
+                "id": "n25",
+                "name": "receipt_long",
+                "type": "icon",
+                "x": 16,
+                "y": 24,
+                "w": 26,
+                "h": 26,
+                "style": {
+                  "color": "c-45adbf"
+                }
+              },
+              {
+                "id": "n26",
+                "name": "tpl.name1",
+                "x": 54,
+                "y": 14,
+                "w": 150,
+                "h": 22,
+                "type": "text",
+                "text": "Viaje",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-15-600",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "n27",
+                "name": "tpl.meta1",
+                "x": 54,
+                "y": 40,
+                "w": 150,
+                "h": 18,
+                "type": "text",
+                "text": "2 valores",
+                "style": {
+                  "color": "c-6b7280",
+                  "font": "f-roboto-10-400",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "n28",
+                "name": "edit",
+                "type": "icon",
+                "x": 268,
+                "y": 30,
+                "w": 18,
+                "h": 18,
+                "style": {
+                  "color": "c-1f2933"
+                }
+              },
+              {
+                "id": "n29",
+                "name": "delete",
+                "type": "icon",
+                "x": 328,
+                "y": 30,
+                "w": 18,
+                "h": 18,
+                "style": {
+                  "color": "c-d22626"
+                }
+              },
+              {
+                "id": "n40",
+                "name": "bag.amount1",
+                "x": 150,
+                "y": 26,
+                "w": 110,
+                "h": 24,
+                "type": "text",
+                "text": "+$1,165.00",
+                "style": {
+                  "color": "c-2bc281",
+                  "font": "f-roboto-15-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n30",
+            "name": "tpl.row2",
+            "x": 16,
+            "y": 276,
+            "w": 347,
+            "h": 76,
+            "type": "frame",
+            "style": {
+              "fill": "c-f9f9f9",
+              "radius": 12
+            },
+            "children": [
+              {
+                "id": "n31",
+                "name": "receipt_long",
+                "type": "icon",
+                "x": 16,
+                "y": 24,
+                "w": 26,
+                "h": 26,
+                "style": {
+                  "color": "c-45adbf"
+                }
+              },
+              {
+                "id": "n32",
+                "name": "tpl.name2",
+                "x": 54,
+                "y": 14,
+                "w": 150,
+                "h": 22,
+                "type": "text",
+                "text": "Mudanza",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-15-600",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "n33",
+                "name": "tpl.meta2",
+                "x": 54,
+                "y": 40,
+                "w": 150,
+                "h": 18,
+                "type": "text",
+                "text": "1 valor",
+                "style": {
+                  "color": "c-6b7280",
+                  "font": "f-roboto-10-400",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "n34",
+                "name": "edit",
+                "type": "icon",
+                "x": 268,
+                "y": 30,
+                "w": 18,
+                "h": 18,
+                "style": {
+                  "color": "c-1f2933"
+                }
+              },
+              {
+                "id": "n35",
+                "name": "delete",
+                "type": "icon",
+                "x": 328,
+                "y": 30,
+                "w": 18,
+                "h": 18,
+                "style": {
+                  "color": "c-d22626"
+                }
+              },
+              {
+                "id": "n41",
+                "name": "bag.amount2",
+                "x": 150,
+                "y": 26,
+                "w": 110,
+                "h": 24,
+                "type": "text",
+                "text": "−$240.00",
+                "style": {
+                  "color": "c-d22626",
+                  "font": "f-roboto-15-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n36",
+            "name": "tpl.create",
+            "x": 16,
+            "y": 384,
+            "w": 347,
+            "h": 44,
+            "type": "frame",
+            "style": {
+              "fill": "c-45adbf",
+              "radius": 12
+            },
+            "children": [
+              {
+                "id": "n37",
+                "name": "tpl.create.label",
+                "x": 0,
+                "y": 11,
+                "w": 347,
+                "h": 22,
+                "type": "text",
+                "text": "Nueva bolsa",
+                "style": {
+                  "color": "c-0f172a",
+                  "font": "f-roboto-14-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n38",
+            "name": "tpl.note",
+            "x": 16,
+            "y": 448,
+            "w": 347,
+            "h": 30,
+            "type": "text",
+            "text": "Mantén presionado un monto en cualquier pantalla para guardarlo aquí.",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-11-400",
+              "align": "left"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "interactions": [
+    {
+      "from": "n6",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "11-drawer"
+    },
+    {
+      "from": "n9",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "25e-selector-de-bolsa"
+    },
+    {
+      "from": "n10",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "25e-selector-de-bolsa"
+    },
+    {
+      "from": "n11",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "25e-selector-de-bolsa"
+    },
+    {
+      "from": "n12",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "25e-selector-de-bolsa"
+    },
+    {
+      "from": "n13",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "25e-selector-de-bolsa"
+    },
+    {
+      "from": "n17",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "25g-nueva-bolsa"
+    },
+    {
+      "from": "n18",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "25c-bolsa"
+    },
+    {
+      "from": "n19",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "25c-bolsa"
+    },
+    {
+      "from": "n20",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "25c-bolsa"
+    },
+    {
+      "from": "n22",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "25g-nueva-bolsa"
+    },
+    {
+      "from": "n23",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "25k-confirmar-eliminacion"
+    },
+    {
+      "from": "n24",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "25c-bolsa"
+    },
+    {
+      "from": "n25",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "25c-bolsa"
+    },
+    {
+      "from": "n26",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "25c-bolsa"
+    },
+    {
+      "from": "n28",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "25g-nueva-bolsa"
+    },
+    {
+      "from": "n29",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "25k-confirmar-eliminacion"
+    },
+    {
+      "from": "n30",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "25c-bolsa"
+    },
+    {
+      "from": "n31",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "25c-bolsa"
+    },
+    {
+      "from": "n32",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "25c-bolsa"
+    },
+    {
+      "from": "n34",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "25g-nueva-bolsa"
+    },
+    {
+      "from": "n35",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "25k-confirmar-eliminacion"
+    },
+    {
+      "from": "n36",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "25g-nueva-bolsa"
+    },
+    {
+      "from": "n37",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "25g-nueva-bolsa"
+    }
+  ],
+  "rev": 2
+}

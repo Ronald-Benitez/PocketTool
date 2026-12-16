@@ -1,11 +1,12 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { View } from 'react-native';
+import { Platform, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Ionicons, MaterialCommunityIcons, MaterialIcons } from '@expo/vector-icons';
 
 import { useShoppingListsRepository } from '@/src/db';
 import { mapDatabaseError } from '@/src/db/errors';
 import { calculateShoppingTotal } from '@/src/domain/shopping/totals';
+import { formatQuantity, isShoppingUnit } from '@/src/domain/shopping/units';
 import type {
   ShoppingListFilter,
   ShoppingListView,
@@ -14,10 +15,14 @@ import { ShoppingItemForm } from '@/src/components/shopping/ShoppingItemForm';
 import type { ShoppingItemDraft } from '@/src/components/shopping/ShoppingItemForm';
 import { ShoppingListForm } from '@/src/components/shopping/ShoppingListForm';
 import { ShoppingPurchaseForm } from '@/src/components/shopping/ShoppingPurchaseForm';
+import { ReceiptScanModal } from '@/src/components/shopping/ReceiptScanModal';
 import { useGroupRefresh } from '@/src/hooks/useGroupRefresh';
+import type { TranslationKey } from '@/src/lang/messages';
 import { useLanguage } from '@/src/lang/LanguageContext';
+import { useFormatDate } from '@/src/hooks/useFormatDate';
 import useRecordsStore from '@/src/stores/RecordsStore';
 import { formatMoneyWithSymbol } from '@/src/utils';
+import { MoneySourceProvider } from '@/src/ui/money';
 import { Button } from '@/src/ui/actions/Button';
 import { IconButton } from '@/src/ui/actions/IconButton';
 import { Badge } from '@/src/ui/data-display/Badge';
@@ -34,8 +39,15 @@ import { Screen } from '@/src/ui/primitives/Screen';
 import { Row, Stack } from '@/src/ui/primitives/Stack';
 import { Surface } from '@/src/ui/primitives/Surface';
 import { useTheme } from '@/src/ui/theme/ThemeProvider';
+import { refreshWidgets } from '@/src/widgets/sync';
 
 const FILTERS: ShoppingListFilter[] = ['open', 'closed', 'all'];
+
+const itemCountKey = (count: number): TranslationKey =>
+  count === 1 ? 'shopping.list.itemsOne' : 'shopping.list.itemsOther';
+
+const checkedCountKey = (total: number): TranslationKey =>
+  total === 1 ? 'shopping.list.checkedOne' : 'shopping.list.checkedOther';
 
 const shoppingErrorKey = (message: string) => {
   if (!message.startsWith('SHOPPING_')) return null;
@@ -47,6 +59,7 @@ const shoppingErrorKey = (message: string) => {
 
 const Index = () => {
   const { t } = useLanguage();
+  const { formatDate } = useFormatDate();
   const { colors } = useTheme();
   const { showToast } = useToast();
   const { group } = useRecordsStore();
@@ -72,9 +85,19 @@ const Index = () => {
     id: number;
     item_name: string;
     price_cents: number | null;
+    quantity: number | null;
+    unit: string | null;
   } | null>(null);
 
   const [purchaseVisible, setPurchaseVisible] = useState(false);
+  const [purchaseList, setPurchaseList] = useState<ShoppingListView | null>(
+    null
+  );
+  const [purchaseInitial, setPurchaseInitial] = useState<{
+    amountCents: number | null;
+    date: number | null;
+  } | null>(null);
+  const [scanVisible, setScanVisible] = useState(false);
   const [closeVisible, setCloseVisible] = useState(false);
   const [deleteListVisible, setDeleteListVisible] = useState(false);
   const [deleteItemId, setDeleteItemId] = useState<number | null>(null);
@@ -83,7 +106,11 @@ const Index = () => {
   const listsRef = useRef<ShoppingListView[]>([]);
   const hasLoadedRef = useRef(false);
   const appliedListParamRef = useRef<string | null>(null);
-  const { listId: listIdParam } = useLocalSearchParams<{ listId?: string }>();
+  const appliedNewParamRef = useRef<string | null>(null);
+  const { listId: listIdParam, new: newParam } = useLocalSearchParams<{
+    listId?: string;
+    new?: string;
+  }>();
 
   useEffect(() => {
     listsRef.current = lists;
@@ -141,6 +168,15 @@ const Index = () => {
     }
   }, [listIdParam, lists]);
 
+  useEffect(() => {
+    if (!newParam || appliedNewParamRef.current === newParam) return;
+    appliedNewParamRef.current = newParam;
+    setListFormEditing(false);
+    setListFormError(null);
+    setListFormVisible(true);
+    router.setParams({ new: undefined } as never);
+  }, [newParam, router]);
+
   const visibleLists = useMemo(
     () =>
       filter === 'all'
@@ -193,6 +229,7 @@ const Index = () => {
       setListFormVisible(false);
       setFilter('open');
       refresh();
+      refreshWidgets();
     } catch (cause) {
       const message = cause instanceof Error ? cause.message : '';
       const key = shoppingErrorKey(message);
@@ -231,6 +268,7 @@ const Index = () => {
       setItemFormVisible(false);
       setEditingItem(null);
       refresh();
+      refreshWidgets();
     } catch (cause) {
       const message = cause instanceof Error ? cause.message : '';
       const key = shoppingErrorKey(message);
@@ -297,6 +335,9 @@ const Index = () => {
         type: 'success',
       });
       refresh();
+      refreshWidgets();
+      setPurchaseList(null);
+      setPurchaseInitial(null);
       setPurchaseVisible(true);
     } catch (cause) {
       handleError(cause);
@@ -361,12 +402,43 @@ const Index = () => {
   };
 
   const purchaseSaved = () => {
+    setPurchaseList(null);
+    setPurchaseInitial(null);
     if (group?.id) {
       refreshGroupData(group.id).catch((cause) => {
         if (__DEV__) console.warn('[shopping] group refresh failed', cause);
       });
     }
     refresh();
+    refreshWidgets();
+  };
+
+  const handleScanCreated = async (
+    listId: number,
+    amountCents: number | null,
+    date: number | null
+  ) => {
+    setScanVisible(false);
+    try {
+      const list = await repository.fetchList(listId);
+      if (!list) return;
+      setFilter('closed');
+      setLists((current) => [
+        list,
+        ...current.filter((item) => item.id !== listId),
+      ]);
+      setSelectedId(listId);
+      setPurchaseList(list);
+      setPurchaseInitial({ amountCents, date });
+      setPurchaseVisible(true);
+      showToast({
+        message: t('shopping.scan.created'),
+        type: 'success',
+      });
+      refresh();
+    } catch (cause) {
+      handleError(cause);
+    }
   };
 
   const openNewList = () => {
@@ -394,6 +466,8 @@ const Index = () => {
       id: item.id,
       item_name: item.item_name,
       price_cents: item.price_cents ?? null,
+      quantity: item.quantity ?? null,
+      unit: item.unit ?? null,
     });
     setItemFormError(null);
     setItemFormVisible(true);
@@ -413,11 +487,27 @@ const Index = () => {
             />
           }
           action={
-            <Button
-              label={t('shopping.actions.newList')}
-              size='sm'
-              onPress={openNewList}
-            />
+            <Row gap='xs' align='center'>
+              {Platform.OS === 'android' ? (
+                <IconButton
+                  icon={
+                    <MaterialCommunityIcons
+                      name='camera-outline'
+                      size={20}
+                      color={colors.primary}
+                    />
+                  }
+                  label={t('shopping.scan.title')}
+                  size='sm'
+                  onPress={() => setScanVisible(true)}
+                />
+              ) : null}
+              <Button
+                label={t('shopping.actions.newList')}
+                size='sm'
+                onPress={openNewList}
+              />
+            </Row>
           }
           tooltip={{
             title: t('shopping.title'),
@@ -482,7 +572,7 @@ const Index = () => {
                               color='muted'
                               numberOfLines={1}
                             >
-                              {t('shopping.list.items', {
+                              {t(itemCountKey(selected.itemCount), {
                                 count: selected.itemCount,
                               })}{' '}
                               · {formatMoneyWithSymbol(selected.totalCents)}
@@ -540,7 +630,7 @@ const Index = () => {
                         </AppText>
                         {list ? (
                           <AppText variant='caption' color='muted'>
-                            {t('shopping.list.items', {
+                            {t(itemCountKey(list.itemCount), {
                               count: list.itemCount,
                             })}{' '}
                             · {formatMoneyWithSymbol(list.totalCents)} ·{' '}
@@ -561,7 +651,7 @@ const Index = () => {
         {selected ? (
           <SectionCard
             title={selected.list_name}
-            subtitle={`${t('shopping.list.checked', {
+            subtitle={`${t(checkedCountKey(selected.itemCount), {
               checked: selected.checkedCount,
               total: selected.itemCount,
             })}`}
@@ -598,14 +688,24 @@ const Index = () => {
           >
             <Stack gap='md'>
               <Surface variant='muted' padding='md'>
-                <Row justify='space-between' align='center'>
-                  <AppText variant='caption' color='muted'>
-                    {t('shopping.total.label')}
-                  </AppText>
-                  <AppText variant='title'>
-                    {formatMoneyWithSymbol(selected.totalCents)}
-                  </AppText>
-                </Row>
+                <MoneySourceProvider
+                  source={{
+                    kind: 'shopping',
+                    id: selected.id,
+                    name: selected.list_name,
+                    date: selected.purchase_date ?? null,
+                    scope: 'shopping',
+                  }}
+                >
+                  <Row justify='space-between' align='center'>
+                    <AppText variant='caption' color='muted'>
+                      {t('shopping.total.label')}
+                    </AppText>
+                    <AppText variant='title'>
+                      {formatMoneyWithSymbol(selected.totalCents)}
+                    </AppText>
+                  </Row>
+                </MoneySourceProvider>
                 {selected.isPartial ? (
                   <InlineMessage
                     variant='warning'
@@ -625,14 +725,27 @@ const Index = () => {
                   {selected.items.map((item, index) => {
                     const itemId = item.id as number;
                     const checked = Boolean(item.is_checked);
+                    const priceText =
+                      item.price_cents == null
+                        ? t('shopping.item.noPrice')
+                        : formatMoneyWithSymbol(item.price_cents);
+                    const unitText = item.unit
+                      ? isShoppingUnit(item.unit)
+                        ? t(`shopping.item.units.${item.unit}` as never)
+                        : item.unit
+                      : '';
+                    const quantityText =
+                      item.quantity != null
+                        ? `${formatQuantity(item.quantity)} ${unitText}`.trim()
+                        : null;
                     return (
                       <ListItem
                         key={itemId}
                         title={item.item_name}
                         subtitle={
-                          item.price_cents == null
-                            ? t('shopping.item.noPrice')
-                            : formatMoneyWithSymbol(item.price_cents)
+                          quantityText
+                            ? `${priceText} · ${quantityText}`
+                            : priceText
                         }
                         leading={
                           <IconButton
@@ -732,9 +845,7 @@ const Index = () => {
                       <AppText variant='caption' color='muted'>
                         {formatMoneyWithSymbol(selected.recordAmount)}
                         {selected.recordDate
-                          ? ` · ${new Date(
-                              selected.recordDate
-                            ).toLocaleDateString()}`
+                          ? ` · ${formatDate(selected.recordDate)}`
                           : ''}
                       </AppText>
                     ) : null}
@@ -758,7 +869,11 @@ const Index = () => {
               ) : (
                 <Button
                   label={t('shopping.actions.registerPurchase')}
-                  onPress={() => setPurchaseVisible(true)}
+                  onPress={() => {
+                    setPurchaseList(null);
+                    setPurchaseInitial(null);
+                    setPurchaseVisible(true);
+                  }}
                 />
               )}
             </Stack>
@@ -783,6 +898,8 @@ const Index = () => {
             ? {
                 item_name: editingItem.item_name,
                 price_cents: editingItem.price_cents,
+                quantity: editingItem.quantity,
+                unit: editingItem.unit,
               }
             : null
         }
@@ -798,9 +915,21 @@ const Index = () => {
 
       <ShoppingPurchaseForm
         visible={purchaseVisible}
-        list={selected}
-        onClose={() => setPurchaseVisible(false)}
+        list={purchaseList ?? selected}
+        initialAmountCents={purchaseInitial?.amountCents}
+        initialDate={purchaseInitial?.date}
+        onClose={() => {
+          setPurchaseVisible(false);
+          setPurchaseList(null);
+          setPurchaseInitial(null);
+        }}
         onSaved={purchaseSaved}
+      />
+
+      <ReceiptScanModal
+        visible={scanVisible}
+        onClose={() => setScanVisible(false)}
+        onCreated={handleScanCreated}
       />
 
       <ConfirmDialog

@@ -73,4 +73,63 @@ export const RELEASE_NOTES: ReleaseNote[] = [
       whatsNewItem('androidAvailability', 'fix'),
     ],
   },
+  {
+    version: '4.0.8',
+    date: '2026-12-05',
+    items: [
+      whatsNewItem('experienceLevels', 'feature'),
+      whatsNewItem('quickCapture', 'feature'),
+      whatsNewItem('homeDashboard', 'feature'),
+      whatsNewItem('budgetExpected', 'feature'),
+      whatsNewItem('shoppingList', 'feature'),
+      whatsNewItem('bags', 'feature'),
+      whatsNewItem('dataAi', 'feature'),
+      whatsNewItem('backupRestore', 'improvement'),
+      whatsNewItem('polish', 'fix'),
+    ],
+  },
+  {
+    version: '4.0.9',
+    date: '2026-12-06',
+    items: [
+      whatsNewItem('androidWidgets', 'feature'),
+      whatsNewItem('reminders', 'feature'),
+      whatsNewItem('updateReliability', 'fix'),
+    ],
+  },
+  {
+    version: '4.1.0',
+    date: '2026-12-07',
+    items: [
+      whatsNewItem('fuelComparison', 'feature'),
+      whatsNewItem('fuelPrecision', 'improvement'),
+      whatsNewItem('savingsPayments', 'feature'),
+      whatsNewItem('fuelPartialFills', 'fix'),
+    ],
+  },
+  {
+    version: '4.2.0',
+    date: '2026-12-09',
+    items: [
+      whatsNewItem('drawerSections', 'feature'),
+      whatsNewItem('navigationHubs', 'improvement'),
+      whatsNewItem('groupEvolution', 'feature'),
+      whatsNewItem('cardReminders', 'feature'),
+      whatsNewItem('financingExtraPayment', 'improvement'),
+      whatsNewItem('budgetCreationError', 'fix'),
+      whatsNewItem('evolutionWidgets', 'feature'),
+    ],
+  },
+  {
+    version: '4.3.0',
+    date: '2026-12-15',
+    items: [
+      whatsNewItem('remindersFilters', 'improvement'),
+      whatsNewItem('evolutionTransfers', 'feature'),
+      whatsNewItem('evolutionMemory', 'improvement'),
+      whatsNewItem('vehicleScenarios', 'feature'),
+      whatsNewItem('longSelectors', 'improvement'),
+      whatsNewItem('summaryTransfers', 'improvement'),
+    ],
+  },
 ];

@@ -50,7 +50,10 @@ No edites esos archivos a mano.
 4. Para cambios de código, prefiere `src/db/schema/metadata.ts` o
    `src/db/schema/generated/columns.json` antes que el documento completo.
 
-## Tablas clave
+## Tablas
+
+- `Reminders` (`reminders`): recordatorios manuales (`title`, `notes`,
+  `due_at`, `completed_at`) con soft delete; migración `0032`. clave
 
 El inventario completo de tablas, columnas, índices y relaciones está en
 [`schema.md`](schema.md). Estas son las tablas con semántica especial:
@@ -69,7 +72,9 @@ El inventario completo de tablas, columnas, índices y relaciones está en
 | `GroupClosingLines` | Líneas de disponible, obligación o resolución; índices únicos evitan repetir la misma tarjeta/cuenta, fijo o financiamiento. |
 | `VehicleExpenseLinks` | Vínculo uno a uno con `Records` para combustible y mantenimiento. |
 | `ShoppingLists` | Lista global de compras; `status` la vuelve de solo lectura y `record_id` (único) guarda la compra vinculada. |
-| `ShoppingListItems` | Artículos con precio opcional, check persistente y orden; pertenecen a una `ShoppingList`. |
+| `ShoppingListItems` | Artículos con precio, cantidad y unidad opcionales, check persistente y orden; pertenecen a una `ShoppingList`. |
+| `Bags` | Bolsas globales de cálculo; solo nombre y auditoría, sin grupo ni periodo. |
+| `BagItems` | Valores copiados con monto positivo, `direction` (`add`/`subtract`) y origen congelado (`source_kind`, `source_id`, `source_name`, `source_date`); `source_id` no es FK y el origen puede desaparecer. |
 | `ChartPreferences` | Preferencias por gráfico: colapsado, modo, series ocultas, límite, orden y zoom. |
 | `Migrations` | Historial de migraciones aplicadas. |
 
@@ -81,10 +86,14 @@ y se documentan por tabla en [`schema.md`](schema.md).
 
 ## Migraciones
 
-El historial completo (0001–0027) vive en `src/db/migrations/` y en
-[`legacy/migration-history.md`](legacy/migration-history.md).
+El historial completo (0001–0031) vive en `src/db/migrations/` y en
+[`legacy/fase-01-31-migraciones.md`](legacy/fase-01-31-migraciones.md). La migración
+`0030` normaliza unidades antiguas de Compras (`u` → `unit`); la `0031` crea
+`bags` y `bag_items` para las bolsas de valores copiados.
 
-Reglas: transacción exclusiva, registro tras el commit, `PRAGMA user_version`
+Reglas: transacción en la misma conexión al arrancar (una exclusiva en otra
+conexión puede dar `database is locked` con WAL), registro tras el commit y
+`PRAGMA user_version`
 como versión rápida, sin capturar errores y tabla `migrations` creada antes del
 runner. El detalle está en [`../src/db/AGENTS.md`](../src/db/AGENTS.md) y en la
 skill `pockettool-db`.
@@ -102,11 +111,30 @@ El export es un dump SQL con cabecera opcional:
   registro del resumen, modos de balance, idioma, tema, grupo fijado, experiencia
   y demás preferencias. Los backups antiguos sin `settings` se importan sin
   cambios.
-- Al importar se restauran datos y configuraciones; el idioma y el tema pueden
-  requerir reiniciar la app.
+- Al importar se restauran datos y configuraciones; la UI ofrece “Reiniciar app”
+  si el idioma o el tema no cambiaron.
 - El import valida metadatos/tablas, crea backup previo con las configuraciones
   actuales, usa transacción exclusiva y restaura FKs.
-- El backup previo se guarda en caché antes de importar.
+- El backup previo se guarda en el almacenamiento de documentos de la app (no en
+  caché) y queda disponible con “Restaurar respaldo previo”.
+- Tras importar se ejecuta la reparación de `SavingsHistory` aunque el dump ya
+  declare una versión de esquema reciente.
+- Al importar, la versión se reconcilia con la tabla `migrations` del dump y se
+  reconstruyen las FKs que apuntan a tablas temporales `__legacy_*`.
+- Exportar permite compartir o guardar el `.sql` en una carpeta elegida por el
+  usuario.
+
+## Datos e IA
+
+- El puente con IA usa JSON `pockettool-ai` v1, no SQL, y no cambia el esquema.
+- Exporta bloques con ORM, sin IDs ni timestamps internos; dinero decimal y
+  fechas ISO.
+- Importa de forma aditiva y transaccional, con previsualización; nunca borra,
+  solo fusiona líneas de presupuesto y rechaza cierres finales.
+- Antes de importar escribe un backup SQL completo y guarda
+  `lastImportBackupUri` para “Restaurar respaldo previo”.
+- El contrato y las reglas viven en `docs/legacy/fase-28-datos-ia.md`; el
+  detalle de tablas y migraciones no cambia.
 
 ## Acceso a datos
 

@@ -1,0 +1,1061 @@
+{
+  "schema": 2,
+  "id": "26n-agente-vehiculo",
+  "title": "26n · Agente · Vehículo",
+  "page": "main",
+  "size": {
+    "w": 411,
+    "h": 780
+  },
+  "root": {
+    "id": "root",
+    "name": "26n · Agente · Vehículo",
+    "type": "frame",
+    "x": 0,
+    "y": 0,
+    "w": 411,
+    "h": 780,
+    "style": {
+      "fill": "c-ffffff"
+    },
+    "children": [
+      {
+        "id": "n1",
+        "name": "status.time",
+        "x": 18,
+        "y": 6,
+        "w": 40,
+        "h": 16,
+        "type": "text",
+        "text": "7:40",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-11-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n2",
+        "name": "signal_cellular_alt",
+        "type": "icon",
+        "x": 307,
+        "y": 5,
+        "w": 16,
+        "h": 16,
+        "style": {
+          "color": "c-1f2933"
+        }
+      },
+      {
+        "id": "n3",
+        "name": "wifi",
+        "type": "icon",
+        "x": 327,
+        "y": 5,
+        "w": 16,
+        "h": 16,
+        "style": {
+          "color": "c-1f2933"
+        }
+      },
+      {
+        "id": "n4",
+        "name": "battery_full",
+        "type": "icon",
+        "x": 347,
+        "y": 5,
+        "w": 16,
+        "h": 16,
+        "style": {
+          "color": "c-1f2933"
+        }
+      },
+      {
+        "id": "n5",
+        "name": "header.bg",
+        "x": 0,
+        "y": 24,
+        "w": 411,
+        "h": 56,
+        "type": "frame",
+        "style": {
+          "fill": "c-ffffff"
+        },
+        "children": [
+          {
+            "id": "n6",
+            "name": "menu",
+            "type": "icon",
+            "x": 16,
+            "y": 16,
+            "w": 24,
+            "h": 24,
+            "style": {
+              "color": "c-1f2933"
+            }
+          },
+          {
+            "id": "n7",
+            "name": "header.title",
+            "x": 60,
+            "y": 14,
+            "w": 150,
+            "h": 30,
+            "type": "text",
+            "text": "Vehículo",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-20-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n9",
+            "name": "group.pill",
+            "x": 222,
+            "y": 16,
+            "w": 173,
+            "h": 40,
+            "type": "frame",
+            "style": {
+              "fill": "c-f9f9f9",
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 20
+            },
+            "children": [
+              {
+                "id": "n10",
+                "name": "folder",
+                "type": "icon",
+                "x": 10,
+                "y": 11,
+                "w": 18,
+                "h": 18,
+                "style": {
+                  "color": "c-45adbf"
+                }
+              },
+              {
+                "id": "n11",
+                "name": "group.name",
+                "x": 32,
+                "y": 5,
+                "w": 115,
+                "h": 16,
+                "type": "text",
+                "text": "Diciembre 2026",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-11-600",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "n12",
+                "name": "group.period",
+                "x": 32,
+                "y": 21,
+                "w": 115,
+                "h": 14,
+                "type": "text",
+                "text": "12 · 2026",
+                "style": {
+                  "color": "c-6b7280",
+                  "font": "f-roboto-9-400",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "n13",
+                "name": "expand_more",
+                "type": "icon",
+                "x": 151,
+                "y": 11,
+                "w": 16,
+                "h": 16,
+                "style": {
+                  "color": "c-6b7280"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "n8",
+        "name": "header.divider",
+        "x": 0,
+        "y": 80,
+        "w": 411,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "n14",
+        "name": "vehicle.intro",
+        "x": 16,
+        "y": 110,
+        "w": 340,
+        "h": 18,
+        "type": "text",
+        "text": "Decisiones con supuestos explícitos.",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-12-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n15",
+        "name": "vehicle.disclaimer",
+        "x": 16,
+        "y": 130,
+        "w": 340,
+        "h": 16,
+        "type": "text",
+        "text": "No es asesoría financiera.",
+        "style": {
+          "color": "c-f59e0b",
+          "font": "f-roboto-10-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n16",
+        "name": "vehicle.task1.card",
+        "x": 16,
+        "y": 150,
+        "w": 379,
+        "h": 222,
+        "type": "frame",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 20
+        },
+        "children": [
+          {
+            "id": "n17",
+            "name": "vehicle.task1.title",
+            "x": 16,
+            "y": 16,
+            "w": 330,
+            "h": 40,
+            "type": "text",
+            "text": "Costo real del vehículo",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-15-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n18",
+            "name": "vehicle.task1.body",
+            "x": 16,
+            "y": 58,
+            "w": 330,
+            "h": 32,
+            "type": "text",
+            "text": "Suma combustible, mantenimiento, seguro y depreciación.",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-10-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n19",
+            "name": "vehicle.task1.blocks",
+            "x": 16,
+            "y": 100,
+            "w": 300,
+            "h": 14,
+            "type": "text",
+            "text": "Bloques recomendados",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-9-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n20",
+            "name": "vehicle.task1.b1.bg",
+            "x": 16,
+            "y": 118,
+            "w": 82,
+            "h": 28,
+            "type": "frame",
+            "style": {
+              "fill": "c-eff5f5",
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 14
+            },
+            "children": [
+              {
+                "id": "n21",
+                "name": "vehicle.task1.b1.label",
+                "x": 6,
+                "y": 5,
+                "w": 70,
+                "h": 18,
+                "type": "text",
+                "text": "Vehículo",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-9-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n22",
+            "name": "vehicle.task1.b2.bg",
+            "x": 106,
+            "y": 118,
+            "w": 80,
+            "h": 28,
+            "type": "frame",
+            "style": {
+              "fill": "c-eff5f5",
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 14
+            },
+            "children": [
+              {
+                "id": "n23",
+                "name": "vehicle.task1.b2.label",
+                "x": 6,
+                "y": 5,
+                "w": 68,
+                "h": 18,
+                "type": "text",
+                "text": "Registros",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-9-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n24",
+            "name": "vehicle.task1.b3.bg",
+            "x": 194,
+            "y": 118,
+            "w": 54,
+            "h": 28,
+            "type": "frame",
+            "style": {
+              "fill": "c-eff5f5",
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 14
+            },
+            "children": [
+              {
+                "id": "n25",
+                "name": "vehicle.task1.b3.label",
+                "x": 6,
+                "y": 5,
+                "w": 42,
+                "h": 18,
+                "type": "text",
+                "text": "Fijos",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-9-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n26",
+            "name": "vehicle.task1.b4.bg",
+            "x": 256,
+            "y": 118,
+            "w": 100,
+            "h": 28,
+            "type": "frame",
+            "style": {
+              "fill": "c-eff5f5",
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 14
+            },
+            "children": [
+              {
+                "id": "n27",
+                "name": "vehicle.task1.b4.label",
+                "x": 6,
+                "y": 5,
+                "w": 88,
+                "h": 18,
+                "type": "text",
+                "text": "Presupuestos",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-9-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n28",
+            "name": "vehicle.task1.copy.bg",
+            "x": 16,
+            "y": 180,
+            "w": 120,
+            "h": 36,
+            "type": "frame",
+            "style": {
+              "fill": "c-45adbf",
+              "radius": 12
+            },
+            "children": [
+              {
+                "id": "n29",
+                "name": "vehicle.task1.copy.label",
+                "x": 8,
+                "y": 9,
+                "w": 104,
+                "h": 18,
+                "type": "text",
+                "text": "Copiar prompt",
+                "style": {
+                  "color": "c-0f172a",
+                  "font": "f-roboto-10-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n30",
+            "name": "vehicle.task1.copy.hit",
+            "x": 16,
+            "y": 180,
+            "w": 120,
+            "h": 36,
+            "type": "rect",
+            "style": {
+              "fill": "c-ffffff",
+              "radius": 12,
+              "fillOpacity": 0.01
+            }
+          },
+          {
+            "id": "n31",
+            "name": "vehicle.task1.export.bg",
+            "x": 144,
+            "y": 180,
+            "w": 120,
+            "h": 36,
+            "type": "frame",
+            "style": {
+              "stroke": "c-45adbf",
+              "strokeWidth": 1,
+              "radius": 12
+            },
+            "children": [
+              {
+                "id": "n32",
+                "name": "vehicle.task1.export.label",
+                "x": 8,
+                "y": 9,
+                "w": 104,
+                "h": 18,
+                "type": "text",
+                "text": "Exportar datos",
+                "style": {
+                  "color": "c-45adbf",
+                  "font": "f-roboto-10-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n33",
+            "name": "vehicle.task1.export.hit",
+            "x": 144,
+            "y": 180,
+            "w": 120,
+            "h": 36,
+            "type": "rect",
+            "style": {
+              "fill": "c-ffffff",
+              "radius": 12,
+              "fillOpacity": 0.01
+            }
+          }
+        ]
+      },
+      {
+        "id": "n34",
+        "name": "vehicle.task2.card",
+        "x": 16,
+        "y": 388,
+        "w": 379,
+        "h": 222,
+        "type": "frame",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 20
+        },
+        "children": [
+          {
+            "id": "n35",
+            "name": "vehicle.task2.title",
+            "x": 16,
+            "y": 16,
+            "w": 330,
+            "h": 40,
+            "type": "text",
+            "text": "¿Reparar, cambiar o vender?",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-15-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n36",
+            "name": "vehicle.task2.body",
+            "x": 16,
+            "y": 58,
+            "w": 330,
+            "h": 32,
+            "type": "text",
+            "text": "Compara el costo de reparar con el de cambiar o vender.",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-10-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n37",
+            "name": "vehicle.task2.blocks",
+            "x": 16,
+            "y": 100,
+            "w": 300,
+            "h": 14,
+            "type": "text",
+            "text": "Bloques recomendados",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-9-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n38",
+            "name": "vehicle.task2.b1.bg",
+            "x": 16,
+            "y": 118,
+            "w": 82,
+            "h": 28,
+            "type": "frame",
+            "style": {
+              "fill": "c-eff5f5",
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 14
+            },
+            "children": [
+              {
+                "id": "n39",
+                "name": "vehicle.task2.b1.label",
+                "x": 6,
+                "y": 5,
+                "w": 70,
+                "h": 18,
+                "type": "text",
+                "text": "Vehículo",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-9-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n40",
+            "name": "vehicle.task2.b2.bg",
+            "x": 106,
+            "y": 118,
+            "w": 110,
+            "h": 28,
+            "type": "frame",
+            "style": {
+              "fill": "c-eff5f5",
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 14
+            },
+            "children": [
+              {
+                "id": "n41",
+                "name": "vehicle.task2.b2.label",
+                "x": 6,
+                "y": 5,
+                "w": 98,
+                "h": 18,
+                "type": "text",
+                "text": "Financiamientos",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-9-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n42",
+            "name": "vehicle.task2.b3.bg",
+            "x": 224,
+            "y": 118,
+            "w": 80,
+            "h": 28,
+            "type": "frame",
+            "style": {
+              "fill": "c-eff5f5",
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 14
+            },
+            "children": [
+              {
+                "id": "n43",
+                "name": "vehicle.task2.b3.label",
+                "x": 6,
+                "y": 5,
+                "w": 68,
+                "h": 18,
+                "type": "text",
+                "text": "Registros",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-9-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n44",
+            "name": "vehicle.task2.b4.bg",
+            "x": 16,
+            "y": 150,
+            "w": 100,
+            "h": 28,
+            "type": "frame",
+            "style": {
+              "fill": "c-eff5f5",
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 14
+            },
+            "children": [
+              {
+                "id": "n45",
+                "name": "vehicle.task2.b4.label",
+                "x": 6,
+                "y": 5,
+                "w": 88,
+                "h": 18,
+                "type": "text",
+                "text": "Presupuestos",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-9-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n46",
+            "name": "vehicle.task2.copy.bg",
+            "x": 16,
+            "y": 180,
+            "w": 120,
+            "h": 36,
+            "type": "frame",
+            "style": {
+              "fill": "c-45adbf",
+              "radius": 12
+            },
+            "children": [
+              {
+                "id": "n47",
+                "name": "vehicle.task2.copy.label",
+                "x": 8,
+                "y": 9,
+                "w": 104,
+                "h": 18,
+                "type": "text",
+                "text": "Copiar prompt",
+                "style": {
+                  "color": "c-0f172a",
+                  "font": "f-roboto-10-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n48",
+            "name": "vehicle.task2.copy.hit",
+            "x": 16,
+            "y": 180,
+            "w": 120,
+            "h": 36,
+            "type": "rect",
+            "style": {
+              "fill": "c-ffffff",
+              "radius": 12,
+              "fillOpacity": 0.01
+            }
+          },
+          {
+            "id": "n49",
+            "name": "vehicle.task2.export.bg",
+            "x": 144,
+            "y": 180,
+            "w": 120,
+            "h": 36,
+            "type": "frame",
+            "style": {
+              "stroke": "c-45adbf",
+              "strokeWidth": 1,
+              "radius": 12
+            },
+            "children": [
+              {
+                "id": "n50",
+                "name": "vehicle.task2.export.label",
+                "x": 8,
+                "y": 9,
+                "w": 104,
+                "h": 18,
+                "type": "text",
+                "text": "Exportar datos",
+                "style": {
+                  "color": "c-45adbf",
+                  "font": "f-roboto-10-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n51",
+            "name": "vehicle.task2.export.hit",
+            "x": 144,
+            "y": 180,
+            "w": 120,
+            "h": 36,
+            "type": "rect",
+            "style": {
+              "fill": "c-ffffff",
+              "radius": 12,
+              "fillOpacity": 0.01
+            }
+          }
+        ]
+      },
+      {
+        "id": "n52",
+        "name": "vehicle.note.bg",
+        "x": 16,
+        "y": 622,
+        "w": 379,
+        "h": 86,
+        "type": "frame",
+        "style": {
+          "fill": "c-fff7e6",
+          "stroke": "c-f59e0b",
+          "strokeWidth": 1,
+          "radius": 12
+        },
+        "children": [
+          {
+            "id": "n53",
+            "name": "info",
+            "type": "icon",
+            "x": 12,
+            "y": 12,
+            "w": 18,
+            "h": 18,
+            "style": {
+              "color": "c-f59e0b"
+            }
+          },
+          {
+            "id": "n54",
+            "name": "vehicle.note.text",
+            "x": 38,
+            "y": 10,
+            "w": 329,
+            "h": 70,
+            "type": "text",
+            "text": "La IA no conoce tu vehículo ni tu taller. Revisa supuestos, precios y plazos. No es asesoría financiera.",
+            "style": {
+              "color": "c-8a5a00",
+              "font": "f-roboto-10-400",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n55",
+        "name": "tabbar.bg",
+        "x": 0,
+        "y": 716,
+        "w": 411,
+        "h": 64,
+        "type": "frame",
+        "style": {
+          "fill": "c-ffffff"
+        },
+        "children": [
+          {
+            "id": "n56",
+            "name": "tabbar.border",
+            "x": 0,
+            "y": 0,
+            "w": 411,
+            "h": 1,
+            "type": "rect",
+            "style": {
+              "fill": "c-e5e7eb"
+            }
+          },
+          {
+            "id": "n57",
+            "name": "ios_share",
+            "type": "icon",
+            "x": 56.5,
+            "y": 10,
+            "w": 24,
+            "h": 24,
+            "style": {
+              "color": "c-6b7280"
+            }
+          },
+          {
+            "id": "n58",
+            "name": "tab.export.label",
+            "x": 34.5,
+            "y": 38,
+            "w": 68,
+            "h": 14,
+            "type": "text",
+            "text": "Exportar",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-10-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n59",
+            "name": "file_download",
+            "type": "icon",
+            "x": 193.5,
+            "y": 10,
+            "w": 24,
+            "h": 24,
+            "style": {
+              "color": "c-6b7280"
+            }
+          },
+          {
+            "id": "n60",
+            "name": "tab.import.label",
+            "x": 171.5,
+            "y": 38,
+            "w": 68,
+            "h": 14,
+            "type": "text",
+            "text": "Importar",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-10-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n61",
+            "name": "smart_toy",
+            "type": "icon",
+            "x": 330.5,
+            "y": 10,
+            "w": 24,
+            "h": 24,
+            "style": {
+              "color": "c-45adbf"
+            }
+          },
+          {
+            "id": "n62",
+            "name": "tab.agent.label",
+            "x": 308.5,
+            "y": 38,
+            "w": 68,
+            "h": 14,
+            "type": "text",
+            "text": "Agente",
+            "style": {
+              "color": "c-45adbf",
+              "font": "f-roboto-10-600",
+              "align": "left"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "interactions": [
+    {
+      "from": "n6",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "11-drawer"
+    },
+    {
+      "from": "n9",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n10",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n11",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n12",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n13",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n29",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26k-agente-vista-previa"
+    },
+    {
+      "from": "n30",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26k-agente-vista-previa"
+    },
+    {
+      "from": "n32",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26-datos-e-ia-exportar"
+    },
+    {
+      "from": "n33",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26-datos-e-ia-exportar"
+    },
+    {
+      "from": "n47",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26k-agente-vista-previa"
+    },
+    {
+      "from": "n48",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26k-agente-vista-previa"
+    },
+    {
+      "from": "n50",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26-datos-e-ia-exportar"
+    },
+    {
+      "from": "n51",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26-datos-e-ia-exportar"
+    },
+    {
+      "from": "n57",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26-datos-e-ia-exportar"
+    },
+    {
+      "from": "n58",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26-datos-e-ia-exportar"
+    },
+    {
+      "from": "n59",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26e-importar"
+    },
+    {
+      "from": "n60",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26e-importar"
+    },
+    {
+      "from": "n61",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26j-agente"
+    },
+    {
+      "from": "n62",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26j-agente"
+    }
+  ],
+  "rev": 2
+}

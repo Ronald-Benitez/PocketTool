@@ -14,14 +14,23 @@ export const settingsEn = {
             "groups": "Groups and periods",
             "groupsDescription": "Automatic creation and the period shared with closings",
             "backup": "Backup",
-            "backupDescription": "Export or import the database",
+            "backupDescription": "Export, save, import or restore a backup",
             "savings": "Savings defaults",
             "savingsDescription": "Default record data and goal trophy color",
             "vehicle": "Vehicle defaults",
             "vehicleDescription": "Default categories, payments and record types",
             "colors": "Colors and theme",
-            "colorsDescription": "Appearance, palettes and contrast"
+            "colorsDescription": "Appearance, palettes and contrast",
+            "menu": "Menu",
+            "menuDescription":
+                "Drawer sections, the section that opens first and which ones you want to see"
         },
+        "menuDefaultSection": "Section open by default",
+        "menuDefaultNone": "None",
+        "menuSections": "Visible sections",
+        "menuSectionsHint":
+            "Hiding a section only removes it from the menu; its modules stay enabled. Use Experience to turn modules on or off. Whatever section you are in always opens when you show the menu.",
+        "menuReset": "Reset menu",
         "selectLanguage": "Language",
         "selectRecordType": "Resume record types",
         "selectCreditExpenseType": "Credit expenses type",
@@ -66,6 +75,18 @@ export const settingsEn = {
             "Grace days are counted from the group period end. With 5 grace days you can edit the closing until 5 days after the period ends.",
         "export": "Export database",
         "import": "Import database",
+        "saveToDevice": "Save to device",
+        "restorePrevious": "Restore previous backup",
+        "restartApp": "Restart app",
+        "restartHint":
+            "After importing, restart the app if the language or theme did not update.",
+        "exportReady": "Backup ready to share.",
+        "exportSaved": "Backup saved to the selected folder.",
+        "exportError": "Could not export the backup.",
+        "importSuccess": "Data and settings restored.",
+        "importError": "Could not import the backup.",
+        "previousBackupMissing": "There is no previous backup to restore.",
+        "previousBackupRestored": "Previous backup restored.",
         "languages": {
             "english": "English",
             "spanish": "Español"
@@ -158,14 +179,23 @@ export const settingsEs: MessageShape<typeof settingsEn> = {
             "groups": "Grupos y periodos",
             "groupsDescription": "Creación automática y periodo compartido con los cierres",
             "backup": "Respaldo",
-            "backupDescription": "Exportar o importar la base de datos",
+            "backupDescription": "Exporta, guarda, importa o restaura un respaldo",
             "savings": "Datos de ahorros",
             "savingsDescription": "Datos por defecto de registros y color del trofeo",
             "vehicle": "Datos de vehículo",
             "vehicleDescription": "Categorías, pagos y tipos de registro por defecto",
             "colors": "Colores y tema",
-            "colorsDescription": "Apariencia, paletas y contraste"
+            "colorsDescription": "Apariencia, paletas y contraste",
+            "menu": "Menú",
+            "menuDescription":
+                "Secciones del drawer, cuál se abre primero y cuáles quieres ver"
         },
+        "menuDefaultSection": "Sección abierta por defecto",
+        "menuDefaultNone": "Ninguna",
+        "menuSections": "Secciones visibles",
+        "menuSectionsHint":
+            "Ocultar una sección solo la quita del menú; sus módulos siguen activos. Usa Experiencia para activar o desactivar módulos. La sección en la que estés siempre se abre al mostrar el menú.",
+        "menuReset": "Restablecer menú",
         "selectLanguage": "Idioma",
         "selectRecordType": "Tipos de registro del resumen",
         "selectCreditExpenseType": "Tipo de gastos a crédito",
@@ -210,6 +240,18 @@ export const settingsEs: MessageShape<typeof settingsEn> = {
             "Los días de gracia se cuentan desde el fin del periodo del grupo. Con 5 días de gracia puedes editar el cierre hasta 5 días después de que termine.",
         "export": "Exportar base de datos",
         "import": "Importar base de datos",
+        "saveToDevice": "Guardar en el dispositivo",
+        "restorePrevious": "Restaurar respaldo previo",
+        "restartApp": "Reiniciar app",
+        "restartHint":
+            "Después de importar, reinicia la app si el idioma o el tema no cambiaron.",
+        "exportReady": "Respaldo listo para compartir.",
+        "exportSaved": "Respaldo guardado en la carpeta elegida.",
+        "exportError": "No se pudo exportar el respaldo.",
+        "importSuccess": "Datos y configuraciones restaurados.",
+        "importError": "No se pudo importar el respaldo.",
+        "previousBackupMissing": "No hay un respaldo previo para restaurar.",
+        "previousBackupRestored": "Respaldo previo restaurado.",
         "languages": {
             "english": "Inglés",
             "spanish": "Español"

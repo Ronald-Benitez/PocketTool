@@ -457,7 +457,7 @@ const GalleryScreen = () => {
               <Surface>
                 <AppText variant='label'>Flat</AppText>
                 <AppText variant='caption' color='muted'>
-                  surface + border
+                  surface, no border
                 </AppText>
               </Surface>
             </View>
@@ -474,16 +474,15 @@ const GalleryScreen = () => {
             <Column gap='xs'>
               <AppText variant='label'>Raised</AppText>
               <AppText variant='caption' color='muted'>
-                surfaceElevated with floating shadow token.
+                surfaceElevated with a card shadow.
               </AppText>
             </Column>
           </Surface>
-          <Surface variant='glass'>
+          <Surface variant='outlined'>
             <Column gap='xs'>
-              <AppText variant='label'>Glass</AppText>
+              <AppText variant='label'>Outlined</AppText>
               <AppText variant='caption' color='muted'>
-                Translucent surface with a top-left highlight and soft shadow.
-                Simulated on Android and iOS; never over card visuals.
+                surface with a 1 px border.
               </AppText>
             </Column>
           </Surface>

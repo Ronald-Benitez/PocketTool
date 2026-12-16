@@ -173,6 +173,12 @@ const seeds: HelpTopicSeed[] = [
     related: ['summaries', 'closing'],
   },
   {
+    id: 'bags',
+    icon: 'inventory-2',
+    category: 'tools',
+    related: ['savings', 'shopping', 'summaries', 'records'],
+  },
+  {
     id: 'shopping',
     icon: 'shopping-cart',
     category: 'planning',
@@ -201,6 +207,38 @@ const seeds: HelpTopicSeed[] = [
     icon: 'tune',
     category: 'tools',
     related: ['gettingStarted', 'records', 'theme'],
+  },
+  {
+    id: 'backup',
+    icon: 'backup',
+    category: 'tools',
+    related: ['experience', 'theme', 'gettingStarted'],
+  },
+  {
+    id: 'widgets',
+    icon: 'widgets',
+    category: 'start',
+    related: ['dashboard', 'records', 'shopping', 'vehicleFuel', 'experience'],
+  },
+  {
+    id: 'reminders',
+    icon: 'notifications',
+    category: 'tools',
+    related: ['fixeds', 'vehicleReminders', 'widgets', 'experience'],
+  },
+  {
+    id: 'aiData',
+    icon: 'auto-awesome',
+    category: 'tools',
+    related: [
+      'gettingStarted',
+      'experience',
+      'budgets',
+      'shopping',
+      'backup',
+      'fixeds',
+      'vehicle',
+    ],
   },
 ];
 

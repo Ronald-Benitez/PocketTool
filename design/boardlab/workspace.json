@@ -1,0 +1,16 @@
+{
+  "schema": 2,
+  "themes": {
+    "light": "themes/light.json",
+    "dark": "themes/dark.json"
+  },
+  "defaultTheme": "light",
+  "pages": [
+    {
+      "id": "main",
+      "title": "Principal",
+      "boards": "pages/main"
+    }
+  ],
+  "components": "components/index.json"
+}

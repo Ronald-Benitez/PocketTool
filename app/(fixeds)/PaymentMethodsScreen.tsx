@@ -8,7 +8,6 @@ const PaymentMethodsScreen = () => (
     titleKey='resume.summaryByPayments'
     column='Records.payment_method_id'
     fixed
-    showGroupSelector={false}
     filterByRecordType={false}
   />
 );

@@ -561,6 +561,20 @@ export const vehicleExpenseLinkInputSchema = z
     { message: 'Exactly one vehicle entry is required', path: ['fuel_entry_id'] }
   );
 
+export const reminderInputSchema = z
+  .object({
+    title: z.string().trim().min(1).max(120),
+    notes: z.string().trim().max(1000).nullable().optional(),
+    due_at: timestamp,
+    completed_at: timestamp.nullable().optional(),
+    ...auditTimestamps,
+  })
+  .strict();
+
+export const reminderUpdateSchema = reminderInputSchema
+  .partial()
+  .extend(updateMeta);
+
 export const savingStatus = z.enum(['active', 'archived']);
 export const savingRecordsMode = z.enum(['separate', 'linked']);
 export const savingContributionRule = z.enum(['none', 'percent', 'fixed']);
@@ -831,6 +845,8 @@ export const shoppingListItemInputSchema = z
     shopping_list_id: z.number().int().positive(),
     item_name: z.string().min(1).max(160),
     price_cents: cents.nonnegative().nullable().optional(),
+    quantity: z.number().positive().nullable().optional(),
+    unit: z.string().trim().min(1).max(16).nullable().optional(),
     is_checked: z
       .boolean()
       .or(z.number().int().min(0).max(1))
@@ -847,6 +863,36 @@ export const shoppingListItemUpdateSchema = shoppingListItemInputSchema
   .extend(updateMeta);
 
 export const shoppingPurchaseMode = z.enum(['create', 'link', 'none']);
+
+export const bagDirection = z.enum(['add', 'subtract']);
+
+export const bagInputSchema = z
+  .object({
+    bag_name: z.string().trim().min(1).max(120),
+    ...auditTimestamps,
+  })
+  .strict();
+
+export const bagUpdateSchema = bagInputSchema.partial().extend(updateMeta);
+
+export const bagItemInputSchema = z
+  .object({
+    bag_id: z.number().int().positive(),
+    item_name: z.string().trim().min(1).max(160),
+    description: z.string().max(240).nullable().optional(),
+    amount_cents: cents.positive(),
+    direction: bagDirection.optional().default('add'),
+    source_kind: z.string().trim().min(1).max(40).optional().default('manual'),
+    source_id: z.number().int().positive().nullable().optional(),
+    source_name: z.string().max(160).nullable().optional(),
+    source_date: timestamp.nullable().optional(),
+    ...auditTimestamps,
+  })
+  .strict();
+
+export const bagItemUpdateSchema = bagItemInputSchema
+  .partial()
+  .extend(updateMeta);
 
 export const shoppingPurchaseInputSchema = z
   .object({

@@ -1,12 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { useGroups, usePersonSettlementsRepository } from '@/src/db';
-import type { Group, Person } from '@/src/interfaces/schema';
-import { groupPeriodFromRow } from '@/src/domain/groups/period';
-import { isCalendarMonthPeriod } from '@/src/domain/periods/period';
+import { usePersonSettlementsRepository } from '@/src/db';
+import { mapDatabaseError } from '@/src/db/errors';
+import type { Person } from '@/src/interfaces/schema';
 import { useLanguage } from '@/src/lang/LanguageContext';
-import { formatPeriodRange } from '@/src/utils';
+import useRecordsStore from '@/src/stores/RecordsStore';
 import { useToast } from '@/src/ui/feedback/ToastProvider';
 import { Button } from '@/src/ui/actions/Button';
 import { DateField } from '@/src/ui/forms/DateField';
@@ -16,6 +15,7 @@ import { TextField } from '@/src/ui/forms/TextField';
 import { Modal } from '@/src/ui/overlays/Modal';
 import { AppText } from '@/src/ui/primitives/AppText';
 import { Stack } from '@/src/ui/primitives/Stack';
+import { Surface } from '@/src/ui/primitives/Surface';
 
 type SettlementDirection = 'i_paid_them' | 'they_paid_me';
 
@@ -23,7 +23,6 @@ type SettlementFormProps = {
   visible: boolean;
   person: Person | null;
   balanceCents: number;
-  defaultGroupId?: number | null;
   onClose: () => void;
   onSaved: () => void;
 };
@@ -32,21 +31,18 @@ export const SettlementForm = ({
   visible,
   person,
   balanceCents,
-  defaultGroupId,
   onClose,
   onSaved,
 }: SettlementFormProps) => {
-  const { t, language } = useLanguage();
+  const { t } = useLanguage();
   const { showToast } = useToast();
+  const { group } = useRecordsStore();
   const settlementsRepository = usePersonSettlementsRepository();
-  const groupsRepository = useGroups();
   const [direction, setDirection] =
     useState<SettlementDirection>('they_paid_me');
   const [amountCents, setAmountCents] = useState(0);
-  const [date, setDate] = useState(0);
-  const [groupId, setGroupId] = useState(0);
+  const [date, setDate] = useState(() => Date.now());
   const [notes, setNotes] = useState('');
-  const [groups, setGroups] = useState<Group[]>([]);
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
@@ -54,25 +50,8 @@ export const SettlementForm = ({
     setDirection(balanceCents < 0 ? 'i_paid_them' : 'they_paid_me');
     setAmountCents(Math.abs(balanceCents));
     setDate(Date.now());
-    setGroupId(defaultGroupId ?? 0);
     setNotes('');
-  }, [visible, person?.id, balanceCents, defaultGroupId]);
-
-  useEffect(() => {
-    if (!visible) return;
-    let active = true;
-    groupsRepository
-      .fetchGroups()
-      .then((rows) => {
-        if (active) setGroups(rows);
-      })
-      .catch(() => {
-        // The group selector is optional; keep the default group.
-      });
-    return () => {
-      active = false;
-    };
-  }, [visible]);
+  }, [visible, person?.id, balanceCents]);
 
   const save = async () => {
     if (!person?.id || amountCents <= 0) {
@@ -83,7 +62,7 @@ export const SettlementForm = ({
     try {
       await settlementsRepository.add({
         person_id: person.id,
-        group_id: groupId > 0 ? groupId : null,
+        group_id: group?.id ?? null,
         date,
         amount_cents: amountCents,
         direction,
@@ -94,35 +73,20 @@ export const SettlementForm = ({
       onClose();
     } catch (error) {
       if (__DEV__) console.warn('[people] settlement save failed', error);
-      const message = error instanceof Error ? error.message : '';
+      const rawMessage = error instanceof Error ? error.message : '';
+      if (rawMessage === 'SHARED_PERSON_NOT_FOUND') {
+        showToast({ message: t('shared.personRequired'), type: 'error' });
+        return;
+      }
+      const mapped = mapDatabaseError(error, t('toast.error'));
       showToast({
-        message:
-          message === 'SHARED_PERSON_NOT_FOUND'
-            ? t('shared.personRequired')
-            : t('toast.error'),
+        message: t(`dbErrors.${mapped.code}` as never),
         type: 'error',
       });
     } finally {
       setSaving(false);
     }
   };
-
-  const groupOptions = [
-    { label: t('shared.noGroup'), value: 0 },
-    ...groups.flatMap((group) => {
-      if (group.id === undefined) return [];
-      const period = groupPeriodFromRow(group);
-      const periodLabel = isCalendarMonthPeriod(period)
-        ? group.year
-        : formatPeriodRange(period, language);
-      return [
-        {
-          label: `${group.group_name} (${periodLabel})`,
-          value: group.id,
-        },
-      ];
-    }),
-  ];
 
   return (
     <Modal
@@ -172,18 +136,21 @@ export const SettlementForm = ({
           value={date}
           onChange={setDate}
         />
-        <SelectField<number>
-          label={t('shared.settlementGroup')}
-          value={groupId}
-          options={groupOptions}
-          onChange={setGroupId}
-        />
+        <Surface variant='muted' padding='md'>
+          <AppText variant='caption' color='muted'>
+            {t('shared.settlementGroup')}
+          </AppText>
+          <AppText variant='body'>
+            {group?.group_name ?? t('shared.noGroup')}
+          </AppText>
+        </Surface>
         <TextField
           label={t('shared.settlementNotes')}
           value={notes}
           onChangeText={setNotes}
           multiline
           numberOfLines={2}
+          maxLength={240}
         />
       </Stack>
     </Modal>

@@ -1,0 +1,253 @@
+{
+  "schema": 2,
+  "id": "04-superficies",
+  "title": "04 · Superficies",
+  "page": "main",
+  "size": {
+    "w": 390,
+    "h": 430
+  },
+  "root": {
+    "id": "root",
+    "name": "04 · Superficies",
+    "type": "frame",
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 430,
+    "style": {
+      "fill": "c-ffffff"
+    },
+    "children": [
+      {
+        "id": "n1",
+        "name": "04 · Superficies",
+        "x": 24,
+        "y": 24,
+        "w": 211,
+        "h": 33,
+        "type": "text",
+        "text": "04 · Superficies",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-22-700",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n2",
+        "name": "Sólidas, sin glassmorphism",
+        "x": 24,
+        "y": 56,
+        "w": 187,
+        "h": 19,
+        "type": "text",
+        "text": "Sólidas, sin glassmorphism",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-12-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n3",
+        "name": "surface.Flat",
+        "x": 24,
+        "y": 92,
+        "w": 342,
+        "h": 62,
+        "type": "frame",
+        "style": {
+          "fill": "c-ffffff",
+          "radius": 8
+        },
+        "children": [
+          {
+            "id": "n4",
+            "name": "Flat",
+            "x": 16,
+            "y": 10,
+            "w": 44,
+            "h": 25,
+            "type": "text",
+            "text": "Flat",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-16-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n5",
+            "name": "surface · sin borde",
+            "x": 16,
+            "y": 34,
+            "w": 139,
+            "h": 19,
+            "type": "text",
+            "text": "surface · sin borde",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-12-400",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n6",
+        "name": "surface.Outlined",
+        "x": 24,
+        "y": 168,
+        "w": 342,
+        "h": 62,
+        "type": "frame",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 8
+        },
+        "children": [
+          {
+            "id": "n7",
+            "name": "Outlined",
+            "x": 16,
+            "y": 10,
+            "w": 81,
+            "h": 25,
+            "type": "text",
+            "text": "Outlined",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-16-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n8",
+            "name": "surface · borde 1 px",
+            "x": 16,
+            "y": 34,
+            "w": 146,
+            "h": 19,
+            "type": "text",
+            "text": "surface · borde 1 px",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-12-400",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n9",
+        "name": "surface.Muted",
+        "x": 24,
+        "y": 244,
+        "w": 342,
+        "h": 62,
+        "type": "frame",
+        "style": {
+          "fill": "c-f9f9f9",
+          "radius": 8
+        },
+        "children": [
+          {
+            "id": "n10",
+            "name": "Muted",
+            "x": 16,
+            "y": 10,
+            "w": 53,
+            "h": 25,
+            "type": "text",
+            "text": "Muted",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-16-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n11",
+            "name": "surfaceMuted · sin borde",
+            "x": 16,
+            "y": 34,
+            "w": 174,
+            "h": 19,
+            "type": "text",
+            "text": "surfaceMuted · sin borde",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-12-400",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n12",
+        "name": "surface.Raised",
+        "x": 24,
+        "y": 320,
+        "w": 342,
+        "h": 62,
+        "type": "frame",
+        "style": {
+          "fill": "c-ffffff",
+          "radius": 8
+        },
+        "children": [
+          {
+            "id": "n13",
+            "name": "Raised",
+            "x": 16,
+            "y": 10,
+            "w": 62,
+            "h": 25,
+            "type": "text",
+            "text": "Raised",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-16-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n14",
+            "name": "surfaceElevated · sin sombra dur",
+            "x": 16,
+            "y": 34,
+            "w": 236,
+            "h": 19,
+            "type": "text",
+            "text": "surfaceElevated · sin sombra dura",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-12-400",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n15",
+        "name": "Glass eliminado: sin transparenc",
+        "x": 24,
+        "y": 400,
+        "w": 319,
+        "h": 18,
+        "type": "text",
+        "text": "Glass eliminado: sin transparencias ni highlight.",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-11-400",
+          "align": "left"
+        }
+      }
+    ]
+  },
+  "interactions": [],
+  "rev": 1
+}

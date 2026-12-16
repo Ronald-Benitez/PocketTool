@@ -1,51 +1,50 @@
 ---
-description: Planifica una funcionalidad con decisión breve y anexo técnico
-agent: plan
+description: Planifica, diseña en BoardLab y construye con PocketDeploy y paridad
 ---
 
-Analiza la funcionalidad: $ARGUMENTS
+Funcionalidad: $ARGUMENTS
 
-Trabaja SOLO en modo plan: investiga, propone y pregunta; no edites archivos.
+Orquesta por roles con aprobación entre fases.
 
-## Objetivo de la respuesta
+## 1. Planner
 
-Ayudar a **decidir**, no demostrar análisis. La primera parte debe leerse en
-menos de un minuto; el detalle técnico va después y solo si cambia la decisión.
+- Carga `pockettool-docs` y skills aplicables.
+- Crea/actualiza `docs/plans/fase-XX-...` (alcance, datos, interacciones,
+  ayuda, pruebas, criterios); `docs/phases.md` solo al iniciar/cerrar. Sin código.
 
-## Formato obligatorio
+## 2. Designer (BoardLab)
 
-### Decisión
+- Carga `pockettool-design` y lee `docs/design/AGENTS.md` y `design/boardlab/`.
+- Observa la app en teléfono físico (PocketDeploy/ADB), claro y oscuro;
+  emulador solo fallback.
+- Usa `boardlab work start --title ...` y `boardlab work focus <board> [node]`.
+- Edita `design/boardlab/pages` (editor/CLI/API/MCP): un tablero por vista,
+  temas light/dark, tokens y kit `design/boardlab/components/`.
+- Conecta interacciones (`navigate`, `open-overlay`, `close-overlay`, `back`),
+  valida con `boardlab validate`/`audit` y actualiza ledger e inventario. No
+  toques la app.
 
-- Resultado esperado en 1–2 frases.
-- 3–5 bullets de alcance y beneficio para el usuario.
-- **Decisiones pendientes:** máximo 3, cada una con opción recomendada primero.
-- **Impacto:** tabla de máximo 6 filas (`UI`, `DB`, `Dominio`, `Registros`,
-  `i18n/ayuda`, `Pruebas/docs`) con `Sí/No` y una frase. Si no aplica, escribe
-  “No aplica” y no lo desarrolles.
+## 3. Builder
 
-### Plan
+- Solo con plan y diseño aprobados.
+- Implementa la app igual al diseño con `pockettool-ui`, `pockettool-db`,
+  `pockettool-domain`, `pockettool-records` y `pockettool-help`.
+- Agrega pruebas, ayuda y docs; si falta un campo/regla, detente.
 
-- 3–7 pasos con resultado verificable y archivos principales; no inventarios
-  completos.
-- Criterios de aceptación: máximo 6, medibles.
-- Riesgos: máximo 3, con mitigación.
-- Verificación: solo comandos y QA relevantes.
+## 4. Verifier
 
-### Anexo técnico (opcional)
-
-Inclúyelo solo si la decisión depende de él: modelo/migración, contratos,
-pruebas, ayuda o documentación. Si no aporta, omítelo.
+- Ejecuta typecheck, `test:db`, Jest, lint, doctor y `docs:audit`.
+- Publica con PocketDeploy (`npm run apk-local`, `pocketdeploy add`), instala
+  en teléfono físico (`pocketdeploy install --latest --serial <serial>`,
+  `--dry-run` antes) y captura con `pocketdeploy shot`.
+- Compara con BoardLab (`boardlab parity <boardId> --serial <serial>`,
+  `boardlab app-shot`) y actualiza ledger/paridad. Si falla la instalación:
+  `pocketdeploy doctor` (sin root).
+- Archiva plan, actualiza `docs/phases.md` y cierra con `/cerrar-fase`.
 
 ## Reglas
 
-- Carga solo las skills que apliquen. Resume su impacto; no copies su checklist.
-- `pockettool-records` aplica si se mueve dinero; indica crear, vincular u
-  omitir o explica por qué no aplica.
-- No repitas hallazgos del código, arquitectura existente ni reglas de AGENTS.
-- Elimina información que no cambie una decisión, un riesgo o un paso.
-- Evita repetir el objetivo, listar todos los archivos, escribir criterios
-  exhaustivos o explicar lo que ya funciona.
-- Si la funcionalidad es grande, propone fases y pide elegir alcance.
-- Pregunta solo lo bloqueante; si puedes decidir con el código, decide y
-  registra el supuesto.
-- No implementes. Espera aprobación y cambio a agente de ejecución.
+- Usa subagentes `general` si existen; si no, secuencial.
+- BoardLab refleja; el código de la app es la fuente de verdad.
+- Penpot retirado (histórico); emulador solo fallback.
+- Todo cambio visible actualiza la ayuda.

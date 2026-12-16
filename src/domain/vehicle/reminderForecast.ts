@@ -106,7 +106,8 @@ const estimateCost = (
     )
     .map((entry) => entry.cost);
   if (costs.length === 0) return 0;
-  return Math.round(costs.reduce((total, cost) => total + cost, 0) / costs.length);
+  // Average in full precision; the display rounds the final amount.
+  return costs.reduce((total, cost) => total + cost, 0) / costs.length;
 };
 
 const newestActiveByService = (

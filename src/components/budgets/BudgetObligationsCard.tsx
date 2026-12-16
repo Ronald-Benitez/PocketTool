@@ -2,6 +2,7 @@ import React from 'react';
 
 import type { BudgetObligationsView } from '@/src/domain/budgets/types';
 import { useLanguage } from '@/src/lang/LanguageContext';
+import { useFormatDate } from '@/src/hooks/useFormatDate';
 import { FinanceValue } from '@/src/ui/data-display/FinanceValue';
 import { ListItem } from '@/src/ui/data-display/ListItem';
 import { SectionCard } from '@/src/ui/data-display/SectionCard';
@@ -16,6 +17,7 @@ export const BudgetObligationsCard = ({
   obligations,
 }: BudgetObligationsCardProps) => {
   const { t } = useLanguage();
+  const { formatDate } = useFormatDate();
 
   return (
     <SectionCard title={t('budget.obligationsTitle')} padded={false}>
@@ -31,7 +33,7 @@ export const BudgetObligationsCard = ({
                 t(`budget.obligationKinds.${item.kind}`),
                 item.date
                   ? t('budget.obligationDue', {
-                      date: new Date(item.date).toLocaleDateString(),
+                      date: formatDate(item.date),
                     })
                   : null,
                 item.note,

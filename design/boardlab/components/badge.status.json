@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "badge.status",
+  "description": "Badge/estado tipo pill (24 px, radio 12).",
+  "props": {
+    "label": {
+      "type": "string",
+      "default": "Activo"
+    },
+    "bg": {
+      "type": "token",
+      "default": "c-e8f7ef"
+    },
+    "fg": {
+      "type": "token",
+      "default": "c-146c43"
+    }
+  },
+  "root": {
+    "id": "root",
+    "name": "badge.status",
+    "type": "frame",
+    "x": 0,
+    "y": 0,
+    "w": 100,
+    "h": 24,
+    "style": {
+      "fill": "{{bg}}",
+      "radius": 12
+    },
+    "children": [
+      {
+        "id": "label",
+        "name": "label",
+        "type": "text",
+        "x": 10,
+        "y": 3,
+        "w": 80,
+        "h": 18,
+        "text": "{{label}}",
+        "style": {
+          "color": "{{fg}}",
+          "font": "f-roboto-12-600",
+          "align": "center"
+        }
+      }
+    ]
+  }
+}

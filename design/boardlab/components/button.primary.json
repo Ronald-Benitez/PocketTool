@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "id": "button.primary",
+  "description": "Botón principal de PocketTool (48 px, radio 8).",
+  "props": {
+    "label": {
+      "type": "string",
+      "default": "Continuar"
+    },
+    "tone": {
+      "type": "token",
+      "default": "c-45adbf"
+    },
+    "labelColor": {
+      "type": "token",
+      "default": "c-0f172a"
+    }
+  },
+  "root": {
+    "id": "root",
+    "name": "button.primary",
+    "type": "frame",
+    "x": 0,
+    "y": 0,
+    "w": 160,
+    "h": 48,
+    "style": {
+      "fill": "{{tone}}",
+      "stroke": "{{tone}}",
+      "strokeWidth": 1,
+      "radius": 8
+    },
+    "children": [
+      {
+        "id": "label",
+        "name": "label",
+        "type": "text",
+        "x": 12,
+        "y": 11,
+        "w": 136,
+        "h": 26,
+        "text": "{{label}}",
+        "style": {
+          "color": "{{labelColor}}",
+          "font": "f-roboto-16-600",
+          "align": "center"
+        }
+      }
+    ]
+  }
+}

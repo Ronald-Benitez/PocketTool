@@ -8,6 +8,7 @@ import {
 import type { VehicleMaintenanceView } from '@/src/db/repositories/vehicle';
 import type { Vehicle, VehicleReminder } from '@/src/interfaces/schema';
 import { useLanguage } from '@/src/lang/LanguageContext';
+import { useFormatDate } from '@/src/hooks/useFormatDate';
 import { Button } from '@/src/ui/actions/Button';
 import { InlineMessage } from '@/src/ui/feedback/InlineMessage';
 import { useToast } from '@/src/ui/feedback/ToastProvider';
@@ -57,6 +58,7 @@ export const ReminderForm = ({
   onSaved,
 }: ReminderFormProps) => {
   const { t } = useLanguage();
+  const { formatDate } = useFormatDate();
   const { showToast } = useToast();
   const repository = useVehicleRemindersRepository();
   const maintenanceRepository = useVehicleMaintenanceRepository();
@@ -194,7 +196,7 @@ export const ReminderForm = ({
       : [
           {
             value: entry.id,
-            label: `${entry.title} · ${new Date(entry.date).toLocaleDateString()}`,
+            label: `${entry.title} · ${formatDate(entry.date)}`,
           },
         ]
   );

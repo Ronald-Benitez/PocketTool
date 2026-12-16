@@ -3,7 +3,7 @@
 **Cuándo leer:** al crear o modificar pantallas, agrupadores, superficies,
 tooltips, acciones, densidades o cualquier decisión estética.
 **Resumen:** contrato visual de PocketTool: principios, grid, jerarquía,
-glassmorphism simulado, agrupadores, tooltips, color, tipografía, acciones,
+superficies sólidas, agrupadores, tooltips, color, tipografía, acciones,
 navegación, movimiento, accesibilidad y checklist.
 **Skill:** `pockettool-ui`.
 **Secciones:** Principios · Grid · Jerarquía · Superficies · Agrupadores ·
@@ -49,39 +49,17 @@ Accesibilidad · Anti-patrones · Checklist.
 ## Superficies
 
 - `flat`: fondo base, sin borde. Para filas y contenedores neutros.
-- `outlined`: borde de 1 px. Para listas y formularios.
+- `outlined`: borde de 1 px. Es el default de `SectionCard`, listas y
+  formularios.
 - `muted`: fondo alterno. Para subsecciones dentro de una tarjeta.
 - `raised`: sombra de tarjeta. Solo para el hero o un elemento flotante.
-- `glass`: agrupador translúcido. Solo para secciones y hero; nunca para filas,
-  inputs, imágenes o visuales de tarjeta.
-- Máximo dos niveles de superficie anidada. `glass` dentro de `glass` está
-  prohibido.
-
-### Receta de glass
-
-El efecto es **simulado**: `expo-glass-effect` solo aplica en iOS 26 y Android no
-tiene blur nativo. La coherencia entre plataformas se logra con tokens:
-
-```ts
-backgroundColor: withAlpha(colors.surface, isDark ? 0.78 : 0.68)
-borderColor: withAlpha(colors.borderStrong, 0.35)
-highlight: isDark
-  ? withAlpha(colors.textInverse, 0.08)
-  : withAlpha(colors.primary, 0.12)
-shadow: shadows.glass + colors.shadow
-```
-
-- Sin tokens de color nuevos: se derivan de `surface`, `borderStrong`,
-  `textInverse` y `shadow`.
-- Sin colores hardcodeados en componentes; usa `withAlpha` de
-  `src/ui/theme/color.ts`.
-- No uses glass sobre `PaymentMethodVisual`, imágenes o fondos con gradiente.
-- Si una paleta personalizada pierde contraste, el glass debe caer a `raised` o
-  `flat`; nunca ocultar texto.
+- Solo superficies sólidas: nada de translúcidos, vidrio ni gradientes de fondo.
+- Máximo dos niveles de superficie anidada; una tarjeta dentro de otra tarjeta
+  dentro de otra está prohibido.
 
 ## Agrupadores
 
-`SectionCard` es el contenedor estándar:
+`SectionCard` es el contenedor estándar y usa `outlined` por defecto:
 
 - Título corto y, si aporta, icono.
 - Acción “ver todo” o “editar” como `LinkButton`, nunca un botón primario.
@@ -113,8 +91,7 @@ shadow: shadows.glass + colors.shadow
 - Rojo/verde solo para semántica financiera (gasto/ingreso), no para decorar.
 - Un color nuevo se registra en `ThemeColorTokens`, `bright.base.json`,
   `dark.base.json`, `COLOR_GROUPS` y `COLOR_LABELS_ES`, y debe pasar contraste.
-- El glass y las sombras se derivan de tokens; no agregan ruido al editor de
-  colores.
+- Las sombras se derivan de tokens; no agregan ruido al editor de colores.
 
 ## Tipografía
 
@@ -158,7 +135,7 @@ shadow: shadows.glass + colors.shadow
 
 - Área táctil mínima 44×44.
 - Todo icono interactivo tiene `accessibilityLabel`; todo modal tiene cierre.
-- Contraste AA en texto normal y en textos sobre glass.
+- Contraste AA en texto normal y en textos sobre superficies.
 - No comuniques estado solo con color; añade texto o icono.
 - Orden de lectura coherente; el drag no es la única forma de reordenar.
 - Prueba con fuente grande y lector de pantalla en Android e iOS.
@@ -168,7 +145,7 @@ shadow: shadows.glass + colors.shadow
 - Tarjeta dentro de tarjeta dentro de tarjeta.
 - Caption explicativo debajo de cada valor.
 - Más de una acción primaria en la misma vista.
-- Glass sobre imágenes, visuales de tarjeta o fondos con gradiente.
+- Superficies translúcidas, vidrio o gradientes de fondo.
 - Tooltips con errores o información imprescindible.
 - Colores hex en componentes.
 - Secciones sin título o títulos que repiten el header.

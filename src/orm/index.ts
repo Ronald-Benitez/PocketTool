@@ -8,6 +8,8 @@ import {
   QueryError,
 } from './errors';
 import type {
+  Bag,
+  BagItem,
   Group,
   ChartPreference,
   PaymentType,
@@ -64,6 +66,7 @@ import type {
   ShoppingListItem,
   Insertable,
   UpdateEntity,
+  Reminder,
 } from '../interfaces/schema';
 
 export type BaseSchemaMap = {
@@ -101,6 +104,9 @@ export type BaseSchemaMap = {
   VehicleExpenseLinks: VehicleExpenseLink;
   ShoppingLists: ShoppingList;
   ShoppingListItems: ShoppingListItem;
+  Bags: Bag;
+  BagItems: BagItem;
+  Reminders: Reminder;
   Migrations: Migration;
 };
 
@@ -141,6 +147,9 @@ export type RelationsSchemaMap = {
   VehicleExpenseLinks: VehicleExpenseLinkWithRelations;
   ShoppingLists: ShoppingList;
   ShoppingListItems: ShoppingListItem;
+  Bags: Bag;
+  BagItems: BagItem;
+  Reminders: Reminder;
   Migrations: Migration;
 };
 

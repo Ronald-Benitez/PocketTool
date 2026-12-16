@@ -379,8 +379,30 @@ export interface ShoppingListItem extends Entity, SoftDeletable {
   shopping_list_id: number;
   item_name: string;
   price_cents?: Cents | null;
+  quantity?: number | null;
+  unit?: string | null;
   is_checked: boolean | number;
   sort_order: number;
+  created_at?: TimestampMs | null;
+  updated_at?: TimestampMs | null;
+}
+
+export interface Bag extends Entity, SoftDeletable {
+  bag_name: string;
+  created_at?: TimestampMs | null;
+  updated_at?: TimestampMs | null;
+}
+
+export interface BagItem extends Entity, SoftDeletable {
+  bag_id: number;
+  item_name: string;
+  description?: string | null;
+  amount_cents: Cents;
+  direction: string;
+  source_kind: string;
+  source_id?: number | null;
+  source_name?: string | null;
+  source_date?: TimestampMs | null;
   created_at?: TimestampMs | null;
   updated_at?: TimestampMs | null;
 }
@@ -486,6 +508,15 @@ export interface VehicleExpenseLink extends Entity {
   record_id: number;
   fuel_entry_id?: number | null;
   maintenance_id?: number | null;
+  created_at?: TimestampMs | null;
+  updated_at?: TimestampMs | null;
+}
+
+export interface Reminder extends Entity, SoftDeletable {
+  title: string;
+  notes?: string | null;
+  due_at: TimestampMs;
+  completed_at?: TimestampMs | null;
   created_at?: TimestampMs | null;
   updated_at?: TimestampMs | null;
 }

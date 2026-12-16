@@ -45,3 +45,28 @@ export const pickSummaryAmount = (
   if (mode === 'paid') return buckets.paid ?? 0;
   return buckets.own;
 };
+
+type SummaryDisplayItem = {
+  effect?: string | null;
+  own: number;
+  shared: number;
+  total: number;
+  paid?: number;
+  cash?: number;
+};
+
+/**
+ * Amount shown in summary lists. Transfer types (`=`) never change the
+ * balance, but their gross amount must stay visible instead of collapsing to
+ * zero in cash mode or when the effect sign is applied.
+ */
+export const pickSummaryDisplayAmount = (
+  mode: SummaryMode,
+  item: SummaryDisplayItem,
+  cashMode = false
+) =>
+  item.effect === '='
+    ? item.own
+    : cashMode
+      ? item.cash ?? 0
+      : pickSummaryAmount(mode, item);

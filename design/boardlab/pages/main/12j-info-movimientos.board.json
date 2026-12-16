@@ -1,0 +1,74 @@
+{
+  "schema": 2,
+  "id": "12j-info-movimientos",
+  "title": "12j · Info Movimientos",
+  "page": "main",
+  "size": {
+    "w": 320,
+    "h": 170
+  },
+  "root": {
+    "id": "root",
+    "name": "12j · Info Movimientos",
+    "type": "frame",
+    "x": 0,
+    "y": 0,
+    "w": 320,
+    "h": 170,
+    "style": {
+      "fill": "c-ffffff"
+    },
+    "children": [
+      {
+        "id": "n1",
+        "name": "Últimos movimientos",
+        "x": 20,
+        "y": 16,
+        "w": 227,
+        "h": 30,
+        "type": "text",
+        "text": "Últimos movimientos",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-20-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n2",
+        "name": "close",
+        "type": "icon",
+        "x": 280,
+        "y": 18,
+        "w": 22,
+        "h": 22,
+        "style": {
+          "color": "c-6b7280"
+        }
+      },
+      {
+        "id": "n3",
+        "name": "Los movimientos más recientes de",
+        "x": 20,
+        "y": 56,
+        "w": 280,
+        "h": 47,
+        "type": "text",
+        "text": "Los movimientos más recientes del grupo.",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-16-400",
+          "align": "left"
+        }
+      }
+    ]
+  },
+  "interactions": [
+    {
+      "from": "n2",
+      "trigger": "click",
+      "action": "close-overlay"
+    }
+  ],
+  "rev": 2
+}

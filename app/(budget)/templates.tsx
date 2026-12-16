@@ -3,6 +3,7 @@ import { View } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 
 import { BudgetTemplateEditor } from '@/src/components/budgets/BudgetTemplateEditor';
+import { mapDatabaseError } from '@/src/db/errors';
 import { useBudgetTemplates } from '@/src/hooks/useBudgetPlan';
 import type { BudgetTemplateView } from '@/src/domain/budgets/types';
 import { useLanguage } from '@/src/lang/LanguageContext';
@@ -11,6 +12,7 @@ import { Button } from '@/src/ui/actions/Button';
 import { LinkButton } from '@/src/ui/actions/LinkButton';
 import { Badge } from '@/src/ui/data-display/Badge';
 import { ListItem } from '@/src/ui/data-display/ListItem';
+import { MoneySourceProvider } from '@/src/ui/money';
 import { SectionCard } from '@/src/ui/data-display/SectionCard';
 import { EmptyState } from '@/src/ui/feedback/EmptyState';
 import { LoadingState } from '@/src/ui/feedback/LoadingState';
@@ -35,8 +37,10 @@ const Index = () => {
       await repository.duplicateTemplate(template.id);
       await refresh();
       showToast({ message: t('budget.toast.templateSaved'), type: 'success' });
-    } catch {
-      showToast({ message: t('budget.toast.error'), type: 'error' });
+    } catch (cause) {
+      if (__DEV__) console.warn('[budgets] duplicate template failed', cause);
+      const mapped = mapDatabaseError(cause, t('budget.toast.error'));
+      showToast({ message: t(`dbErrors.${mapped.code}` as never), type: 'error' });
     }
   };
 
@@ -44,8 +48,10 @@ const Index = () => {
     try {
       await repository.setDefault(template.id);
       await refresh();
-    } catch {
-      showToast({ message: t('budget.toast.error'), type: 'error' });
+    } catch (cause) {
+      if (__DEV__) console.warn('[budgets] set default template failed', cause);
+      const mapped = mapDatabaseError(cause, t('budget.toast.error'));
+      showToast({ message: t(`dbErrors.${mapped.code}` as never), type: 'error' });
     }
   };
 
@@ -57,8 +63,10 @@ const Index = () => {
       setSelected(null);
       await refresh();
       showToast({ message: t('budget.toast.templateDeleted'), type: 'success' });
-    } catch {
-      showToast({ message: t('budget.toast.error'), type: 'error' });
+    } catch (cause) {
+      if (__DEV__) console.warn('[budgets] delete template failed', cause);
+      const mapped = mapDatabaseError(cause, t('budget.toast.error'));
+      showToast({ message: t(`dbErrors.${mapped.code}` as never), type: 'error' });
     } finally {
       setDeleting(false);
     }
@@ -109,6 +117,14 @@ const Index = () => {
           ) : (
             templates.map((template, index) => (
               <View key={template.id}>
+                <MoneySourceProvider
+                  source={{
+                    kind: 'summary',
+                    id: template.id ?? null,
+                    name: template.name,
+                    scope: 'budgetTemplate',
+                  }}
+                >
                 <ListItem
                   title={template.name}
                   subtitle={
@@ -142,6 +158,7 @@ const Index = () => {
                   onPress={() => setEditingId(template.id)}
                   showDivider={index < templates.length - 1}
                 />
+                </MoneySourceProvider>
                 <Row gap='xs' wrap style={{ paddingHorizontal: 12, paddingBottom: 12 }}>
                   <Button
                     label={t('budget.templates.duplicate')}

@@ -12,11 +12,11 @@ Filtros · Gráficos · Estilos legacy · Barrel y lint.
 
 El contrato completo vive en
 [`visual-identity.md`](visual-identity.md): principios, grid, jerarquía,
-glassmorphism, agrupadores, tooltips, accesibilidad y checklist. Puntos
+superficies sólidas, agrupadores, tooltips, accesibilidad y checklist. Puntos
 operativos:
 
-- `Surface variant='glass'` usa `withAlpha` y `shadows.glass`; el efecto es
-  simulado en Android e iOS, no blur nativo.
+- `Surface` ofrece `flat`, `outlined`, `muted` y `raised`; sin glass ni
+  translúcidos. `SectionCard` usa `outlined` por defecto.
 - El texto opcional educativo va en `InfoHint`; errores, advertencias y
   validaciones siguen inline.
 - Máximo un hero, entre 2 y 5 secciones y dos niveles de superficie por pantalla.
@@ -115,6 +115,11 @@ relaciones y columnas avanzadas.
   `chartProjected`, `chartFuelCost`, `chartMaintenanceCost`,
   `chartConsumption`, `chartDistance`, `primary`, etc.). No hay colores nuevos.
 - Todo gráfico incluye leyenda visible que relaciona color y serie.
+- El eje Y reserva espacio según la etiqueta más larga (mínimo 48 px, máximo
+  140 px o 40% del ancho); si aún no cabe, se elipsa. `ChartFrame` y los
+  renderers comparten el cálculo para no desalinear ejes y puntos.
+- Los builders entregan valores completos; el eje y el tooltip redondean solo
+  al formatear. No redondees puntos intermedios que luego se usen en cálculos.
 - En Combustible los gráficos se abren colapsados; el usuario puede expandirlos
   y la elección se recuerda.
 - Algunos gráficos ofrecen modos de datos (por ejemplo índice base 100 o datos

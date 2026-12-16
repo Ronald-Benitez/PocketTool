@@ -1,15 +1,16 @@
 import React, { useEffect, useState } from 'react';
-import { View } from 'react-native';
+import { Platform } from 'react-native';
+import { useRouter } from 'expo-router';
 
 import { useLanguage } from '@/src/lang/LanguageContext';
 import ColorSettings from "@/src/components/settings/colors-settings"
+import { DrawerSettingsPanel } from '@/src/components/settings/DrawerSettingsPanel';
 import { ExperienceSettings } from '@/src/components/settings/ExperienceSettings';
 import { VehicleSettingsPanel } from '@/src/components/vehicle/VehicleSettingsPanel';
 import { SavingsSettingsPanel } from '@/src/components/savings/SavingsSettingsPanel';
 import { SettingsSection } from '@/src/components/settings/SettingsSection';
 import { useFeatures } from '@/src/features';
 import { useDBExport } from '@/src/db/utils';
-import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useConfigs } from '@/src/hooks/useConfigs';
 import { useCreateCurrentGroup } from '@/src/hooks/useCreateCurrentGroup';
 import type { PendingPaymentDateMode } from '@/src/domain/credits/pending';
@@ -20,7 +21,6 @@ import type {
 import type { GroupPeriodMode } from '@/src/domain/groups/types';
 import { useDataStore } from '@/src/stores';
 import { Button } from '@/src/ui/actions/Button';
-import { IconButton } from '@/src/ui/actions/IconButton';
 import { ColoredSelectOption } from '@/src/ui/forms/ColoredSelectOption';
 import { MultiSelectField } from '@/src/ui/forms/MultiSelectField';
 import { SelectField } from '@/src/ui/forms/SelectField';
@@ -29,16 +29,15 @@ import { TextField } from '@/src/ui/forms/TextField';
 import { AppText } from '@/src/ui/primitives/AppText';
 import { Row, Stack } from '@/src/ui/primitives/Stack';
 import { Screen } from '@/src/ui/primitives/Screen';
-import { useTheme } from '@/src/ui/theme/ThemeProvider';
 import type { RecordType } from '@/src/interfaces/schema';
 
 const SettingsScreen = () => {
     const { language, changeLanguage, t } = useLanguage();
+    const router = useRouter();
     const { configs, saveConfigs, loadConfigs } = useConfigs();
     const { createCurrentGroup } = useCreateCurrentGroup();
     const exportHook = useDBExport()
     const { RecordTypes } = useDataStore()
-    const { colors } = useTheme()
     const enabled = useFeatures((state) => state.enabled)
     const [search, setSearch] = useState('')
 
@@ -153,6 +152,15 @@ const SettingsScreen = () => {
                             onPress={onPressLanguage}
                         />
                     </Row>
+                </SettingsSection>
+
+                <SettingsSection
+                    title={t('settings.sections.menu')}
+                    description={t('settings.sections.menuDescription')}
+                    keywords={['menu', 'menú', 'drawer', 'navigation', 'navegación', 'sections', 'secciones']}
+                    search={search}
+                >
+                    <DrawerSettingsPanel />
                 </SettingsSection>
 
                 {enabled.advancedCatalogs || enabled.credits || enabled.fixeds ? (
@@ -281,8 +289,7 @@ const SettingsScreen = () => {
                 ) : null}
 
                 <SettingsSection
-                    title={t('settings.sections.groups')}
-                    description={`${t('settings.sections.groupsDescription')}\n\n${t('settings.groupPeriodExample')}`}
+                    title={t('settings.sections.groups')}                    description={`${t('settings.sections.groupsDescription')}\n\n${t('settings.groupPeriodExample')}`}
                     keywords={['groups', 'grupos', 'period', 'periodo', 'automatic', 'automático', 'start day', 'día de inicio']}
                     search={search}
                 >
@@ -384,20 +391,49 @@ const SettingsScreen = () => {
                     keywords={['backup', 'export', 'import', 'respaldo', 'exportar', 'importar']}
                     search={search}
                 >
-                    <View style={{ flexDirection: 'row', justifyContent: 'space-around' }}>
-                        <IconButton
-                            label={t('settings.export')}
-                            variant='surface'
-                            icon={<MaterialCommunityIcons name="cloud-upload-outline" size={24} color={colors.text} />}
-                            onPress={() => exportHook.exportDatabase()}
+                    <Stack gap='sm'>
+                        <Row gap='sm'>
+                            <Button
+                                label={t('settings.export')}
+                                variant='outline'
+                                size='sm'
+                                onPress={() => exportHook.exportDatabase()}
+                                style={{ flex: 1 }}
+                            />
+                            <Button
+                                label={t('settings.saveToDevice')}
+                                variant='outline'
+                                size='sm'
+                                onPress={() => exportHook.saveDatabase()}
+                                style={{ flex: 1 }}
+                            />
+                        </Row>
+                        <Row gap='sm'>
+                            <Button
+                                label={t('settings.import')}
+                                variant='outline'
+                                size='sm'
+                                onPress={() => exportHook.importDatabase()}
+                                style={{ flex: 1 }}
+                            />
+                            <Button
+                                label={t('settings.restorePrevious')}
+                                variant='outline'
+                                size='sm'
+                                onPress={() => exportHook.restorePreviousBackup()}
+                                style={{ flex: 1 }}
+                            />
+                        </Row>
+                        <Button
+                            label={t('settings.restartApp')}
+                            variant='ghost'
+                            size='sm'
+                            onPress={() => exportHook.restartApp()}
                         />
-                        <IconButton
-                            label={t('settings.import')}
-                            variant='surface'
-                            icon={<MaterialCommunityIcons name="cloud-download-outline" size={24} color={colors.text} />}
-                            onPress={() => exportHook.importDatabase()}
-                        />
-                    </View>
+                        <AppText variant='caption' color='muted'>
+                            {t('settings.restartHint')}
+                        </AppText>
+                    </Stack>
                 </SettingsSection>
 
                 {enabled.savings ? (
@@ -430,6 +466,41 @@ const SettingsScreen = () => {
                 >
                     <ColorSettings />
                 </SettingsSection>
+
+                {enabled.reminders ? (
+                    <SettingsSection
+                        title={t('reminders.notifications.title')}
+                        description={t('reminders.notifications.intro')}
+                        keywords={['reminders', 'recordatorios', 'notifications', 'notificaciones', 'avisos']}
+                        search={search}
+                    >
+                        <Button
+                            label={t('reminders.settingsLink')}
+                            variant='outline'
+                            onPress={() => router.push('/(settings)/reminders' as never)}
+                        />
+                    </SettingsSection>
+                ) : null}
+
+                {Platform.OS === 'android' ? (
+                    <SettingsSection
+                        title={t('widgets.sectionTitle')}
+                        description={t('widgets.sectionDescription')}
+                        keywords={['widgets', 'widget', 'android', 'inicio', 'home']}
+                        search={search}
+                    >
+                        <Stack gap='sm'>
+                            <AppText color='muted'>
+                                {t('widgets.sectionDescription')}
+                            </AppText>
+                            <Button
+                                label={t('widgets.openSettings')}
+                                variant='outline'
+                                onPress={() => router.push('/(settings)/widgets' as never)}
+                            />
+                        </Stack>
+                    </SettingsSection>
+                ) : null}
             </Stack>
         </Screen>
     );

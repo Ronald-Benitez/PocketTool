@@ -7,8 +7,8 @@ Reglas locales del sistema de UI. El procedimiento completo está en la skill
   `Stack`, `Row`, `Column`.
 - Identidad: sigue `docs/architecture/visual-identity.md`. Máximo un hero, 2–5
   secciones y dos niveles de superficie por pantalla.
-- Glass: `Surface variant='glass'` + `shadows.glass`; deriva colores con
-  `withAlpha`. El efecto es simulado, no blur real.
+- Superficies: `flat`, `outlined`, `muted` y `raised`; sin glass ni
+  translúcidos. Máximo dos niveles de superficie por pantalla.
 - Texto opcional educativo: `InfoHint`; errores, advertencias y validaciones
   siguen inline.
 - Acciones: `Button`, `IconButton`, `LinkButton`, `SwipeAction`,
@@ -17,6 +17,10 @@ Reglas locales del sistema de UI. El procedimiento completo está en la skill
 - Formularios: `FormField`, `TextField`, `MoneyField`, `SelectField`,
   `MultiSelectField`, `DateField`, `MonthField`, `SwitchField`, `ColorField`,
   `ColorPicker`. `SelectField` y `MultiSelectField` aceptan `searchable`.
+- `MoneyField`: cero se muestra vacío con placeholder `0.00`; al enfocar un
+  monto existente se selecciona completo; al salir se formatea a dos decimales.
+- Modales: el input enfocado debe quedar sobre el teclado; el `Modal` mide el
+  input y el viewport, no confíes solo en el scroll del teclado.
 - Overlays: `Modal` (center/bottom), `BottomSheet`, `Dialog`, `ConfirmDialog`,
   `InfoHint`. No uses `Modal` de React Native fuera de `src/ui`.
 - Feedback: un único `ToastProvider`; usa `InlineMessage`, `EmptyState` y
@@ -41,3 +45,6 @@ Reglas locales del sistema de UI. El procedimiento completo está en la skill
 - El barrel público es `src/ui/index.ts`: exporta ahí todo componente nuevo.
 - Todo texto visible pasa por `t()`; la ayuda se actualiza con
   `pockettool-help`.
+- El kit de `src/ui` se refleja en `docs/design/overview.md` y en los tableros
+  `01`–`11` de Penpot. Un componente o token nuevo actualiza el diseño y su
+  checklist de paridad con `pockettool-design`.

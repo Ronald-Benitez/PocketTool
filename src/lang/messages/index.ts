@@ -1,4 +1,6 @@
+import { aiEn, aiEs } from './ai';
 import { budgetEn, budgetEs } from './budget';
+import { bagsEn, bagsEs } from './bags';
 import { catalogsEn, catalogsEs } from './catalogs';
 import { chartsEn, chartsEs } from './charts';
 import { closingEn, closingEs } from './closings';
@@ -17,11 +19,14 @@ import { featuresEn, featuresEs } from './features';
 import { filtersEn, filtersEs } from './filters';
 import { financingsEn, financingsEs } from './financings';
 import { vehicleEn, vehicleEs } from './vehicle';
+import { widgetsEn, widgetsEs } from './widgets';
+import { remindersEn, remindersEs } from './reminders';
 import { whatsNewEn, whatsNewEs } from './whatsNew';
 import type { Language, Leaves, MessageShape } from './types';
 
 export const en = {
   ...commonEn,
+  ...aiEn,
   ...chartsEn,
   ...closingEn,
   ...datesEn,
@@ -36,15 +41,19 @@ export const en = {
   ...sharedEn,
   ...summariesEn,
   budget: budgetEn,
+  ...bagsEn,
   ...financingsEn,
   vehicle: vehicleEn,
   shopping: shoppingEn,
+  widgets: widgetsEn.widgets,
+  reminders: remindersEn.reminders,
   whatsNew: whatsNewEn,
   help: helpEn,
 } as const;
 
 export const es: MessageShape<typeof en> = {
   ...commonEs,
+  ...aiEs,
   ...chartsEs,
   ...closingEs,
   ...datesEs,
@@ -59,9 +68,12 @@ export const es: MessageShape<typeof en> = {
   ...sharedEs,
   ...summariesEs,
   budget: budgetEs,
+  ...bagsEs,
   ...financingsEs,
   vehicle: vehicleEs,
   shopping: shoppingEs,
+  widgets: widgetsEs.widgets,
+  reminders: remindersEs.reminders,
   whatsNew: whatsNewEs,
   help: helpEs,
 };
@@ -81,10 +93,12 @@ export type HelpTopicKeys = {
 export type HelpTranslationKey =
   | Leaves<typeof helpEn.hub, 'help.hub.'>
   | Leaves<typeof helpEn.categories, 'help.categories.'>
+  | Leaves<typeof helpEn.share, 'help.share.'>
   | HelpTopicKeys;
 
 export type TranslationKey =
   | Leaves<typeof commonEn>
+  | Leaves<typeof aiEn>
   | Leaves<typeof chartsEn>
   | Leaves<typeof closingEn>
   | Leaves<typeof datesEn>
@@ -99,8 +113,11 @@ export type TranslationKey =
   | Leaves<typeof sharedEn>
   | Leaves<typeof summariesEn>
   | Leaves<typeof budgetEn, 'budget.'>
+  | Leaves<typeof bagsEn>
   | Leaves<typeof financingsEn>
   | Leaves<typeof vehicleEn, 'vehicle.'>
   | Leaves<typeof shoppingEn, 'shopping.'>
+  | Leaves<typeof widgetsEn>
+  | Leaves<typeof remindersEn>
   | Leaves<typeof whatsNewEn, 'whatsNew.'>
   | HelpTranslationKey;

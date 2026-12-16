@@ -1,0 +1,406 @@
+{
+  "schema": 2,
+  "id": "06-formularios",
+  "title": "06 · Formularios",
+  "page": "main",
+  "size": {
+    "w": 390,
+    "h": 700
+  },
+  "root": {
+    "id": "root",
+    "name": "06 · Formularios",
+    "type": "frame",
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 700,
+    "style": {
+      "fill": "c-ffffff"
+    },
+    "children": [
+      {
+        "id": "n1",
+        "name": "06 · Formularios",
+        "x": 24,
+        "y": 24,
+        "w": 211,
+        "h": 33,
+        "type": "text",
+        "text": "06 · Formularios",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-22-700",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n2",
+        "name": "TextField · FormField · estados",
+        "x": 24,
+        "y": 56,
+        "w": 342,
+        "h": 18,
+        "type": "text",
+        "text": "TextField · FormField · estados normal, foco, error y deshabilitado",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-11-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n3",
+        "name": "Nombre",
+        "x": 24,
+        "y": 96,
+        "w": 55,
+        "h": 22,
+        "type": "text",
+        "text": "Nombre",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-14-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n4",
+        "name": "*",
+        "x": 77,
+        "y": 96,
+        "w": 15,
+        "h": 22,
+        "type": "text",
+        "text": "*",
+        "style": {
+          "color": "c-d22626",
+          "font": "f-roboto-14-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n5",
+        "name": "input.Nombre",
+        "x": 24,
+        "y": 120,
+        "w": 342,
+        "h": 48,
+        "type": "frame",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-45adbf",
+          "strokeWidth": 2,
+          "radius": 8
+        },
+        "children": [
+          {
+            "id": "n6",
+            "name": "Nombre del registro",
+            "x": 14,
+            "y": 14,
+            "w": 183,
+            "h": 25,
+            "type": "text",
+            "text": "Nombre del registro",
+            "style": {
+              "color": "c-9ca3af",
+              "font": "f-roboto-16-400",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n7",
+        "name": "Etiqueta, ayuda y requerido comp",
+        "x": 24,
+        "y": 172,
+        "w": 285,
+        "h": 19,
+        "type": "text",
+        "text": "Etiqueta, ayuda y requerido compartidos.",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-12-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n8",
+        "name": "Monto",
+        "x": 24,
+        "y": 204,
+        "w": 47,
+        "h": 22,
+        "type": "text",
+        "text": "Monto",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-14-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n9",
+        "name": "input.Monto",
+        "x": 24,
+        "y": 228,
+        "w": 342,
+        "h": 48,
+        "type": "frame",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 8
+        },
+        "children": [
+          {
+            "id": "n10",
+            "name": "$",
+            "x": 14,
+            "y": 14,
+            "w": 16,
+            "h": 25,
+            "type": "text",
+            "text": "$",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-16-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n11",
+            "name": "0.00",
+            "x": 36,
+            "y": 14,
+            "w": 44,
+            "h": 25,
+            "type": "text",
+            "text": "0.00",
+            "style": {
+              "color": "c-9ca3af",
+              "font": "f-roboto-16-400",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n12",
+        "name": "Se guarda como centavos enteros.",
+        "x": 24,
+        "y": 280,
+        "w": 229,
+        "h": 19,
+        "type": "text",
+        "text": "Se guarda como centavos enteros.",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-12-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n13",
+        "name": "Campo inválido",
+        "x": 24,
+        "y": 312,
+        "w": 120,
+        "h": 22,
+        "type": "text",
+        "text": "Campo inválido",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-14-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n14",
+        "name": "*",
+        "x": 142,
+        "y": 312,
+        "w": 15,
+        "h": 22,
+        "type": "text",
+        "text": "*",
+        "style": {
+          "color": "c-d22626",
+          "font": "f-roboto-14-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n15",
+        "name": "input.Campo inválido",
+        "x": 24,
+        "y": 336,
+        "w": 342,
+        "h": 48,
+        "type": "frame",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-d22626",
+          "strokeWidth": 1,
+          "radius": 8
+        },
+        "children": [
+          {
+            "id": "n16",
+            "name": "Intenta corregirme",
+            "x": 14,
+            "y": 14,
+            "w": 174,
+            "h": 25,
+            "type": "text",
+            "text": "Intenta corregirme",
+            "style": {
+              "color": "c-9ca3af",
+              "font": "f-roboto-16-400",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n17",
+        "name": "error_outline",
+        "type": "icon",
+        "x": 26,
+        "y": 388,
+        "w": 15.4,
+        "h": 15.4,
+        "style": {
+          "color": "c-d22626"
+        }
+      },
+      {
+        "id": "n18",
+        "name": "Este campo es obligatorio.",
+        "x": 44,
+        "y": 388,
+        "w": 187,
+        "h": 19,
+        "type": "text",
+        "text": "Este campo es obligatorio.",
+        "style": {
+          "color": "c-d22626",
+          "font": "f-roboto-12-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n19",
+        "name": "Deshabilitado",
+        "x": 24,
+        "y": 424,
+        "w": 112,
+        "h": 22,
+        "type": "text",
+        "text": "Deshabilitado",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-14-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n20",
+        "name": "input.Deshabilitado",
+        "x": 24,
+        "y": 448,
+        "w": 342,
+        "h": 48,
+        "type": "frame",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 8
+        },
+        "children": [
+          {
+            "id": "n21",
+            "name": "Solo lectura",
+            "x": 14,
+            "y": 14,
+            "w": 118,
+            "h": 25,
+            "type": "text",
+            "text": "Solo lectura",
+            "style": {
+              "color": "c-9ca3af",
+              "font": "f-roboto-16-400",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n22",
+        "name": "Notas",
+        "x": 24,
+        "y": 516,
+        "w": 47,
+        "h": 22,
+        "type": "text",
+        "text": "Notas",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-14-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n23",
+        "name": "input.Notas",
+        "x": 24,
+        "y": 540,
+        "w": 342,
+        "h": 112,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 8
+        }
+      },
+      {
+        "id": "n24",
+        "name": "Texto largo que crece verticalme",
+        "x": 38,
+        "y": 550,
+        "w": 338,
+        "h": 25,
+        "type": "text",
+        "text": "Texto largo que crece verticalmente...",
+        "style": {
+          "color": "c-9ca3af",
+          "font": "f-roboto-16-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n25",
+        "name": "Los campos multilínea crecen hac",
+        "x": 24,
+        "y": 656,
+        "w": 292,
+        "h": 19,
+        "type": "text",
+        "text": "Los campos multilínea crecen hacia abajo.",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-12-400",
+          "align": "left"
+        }
+      }
+    ]
+  },
+  "interactions": [],
+  "rev": 2
+}

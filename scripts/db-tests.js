@@ -44,6 +44,9 @@ Module._resolveFilename = function (request, ...args) {
   }
   return originalResolve.call(this, request, ...args);
 };
+const { SCHEMA_VERSION } = require(
+  path.join(ROOT, 'src/db/schema/tables.ts')
+);
 const { ORM } = require(path.join(ROOT, 'src/orm/index.ts'));
 const { resolveRecordSources } = require(
   path.join(ROOT, 'src/db/repositories/recordSources.ts')
@@ -65,8 +68,11 @@ const {
   shoppingListInputSchema,
   shoppingListItemInputSchema,
   shoppingPurchaseInputSchema,
+  bagInputSchema,
+  bagItemInputSchema,
   vehicleInputSchema,
 } = require(path.join(ROOT, 'src/validation/entities.ts'));
+const { bagTotalCents } = require(path.join(ROOT, 'src/domain/bags/totals.ts'));
 const { getCreditPeriods } = require(path.join(ROOT, 'src/utils/creditPeriods.ts'));
 
 const normalizeParams = (params) => {
@@ -455,7 +461,22 @@ async function testEmptyDatabase() {
   assert.strictEqual(q(raw, 'SELECT goal FROM groups')[0].goal, 500000);
   assert.strictEqual(q(raw, 'SELECT amount FROM records ORDER BY id')[0].amount, 100000);
   assert.strictEqual(q(raw, 'SELECT migration_name FROM migrations')[0].migration_name, '0001_baseline');
-  assert.strictEqual(q(raw, 'PRAGMA user_version')[0].user_version, 27);
+  const visa = q(
+    raw,
+    "SELECT credit_limit, is_credit_card FROM payment_methods WHERE method_name = 'Visa'"
+  )[0];
+  assert.strictEqual(visa.credit_limit, 500000, 'Visa seed credit limit');
+  assert.strictEqual(visa.is_credit_card, 1, 'Visa seed credit card flag');
+  const mastercard = q(
+    raw,
+    "SELECT credit_limit, is_credit_card FROM payment_methods WHERE method_name = 'MasterCard'"
+  )[0];
+  assert.strictEqual(mastercard.credit_limit, 300000, 'MasterCard seed credit limit');
+  assert.strictEqual(mastercard.is_credit_card, 1, 'MasterCard seed credit card flag');
+  assert.strictEqual(
+    q(raw, 'PRAGMA user_version')[0].user_version,
+    SCHEMA_VERSION
+  );
   const seededGroup = q(raw, 'SELECT month, period_start, period_end, period_mode FROM groups')[0];
   assert.strictEqual(seededGroup.month, new Date().getMonth());
   assert.ok(seededGroup.period_start != null, 'seed group should have a period start');
@@ -499,7 +520,7 @@ async function testExportImport() {
   assert.ok(metadata);
   assert.strictEqual(metadata.formatVersion, BACKUP_FORMAT_VERSION);
   assert.strictEqual(metadata.appVersion, 'test-version');
-  assert.strictEqual(metadata.schemaVersion, 27);
+  assert.strictEqual(metadata.schemaVersion, SCHEMA_VERSION);
   assert.ok(metadata.tables.includes('records'));
   assert.doesNotThrow(() => validateSqlDump(backupSql));
   assert.strictEqual(parseBackupMetadata(dump), null);
@@ -566,7 +587,10 @@ async function testAuditTimestampMigration() {
   const backfilled = q(raw, 'SELECT created_at, updated_at FROM records LIMIT 1')[0];
   assert.ok(backfilled.created_at > 0);
   assert.ok(backfilled.updated_at > 0);
-  assert.strictEqual(q(raw, 'PRAGMA user_version')[0].user_version, 27);
+  assert.strictEqual(
+    q(raw, 'PRAGMA user_version')[0].user_version,
+    SCHEMA_VERSION
+  );
   assert.strictEqual(
     q(raw, "SELECT COUNT(*) AS c FROM migrations WHERE migration_name = '0002_audit_timestamps'")[0].c,
     1
@@ -740,9 +764,13 @@ async function testValidationSchemas() {
     shopping_list_id: 1,
     item_name: 'Milk',
     price_cents: 350,
+    quantity: 2,
+    unit: 'kg',
   });
   assert.strictEqual(shoppingItem.is_checked, 0);
   assert.strictEqual(shoppingItem.sort_order, 0);
+  assert.strictEqual(shoppingItem.quantity, 2);
+  assert.strictEqual(shoppingItem.unit, 'kg');
   assert.throws(() =>
     shoppingListItemInputSchema.parse({
       shopping_list_id: 1,
@@ -1375,6 +1403,110 @@ async function testSavingsLegacyMigrationAndMovement() {
   console.log('savings legacy migration and movement: OK');
 }
 
+async function testSavingsInitialRepairMigration() {
+  const raw = new DatabaseSync(':memory:');
+  raw.exec(`
+    CREATE TABLE record_types (id INTEGER PRIMARY KEY AUTOINCREMENT);
+    CREATE TABLE payment_methods (id INTEGER PRIMARY KEY AUTOINCREMENT);
+    CREATE TABLE categories (id INTEGER PRIMARY KEY AUTOINCREMENT);
+    CREATE TABLE shared_expense_participants (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      owner_type TEXT,
+      owner_id INTEGER,
+      person_id INTEGER,
+      share_percent REAL,
+      notes TEXT,
+      deleted_at INTEGER
+    );
+    CREATE TABLE savings (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      saving_name TEXT NOT NULL,
+      amount INTEGER NOT NULL,
+      created_at INTEGER,
+      updated_at INTEGER,
+      deleted_at INTEGER
+    );
+    CREATE TABLE savings_history (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      savings_id INTEGER,
+      previous_amount INTEGER NOT NULL,
+      new_amount INTEGER NOT NULL,
+      change_date INTEGER NOT NULL,
+      created_at INTEGER,
+      updated_at INTEGER,
+      deleted_at INTEGER
+    );
+    INSERT INTO savings (saving_name, amount, created_at)
+      VALUES ('Already migrated', 12500, 1700000003000);
+    INSERT INTO savings_history
+      (savings_id, previous_amount, new_amount, change_date)
+      VALUES (1, 10000, 12500, 1700000001000);
+  `);
+
+  const goals = require(path.join(
+    ROOT,
+    'src/db/migrations/0017_savings_goals_and_sharing.ts'
+  )).default;
+  const movements = require(path.join(
+    ROOT,
+    'src/db/migrations/0018_savings_movements.ts'
+  )).default;
+  const repair = require(path.join(
+    ROOT,
+    'src/db/migrations/0029_savings_initial_order.ts'
+  )).default;
+  await goals.up(shim(raw));
+  await movements.up(shim(raw));
+
+  // Simulate a database that already ran 0018 with a late initial and an
+  // extra initial that should be consolidated.
+  raw.exec(`
+    INSERT INTO savings_history
+      (savings_id, kind, amount_cents, previous_amount, new_amount, change_date,
+       period_year, period_month)
+    VALUES (1, 'initial', 9999, 0, 9999, 1700000004000, 2023, 11);
+  `);
+
+  const before = q(
+    raw,
+    "SELECT id, kind, amount_cents, change_date FROM savings_history WHERE kind = 'initial' AND deleted_at IS NULL ORDER BY change_date"
+  );
+  assert.strictEqual(before.length, 2);
+  assert.ok(before[1].change_date > 1700000001000);
+
+  await repair.up(shim(raw));
+
+  const initials = q(
+    raw,
+    "SELECT id, amount_cents, previous_amount, new_amount, change_date FROM savings_history WHERE kind = 'initial' AND deleted_at IS NULL ORDER BY change_date"
+  );
+  assert.strictEqual(initials.length, 1);
+  assert.strictEqual(initials[0].amount_cents, 10000);
+  assert.strictEqual(initials[0].previous_amount, 0);
+  assert.strictEqual(initials[0].new_amount, 10000);
+  assert.strictEqual(initials[0].change_date, 1700000000999);
+
+  const repairedSaving = q(
+    raw,
+    'SELECT amount, own_amount_cents, shared_amount_cents FROM savings WHERE id = 1'
+  )[0];
+  assert.strictEqual(repairedSaving.amount, 12500);
+  assert.strictEqual(repairedSaving.own_amount_cents, 12500);
+  assert.strictEqual(repairedSaving.shared_amount_cents, 0);
+
+  await repair.up(shim(raw));
+  const afterSecondRun = q(
+    raw,
+    "SELECT id, amount_cents, change_date FROM savings_history WHERE kind = 'initial' AND deleted_at IS NULL"
+  );
+  assert.strictEqual(afterSecondRun.length, 1);
+  assert.strictEqual(afterSecondRun[0].amount_cents, 10000);
+  assert.strictEqual(afterSecondRun[0].change_date, 1700000000999);
+
+  raw.close();
+  console.log('savings initial repair migration: OK');
+}
+
 async function testRecordsSavingSourceMigration() {
   const raw = new DatabaseSync(':memory:');
   raw.exec(`
@@ -1897,6 +2029,45 @@ async function testInterruptedRebuild() {
   console.log('interrupted rebuild recovery: OK');
 }
 
+async function testImportWithLegacyForeignKeys() {
+  const raw = new DatabaseSync(':memory:');
+  const db = shim(raw);
+  await migrateDb(db);
+
+  const groupId = q(raw, 'SELECT id FROM groups ORDER BY id LIMIT 1')[0].id;
+  raw.exec('PRAGMA foreign_keys = OFF;');
+  raw.exec('ALTER TABLE groups RENAME TO __legacy_groups;');
+  raw.exec('CREATE TABLE groups (id INTEGER PRIMARY KEY, group_name TEXT);');
+  raw.exec(
+    `INSERT INTO groups (id, group_name)
+     SELECT id, group_name FROM __legacy_groups;`
+  );
+
+  const { ensureSchema } = require(
+    path.join(ROOT, 'src/db/schema/apply.ts')
+  );
+  await ensureSchema(shim(raw));
+
+  const recordsFks = q(raw, 'PRAGMA foreign_key_list(records)');
+  assert.ok(
+    recordsFks.some((foreignKey) => foreignKey.table === 'groups'),
+    'records FK should point to groups after import repair'
+  );
+  assert.ok(
+    !recordsFks.some((foreignKey) => foreignKey.table === '__legacy_groups'),
+    'records FK should not keep the legacy target'
+  );
+
+  raw.exec('PRAGMA foreign_keys = ON;');
+  raw.exec(
+    `INSERT INTO records (amount, record_name, date, group_id)
+     VALUES (1000, 'Repair check', ${Date.now()}, ${groupId});`
+  );
+
+  raw.close();
+  console.log('import with legacy foreign keys: OK');
+}
+
 async function testGroupClosings() {
   const raw = new DatabaseSync(':memory:');
   const db = shim(raw);
@@ -2041,6 +2212,8 @@ async function testShoppingLists() {
       shopping_list_id: listId,
       item_name: 'Milk',
       price_cents: 350,
+      quantity: 1.5,
+      unit: 'kg',
       is_checked: true,
       sort_order: 0,
     })
@@ -2066,6 +2239,8 @@ async function testShoppingLists() {
   );
   assert.strictEqual(itemRows.length, 2);
   assert.strictEqual(itemRows[0].id, milkId);
+  assert.strictEqual(itemRows[0].quantity, 1.5);
+  assert.strictEqual(itemRows[0].unit, 'kg');
   assert.strictEqual(itemRows[1].price_cents, null);
 
   const indexes = q(
@@ -2117,6 +2292,139 @@ async function testShoppingLists() {
 
   raw.close();
   console.log('shopping lists: OK');
+}
+
+async function testBags() {
+  const raw = new DatabaseSync(':memory:');
+  raw.exec('PRAGMA foreign_keys = ON');
+  const db = shim(raw);
+  await migrateDb(db);
+
+  const bags = new ORM(db, 'Bags');
+  const items = new ORM(db, 'BagItems');
+
+  const bagId = await bags.insert(bagInputSchema.parse({ bag_name: 'Diciembre' }));
+  const bagRow = q(raw, 'SELECT * FROM bags WHERE id = ?', [bagId])[0];
+  assert.strictEqual(bagRow.bag_name, 'Diciembre');
+  assert.ok(bagRow.created_at != null, 'bag audit timestamp');
+
+  const addId = await items.insert(
+    bagItemInputSchema.parse({
+      bag_id: bagId,
+      item_name: 'Ahorro Viaje',
+      description: 'Ahorro «Viaje» · 4 dic 2026',
+      amount_cents: 125000,
+      direction: 'add',
+      source_kind: 'saving',
+      source_id: 9,
+      source_name: 'Viaje',
+      source_date: Date.now(),
+    })
+  );
+  await items.insert(
+    bagItemInputSchema.parse({
+      bag_id: bagId,
+      item_name: 'Súper semanal',
+      amount_cents: 32050,
+      direction: 'subtract',
+      source_kind: 'shopping',
+    })
+  );
+  await items.insert(
+    bagItemInputSchema.parse({
+      bag_id: bagId,
+      item_name: 'Ingresos',
+      amount_cents: 200000,
+      direction: 'add',
+      source_kind: 'summary',
+    })
+  );
+
+  const rows = await items.where('bag_id', bagId).order('id', 'ASC').getAll();
+  assert.strictEqual(rows.length, 3);
+  assert.strictEqual(rows[0].id, addId);
+  assert.strictEqual(rows[0].source_kind, 'saving');
+  assert.strictEqual(rows[0].source_id, 9);
+  assert.strictEqual(bagTotalCents(rows), 292950);
+
+  const defaults = await items.insert(
+    bagItemInputSchema.parse({
+      bag_id: bagId,
+      item_name: 'Manual',
+      amount_cents: 100,
+    })
+  );
+  const manual = q(raw, 'SELECT * FROM bag_items WHERE id = ?', [defaults])[0];
+  assert.strictEqual(manual.direction, 'add');
+  assert.strictEqual(manual.source_kind, 'manual');
+
+  await assert.rejects(
+    async () =>
+      items.insert(
+        bagItemInputSchema.parse({
+          bag_id: bagId,
+          item_name: 'Bad',
+          amount_cents: 0,
+        })
+      ),
+    'bag items require a positive amount'
+  );
+  await assert.rejects(
+    async () =>
+      items.insert(
+        bagItemInputSchema.parse({
+          bag_id: bagId,
+          item_name: 'Bad direction',
+          amount_cents: 100,
+          direction: 'divide',
+        })
+      ),
+    'bag direction is limited to add/subtract'
+  );
+
+  const indexes = q(
+    raw,
+    "SELECT name FROM sqlite_master WHERE type = 'index' AND tbl_name IN ('bags', 'bag_items')"
+  );
+  assert.ok(indexes.some((index) => index.name === 'idx_bags_active'));
+  assert.ok(indexes.some((index) => index.name === 'idx_bag_items_bag'));
+
+  await items.deleteWhere('bag_id', bagId);
+  await bags.delete(bagId);
+  assert.strictEqual((await bags.getAll()).length, 0);
+  assert.strictEqual(
+    (await items.where('bag_id', bagId).getAll()).length,
+    0,
+    'items of a deleted bag are hidden'
+  );
+
+  raw.close();
+  console.log('bags: OK');
+}
+
+async function testShoppingUnitNormalizationMigration() {  const raw = new DatabaseSync(':memory:');
+  raw.exec(`
+    CREATE TABLE shopping_list_items (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      unit TEXT
+    );
+    INSERT INTO shopping_list_items (unit) VALUES ('u'), ('KGS'), ('oz'), (NULL);
+  `);
+
+  const migration = require(path.join(
+    ROOT,
+    'src/db/migrations/0030_normalize_shopping_units.ts'
+  )).default;
+  await migration.up(shim(raw));
+
+  const units = raw
+    .prepare('SELECT unit FROM shopping_list_items ORDER BY id')
+    .all()
+    .map((row) => row.unit);
+  assert.deepStrictEqual(units, ['unit', 'kg', 'oz', null]);
+
+  raw.close();
+  console.log('shopping unit normalization: OK');
 }
 
 async function testRecordSources() {
@@ -2315,6 +2623,7 @@ async function testRecordSources() {
   await testMoneyRebuildKeepsCents();
   await testSavingsGoalsAndMovements();
   await testSavingsLegacyMigrationAndMovement();
+  await testSavingsInitialRepairMigration();
   await testRecordsSavingSourceMigration();
   await testSavingsRecordLink();
   await testSharedPaymentAllocations();
@@ -2322,6 +2631,9 @@ async function testRecordSources() {
   await testSharedParticipantAmounts();
   await testGroupClosings();
   await testShoppingLists();
+  await testBags();
+  await testShoppingUnitNormalizationMigration();
+  await testImportWithLegacyForeignKeys();
   await testRecordSources();
   await testVehicleSettingsRecordTypeMigration();
   await testVehicleInsert();

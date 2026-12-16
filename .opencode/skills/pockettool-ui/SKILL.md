@@ -35,7 +35,7 @@ description: Crea o modifica pantallas, componentes, formularios, modales, filtr
 7. Textos: todo pasa por `t()` con `TranslationKey`; actualiza la ayuda con
    `pockettool-help`.
 8. Verifica: `npm run typecheck`, `npm run lint`, `npm test` y prueba visual en
-   Android/iOS.
+   teléfono físico vía PocketDeploy/BoardLab (emulador solo fallback).
 
 ## Referencias
 

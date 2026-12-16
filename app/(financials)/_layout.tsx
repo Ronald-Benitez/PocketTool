@@ -1,13 +1,11 @@
 import { Tabs } from "expo-router";
-import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
+import { Ionicons } from '@expo/vector-icons';
 
 import StackBase from "@/src/components/navigation/stack-base";
-import { useFeatures } from "@/src/features";
 import { useLanguage } from "@/src/lang/LanguageContext";
 
 export default function Layout() {
     const { t } = useLanguage()
-    const enabled = useFeatures((state) => state.enabled)
 
     return (
         <StackBase>
@@ -20,40 +18,39 @@ export default function Layout() {
                     )
                 }} />
             <Tabs.Screen
+                name="CatalogsScreen"
+                options={{
+                    title: t("headers.catalogs"),
+                    tabBarIcon: ({ color, size }) => (
+                        <Ionicons name="albums-outline" size={size} color={color as string | undefined} />
+                    )
+                }} />
+            {/* Catalogs group their own routes; hide the legacy tabs but keep them
+                reachable for deep links and the advanced catalog route guard. */}
+            <Tabs.Screen
                 name="PaymentMethodsScreen"
                 options={{
                     title: t("headers.payments"),
-                    tabBarIcon: ({ color, size }) => (
-                        <Ionicons name="cash-outline" size={size} color={color as string | undefined} />
-                    )
+                    href: null,
                 }} />
             <Tabs.Screen
                 name="CategoriesScreen"
                 options={{
                     title: t("headers.categories"),
-                    tabBarIcon: ({ color, size }) => (
-                        <Ionicons name="options" size={size} color={color as string | undefined} />
-                    )
+                    href: null,
                 }} />
             <Tabs.Screen
                 name="PaymentTypesScreen"
                 options={{
                     title: t("headers.paymentTypes"),
-                    href: enabled.advancedCatalogs ? undefined : null,
-                    tabBarIcon: ({ color, size }) => (
-                        <MaterialCommunityIcons name="cash-multiple" size={size} color={color as string | undefined} />
-                    )
+                    href: null,
                 }} />
             <Tabs.Screen
                 name="RecordTypesScreen"
                 options={{
                     title: t("headers.recordTypes"),
-                    href: enabled.advancedCatalogs ? undefined : null,
-                    tabBarIcon: ({ color, size }) => (
-                        <MaterialCommunityIcons name="format-list-bulleted" size={size} color={color as string | undefined} />
-                    )
+                    href: null,
                 }} />
-
         </StackBase>
     );
 }

@@ -1,0 +1,347 @@
+{
+  "schema": 2,
+  "id": "27h-widget-recordatorios",
+  "title": "27h · Widget · Recordatorios",
+  "page": "main",
+  "size": {
+    "w": 360,
+    "h": 180
+  },
+  "root": {
+    "id": "root",
+    "name": "27h · Widget · Recordatorios",
+    "type": "frame",
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 180,
+    "style": {
+      "fill": "c-edeff2"
+    },
+    "children": [
+      {
+        "id": "n1",
+        "name": "w.card",
+        "x": 0,
+        "y": 0,
+        "w": 360,
+        "h": 180,
+        "type": "frame",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 20
+        },
+        "children": [
+          {
+            "id": "n2",
+            "name": "notifications_active",
+            "type": "icon",
+            "x": 16,
+            "y": 16,
+            "w": 24,
+            "h": 24,
+            "style": {
+              "color": "c-45adbf"
+            }
+          },
+          {
+            "id": "n3",
+            "name": "w.title",
+            "x": 40,
+            "y": 16,
+            "w": 82,
+            "h": 16,
+            "type": "text",
+            "text": "Recordatorios",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-13-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n4",
+            "name": "w.count",
+            "x": 300,
+            "y": 16,
+            "w": 7,
+            "h": 15,
+            "type": "text",
+            "text": "3",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-12-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n5",
+            "name": "w.0.chip",
+            "x": 16,
+            "y": 46,
+            "w": 52,
+            "h": 24,
+            "type": "frame",
+            "style": {
+              "fill": "c-e8f5f7",
+              "radius": 12
+            },
+            "children": [
+              {
+                "id": "n6",
+                "name": "w.0.date",
+                "x": 8,
+                "y": 5,
+                "w": 18,
+                "h": 12,
+                "type": "text",
+                "text": "Hoy",
+                "style": {
+                  "color": "c-45adbf",
+                  "font": "f-roboto-10-400",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n7",
+            "name": "event_repeat",
+            "type": "icon",
+            "x": 76,
+            "y": 49,
+            "w": 24,
+            "h": 24,
+            "style": {
+              "color": "c-6b7280"
+            }
+          },
+          {
+            "id": "n8",
+            "name": "w.0.title",
+            "x": 100,
+            "y": 50,
+            "w": 31,
+            "h": 15,
+            "type": "text",
+            "text": "Renta",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-12-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n9",
+            "name": "w.0.amount",
+            "x": 268,
+            "y": 50,
+            "w": 44,
+            "h": 15,
+            "type": "text",
+            "text": "$850.00",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-12-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n10",
+            "name": "w.div.0",
+            "x": 16,
+            "y": 80,
+            "w": 328,
+            "h": 1,
+            "type": "rect",
+            "style": {
+              "fill": "c-e5e7eb"
+            }
+          },
+          {
+            "id": "n11",
+            "name": "w.1.chip",
+            "x": 16,
+            "y": 86,
+            "w": 52,
+            "h": 24,
+            "type": "frame",
+            "style": {
+              "fill": "c-e8f5f7",
+              "radius": 12
+            },
+            "children": [
+              {
+                "id": "n12",
+                "name": "w.1.date",
+                "x": 8,
+                "y": 5,
+                "w": 37,
+                "h": 12,
+                "type": "text",
+                "text": "Mañana",
+                "style": {
+                  "color": "c-45adbf",
+                  "font": "f-roboto-10-400",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n13",
+            "name": "credit_card",
+            "type": "icon",
+            "x": 76,
+            "y": 89,
+            "w": 24,
+            "h": 24,
+            "style": {
+              "color": "c-6b7280"
+            }
+          },
+          {
+            "id": "n14",
+            "name": "w.1.title",
+            "x": 100,
+            "y": 90,
+            "w": 54,
+            "h": 15,
+            "type": "text",
+            "text": "Pago Visa",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-12-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n15",
+            "name": "w.1.amount",
+            "x": 268,
+            "y": 90,
+            "w": 53,
+            "h": 15,
+            "type": "text",
+            "text": "$1,450.00",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-12-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n16",
+            "name": "w.div.1",
+            "x": 16,
+            "y": 120,
+            "w": 328,
+            "h": 1,
+            "type": "rect",
+            "style": {
+              "fill": "c-e5e7eb"
+            }
+          },
+          {
+            "id": "n17",
+            "name": "w.2.chip",
+            "x": 16,
+            "y": 126,
+            "w": 52,
+            "h": 24,
+            "type": "frame",
+            "style": {
+              "fill": "c-e8f5f7",
+              "radius": 12
+            },
+            "children": [
+              {
+                "id": "n18",
+                "name": "w.2.date",
+                "x": 8,
+                "y": 5,
+                "w": 22,
+                "h": 12,
+                "type": "text",
+                "text": "5 dic",
+                "style": {
+                  "color": "c-45adbf",
+                  "font": "f-roboto-10-400",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n19",
+            "name": "directions_car",
+            "type": "icon",
+            "x": 76,
+            "y": 129,
+            "w": 24,
+            "h": 24,
+            "style": {
+              "color": "c-6b7280"
+            }
+          },
+          {
+            "id": "n20",
+            "name": "w.2.title",
+            "x": 100,
+            "y": 130,
+            "w": 93,
+            "h": 15,
+            "type": "text",
+            "text": "Cambio de aceite",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-12-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n21",
+            "name": "w.2.amount",
+            "x": 268,
+            "y": 130,
+            "w": 10,
+            "h": 15,
+            "type": "text",
+            "text": "—",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-12-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n22",
+            "name": "w.updated",
+            "x": 16,
+            "y": 160,
+            "w": 67,
+            "h": 11,
+            "type": "text",
+            "text": "Actualizado 9:41",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-9-400",
+              "align": "left"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "interactions": [
+    {
+      "from": "n1",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "28-recordatorios"
+    }
+  ],
+  "rev": 2
+}

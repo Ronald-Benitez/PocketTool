@@ -9,4 +9,8 @@ Este directorio es archivo histórico. **No es documentación vigente.**
 - No uses estos documentos para decidir el estado actual; consulta
   `docs/phases.md` y el código.
 - Al archivar un plan nuevo, agrega resumen, estado, fecha y mapa de secciones.
+- Nombre: `fase-NN-tema.md` con el número de la fase; `fase-NN-MM-tema.md` si
+  cubre varias. Plan y continuación de una misma fase van en un solo archivo.
+- Agrega la línea **Relacionado** (fase anterior y siguiente, índice y estado)
+  para que Obsidian muestre el grafo.
 - Mantén actualizado `docs/legacy/README.md` con una línea por documento.

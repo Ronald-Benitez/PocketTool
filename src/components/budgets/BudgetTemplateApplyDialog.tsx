@@ -5,6 +5,7 @@ import type {
   BudgetApplyMode,
   BudgetTemplateView,
 } from '@/src/domain/budgets/types';
+import { mapDatabaseError } from '@/src/db/errors';
 import { useLanguage } from '@/src/lang/LanguageContext';
 import { Button } from '@/src/ui/actions/Button';
 import { AppText } from '@/src/ui/primitives/AppText';
@@ -67,8 +68,10 @@ export const BudgetTemplateApplyDialog = ({
       await onApply(templateId, mode);
       setConfirmVisible(false);
       onClose();
-    } catch {
-      setError(t('budget.toast.error'));
+    } catch (cause) {
+      if (__DEV__) console.warn('[budgets] template apply failed', cause);
+      const mapped = mapDatabaseError(cause, t('budget.toast.error'));
+      setError(t(`dbErrors.${mapped.code}` as never));
     } finally {
       setApplying(false);
     }

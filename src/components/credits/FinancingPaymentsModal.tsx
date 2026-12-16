@@ -8,6 +8,7 @@ import type {
 } from '@/src/interfaces/schema';
 import type { FinancingSummary } from '@/src/domain/credits/summary';
 import { useLanguage } from '@/src/lang/LanguageContext';
+import { useFormatDate } from '@/src/hooks/useFormatDate';
 import { formatMoneyWithSymbol } from '@/src/utils';
 import { Button } from '@/src/ui/actions/Button';
 import { Badge } from '@/src/ui/data-display/Badge';
@@ -39,6 +40,7 @@ export const FinancingPaymentsModal = ({
   onChanged,
 }: FinancingPaymentsModalProps) => {
   const { t } = useLanguage();
+  const { formatDate } = useFormatDate();
   const { showToast } = useToast();
   const repository = useFinancingsRepository();
   const [deleting, setDeleting] = useState<FinancingPayment | null>(null);
@@ -101,7 +103,7 @@ export const FinancingPaymentsModal = ({
                   <Row justify='space-between' align='center' gap='sm'>
                     <Stack gap='xxs' style={{ flex: 1 }}>
                       <AppText weight='600'>
-                        {new Date(payment.date).toLocaleDateString()}
+                        {formatDate(payment.date)}
                       </AppText>
                       <AppText variant='caption' color='muted'>
                         {t('financings.interest')}:{' '}
@@ -117,6 +119,23 @@ export const FinancingPaymentsModal = ({
                           {formatMoneyWithSymbol(
                             (payment.insurance_cents ?? 0) +
                               (payment.fees_cents ?? 0)
+                          )}
+                        </AppText>
+                      ) : null}
+                      {(payment.extra_principal_cents ?? 0) +
+                        (payment.extra_reduce_payment_cents ?? 0) >
+                      0 ? (
+                        <AppText variant='caption' color='muted'>
+                          {t('financings.extraAmount')}:{' '}
+                          {formatMoneyWithSymbol(
+                            (payment.extra_principal_cents ?? 0) +
+                              (payment.extra_reduce_payment_cents ?? 0)
+                          )}{' '}
+                          ·{' '}
+                          {t(
+                            (payment.extra_reduce_payment_cents ?? 0) > 0
+                              ? 'financings.strategies.reduce_payment'
+                              : 'financings.strategies.reduce_term'
                           )}
                         </AppText>
                       ) : null}

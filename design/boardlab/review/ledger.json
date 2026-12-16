@@ -1,0 +1,3253 @@
+{
+  "schema": 1,
+  "project": "pockettool",
+  "updatedAt": "2026-12-15",
+  "boards": {
+    "01-color-tokens": {
+      "title": "01 · Color tokens",
+      "kind": "system",
+      "group": "sistema-diseno",
+      "status": "reference",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [],
+      "notes": "Referencia del sistema de diseño; auditoria 0 tras retirar nodo fuera de tablero sin nombre."
+    },
+    "02-tipografia": {
+      "title": "02 · Tipografía",
+      "kind": "system",
+      "group": "sistema-diseno",
+      "status": "reference",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [],
+      "notes": "Referencia del sistema de diseño; auditoria 0 tras separar la leyenda Display y la fila siguiente."
+    },
+    "03-espaciado-y-radios": {
+      "title": "03 · Espaciado y radios",
+      "kind": "system",
+      "group": "sistema-diseno",
+      "status": "reference",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "04-superficies": {
+      "title": "04 · Superficies",
+      "kind": "system",
+      "group": "sistema-diseno",
+      "status": "reference",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "05-acciones": {
+      "title": "05 · Acciones",
+      "kind": "system",
+      "group": "sistema-diseno",
+      "status": "reference",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "06-formularios": {
+      "title": "06 · Formularios",
+      "kind": "system",
+      "group": "sistema-diseno",
+      "status": "reference",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [],
+      "notes": "Referencia del sistema de diseño; auditoria 0 tras ajustar cajas de texto al ancho del tablero."
+    },
+    "07-campos-especializados": {
+      "title": "07 · Campos especializados",
+      "kind": "system",
+      "group": "sistema-diseno",
+      "status": "reference",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "08-datos": {
+      "title": "08 · Datos",
+      "kind": "system",
+      "group": "sistema-diseno",
+      "status": "reference",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [],
+      "notes": "Referencia del sistema de diseño; auditoria 0 tras ajustar caja de texto al ancho del tablero."
+    },
+    "09-feedback": {
+      "title": "09 · Feedback",
+      "kind": "system",
+      "group": "sistema-diseno",
+      "status": "reference",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "09b-dialogo": {
+      "title": "09b · Diálogo",
+      "kind": "system",
+      "group": "sistema-diseno",
+      "status": "reference",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "10-listas-y-swipe": {
+      "title": "10 · Listas y swipe",
+      "kind": "system",
+      "group": "sistema-diseno",
+      "status": "reference",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [],
+      "notes": "Referencia del sistema de diseño; auditoria 0 tras ajustar caja de texto al ancho del tablero."
+    },
+    "10b-confirmar-eliminacion": {
+      "title": "10b · Confirmar eliminación",
+      "kind": "system",
+      "group": "sistema-diseno",
+      "status": "reference",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": []
+    },
+    "11-drawer": {
+      "title": "11 · Drawer",
+      "kind": "view",
+      "group": "navegacion",
+      "status": "approved",
+      "parity": {
+        "light": 5.96,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "11-drawer-001",
+          "type": "EXTRA",
+          "severity": "P1",
+          "status": "fixed",
+          "summary": "Textos e iconos del home ocultos tras drawer.panel (7:15, $2,487.50, Inicio, Finanzas, wallet, signal_cellular_alt)",
+          "evidence": "/tmp/opencode/audit-all.json",
+          "resolution": "boardlab audit 11-drawer --fix-occluded eliminó 6 nodos",
+          "fixedAt": "2026-12-14"
+        },
+        {
+          "id": "11-drawer-002",
+          "type": "LAYOUT",
+          "severity": "P1",
+          "status": "accepted",
+          "summary": "Paridad 5.96% con app en espanol: quedan diferencias finas de layout/tipografia/colores a clasificar.",
+          "evidence": "/tmp/opencode/parity-11-es5/report.json",
+          "resolution": "Diferencia residual 5.96% por barra de estado, fondo del home tras el drawer y rasterizado de fuente; estructura, copy y auditoria 0 verificados.",
+          "fixedAt": "2026-12-14"
+        },
+        {
+          "id": "11-drawer-003",
+          "type": "LAYOUT",
+          "severity": "P1",
+          "status": "fixed",
+          "summary": "fillOpacity de Penpot se aplicaba como opacity de nodo completo y ocultaba hijos (pill activo).",
+          "resolution": "Migracion a style.fillOpacity solo de fondo en 28 tableros; render con color-mix.",
+          "fixedAt": "2026-12-14"
+        },
+        {
+          "id": "11-drawer-004",
+          "type": "EXTRA",
+          "severity": "P1",
+          "status": "fixed",
+          "summary": "Texto \"Tu balance\" superpuesto a Inicio, tarjeta Personas extra y titulo Inicio faltante en drawer.",
+          "resolution": "Eliminados Tu balance y screen.card1; agregado titulo Inicio; audit 0.",
+          "fixedAt": "2026-12-14"
+        },
+        {
+          "id": "11-drawer-005",
+          "type": "LAYOUT",
+          "severity": "P1",
+          "status": "fixed",
+          "summary": "Estructura del drawer actualizada a secciones Movimiento diario / Planificacion y control / Modulos especializados con pie fijo.",
+          "evidence": "/tmp/opencode/parity-11-es4/report.json",
+          "resolution": "Reconstruido drawer.panel: pill activo, 5 items, 2 secciones colapsadas, pie Ayuda/Datos e IA/Configuraciones, overlay 59px; audit 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Drawer base con Movimiento diario expandido; encabezados Planificacion y Modulos navegan a sus estados expandidos; items e iconos con interacciones."
+    },
+    "12-inicio": {
+      "title": "12 · Inicio",
+      "kind": "view",
+      "group": "navegacion",
+      "status": "approved",
+      "parity": {
+        "light": 11.66,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "12-inicio-001",
+          "type": "EXTRA",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "5 tarjetas con nombre [object Object]",
+          "resolution": "Renombradas a card.balance, card.pending, card.budget, card.savings, card.movements; audit 0.",
+          "fixedAt": "2026-12-14"
+        },
+        {
+          "id": "12-inicio-002",
+          "type": "LAYOUT",
+          "severity": "P1",
+          "status": "accepted",
+          "summary": "Paridad 11.66% con app en español: clasificar diferencias visuales (layout/colores/tipografía).",
+          "evidence": "/tmp/opencode/parity-12-es/report.json",
+          "resolution": "Diferencia residual 11.66% por datos de ejemplo, barras de sistema y rasterizado; estructura y copy revisados.",
+          "fixedAt": "2026-12-14"
+        },
+        {
+          "id": "12-inicio-003",
+          "type": "DATA",
+          "severity": "P1",
+          "status": "accepted",
+          "summary": "El tablero muestra Pendientes/Presupuesto/Ahorros con datos de ejemplo; el grupo Default de la app esta vacio. Capturas incluyen barras de sistema. Repetir con grupo con datos o aceptar como ejemplo.",
+          "evidence": "/tmp/opencode/parity-12-es/report.json",
+          "resolution": "Datos de ejemplo del diseno vs grupo Default vacio en app; aceptado como estado ilustrativo. Fechas actualizadas a Diciembre 2026.",
+          "fixedAt": "2026-12-14"
+        }
+      ]
+    },
+    "12b-inicio-editar": {
+      "title": "12b · Inicio · Editar",
+      "kind": "modal",
+      "group": "navegacion",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "12b-001",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Periodo del grupo Noviembre 2026 vs Diciembre 2026.",
+          "resolution": "Actualizado a Diciembre 2026.",
+          "fixedAt": "2026-12-14"
+        },
+        {
+          "id": "12b-002",
+          "type": "DATA",
+          "severity": "P2",
+          "status": "accepted",
+          "summary": "Hora de barra de estado y datos de grupo son dinamicos; estructura de bloques coincide con la app.",
+          "resolution": "Aceptado como diferencia dinamica.",
+          "fixedAt": "2026-12-14"
+        }
+      ]
+    },
+    "12c-grupo": {
+      "title": "12c · Grupo",
+      "kind": "view",
+      "group": "navegacion",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "12c-grupo-001",
+          "type": "LAYOUT",
+          "severity": "P1",
+          "status": "fixed",
+          "summary": "Selector de grupo: la app muestra hoja inferior con pestañas Bolsa/Crear grupo y lista de grupos; el tablero mantiene diseno anterior con Grupo/Bolsa, Año y tarjeta seleccionada.",
+          "evidence": "/tmp/opencode/parity-12c-v2/report.json",
+          "resolution": "Tablero redisenado a hoja actual: Grupo/Bolsa, Ano 2026, Crear grupo y Default Group Diciembre 2026; audit 0; diferencia residual de espaciado aceptada.",
+          "fixedAt": "2026-12-14"
+        }
+      ]
+    },
+    "12d-nuevo-registro": {
+      "title": "12d · Nuevo registro",
+      "kind": "modal",
+      "group": "navegacion",
+      "status": "approved",
+      "parity": {
+        "light": 25.06,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "12d-001",
+          "type": "COPY",
+          "severity": "P1",
+          "status": "fixed",
+          "summary": "Título del modal: tablero \"Crear item\" vs app \"Crear registro\".",
+          "evidence": "/tmp/opencode/ui-newrecord.xml",
+          "resolution": "Copy/fecha actualizados al texto de la app.",
+          "fixedAt": "2026-12-14"
+        },
+        {
+          "id": "12d-002",
+          "type": "COPY",
+          "severity": "P1",
+          "status": "fixed",
+          "summary": "Placeholders: tablero \"Selecciona una categoría\"/\"Selecciona un método\" vs app \"Selecciona una opción\"/\"Seleccione un método de pago\".",
+          "evidence": "/tmp/opencode/ui-newrecord.xml",
+          "resolution": "Copy/fecha actualizados al texto de la app.",
+          "fixedAt": "2026-12-14"
+        },
+        {
+          "id": "12d-003",
+          "type": "DATA",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Fecha de ejemplo 29 Nov 2026 vs 9 Dic 2026; paridad con recorte de hoja 25.06%.",
+          "evidence": "/tmp/opencode/parity-12d/report.json",
+          "resolution": "Copy/fecha actualizados al texto de la app.",
+          "fixedAt": "2026-12-14"
+        },
+        {
+          "id": "12d-004",
+          "type": "LAYOUT",
+          "severity": "P1",
+          "status": "accepted",
+          "summary": "Paridad 25.06%: revisar estructura/espaciado del formulario contra el modal Crear registro.",
+          "evidence": "/tmp/opencode/parity-12d/report.json",
+          "resolution": "Copy y fecha corregidos; diferencias residuales de espaciado/medidas del modal aceptadas; audit 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Modal Crear registro revisado; auditoria 0 tras ajustar el ancho de la etiqueta Método de pago."
+    },
+    "12e-reiniciar-panel": {
+      "title": "12e · Reiniciar panel",
+      "kind": "view",
+      "group": "navegacion",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "12e-001",
+          "type": "COPY",
+          "severity": "P1",
+          "status": "fixed",
+          "summary": "Titulo \"Restablecer panel\" y descripcion no coincidian con la app (\"Restablecer\" / \"¿Restaurar el panel predeterminado?\").",
+          "resolution": "Textos actualizados al copy de la app.",
+          "fixedAt": "2026-12-14"
+        }
+      ]
+    },
+    "12f-info-saldo": {
+      "title": "12f · Info Saldo",
+      "kind": "modal",
+      "group": "navegacion",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [],
+      "notes": "Contenido verificado contra la hoja de informacion de la app; titulo y descripcion coinciden."
+    },
+    "12g-info-pendientes": {
+      "title": "12g · Info Pendientes",
+      "kind": "modal",
+      "group": "navegacion",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [],
+      "notes": "Contenido verificado contra la hoja de informacion de la app; titulo y descripcion coinciden."
+    },
+    "12h-info-presupuesto": {
+      "title": "12h · Info Presupuesto",
+      "kind": "modal",
+      "group": "navegacion",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [],
+      "notes": "Contenido verificado contra la hoja de informacion de la app; titulo y descripcion coinciden."
+    },
+    "12i-info-ahorros": {
+      "title": "12i · Info Ahorros",
+      "kind": "modal",
+      "group": "navegacion",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [],
+      "notes": "Contenido verificado contra la hoja de informacion de la app; titulo y descripcion coinciden."
+    },
+    "12j-info-movimientos": {
+      "title": "12j · Info Movimientos",
+      "kind": "modal",
+      "group": "navegacion",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [],
+      "notes": "Contenido verificado contra la hoja de informacion de la app; titulo y descripcion coinciden."
+    },
+    "13-registros": {
+      "title": "13 · Registros",
+      "kind": "view",
+      "group": "registros",
+      "status": "approved",
+      "parity": {
+        "light": 9.91,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "13-registros-001",
+          "type": "DATA",
+          "severity": "P1",
+          "status": "accepted",
+          "summary": "Datos dinamicos distintos: hora 7:40 vs 7:08 PM, grupo Noviembre vs Diciembre, fechas Dom 29 Nov vs Mié 9 Dic.",
+          "evidence": "/tmp/opencode/parity-13-es/report.json",
+          "resolution": "Datos dinamicos (hora, periodo, fechas) propios del grupo; fecha del tablero actualizada a Diciembre/Mié 9 Dic.",
+          "fixedAt": "2026-12-14"
+        },
+        {
+          "id": "13-registros-002",
+          "type": "LAYOUT",
+          "severity": "P1",
+          "status": "fixed",
+          "summary": "La app agrupa balance y filtros dentro de la misma tarjeta; el tablero separa los chips en una fila fuera de la tarjeta.",
+          "evidence": "/tmp/opencode/parity-13-es/diff.png",
+          "resolution": "Balance y chips agrupados en la misma tarjeta reg.balance.card.",
+          "fixedAt": "2026-12-14"
+        },
+        {
+          "id": "13-registros-003",
+          "type": "LAYOUT",
+          "severity": "P1",
+          "status": "fixed",
+          "summary": "Barra inferior del tablero tiene 5 iconos; la app muestra 2 pestañas.",
+          "evidence": "/tmp/opencode/parity-13-es/app.png",
+          "resolution": "Tabbar reducida a 2 iconos como la app.",
+          "fixedAt": "2026-12-14"
+        },
+        {
+          "id": "13-registros-004",
+          "type": "COLOR",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Tarjetas de registro: fondo blanco con borde en tablero vs superficie gris sin borde en app.",
+          "evidence": "/tmp/opencode/parity-13-es/diff.png",
+          "resolution": "Filas de registro con fondo c-f9f9f9, radio 12 y sin borde.",
+          "fixedAt": "2026-12-14"
+        },
+        {
+          "id": "13-registros-005",
+          "type": "LAYOUT",
+          "severity": "P1",
+          "status": "accepted",
+          "summary": "Paridad 9.91%: quedan diferencias finas de alturas/espaciado y tipografia entre tarjetas; chips creditos se recortan intencionalmente como scroll horizontal.",
+          "evidence": "/tmp/opencode/parity-13-es2/report.json",
+          "resolution": "Estructura corregida (balance+chips, 2 tabs, filas grises); residual 9.91% por tipografia, barras de sistema y espaciado fino; chips recortados intencionalmente.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Barra inferior de 2 pestañas (Registros y Catálogos) con interacciones; Catálogos agrupa los 4 catálogos internos. Hallazgos out-of-bounds del chip de créditos en scroll horizontal aceptados y documentados."
+    },
+    "13b-metodos": {
+      "title": "13b · Métodos",
+      "kind": "view",
+      "group": "registros",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "13b-copy",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Periodo/fecha/copy de ejemplo desactualizado (Noviembre 29).",
+          "resolution": "Fechas actualizadas y nota ajustada al ancho; audit 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Header Catálogos, selector interno de 4 catálogos (Métodos de pago activo), barra de 2 pestañas e interacciones en todas las opciones."
+    },
+    "13c-categorias": {
+      "title": "13c · Categorías",
+      "kind": "view",
+      "group": "registros",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "13c-copy",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Periodo/fecha/copy de ejemplo desactualizado (Noviembre 29).",
+          "resolution": "Fechas actualizadas y nota ajustada al ancho; audit 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Header Catálogos, selector interno de 4 catálogos (Categorías activo), barra de 2 pestañas e interacciones en todas las opciones."
+    },
+    "13d-tipos-de-pago": {
+      "title": "13d · Tipos de pago",
+      "kind": "view",
+      "group": "registros",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "13d-copy",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Periodo/fecha/copy de ejemplo desactualizado (Noviembre 29).",
+          "resolution": "Fechas actualizadas y nota ajustada al ancho; audit 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Header Catálogos, selector interno de 4 catálogos (Tipos de pago activo), barra de 2 pestañas e interacciones en todas las opciones."
+    },
+    "13e-tipos-de-registro": {
+      "title": "13e · Tipos de registro",
+      "kind": "view",
+      "group": "registros",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "13e-copy",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Periodo/fecha/copy de ejemplo desactualizado (Noviembre 29).",
+          "resolution": "Fechas actualizadas y nota ajustada al ancho; audit 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Header Catálogos, selector interno de 4 catálogos (Tipos de registro activo), barra de 2 pestañas e interacciones en todas las opciones."
+    },
+    "13f-filtros": {
+      "title": "13f · Filtros",
+      "kind": "modal",
+      "group": "registros",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [],
+      "notes": "Copy y estructura revisados; audit 0."
+    },
+    "13g-editar-registro": {
+      "title": "13g · Editar registro",
+      "kind": "modal",
+      "group": "registros",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "13g-001",
+          "type": "EXTRA",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Asterisco de obligatorio superpuesto al label Método de pago; revisar posicion.",
+          "evidence": null,
+          "resolution": "Asterisco movido a x145; audit 0.",
+          "fixedAt": "2026-12-14"
+        },
+        {
+          "id": "13g-copy",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Periodo/fecha/copy de ejemplo desactualizado (Noviembre 29).",
+          "resolution": "Fechas actualizadas y nota ajustada al ancho; audit 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Titulo Editar registro, fecha/periodo actualizados, asterisco movido; audit 0."
+    },
+    "13h-metodo": {
+      "title": "13h · Método",
+      "kind": "view",
+      "group": "registros",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "13h-copy",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Periodo/fecha/copy de ejemplo desactualizado (Noviembre 29).",
+          "resolution": "Fechas actualizadas y nota ajustada al ancho; audit 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Copy Agregar método de pago; audit 0."
+    },
+    "13i-categoria": {
+      "title": "13i · Categoría",
+      "kind": "view",
+      "group": "registros",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "13i-001",
+          "type": "LAYOUT",
+          "severity": "P1",
+          "status": "fixed",
+          "summary": "Tablero de 240px de alto corta HEX y swatches (fuera de tablero) y Cancelar se superpone con #000000; revisar layout contra el modal Agregar categoría.",
+          "evidence": null,
+          "resolution": "Tablero ampliado a 340x376; HEX y swatches dentro; footer separado; botones Cancelar/Aceptar movidos tras swatches; #000000 separado de Cancelar; audit 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Layout corregido (377px, HEX/swatches dentro, footer y botones separados); audit 0."
+    },
+    "13j-tipo-de-pago": {
+      "title": "13j · Tipo de pago",
+      "kind": "view",
+      "group": "registros",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [],
+      "notes": "Copy y estructura revisados; audit 0."
+    },
+    "13k-tipo-de-registro": {
+      "title": "13k · Tipo de registro",
+      "kind": "view",
+      "group": "registros",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [],
+      "notes": "Copy y estructura revisados; audit 0."
+    },
+    "13l-swipe-registro": {
+      "title": "13l · Swipe registro",
+      "kind": "view",
+      "group": "registros",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "13l-copy",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Periodo/fecha/copy de ejemplo desactualizado (Noviembre 29).",
+          "resolution": "Fechas actualizadas y nota ajustada al ancho; audit 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Fechas actualizadas y nota ajustada al ancho; audit 0."
+    },
+    "14-compromisos": {
+      "title": "14 · Compromisos",
+      "kind": "view",
+      "group": "compromisos",
+      "status": "approved",
+      "parity": {
+        "light": 4.53,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "14-001",
+          "type": "DATA",
+          "severity": "P2",
+          "status": "accepted",
+          "summary": "El grupo Default de la app no tiene transacciones fijas (estado vacío); el tablero muestra Rent. Paridad 4.53%.",
+          "evidence": "/tmp/opencode/parity-14/report.json",
+          "resolution": "Diferencia de datos: grupo Default sin fijos en app vs ejemplo Rent; aceptado como estado ilustrativo.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Transacciones fijas con barra de 3 pestañas (Transacciones fijas, Financiamientos, Análisis) e interacciones."
+    },
+    "14b-financiamientos": {
+      "title": "14b · Financiamientos",
+      "kind": "view",
+      "group": "compromisos",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "14b-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 3.",
+          "resolution": "Periodo actualizado; textos Agregar financiamiento y 12 Meses ajustados al ancho; audit 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Financiamientos con barra de 3 pestañas (Transacciones fijas, Financiamientos, Análisis) e interacciones."
+    },
+    "14c-por-tipo-de-registro": {
+      "title": "14c · Por tipo de registro",
+      "kind": "view",
+      "group": "compromisos",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "14c-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 3.",
+          "resolution": "Periodo actualizado y titulo ajustado para no solapar el group pill; audit 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Análisis de Compromisos con selector de dimensión (Por tipo de registro activo, Por categoría, Por método de pago, Por tipo de pago) y barra de 3 pestañas."
+    },
+    "14d-por-metodo": {
+      "title": "14d · Por método",
+      "kind": "view",
+      "group": "compromisos",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "14d-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 3.",
+          "resolution": "Periodo/fechas y copy actualizados a Diciembre 2026; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Análisis de Compromisos con selector de dimensión (Por método de pago activo) y barra de 3 pestañas."
+    },
+    "14e-por-categoria": {
+      "title": "14e · Por categoría",
+      "kind": "view",
+      "group": "compromisos",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "14e-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 3.",
+          "resolution": "Periodo/fechas y copy actualizados a Diciembre 2026; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Análisis de Compromisos con selector de dimensión (Por categoría activo) y barra de 3 pestañas."
+    },
+    "14f-por-tipo-de-pago": {
+      "title": "14f · Por tipo de pago",
+      "kind": "view",
+      "group": "compromisos",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "14f-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 3.",
+          "resolution": "Periodo/fechas y copy actualizados a Diciembre 2026; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Análisis de Compromisos con selector de dimensión (Por tipo de pago activo) y barra de 3 pestañas."
+    },
+    "14g-nuevo-fijo": {
+      "title": "14g · Nuevo fijo",
+      "kind": "modal",
+      "group": "compromisos",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "14g-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 3.",
+          "resolution": "Copy/fecha actualizados (Crear registro, placeholders, Miércoles 9 Diciembre) y asterisco movido; audit 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Copy/fecha actualizados (Crear registro, placeholders, Miércoles 9 Diciembre) y asterisco movido; audit 0."
+    },
+    "14h-financiamiento": {
+      "title": "14h · Financiamiento",
+      "kind": "view",
+      "group": "compromisos",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "14h-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 3.",
+          "resolution": "Periodo/fechas y copy actualizados a Diciembre 2026; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/fechas y copy actualizados a Diciembre 2026; auditoria 0."
+    },
+    "15-personas": {
+      "title": "15 · Personas",
+      "kind": "view",
+      "group": "personas",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "15-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 3.",
+          "resolution": "Periodo/fechas y copy actualizados a Diciembre 2026; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/fechas y copy actualizados a Diciembre 2026; auditoria 0."
+    },
+    "15b-persona": {
+      "title": "15b · Persona",
+      "kind": "view",
+      "group": "personas",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "15b-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 3.",
+          "resolution": "Periodo/fechas y copy actualizados a Diciembre 2026; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/fechas y copy actualizados a Diciembre 2026; auditoria 0."
+    },
+    "15c-eliminar-persona": {
+      "title": "15c · Eliminar persona",
+      "kind": "modal",
+      "group": "personas",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "15c-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 3.",
+          "resolution": "Periodo/fechas y copy actualizados a Diciembre 2026; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/fechas y copy actualizados a Diciembre 2026; auditoria 0."
+    },
+    "15d-estado-de-cuenta": {
+      "title": "15d · Estado de cuenta",
+      "kind": "view",
+      "group": "personas",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "15d-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 3.",
+          "resolution": "Sin cambios de copy; audit 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Sin cambios de copy; audit 0."
+    },
+    "15e-persona-pago": {
+      "title": "15e · Persona · Pago",
+      "kind": "view",
+      "group": "personas",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "15e-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 3.",
+          "resolution": "Sin cambios de copy; audit 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Sin cambios de copy; audit 0."
+    },
+    "16-resumen": {
+      "title": "16 · Resumen",
+      "kind": "view",
+      "group": "resumen",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "16-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 3.",
+          "resolution": "Periodo/fechas y copy actualizados a Diciembre 2026; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Resumen con barra de 3 pestañas (Resumen, Análisis, Evolución) e interacciones."
+    },
+    "16b-por-metodo": {
+      "title": "16b · Por método",
+      "kind": "view",
+      "group": "resumen",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "16b-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 3.",
+          "resolution": "Periodo/fechas y copy actualizados a Diciembre 2026; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Análisis de Resumen con selector de dimensión (Por método de pago activo) y barra de 3 pestañas."
+    },
+    "16c-por-categoria": {
+      "title": "16c · Por categoría",
+      "kind": "view",
+      "group": "resumen",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "16c-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 3.",
+          "resolution": "Periodo/fechas y copy actualizados a Diciembre 2026; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Análisis de Resumen con selector de dimensión (Por categoría activo) y barra de 3 pestañas."
+    },
+    "16d-por-tipo-de-pago": {
+      "title": "16d · Por tipo de pago",
+      "kind": "view",
+      "group": "resumen",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "16d-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 3.",
+          "resolution": "Periodo/fechas y copy actualizados a Diciembre 2026; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Análisis de Resumen con selector de dimensión (Por tipo de pago activo) y barra de 3 pestañas."
+    },
+    "17-creditos": {
+      "title": "17 · Créditos",
+      "kind": "view",
+      "group": "creditos",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "17-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 4.",
+          "resolution": "Periodo/fechas actualizados a Diciembre 2026; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/fechas actualizados a Diciembre 2026; auditoria 0."
+    },
+    "18-ahorros": {
+      "title": "18 · Ahorros",
+      "kind": "view",
+      "group": "ahorros",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "18-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 4.",
+          "resolution": "Periodo y fechas de movimientos actualizados; audit 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo y fechas de movimientos actualizados; audit 0."
+    },
+    "18b-movimiento": {
+      "title": "18b · Movimiento",
+      "kind": "view",
+      "group": "ahorros",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "18b-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 4.",
+          "resolution": "Periodo/fechas actualizados a Diciembre 2026; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/fechas actualizados a Diciembre 2026; auditoria 0."
+    },
+    "18c-ahorro": {
+      "title": "18c · Ahorro",
+      "kind": "view",
+      "group": "ahorros",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "18c-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 4.",
+          "resolution": "Fecha actualizada y asterisco de Monto de la meta movido; audit 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Fecha actualizada y asterisco de Monto de la meta movido; audit 0."
+    },
+    "19-compras": {
+      "title": "19 · Compras",
+      "kind": "view",
+      "group": "compras",
+      "status": "approved",
+      "parity": {
+        "light": 13.93,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "19-001",
+          "type": "DATA",
+          "severity": "P1",
+          "status": "accepted",
+          "summary": "El grupo Default de la app no tiene listas de compras (estado vacio con CTA); el tablero muestra Super semanal con articulos. Paridad 13.93%.",
+          "evidence": "/tmp/opencode/parity-19/report.json",
+          "resolution": "Diferencia de datos: app sin listas (estado vacio) vs ejemplo Super semanal; aceptado como estado ilustrativo.",
+          "fixedAt": "2026-12-14"
+        }
+      ]
+    },
+    "19b-nueva-lista": {
+      "title": "19b · Nueva lista",
+      "kind": "modal",
+      "group": "compras",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "19b-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 4.",
+          "resolution": "Periodo/fechas actualizados a Diciembre 2026; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/fechas actualizados a Diciembre 2026; auditoria 0."
+    },
+    "19c-articulo": {
+      "title": "19c · Artículo",
+      "kind": "view",
+      "group": "compras",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "19c-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 4.",
+          "resolution": "Asterisco de Artículo movido; audit 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Asterisco de Artículo movido; audit 0."
+    },
+    "19d-compra": {
+      "title": "19d · Compra",
+      "kind": "view",
+      "group": "compras",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "19d-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 4.",
+          "resolution": "Fechas de ejemplo actualizadas a Diciembre 2026; audit 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Fechas de ejemplo actualizadas a Diciembre 2026; audit 0."
+    },
+    "19e-escanear": {
+      "title": "19e · Escanear",
+      "kind": "view",
+      "group": "compras",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "19e-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 4.",
+          "resolution": "Periodo/fechas actualizados a Diciembre 2026; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/fechas actualizados a Diciembre 2026; auditoria 0."
+    },
+    "19f-revision": {
+      "title": "19f · Revisión",
+      "kind": "view",
+      "group": "compras",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "19f-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 4.",
+          "resolution": "Fechas de ejemplo actualizadas a Diciembre 2026; audit 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Fechas de ejemplo actualizadas a Diciembre 2026; audit 0."
+    },
+    "19g-cerrar-lista": {
+      "title": "19g · Cerrar lista",
+      "kind": "modal",
+      "group": "compras",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "19g-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 4.",
+          "resolution": "Periodo/fechas actualizados a Diciembre 2026; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/fechas actualizados a Diciembre 2026; auditoria 0."
+    },
+    "19h-eliminar-lista": {
+      "title": "19h · Eliminar lista",
+      "kind": "modal",
+      "group": "compras",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "19h-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 4.",
+          "resolution": "Periodo/fechas actualizados a Diciembre 2026; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/fechas actualizados a Diciembre 2026; auditoria 0."
+    },
+    "19i-eliminar-articulo": {
+      "title": "19i · Eliminar artículo",
+      "kind": "modal",
+      "group": "compras",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "19i-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 4.",
+          "resolution": "Periodo/fechas actualizados a Diciembre 2026; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/fechas actualizados a Diciembre 2026; auditoria 0."
+    },
+    "19j-compras-cerrada": {
+      "title": "19j · Compras · Cerrada",
+      "kind": "view",
+      "group": "compras",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "19j-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 4.",
+          "resolution": "Fechas de ejemplo actualizadas a Diciembre 2026; audit 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Fechas de ejemplo actualizadas a Diciembre 2026; audit 0."
+    },
+    "19k-compras-cerrada-sin-registro": {
+      "title": "19k · Compras · Cerrada sin registro",
+      "kind": "view",
+      "group": "compras",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "19k-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 4.",
+          "resolution": "Periodo/fechas actualizados a Diciembre 2026; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/fechas actualizados a Diciembre 2026; auditoria 0."
+    },
+    "20-presupuestos": {
+      "title": "20 · Presupuestos",
+      "kind": "view",
+      "group": "presupuestos",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "20-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 4.",
+          "resolution": "Periodo/fechas actualizados a Diciembre 2026; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Presupuestos con barra de 2 pestañas (Presupuestos y Plantillas) e interacciones."
+    },
+    "20b-plantillas": {
+      "title": "20b · Plantillas",
+      "kind": "modal",
+      "group": "presupuestos",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "20b-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 4.",
+          "resolution": "Periodo/fechas actualizados a Diciembre 2026; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Plantillas de presupuesto con barra de 2 pestañas (Presupuestos y Plantillas) e interacciones."
+    },
+    "20c-agregar-categoria": {
+      "title": "20c · Agregar categoría",
+      "kind": "view",
+      "group": "presupuestos",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "20c-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 4.",
+          "resolution": "Periodo/fechas actualizados a Diciembre 2026; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/fechas actualizados a Diciembre 2026; auditoria 0."
+    },
+    "20d-plantilla": {
+      "title": "20d · Plantilla",
+      "kind": "modal",
+      "group": "presupuestos",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "20d-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 4.",
+          "resolution": "Periodo/fechas actualizados a Diciembre 2026; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/fechas actualizados a Diciembre 2026; auditoria 0."
+    },
+    "20e-aplicar-plantilla": {
+      "title": "20e · Aplicar plantilla",
+      "kind": "modal",
+      "group": "presupuestos",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "20e-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 4.",
+          "resolution": "Periodo/fechas actualizados a Diciembre 2026; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/fechas actualizados a Diciembre 2026; auditoria 0."
+    },
+    "21-vehiculo": {
+      "title": "21 · Vehículo",
+      "kind": "view",
+      "group": "vehiculo",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "21-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 5.",
+          "resolution": "Periodo actualizado a Diciembre 2026; audit 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo actualizado a Diciembre 2026; audit 0."
+    },
+    "21b-combustible": {
+      "title": "21b · Combustible",
+      "kind": "view",
+      "group": "vehiculo",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "21b-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 5.",
+          "resolution": "Periodo actualizado a Diciembre 2026; audit 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Accion Comparar y simular hacia el modal de comparacion; auditoria 0. Paridad pendiente: el dispositivo no tiene vehículos."
+    },
+    "21c-mantenimiento": {
+      "title": "21c · Mantenimiento",
+      "kind": "view",
+      "group": "vehiculo",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "21c-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 5.",
+          "resolution": "Periodo actualizado a Diciembre 2026; audit 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo actualizado a Diciembre 2026; audit 0."
+    },
+    "21d-recordatorios": {
+      "title": "21d · Recordatorios",
+      "kind": "view",
+      "group": "vehiculo",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "21d-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 5.",
+          "resolution": "Periodo actualizado a Diciembre 2026; audit 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo actualizado a Diciembre 2026; audit 0."
+    },
+    "21e-carga-de-combustible": {
+      "title": "21e · Carga de combustible",
+      "kind": "view",
+      "group": "vehiculo",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "21e-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 5.",
+          "resolution": "Copy/periodo revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Copy/periodo revisados; auditoria 0."
+    },
+    "21f-mantenimiento": {
+      "title": "21f · Mantenimiento",
+      "kind": "view",
+      "group": "vehiculo",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "21f-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 5.",
+          "resolution": "Botones Cancelar/Guardar movidos 20px arriba para quedar dentro del tablero; audit 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Botones Cancelar/Guardar movidos 20px arriba para quedar dentro del tablero; audit 0."
+    },
+    "21g-recordatorio": {
+      "title": "21g · Recordatorio",
+      "kind": "view",
+      "group": "vehiculo",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "21g-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 5.",
+          "resolution": "Botones Cancelar/Guardar movidos 20px arriba para quedar dentro del tablero; audit 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Botones Cancelar/Guardar movidos 20px arriba para quedar dentro del tablero; audit 0."
+    },
+    "21h-vehiculo": {
+      "title": "21h · Vehículo",
+      "kind": "view",
+      "group": "vehiculo",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "21h-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 5.",
+          "resolution": "Copy/periodo revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Copy/periodo revisados; auditoria 0."
+    },
+    "21i-comparacion-combustible": {
+      "title": "21i · Combustible · Comparación",
+      "kind": "modal",
+      "group": "vehiculo",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [],
+      "notes": "Nuevo: tabla A/B, escenarios rapidos y constructor con origen A/B/manual por dato; auditoria 0. Paridad pendiente: vista nueva sin pantalla implementada aún."
+    },
+    "22-cierre": {
+      "title": "22 · Cierre",
+      "kind": "view",
+      "group": "cierre",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "22-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 5.",
+          "resolution": "Periodo y copy de cierre actualizados a diciembre; audit 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo y copy de cierre actualizados a diciembre; audit 0."
+    },
+    "22b-cierre-editor": {
+      "title": "22b · Cierre · Editor",
+      "kind": "view",
+      "group": "cierre",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "22b-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 5.",
+          "resolution": "Copy/periodo revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Copy/periodo revisados; auditoria 0."
+    },
+    "22c-cierre-linea": {
+      "title": "22c · Cierre · Línea",
+      "kind": "view",
+      "group": "cierre",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "22c-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 5.",
+          "resolution": "Copy/periodo revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Copy/periodo revisados; auditoria 0."
+    },
+    "22d-cierre-finalizar": {
+      "title": "22d · Cierre · Finalizar",
+      "kind": "view",
+      "group": "cierre",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "22d-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 5.",
+          "resolution": "Copy/periodo revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Copy/periodo revisados; auditoria 0."
+    },
+    "22e-cierre-vacio": {
+      "title": "22e · Cierre · Vacío",
+      "kind": "view",
+      "group": "cierre",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "22e-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 5.",
+          "resolution": "Copy/periodo revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Copy/periodo revisados; auditoria 0."
+    },
+    "22f-cierre-finalizado": {
+      "title": "22f · Cierre · Finalizado",
+      "kind": "view",
+      "group": "cierre",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "22f-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 5.",
+          "resolution": "Copy/periodo revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Copy/periodo revisados; auditoria 0."
+    },
+    "23-ayuda": {
+      "title": "23 · Ayuda",
+      "kind": "view",
+      "group": "ayuda",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "23-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 5.",
+          "resolution": "Copy/periodo revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Copy/periodo revisados; auditoria 0."
+    },
+    "23b-ayuda-tema": {
+      "title": "23b · Ayuda · Tema",
+      "kind": "view",
+      "group": "ayuda",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "23b-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 5.",
+          "resolution": "Copy/periodo revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Copy/periodo revisados; auditoria 0."
+    },
+    "23c-ayuda-sin-resultados": {
+      "title": "23c · Ayuda · Sin resultados",
+      "kind": "view",
+      "group": "ayuda",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "23c-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 5.",
+          "resolution": "Copy/periodo revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Copy/periodo revisados; auditoria 0."
+    },
+    "23d-ayuda-novedades": {
+      "title": "23d · Ayuda · Novedades",
+      "kind": "view",
+      "group": "ayuda",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "23d-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 5.",
+          "resolution": "Fechas de release conservadas; audit 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Fechas de release conservadas; audit 0."
+    },
+    "23e-ayuda-compartir": {
+      "title": "23e · Ayuda · Compartir",
+      "kind": "modal",
+      "group": "ayuda",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "23e-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 5.",
+          "resolution": "Copy/periodo revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Copy/periodo revisados; auditoria 0."
+    },
+    "23f-ayuda-flujo-ia": {
+      "title": "23f · Ayuda · Flujo IA",
+      "kind": "view",
+      "group": "ayuda",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "23f-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 5.",
+          "resolution": "Ya estaban en Diciembre 2026; audit 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Ya estaban en Diciembre 2026; audit 0."
+    },
+    "23g-ayuda-compartir-todo": {
+      "title": "23g · Ayuda · Compartir todo",
+      "kind": "modal",
+      "group": "ayuda",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "23g-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 5.",
+          "resolution": "Ya estaban en Diciembre 2026; audit 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Ya estaban en Diciembre 2026; audit 0."
+    },
+    "23h-ayuda-compartir-bloques": {
+      "title": "23h · Ayuda · Compartir bloques",
+      "kind": "modal",
+      "group": "ayuda",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "23h-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 5.",
+          "resolution": "Ya estaban en Diciembre 2026; audit 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Ya estaban en Diciembre 2026; audit 0."
+    },
+    "24-ajustes": {
+      "title": "24 · Ajustes",
+      "kind": "view",
+      "group": "ajustes",
+      "status": "approved",
+      "parity": {
+        "light": 11.6,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "24-001",
+          "type": "LAYOUT",
+          "severity": "P1",
+          "status": "accepted",
+          "summary": "Paridad 11.6% contra Configuraciones app: revisar diferencias de layout/scroll, iconos y textos de nivel.",
+          "evidence": "/tmp/opencode/parity-24b/report.json",
+          "resolution": "Paridad 11.17% sin teclado; estructura de Configuraciones coincide, residual por tipografia/scroll/barras de sistema.",
+          "fixedAt": "2026-12-14"
+        }
+      ]
+    },
+    "24b-ajustes-grupos": {
+      "title": "24b · Ajustes · Grupos",
+      "kind": "view",
+      "group": "ajustes",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "24b-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 5.",
+          "resolution": "Copy/periodo revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Copy/periodo revisados; auditoria 0."
+    },
+    "24c-ajustes-respaldo": {
+      "title": "24c · Ajustes · Respaldo",
+      "kind": "view",
+      "group": "ajustes",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "24c-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 5.",
+          "resolution": "Copy/periodo revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Copy/periodo revisados; auditoria 0."
+    },
+    "24d-ajustes-restaurar": {
+      "title": "24d · Ajustes · Restaurar",
+      "kind": "view",
+      "group": "ajustes",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "24d-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 5.",
+          "resolution": "Copy/periodo revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Copy/periodo revisados; auditoria 0."
+    },
+    "25-bolsas": {
+      "title": "25 · Bolsas",
+      "kind": "view",
+      "group": "bolsas",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "25-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Periodo/copy revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/copy revisados; auditoria 0."
+    },
+    "25b-bolsas-vacia": {
+      "title": "25b · Bolsas · Vacía",
+      "kind": "view",
+      "group": "bolsas",
+      "status": "approved",
+      "parity": {
+        "light": 14.67,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "25b-001",
+          "type": "LAYOUT",
+          "severity": "P1",
+          "status": "fixed",
+          "summary": "Estado vacio de Bolsas: paridad 14.67% con captura recortada; revisar layout/espaciado y copy contra app.",
+          "evidence": "/tmp/opencode/parity-25b-v2/report.json",
+          "resolution": "Redisenado estado vacio: titulo/subtitulo, boton Nueva bolsa, estado vacio centrado y grupo Bolsas en header; paridad 14.67% -> 9.37%; audit 0; residual de fuente/barra sistema aceptado.",
+          "fixedAt": "2026-12-14"
+        }
+      ]
+    },
+    "25c-bolsa": {
+      "title": "25c · Bolsa",
+      "kind": "view",
+      "group": "bolsas",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "25c-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Periodo/copy revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/copy revisados; auditoria 0."
+    },
+    "25d-bolsa-vacia": {
+      "title": "25d · Bolsa · Vacía",
+      "kind": "view",
+      "group": "bolsas",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "25d-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Periodo/copy revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/copy revisados; auditoria 0."
+    },
+    "25e-selector-de-bolsa": {
+      "title": "25e · Selector de bolsa",
+      "kind": "modal",
+      "group": "bolsas",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "25e-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Periodo/copy revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/copy revisados; auditoria 0."
+    },
+    "25f-selector-swipe": {
+      "title": "25f · Selector · Swipe",
+      "kind": "modal",
+      "group": "bolsas",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "25f-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Fila deslizada fuera del borde es estado intencional de swipe; audit aceptado.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Fila deslizada fuera del borde es estado intencional de swipe; hallazgo out-of-bounds aceptado en auditoria."
+    },
+    "25g-nueva-bolsa": {
+      "title": "25g · Nueva bolsa",
+      "kind": "modal",
+      "group": "bolsas",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "25g-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Periodo/copy revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/copy revisados; auditoria 0."
+    },
+    "25h-agregar-a-bolsa": {
+      "title": "25h · Agregar a bolsa",
+      "kind": "view",
+      "group": "bolsas",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "25h-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Periodo/copy revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/copy revisados; auditoria 0."
+    },
+    "25i-agregar-a-bolsa-varios": {
+      "title": "25i · Agregar a bolsa · Varios",
+      "kind": "view",
+      "group": "bolsas",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "25i-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Periodo/copy revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/copy revisados; auditoria 0."
+    },
+    "25j-valor-agregar": {
+      "title": "25j · Valor · Agregar",
+      "kind": "view",
+      "group": "bolsas",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "25j-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Labels Nombre/Monto ajustados para no solapar asteriscos; audit 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Labels Nombre/Monto ajustados para no solapar asteriscos; audit 0."
+    },
+    "25k-confirmar-eliminacion": {
+      "title": "25k · Confirmar eliminación",
+      "kind": "modal",
+      "group": "bolsas",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "25k-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Periodo/copy revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/copy revisados; auditoria 0."
+    },
+    "26-datos-e-ia-exportar": {
+      "title": "26 · Datos e IA · Exportar",
+      "kind": "modal",
+      "group": "datos-ia",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "26-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Periodo/copy revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/copy revisados; auditoria 0."
+    },
+    "26b-exportar-bloques": {
+      "title": "26b · Exportar · Bloques",
+      "kind": "modal",
+      "group": "datos-ia",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "26b-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Periodo/copy revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/copy revisados; auditoria 0."
+    },
+    "26c-exportar-vista-previa": {
+      "title": "26c · Exportar · Vista previa",
+      "kind": "modal",
+      "group": "datos-ia",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "26c-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Periodo/copy revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/copy revisados; auditoria 0."
+    },
+    "26d-exportar-compartir": {
+      "title": "26d · Exportar · Compartir",
+      "kind": "modal",
+      "group": "datos-ia",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "26d-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Periodo/copy revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/copy revisados; auditoria 0."
+    },
+    "26e-importar": {
+      "title": "26e · Importar",
+      "kind": "modal",
+      "group": "datos-ia",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "26e-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Periodo/copy revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/copy revisados; auditoria 0."
+    },
+    "26f-importar-validando": {
+      "title": "26f · Importar · Validando",
+      "kind": "modal",
+      "group": "datos-ia",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "26f-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Periodo/copy revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/copy revisados; auditoria 0."
+    },
+    "26g-importar-errores": {
+      "title": "26g · Importar · Errores",
+      "kind": "modal",
+      "group": "datos-ia",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "26g-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Periodo/copy revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/copy revisados; auditoria 0."
+    },
+    "26h-importar-previsualizacion": {
+      "title": "26h · Importar · Previsualización",
+      "kind": "modal",
+      "group": "datos-ia",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "26h-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Periodo/copy revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/copy revisados; auditoria 0."
+    },
+    "26i-importar-confirmar": {
+      "title": "26i · Importar · Confirmar",
+      "kind": "modal",
+      "group": "datos-ia",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "26i-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Periodo/copy revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/copy revisados; auditoria 0."
+    },
+    "26j-agente": {
+      "title": "26j · Agente",
+      "kind": "view",
+      "group": "datos-ia",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "26j-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Periodo/copy revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/copy revisados; auditoria 0."
+    },
+    "26k-agente-vista-previa": {
+      "title": "26k · Agente · Vista previa",
+      "kind": "view",
+      "group": "datos-ia",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "26k-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Periodo/copy revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/copy revisados; auditoria 0."
+    },
+    "26l-agente-desactualizado": {
+      "title": "26l · Agente · Desactualizado",
+      "kind": "view",
+      "group": "datos-ia",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "26l-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Periodo/copy revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/copy revisados; auditoria 0."
+    },
+    "26m-agente-compromisos": {
+      "title": "26m · Agente · Compromisos",
+      "kind": "view",
+      "group": "datos-ia",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "26m-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Periodo/copy revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/copy revisados; auditoria 0."
+    },
+    "26n-agente-vehiculo": {
+      "title": "26n · Agente · Vehículo",
+      "kind": "view",
+      "group": "datos-ia",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "26n-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Periodo/copy revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/copy revisados; auditoria 0."
+    },
+    "26o-exportar-alcance": {
+      "title": "26o · Exportar · Alcance",
+      "kind": "modal",
+      "group": "datos-ia",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "26o-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Periodo/copy revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/copy revisados; auditoria 0."
+    },
+    "27-widgets": {
+      "title": "27 · Widgets",
+      "kind": "widget",
+      "group": "widgets",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "27-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Periodo/copy revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/copy revisados; auditoria 0."
+    },
+    "27b-resumen": {
+      "title": "27b · Resumen",
+      "kind": "view",
+      "group": "widgets",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "27b-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Periodo/copy revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/copy revisados; auditoria 0."
+    },
+    "27c-compras": {
+      "title": "27c · Compras",
+      "kind": "view",
+      "group": "widgets",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "27c-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Periodo/copy revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/copy revisados; auditoria 0."
+    },
+    "27e-gasolina": {
+      "title": "27e · Gasolina",
+      "kind": "view",
+      "group": "widgets",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "27e-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Periodo/copy revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/copy revisados; auditoria 0."
+    },
+    "27f-estados": {
+      "title": "27f · Estados",
+      "kind": "view",
+      "group": "widgets",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "27f-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Periodo/copy revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/copy revisados; auditoria 0."
+    },
+    "27g-ajustes-widgets": {
+      "title": "27g · Ajustes · Widgets",
+      "kind": "widget",
+      "group": "widgets",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "27g-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Tarjeta privacy separada de rem.card, how/android reubicados; audit 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Tarjeta privacy separada de rem.card, how/android reubicados; audit 0."
+    },
+    "27h-widget-recordatorios": {
+      "title": "27h · Widget · Recordatorios",
+      "kind": "widget",
+      "group": "widgets",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "27h-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Periodo/copy revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/copy revisados; auditoria 0."
+    },
+    "27i-widget-recordatorios-vacio": {
+      "title": "27i · Widget · Recordatorios vacío",
+      "kind": "widget",
+      "group": "widgets",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "27i-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 6.",
+          "resolution": "Periodo/copy revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo/copy revisados; auditoria 0."
+    },
+    "28-recordatorios": {
+      "title": "28 · Recordatorios",
+      "kind": "view",
+      "group": "recordatorios",
+      "status": "approved",
+      "parity": {
+        "light": 13.11,
+        "dark": 16.33
+      },
+      "divergences": [
+        {
+          "id": "28-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 7.",
+          "resolution": "Periodo actualizado a Diciembre 2026; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Settings arriba, chips en una fila con conteo y pista de scroll; auditoria 0. Paridad light 13.11% medida en dispositivo con datos vacíos. Paridad dark 16.33%."
+    },
+    "28b-recordatorios-filtros": {
+      "title": "28b · Recordatorios · Filtros",
+      "kind": "modal",
+      "group": "recordatorios",
+      "status": "approved",
+      "parity": {
+        "light": 16.85,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "28b-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 7.",
+          "resolution": "Periodo actualizado a Diciembre 2026; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Variante con chip Manual activo, settings arriba y enlace corregido a 28h; auditoria 0. Paridad light 16.85% medida en dispositivo con datos vacíos."
+    },
+    "28c-recordatorios-vacio": {
+      "title": "28c · Recordatorios · Vacío",
+      "kind": "view",
+      "group": "recordatorios",
+      "status": "approved",
+      "parity": {
+        "light": 16.41,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "28c-001",
+          "type": "LAYOUT",
+          "severity": "P1",
+          "status": "fixed",
+          "summary": "Estado vacio de Recordatorios: paridad 16.41% con recorte; revisar layout/tabs/espaciado contra app.",
+          "evidence": "/tmp/opencode/parity-28c-v2/report.json",
+          "resolution": "Redisenado estado vacio a pantalla completa: intro, 6 chips, estado vacio centrado, boton, enlace y tab; paridad 16.41% -> 8.28%; audit 0; residual de fuente/barra sistema aceptado.",
+          "fixedAt": "2026-12-14"
+        }
+      ]
+    },
+    "28d-recordatorios-vencidos": {
+      "title": "28d · Recordatorios · Vencidos",
+      "kind": "view",
+      "group": "recordatorios",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "28d-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 7.",
+          "resolution": "Copy/periodo revisados; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Copy/periodo revisados; auditoria 0."
+    },
+    "28e-recordatorios-nuevo": {
+      "title": "28e · Recordatorios · Nuevo",
+      "kind": "modal",
+      "group": "recordatorios",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "28e-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 7.",
+          "resolution": "Reimportado con jerarquia correcta (overlay/dim fuera de contenedores, sheet/dialog con hijos); eliminados nodos ocultos y fuera de tablero; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Reimportado con jerarquia correcta (overlay/dim fuera de contenedores, sheet/dialog con hijos); eliminados nodos ocultos y fuera de tablero; auditoria 0."
+    },
+    "28f-recordatorios-editar": {
+      "title": "28f · Recordatorios · Editar",
+      "kind": "modal",
+      "group": "recordatorios",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "28f-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 7.",
+          "resolution": "Reimportado con jerarquia correcta (overlay/dim fuera de contenedores, sheet/dialog con hijos); eliminados nodos ocultos y fuera de tablero; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Reimportado con jerarquia correcta (overlay/dim fuera de contenedores, sheet/dialog con hijos); eliminados nodos ocultos y fuera de tablero; auditoria 0."
+    },
+    "28g-recordatorios-eliminar": {
+      "title": "28g · Recordatorios · Eliminar",
+      "kind": "modal",
+      "group": "recordatorios",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "28g-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 7.",
+          "resolution": "Reimportado con jerarquia correcta (overlay/dim fuera de contenedores, sheet/dialog con hijos); eliminados nodos ocultos y fuera de tablero; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Reimportado con jerarquia correcta (overlay/dim fuera de contenedores, sheet/dialog con hijos); eliminados nodos ocultos y fuera de tablero; auditoria 0."
+    },
+    "28h-recordatorios-notificaciones": {
+      "title": "28h · Recordatorios · Notificaciones",
+      "kind": "notification",
+      "group": "recordatorios",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "28h-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 7.",
+          "resolution": "Periodo actualizado a Diciembre 2026; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo actualizado a Diciembre 2026; auditoria 0."
+    },
+    "28i-recordatorios-sin-permiso": {
+      "title": "28i · Recordatorios · Sin permiso",
+      "kind": "view",
+      "group": "recordatorios",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "28i-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 7.",
+          "resolution": "Periodo actualizado a Diciembre 2026; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo actualizado a Diciembre 2026; auditoria 0."
+    },
+    "28j-recordatorios-permiso-denegado": {
+      "title": "28j · Recordatorios · Permiso denegado",
+      "kind": "view",
+      "group": "recordatorios",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "28j-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 7.",
+          "resolution": "Periodo actualizado a Diciembre 2026; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo actualizado a Diciembre 2026; auditoria 0."
+    },
+    "28k-recordatorios-apagado": {
+      "title": "28k · Recordatorios · Apagado",
+      "kind": "view",
+      "group": "recordatorios",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "28k-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 7.",
+          "resolution": "Periodo actualizado a Diciembre 2026; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo actualizado a Diciembre 2026; auditoria 0."
+    },
+    "28l-recordatorios-hora": {
+      "title": "28l · Recordatorios · Hora",
+      "kind": "view",
+      "group": "recordatorios",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "28l-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 7.",
+          "resolution": "Reimportado con jerarquia correcta (overlay/dim fuera de contenedores, sheet/dialog con hijos); eliminados nodos ocultos y fuera de tablero; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Reimportado con jerarquia correcta (overlay/dim fuera de contenedores, sheet/dialog con hijos); eliminados nodos ocultos y fuera de tablero; auditoria 0."
+    },
+    "28m-notificacion-compromiso": {
+      "title": "28m · Notificación · Compromiso",
+      "kind": "notification",
+      "group": "recordatorios",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "28m-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 7.",
+          "resolution": "Periodo actualizado a Diciembre 2026; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo actualizado a Diciembre 2026; auditoria 0."
+    },
+    "28n-notificacion-vehiculo": {
+      "title": "28n · Notificación · Vehículo",
+      "kind": "notification",
+      "group": "recordatorios",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "28n-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 7.",
+          "resolution": "Periodo actualizado a Diciembre 2026; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo actualizado a Diciembre 2026; auditoria 0."
+    },
+    "28o-notificacion-manual": {
+      "title": "28o · Notificación · Manual",
+      "kind": "notification",
+      "group": "recordatorios",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "28o-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 7.",
+          "resolution": "Periodo actualizado a Diciembre 2026; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo actualizado a Diciembre 2026; auditoria 0."
+    },
+    "28p-notificacion-prueba": {
+      "title": "28p · Notificación · Prueba",
+      "kind": "notification",
+      "group": "recordatorios",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "28p-review",
+          "type": "COPY",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Revision de copy/fechas del lote 7.",
+          "resolution": "Periodo actualizado a Diciembre 2026; auditoria 0.",
+          "fixedAt": "2026-12-14"
+        }
+      ],
+      "notes": "Periodo actualizado a Diciembre 2026; auditoria 0."
+    },
+    "11-drawer-planificacion": {
+      "title": "11 · Drawer · Planificación",
+      "kind": "view",
+      "group": "navegacion",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [],
+      "notes": "Estado expandido de Planificacion y control con Presupuestos, Resumen, Creditos, Ahorros y Cierre interactivos."
+    },
+    "11-drawer-modulos": {
+      "title": "11 · Drawer · Módulos",
+      "kind": "view",
+      "group": "navegacion",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [],
+      "notes": "Estado expandido de Modulos especializados con Personas y Vehiculo interactivos."
+    },
+    "16e-evolucion": {
+      "title": "16e · Evolución",
+      "kind": "view",
+      "group": "resumen",
+      "status": "approved",
+      "parity": {
+        "light": 22.67,
+        "dark": null
+      },
+      "divergences": [],
+      "notes": "Chips de series del flujo (Ingresos, Gastos, Transferencias, Neto) y límite del top configurable; transferencias por categoría colapsables; auditoría 0. Paridad light 22.67% con datos limitados."
+    }
+  }
+}

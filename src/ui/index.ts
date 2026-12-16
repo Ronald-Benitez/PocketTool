@@ -7,6 +7,7 @@ export * from './forms';
 export * from './lists';
 export * from './overlays';
 export * from './primitives';
+export * from './money';
 export * from './theme/ThemeProvider';
 export type { ThemeColorTokens } from '@/src/interfaces/colors';
 export {

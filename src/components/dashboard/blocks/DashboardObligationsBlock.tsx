@@ -27,9 +27,11 @@ import type {
   VehicleReminder,
 } from '@/src/interfaces/schema';
 import { useLanguage } from '@/src/lang/LanguageContext';
+import { useFormatDate } from '@/src/hooks/useFormatDate';
 import { useCreditStore } from '@/src/stores/CreditsStore';
 import useRecordsStore from '@/src/stores/RecordsStore';
 import { FinanceValue } from '@/src/ui/data-display/FinanceValue';
+import { MoneySourceProvider } from '@/src/ui/money';
 import { useToast } from '@/src/ui/feedback/ToastProvider';
 import { Divider } from '@/src/ui/primitives/Divider';
 import { AppText } from '@/src/ui/primitives/AppText';
@@ -56,6 +58,7 @@ const urgencyColor = (
 
 export const DashboardObligationsBlock = () => {
   const { t } = useLanguage();
+  const { formatDate } = useFormatDate();
   const { colors } = useTheme();
   const { showToast } = useToast();
   const { group } = useRecordsStore();
@@ -271,16 +274,25 @@ export const DashboardObligationsBlock = () => {
                           {item.title}
                         </AppText>
                         <AppText variant='caption' color='muted'>
-                          {new Date(item.date).toLocaleDateString()}
+                          {formatDate(item.date)}
                         </AppText>
                       </View>
                     </Row>
                     {item.amountCents != null ? (
-                      <FinanceValue
-                        cents={item.amountCents}
-                        size='md'
-                        color={colors.text}
-                      />
+                      <MoneySourceProvider
+                        source={{
+                          kind: 'summary',
+                          name: item.title,
+                          date: item.date,
+                          scope: 'dashboard',
+                        }}
+                      >
+                        <FinanceValue
+                          cents={item.amountCents}
+                          size='md'
+                          color={colors.text}
+                        />
+                      </MoneySourceProvider>
                     ) : null}
                   </Row>
                 </Pressable>

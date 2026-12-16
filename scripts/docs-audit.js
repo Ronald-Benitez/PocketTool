@@ -9,6 +9,7 @@
  * - Advierte si un plan de docs/legacy no empieza con **Resumen:**.
  * - Advierte si un documento largo no tiene **Resumen:** o **Secciones:**.
  * - Advierte si falta un documento en docs/README.md o docs/legacy/README.md.
+ * - Advierte si un documento de docs/legacy no tiene número de fase en el nombre.
  * - Advierte si un enlace relativo o un ancla no resuelven.
  * - docs/schema.md está exento por ser generado.
  *
@@ -26,16 +27,16 @@ const WARN_ONLY = process.argv.includes('--warn-only');
 const KB = 1024;
 
 const budgets = [
-  { match: (file) => file === 'AGENTS.md', limit: 8 * KB, label: 'AGENTS.md' },
+  { match: (file) => file === 'AGENTS.md', limit: 6 * KB, label: 'AGENTS.md' },
   {
     match: (file) => file.endsWith('AGENTS.md') && file !== 'AGENTS.md',
     limit: 4 * KB,
     label: 'AGENTS de área',
   },
-  { match: (file) => file === 'docs/phases.md', limit: 12 * KB, label: 'phases' },
+  { match: (file) => file === 'docs/phases.md', limit: 6 * KB, label: 'phases' },
   {
     match: (file) => file.startsWith('docs/architecture/') && file.endsWith('.md'),
-    limit: 12 * KB,
+    limit: 10 * KB,
     label: 'arquitectura',
   },
   {
@@ -202,6 +203,9 @@ for (const file of [...targets].sort()) {
     note = 'generado';
   } else if (isLegacy) {
     status = 'exempt';
+    if (!isLegacyIndex && !/^fase-\d{2}(-\d{2})?-/.test(path.posix.basename(file))) {
+      warningsList.push(`nombre: ${file} sin número de fase (fase-NN-tema.md)`);
+    }
     if (!isLegacyIndex) {
       const head = content.split(/\r?\n/).slice(0, 45).join('\n');
       if (!head.includes('**Resumen:**')) {

@@ -1,0 +1,872 @@
+{
+  "schema": 2,
+  "id": "27g-ajustes-widgets",
+  "title": "27g · Ajustes · Widgets",
+  "page": "main",
+  "size": {
+    "w": 411,
+    "h": 1054
+  },
+  "root": {
+    "id": "root",
+    "name": "27g · Ajustes · Widgets",
+    "type": "frame",
+    "x": 0,
+    "y": 0,
+    "w": 411,
+    "h": 1054,
+    "style": {
+      "fill": "c-ffffff"
+    },
+    "children": [
+      {
+        "id": "n1",
+        "name": "status.time",
+        "x": 18,
+        "y": 6,
+        "w": 40,
+        "h": 16,
+        "type": "text",
+        "text": "7:40",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-10-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n2",
+        "name": "signal_cellular_alt",
+        "type": "icon",
+        "x": 345,
+        "y": 5,
+        "w": 16,
+        "h": 16,
+        "style": {
+          "color": "c-1f2933"
+        }
+      },
+      {
+        "id": "n3",
+        "name": "wifi",
+        "type": "icon",
+        "x": 365,
+        "y": 5,
+        "w": 16,
+        "h": 16,
+        "style": {
+          "color": "c-1f2933"
+        }
+      },
+      {
+        "id": "n4",
+        "name": "battery_full",
+        "type": "icon",
+        "x": 385,
+        "y": 5,
+        "w": 16,
+        "h": 16,
+        "style": {
+          "color": "c-1f2933"
+        }
+      },
+      {
+        "id": "n5",
+        "name": "header.bg",
+        "x": 0,
+        "y": 24,
+        "w": 411,
+        "h": 56,
+        "type": "frame",
+        "style": {
+          "fill": "c-ffffff"
+        },
+        "children": [
+          {
+            "id": "n6",
+            "name": "arrow_back",
+            "type": "icon",
+            "x": 16,
+            "y": 16,
+            "w": 24,
+            "h": 24,
+            "style": {
+              "color": "c-1f2933"
+            }
+          },
+          {
+            "id": "n7",
+            "name": "header.title",
+            "x": 52,
+            "y": 14,
+            "w": 130,
+            "h": 30,
+            "type": "text",
+            "text": "Widgets",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-20-700",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n8",
+            "name": "group.pill",
+            "x": 244,
+            "y": 8,
+            "w": 151,
+            "h": 40,
+            "type": "frame",
+            "style": {
+              "fill": "c-f9f9f9",
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 20
+            },
+            "children": [
+              {
+                "id": "n9",
+                "name": "folder",
+                "type": "icon",
+                "x": 10,
+                "y": 12,
+                "w": 16,
+                "h": 16,
+                "style": {
+                  "color": "c-45adbf"
+                }
+              },
+              {
+                "id": "n10",
+                "name": "group.name",
+                "x": 32,
+                "y": 6,
+                "w": 110,
+                "h": 16,
+                "type": "text",
+                "text": "Casa",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-11-600",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "n11",
+                "name": "group.period",
+                "x": 32,
+                "y": 22,
+                "w": 110,
+                "h": 12,
+                "type": "text",
+                "text": "Diciembre 2026",
+                "style": {
+                  "color": "c-6b7280",
+                  "font": "f-roboto-9-400",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "n12",
+                "name": "expand_more",
+                "type": "icon",
+                "x": 126,
+                "y": 12,
+                "w": 16,
+                "h": 16,
+                "style": {
+                  "color": "c-6b7280"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "n13",
+        "name": "header.divider",
+        "x": 0,
+        "y": 80,
+        "w": 411,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "n14",
+        "name": "intro",
+        "x": 16,
+        "y": 96,
+        "w": 379,
+        "h": 40,
+        "type": "text",
+        "text": "Muestra resúmenes y registra más rápido desde la pantalla de inicio.",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-12-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n15",
+        "name": "state.card",
+        "x": 16,
+        "y": 142,
+        "w": 379,
+        "h": 116,
+        "type": "frame",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 20
+        },
+        "children": [
+          {
+            "id": "n16",
+            "name": "state.title",
+            "x": 16,
+            "y": 16,
+            "w": 200,
+            "h": 20,
+            "type": "text",
+            "text": "Estado",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-13-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n17",
+            "name": "state.value",
+            "x": 16,
+            "y": 40,
+            "w": 300,
+            "h": 18,
+            "type": "text",
+            "text": "Actualizados el 06/12 a las 14:32",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-10-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n18",
+            "name": "state.button",
+            "x": 16,
+            "y": 70,
+            "w": 150,
+            "h": 32,
+            "type": "frame",
+            "style": {
+              "fill": "c-eff5f5",
+              "radius": 10
+            },
+            "children": [
+              {
+                "id": "n19",
+                "name": "state.button.label",
+                "x": 12,
+                "y": 8,
+                "w": 126,
+                "h": 16,
+                "type": "text",
+                "text": "Actualizar ahora",
+                "style": {
+                  "color": "c-45adbf",
+                  "font": "f-roboto-10-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n20",
+            "name": "sync",
+            "type": "icon",
+            "x": 328,
+            "y": 18,
+            "w": 18,
+            "h": 18,
+            "style": {
+              "color": "c-45adbf"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n21",
+        "name": "privacy.card",
+        "x": 16,
+        "y": 608,
+        "w": 379,
+        "h": 84,
+        "type": "frame",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 20
+        },
+        "children": [
+          {
+            "id": "n22",
+            "name": "privacy.title",
+            "x": 16,
+            "y": 16,
+            "w": 260,
+            "h": 20,
+            "type": "text",
+            "text": "Mostrar montos",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-13-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n23",
+            "name": "privacy.desc",
+            "x": 16,
+            "y": 38,
+            "w": 280,
+            "h": 18,
+            "type": "text",
+            "text": "Si lo apagas, los widgets muestran ••••.",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-10-400",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n26",
+        "name": "how.card",
+        "x": 16,
+        "y": 704,
+        "w": 379,
+        "h": 158,
+        "type": "frame",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 20
+        },
+        "children": [
+          {
+            "id": "n27",
+            "name": "how.title",
+            "x": 16,
+            "y": 16,
+            "w": 300,
+            "h": 20,
+            "type": "text",
+            "text": "Cómo agregar",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-13-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n28",
+            "name": "how.1",
+            "x": 16,
+            "y": 44,
+            "w": 340,
+            "h": 18,
+            "type": "text",
+            "text": "1. Mantén pulsado un espacio en la pantalla de inicio.",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-10-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n29",
+            "name": "how.2",
+            "x": 16,
+            "y": 66,
+            "w": 340,
+            "h": 18,
+            "type": "text",
+            "text": "2. Toca Widgets y busca PocketTool.",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-10-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n30",
+            "name": "how.3",
+            "x": 16,
+            "y": 88,
+            "w": 340,
+            "h": 18,
+            "type": "text",
+            "text": "3. Elige el widget y arrástralo a su lugar.",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-10-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n31",
+            "name": "how.note",
+            "x": 16,
+            "y": 118,
+            "w": 340,
+            "h": 18,
+            "type": "text",
+            "text": "Puedes tener varios widgets del mismo tipo.",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-9-400",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n32",
+        "name": "android.card",
+        "x": 16,
+        "y": 874,
+        "w": 379,
+        "h": 64,
+        "type": "frame",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 20
+        },
+        "children": [
+          {
+            "id": "n33",
+            "name": "smartphone",
+            "type": "icon",
+            "x": 16,
+            "y": 18,
+            "w": 20,
+            "h": 20,
+            "style": {
+              "color": "c-45adbf"
+            }
+          },
+          {
+            "id": "n34",
+            "name": "android.title",
+            "x": 44,
+            "y": 14,
+            "w": 250,
+            "h": 20,
+            "type": "text",
+            "text": "Solo Android",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-12-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n35",
+            "name": "android.desc",
+            "x": 44,
+            "y": 34,
+            "w": 280,
+            "h": 16,
+            "type": "text",
+            "text": "iOS no muestra widgets en esta versión.",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-9-400",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n36",
+        "name": "help",
+        "type": "icon",
+        "x": 16,
+        "y": 996,
+        "w": 18,
+        "h": 18,
+        "style": {
+          "color": "c-45adbf"
+        }
+      },
+      {
+        "id": "n37",
+        "name": "help.label",
+        "x": 42,
+        "y": 996,
+        "w": 300,
+        "h": 18,
+        "type": "text",
+        "text": "Abrir ayuda de widgets",
+        "style": {
+          "color": "c-45adbf",
+          "font": "f-roboto-11-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n38",
+        "name": "chevron_right",
+        "type": "icon",
+        "x": 374,
+        "y": 996,
+        "w": 18,
+        "h": 18,
+        "style": {
+          "color": "c-6b7280"
+        }
+      },
+      {
+        "id": "n39",
+        "name": "summary.card",
+        "x": 16,
+        "y": 270,
+        "w": 379,
+        "h": 230,
+        "type": "frame",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 20
+        },
+        "children": [
+          {
+            "id": "n40",
+            "name": "summary.title",
+            "x": 16,
+            "y": 16,
+            "w": 340,
+            "h": 20,
+            "type": "text",
+            "text": "Widget de resumen",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-13-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n41",
+            "name": "summary.desc",
+            "x": 16,
+            "y": 38,
+            "w": 340,
+            "h": 18,
+            "type": "text",
+            "text": "Elige la cifra principal y la secundaria.",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-10-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n42",
+            "name": "summary.primary.label",
+            "x": 16,
+            "y": 64,
+            "w": 160,
+            "h": 16,
+            "type": "text",
+            "text": "Resumen principal",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-10-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n43",
+            "name": "summary.primary.value",
+            "x": 16,
+            "y": 82,
+            "w": 300,
+            "h": 16,
+            "type": "text",
+            "text": "Balance de consumo",
+            "style": {
+              "color": "c-45adbf",
+              "font": "f-roboto-10-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n44",
+            "name": "summary.divider",
+            "x": 16,
+            "y": 104,
+            "w": 347,
+            "h": 1,
+            "type": "rect",
+            "style": {
+              "fill": "c-e5e7eb"
+            }
+          },
+          {
+            "id": "n45",
+            "name": "summary.secondary.label",
+            "x": 16,
+            "y": 112,
+            "w": 160,
+            "h": 16,
+            "type": "text",
+            "text": "Resumen secundario",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-10-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n46",
+            "name": "summary.shopping.label",
+            "x": 16,
+            "y": 144,
+            "w": 180,
+            "h": 16,
+            "type": "text",
+            "text": "Compra del widget",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-10-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n47",
+            "name": "summary.textscale.label",
+            "x": 16,
+            "y": 180,
+            "w": 180,
+            "h": 16,
+            "type": "text",
+            "text": "Tamaño de texto",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-10-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n48",
+            "name": "summary.secondary.value",
+            "x": 16,
+            "y": 130,
+            "w": 300,
+            "h": 16,
+            "type": "text",
+            "text": "Gastos del mes",
+            "style": {
+              "color": "c-45adbf",
+              "font": "f-roboto-10-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n49",
+            "name": "summary.shopping.value",
+            "x": 16,
+            "y": 162,
+            "w": 300,
+            "h": 16,
+            "type": "text",
+            "text": "Última compra (cualquiera)",
+            "style": {
+              "color": "c-45adbf",
+              "font": "f-roboto-10-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n50",
+            "name": "summary.textscale.value",
+            "x": 16,
+            "y": 198,
+            "w": 300,
+            "h": 16,
+            "type": "text",
+            "text": "Automático",
+            "style": {
+              "color": "c-45adbf",
+              "font": "f-roboto-10-400",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n51",
+        "name": "rem.card",
+        "x": 16,
+        "y": 500,
+        "w": 379,
+        "h": 96,
+        "type": "frame",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 20
+        },
+        "children": [
+          {
+            "id": "n24",
+            "name": "switch.track",
+            "x": 314,
+            "y": 42,
+            "w": 40,
+            "h": 22,
+            "type": "frame",
+            "style": {
+              "fill": "c-45adbf",
+              "radius": 11
+            },
+            "children": [
+              {
+                "id": "n25",
+                "name": "switch.knob",
+                "x": 20,
+                "y": 2,
+                "w": 18,
+                "h": 18,
+                "type": "rect",
+                "style": {
+                  "fill": "c-ffffff",
+                  "radius": 9
+                }
+              }
+            ]
+          },
+          {
+            "id": "n52",
+            "name": "notifications_active",
+            "type": "icon",
+            "x": 16,
+            "y": 16,
+            "w": 28,
+            "h": 28,
+            "style": {
+              "color": "c-45adbf"
+            }
+          },
+          {
+            "id": "n53",
+            "name": "rem.title",
+            "x": 48,
+            "y": 16,
+            "w": 160,
+            "h": 18,
+            "type": "text",
+            "text": "Widget de recordatorios",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-15-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n54",
+            "name": "rem.desc",
+            "x": 48,
+            "y": 40,
+            "w": 205,
+            "h": 15,
+            "type": "text",
+            "text": "Próximos avisos ordenados por fecha.",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-12-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n55",
+            "name": "rem.hint",
+            "x": 48,
+            "y": 62,
+            "w": 179,
+            "h": 14,
+            "type": "text",
+            "text": "Comparte tamaño de texto e idioma.",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-11-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n56",
+            "name": "chevron_right",
+            "type": "icon",
+            "x": 333,
+            "y": 36,
+            "w": 24,
+            "h": 24,
+            "style": {
+              "color": "c-6b7280"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "interactions": [
+    {
+      "from": "n6",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "24-ajustes"
+    },
+    {
+      "from": "n8",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n36",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "23-ayuda"
+    },
+    {
+      "from": "n37",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "23-ayuda"
+    },
+    {
+      "from": "n51",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "27h-widget-recordatorios"
+    },
+    {
+      "from": "n56",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "27h-widget-recordatorios"
+    }
+  ],
+  "rev": 3
+}

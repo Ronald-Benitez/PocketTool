@@ -26,6 +26,10 @@ import {
   financingUpdateSchema,
   recordInputSchema,
 } from '@/src/validation/entities';
+import {
+  applySavingWithdrawal,
+  removeSavingMovementsForRecord,
+} from './savings';
 
 export type FinancingLinkMode = 'create' | 'link' | 'none';
 
@@ -49,6 +53,7 @@ export type FinancingPaymentRecordInput = {
   categoryId?: number | null;
   paymentMethodId?: number | null;
   recordTypeId?: number | null;
+  savingId?: number | null;
 };
 
 const isSameDay = (left: number, right: number) => {
@@ -315,6 +320,17 @@ export const useFinancingsRepository = () => {
             recordPayload as Insertable<RecordEntry>
           );
         }
+        if (record.savingId && recordId != null) {
+          await records.update(recordId, { saving_id: record.savingId });
+          await applySavingWithdrawal(txn, {
+            savingId: record.savingId,
+            amountCents: ownAmount,
+            date: values.date,
+            groupId: group,
+            recordTypeId: recordType,
+            recordId,
+          });
+        }
         groupId = group;
         paymentMethodId = method;
       }
@@ -369,6 +385,7 @@ export const useFinancingsRepository = () => {
         await clearRecordAllocations(txn, payment.record_id, 'financing');
       }
       if (deleteRecord && payment.record_id != null) {
+        await removeSavingMovementsForRecord(txn, payment.record_id);
         await records.delete(payment.record_id);
       }
       await payments.delete(id);

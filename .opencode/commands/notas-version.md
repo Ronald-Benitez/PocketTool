@@ -6,7 +6,9 @@ agent: general
 Prepara la versión: $1
 
 1. Carga la skill `pockettool-release` y sigue su modo build.
-2. Sube la versión en `package.json`, `package-lock.json` y `app.json`.
+2. Decide el peso del cambio (mayor, menor o parche) con la regla de la skill;
+   si el usuario dio una versión, respétala. Sube la versión en `package.json`,
+   `package-lock.json` y `app.json`.
 3. Genera `docs/release-notes/<versión>-google-play.md` en inglés y español.
 4. Agrega la entrada en `src/release-notes/catalog.ts` y los textos EN/ES en
    `src/lang/messages/whatsNew.ts`.

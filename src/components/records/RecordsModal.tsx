@@ -12,6 +12,7 @@ import useDate from '@/src/hooks/useDate';
 import { pickSummaryAmount, useSummaryMode } from '@/src/hooks/useSummaryMode';
 import { useBalanceMode } from '@/src/hooks/useBalanceMode';
 import { getRecordPaidByMeCents, getRecordReceivableCents } from '@/src/domain/summaries/cash';
+import { recordEffect } from '@/src/domain/records/effect';
 import { useFeature } from '@/src/features';
 import { useLanguage } from '@/src/lang/LanguageContext';
 import type { OrderCondition } from '@/src/orm';
@@ -145,18 +146,19 @@ export const RecordsModal = forwardRef<RecordsModalRef, Record<string, unknown>>
                                 {filteredRecords.map((item, index) => {
                                     const own = item.own_amount_cents ?? item.amount
                                     const sharedSnapshot = item.shared_amount_cents ?? 0
-                                    const isExpense = item.effect === '-'
+                                    const effect = recordEffect(item)
+                                    const isExpense = effect === '-'
                                     const receivable = isExpense
                                         ? getRecordReceivableCents(item)
                                         : 0
                                     const paid = isExpense
                                         ? getRecordPaidByMeCents(item)
-                                        : item.effect === '+'
+                                        : effect === '+'
                                             ? own
                                             : 0
                                     const cash = isExpense
                                         ? paid
-                                        : item.effect === '+'
+                                        : effect === '+'
                                             ? own
                                             : 0
                                     return (

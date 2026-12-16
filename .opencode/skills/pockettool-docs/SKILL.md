@@ -9,10 +9,10 @@ description: Mantiene y audita la documentación de PocketTool sin duplicar regl
 
 | Archivo | Límite |
 | --- | ---: |
-| `AGENTS.md` raíz | 8 KB |
+| `AGENTS.md` raíz | 6 KB |
 | `AGENTS.md` de área | 4 KB |
-| `docs/phases.md` | 12 KB |
-| `docs/architecture/*.md` | 12 KB |
+| `docs/phases.md` | 6 KB |
+| `docs/architecture/*.md` | 10 KB |
 | Skills (`.opencode/skills/*/SKILL.md`) | 4 KB |
 | Comandos (`.opencode/commands/*.md`) | 2 KB |
 | Docs no generados ni legacy | 20 KB |
@@ -26,6 +26,8 @@ description: Mantiene y audita la documentación de PocketTool sin duplicar regl
 - **Procedimiento repetible:** skill.
 - **Atajo de invocación:** comando.
 - **Explicación larga o histórica:** `docs/` o `docs/legacy/`.
+- **Diseño y builds:** `design/boardlab/` (BoardLab, skill `pockettool-design`)
+  y PocketDeploy (skill `pockettool-builds`). Penpot queda como archivo histórico.
 - **Estado y fase activa:** `docs/phases.md`.
 - **Esquema:** `docs/schema.md` generado; no editar.
 

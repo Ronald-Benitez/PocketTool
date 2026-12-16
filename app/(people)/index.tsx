@@ -12,8 +12,8 @@ import { useLanguage } from '@/src/lang/LanguageContext';
 import useRecordsStore from '@/src/stores/RecordsStore';
 import { formatMoneyWithSymbol } from '@/src/utils';
 import { PersonStatementModal } from '@/src/components/people/PersonStatementModal';
+import { PersonBalanceSummary } from '@/src/components/people/PersonBalanceSummary';
 import { SettlementForm } from '@/src/components/people/SettlementForm';
-import { FinanceValue } from '@/src/ui/data-display/FinanceValue';
 import { Button } from '@/src/ui/actions/Button';
 import { Badge } from '@/src/ui/data-display/Badge';
 import { SectionCard } from '@/src/ui/data-display/SectionCard';
@@ -26,9 +26,9 @@ import { ConfirmDialog } from '@/src/ui/overlays/Dialog';
 import { InfoHint } from '@/src/ui/overlays/InfoHint';
 import { Modal } from '@/src/ui/overlays/Modal';
 import { AppText } from '@/src/ui/primitives/AppText';
+import { MoneySourceProvider } from '@/src/ui/money';
 import { Screen } from '@/src/ui/primitives/Screen';
 import { Row, Stack } from '@/src/ui/primitives/Stack';
-import { Surface } from '@/src/ui/primitives/Surface';
 import { useTheme } from '@/src/ui/theme/ThemeProvider';
 
 const PeopleScreen = () => {
@@ -211,8 +211,7 @@ const PeopleScreen = () => {
         ) : (
           <Stack gap='md'>
             {people.map((person) => {
-              const statement = statementFor(person);
-              const summary = statement?.summary;
+              const statement = statementFor(person);              const summary = statement?.summary;
               const hasStatement = Boolean(
                 summary &&
                   (summary.purchasePaidByMeCents > 0 ||
@@ -223,8 +222,16 @@ const PeopleScreen = () => {
               );
               const savings = person.id != null ? savingsTotals.get(person.id) : undefined;
               return (
-                <SectionCard
+                <MoneySourceProvider
                   key={person.id}
+                  source={{
+                    kind: 'person',
+                    id: person.id ?? null,
+                    name: person.name,
+                    scope: 'people',
+                  }}
+                >
+                <SectionCard
                   title={person.name}
                   subtitle={person.notes ?? undefined}
                   action={
@@ -243,47 +250,10 @@ const PeopleScreen = () => {
                   <Stack gap='sm'>
 
                     {hasStatement && summary ? (
-                      <Surface variant='muted' padding='md'>
-                        <Stack gap='xs'>
-                          <Row justify='space-between'>
-                            <AppText variant='caption' color='muted'>
-                              {t('shared.paidByYou')}
-                            </AppText>
-                            <AppText weight='600'>
-                              {formatMoneyWithSymbol(summary.paidByMeCents)}
-                            </AppText>
-                          </Row>
-                          <Row justify='space-between'>
-                            <AppText variant='caption' color='muted'>
-                              {t('shared.paidByThem')}
-                            </AppText>
-                            <AppText weight='600'>
-                              {formatMoneyWithSymbol(summary.paidByPersonCents)}
-                            </AppText>
-                          </Row>
-                          <Row justify='space-between' align='center'>
-                            <AppText weight='600'>{t('shared.balance')}</AppText>
-                            <FinanceValue
-                              cents={summary.balanceCents}
-                              size='md'
-                              tone={
-                                summary.balanceCents > 0
-                                  ? 'income'
-                                  : summary.balanceCents < 0
-                                    ? 'expense'
-                                    : 'neutral'
-                              }
-                            />
-                          </Row>
-                          <AppText variant='caption' color='muted'>
-                            {summary.balanceCents > 0
-                              ? t('shared.balanceInYourFavor')
-                              : summary.balanceCents < 0
-                                ? t('shared.balanceInTheirFavor')
-                                : t('shared.settled')}
-                          </AppText>
-                        </Stack>
-                      </Surface>
+                      <PersonBalanceSummary
+                        summary={summary}
+                        personName={person.name}
+                      />
                     ) : null}
 
                     {showSavings && savings ? (
@@ -292,53 +262,83 @@ const PeopleScreen = () => {
                           <AppText variant='caption' color='muted'>
                             {t('shared.savingsContributed')}
                           </AppText>
-                          <AppText weight='600'>
-                            {formatMoneyWithSymbol(savings.contributedCents)}
-                          </AppText>
+                          <MoneySourceProvider
+                            source={{
+                              kind: 'person',
+                              id: person.id ?? null,
+                              name: `${t('shared.savingsContributed')} - ${person.name}`,
+                              scope: 'people',
+                            }}
+                          >
+                            <AppText weight='600'>
+                              {formatMoneyWithSymbol(savings.contributedCents)}
+                            </AppText>
+                          </MoneySourceProvider>
                         </Stack>
                         <Stack gap='xxs' align='flex-end'>
                           <AppText variant='caption' color='muted'>
                             {t('shared.savingsBalance')}
                           </AppText>
-                          <AppText weight='600'>
-                            {formatMoneyWithSymbol(savings.balanceCents)}
-                          </AppText>
+                          <MoneySourceProvider
+                            source={{
+                              kind: 'person',
+                              id: person.id ?? null,
+                              name: `${t('shared.savingsBalance')} - ${person.name}`,
+                              scope: 'people',
+                            }}
+                          >
+                            <AppText weight='600'>
+                              {formatMoneyWithSymbol(savings.balanceCents)}
+                            </AppText>
+                          </MoneySourceProvider>
                         </Stack>
                       </Row>
                     ) : null}
 
-                    <Row gap='sm' wrap>
-                      {summary && summary.entryCount > 0 ? (
-                        <Button
-                          label={t('shared.movements')}
-                          size='sm'
-                          variant='ghost'
-                          onPress={() => setLedgerPerson(person)}
-                        />
+                    <Stack gap='sm'>
+                      {summary &&
+                      (summary.entryCount > 0 || summary.balanceCents !== 0) ? (
+                        <Row gap='sm'>
+                          {summary.entryCount > 0 ? (
+                            <Button
+                              label={t('shared.movements')}
+                              size='sm'
+                              variant='ghost'
+                              onPress={() => setLedgerPerson(person)}
+                              style={{ flex: 1 }}
+                            />
+                          ) : null}
+                          {summary.balanceCents !== 0 ? (
+                            <Button
+                              label={t('shared.registerPayment')}
+                              size='sm'
+                              variant='outline'
+                              onPress={() => setSettlementPerson(person)}
+                              style={{ flex: 1 }}
+                            />
+                          ) : null}
+                        </Row>
                       ) : null}
-                      {summary && summary.balanceCents !== 0 ? (
+                      <Row gap='sm'>
                         <Button
-                          label={t('shared.registerPayment')}
+                          label={t('shared.edit')}
                           size='sm'
                           variant='outline'
-                          onPress={() => setSettlementPerson(person)}
+                          onPress={() => openEdit(person)}
+                          style={{ flex: 1 }}
                         />
-                      ) : null}
-                      <Button
-                        label={t('shared.edit')}
-                        size='sm'
-                        variant='outline'
-                        onPress={() => openEdit(person)}
-                      />
-                      <Button
-                        label={t('delete')}
-                        size='sm'
-                        variant='danger'
-                        onPress={() => setDeleting(person)}
-                      />
-                    </Row>
+                        <Button
+                          label={t('delete')}
+                          size='sm'
+                          variant='danger'
+                          onPress={() => setDeleting(person)}
+                          style={{ flex: 1 }}
+                        />
+                      </Row>
+                    </Stack>
                   </Stack>
                 </SectionCard>
+                </MoneySourceProvider>
               );
             })}
           </Stack>
@@ -419,7 +419,6 @@ const PeopleScreen = () => {
             ? statements.get(settlementPerson.id)?.summary.balanceCents ?? 0
             : 0
         }
-        defaultGroupId={group?.id ?? null}
         onClose={() => setSettlementPerson(null)}
         onSaved={() => {
           setRefreshKey((value) => value + 1);

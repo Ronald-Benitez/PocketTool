@@ -1,0 +1,1036 @@
+{
+  "schema": 2,
+  "id": "21i-comparacion-combustible",
+  "title": "21i · Combustible · Comparación",
+  "page": "main",
+  "size": {
+    "w": 411,
+    "h": 940
+  },
+  "root": {
+    "id": "root",
+    "name": "root",
+    "type": "frame",
+    "x": 0,
+    "y": 0,
+    "w": 411,
+    "h": 940,
+    "style": {
+      "fill": "c-ffffff"
+    },
+    "children": [
+      {
+        "id": "cmp.time",
+        "name": "status.time",
+        "type": "text",
+        "x": 18,
+        "y": 6,
+        "w": 34,
+        "h": 16,
+        "text": "7:40",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-11-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "cmp.signal",
+        "name": "signal_cellular_alt",
+        "type": "icon",
+        "x": 307,
+        "y": 5,
+        "w": 16,
+        "h": 16,
+        "style": {
+          "color": "c-1f2933"
+        }
+      },
+      {
+        "id": "cmp.wifi",
+        "name": "wifi",
+        "type": "icon",
+        "x": 327,
+        "y": 5,
+        "w": 16,
+        "h": 16,
+        "style": {
+          "color": "c-1f2933"
+        }
+      },
+      {
+        "id": "cmp.battery",
+        "name": "battery_full",
+        "type": "icon",
+        "x": 347,
+        "y": 5,
+        "w": 16,
+        "h": 16,
+        "style": {
+          "color": "c-1f2933"
+        }
+      },
+      {
+        "id": "cmp.header",
+        "name": "header.bg",
+        "type": "frame",
+        "x": 0,
+        "y": 24,
+        "w": 411,
+        "h": 56,
+        "style": {
+          "fill": "c-ffffff"
+        },
+        "children": [
+          {
+            "id": "cmp.close",
+            "name": "close",
+            "type": "icon",
+            "x": 16,
+            "y": 16,
+            "w": 24,
+            "h": 24,
+            "style": {
+              "color": "c-1f2933"
+            }
+          },
+          {
+            "id": "cmp.title",
+            "name": "header.title",
+            "type": "text",
+            "x": 60,
+            "y": 15,
+            "w": 260,
+            "h": 30,
+            "text": "Comparación de combustible",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-20-700",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "cmp.divider",
+        "name": "header.divider",
+        "type": "rect",
+        "x": 0,
+        "y": 80,
+        "w": 411,
+        "h": 1,
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "cmp.hint",
+        "name": "cmp.hint",
+        "type": "text",
+        "x": 16,
+        "y": 96,
+        "w": 379,
+        "h": 34,
+        "text": "Compara dos periodos y arma tu propio escenario cambiando el origen de cada dato.",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-12-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "cmp.table",
+        "name": "cmp.table",
+        "type": "frame",
+        "x": 16,
+        "y": 142,
+        "w": 379,
+        "h": 200,
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 20
+        },
+        "children": [
+          {
+            "id": "cmp.table.title",
+            "name": "table.title",
+            "type": "text",
+            "x": 16,
+            "y": 14,
+            "w": 290,
+            "h": 22,
+            "text": "Periodos",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-15-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "cmp.table.metric",
+            "name": "table.metric",
+            "type": "text",
+            "x": 16,
+            "y": 44,
+            "w": 120,
+            "h": 16,
+            "text": "Métrica",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-10-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "cmp.table.a",
+            "name": "table.a",
+            "type": "text",
+            "x": 150,
+            "y": 44,
+            "w": 100,
+            "h": 16,
+            "text": "A · 28 oct",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-10-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "cmp.table.b",
+            "name": "table.b",
+            "type": "text",
+            "x": 262,
+            "y": 44,
+            "w": 100,
+            "h": 16,
+            "text": "B · 28 nov",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-10-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "cmp.table.r0.label",
+            "name": "table.r0.label",
+            "type": "text",
+            "x": 16,
+            "y": 70,
+            "w": 120,
+            "h": 16,
+            "text": "Distancia",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-10-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "cmp.table.r1.label",
+            "name": "table.r1.label",
+            "type": "text",
+            "x": 16,
+            "y": 94,
+            "w": 120,
+            "h": 16,
+            "text": "Consumo",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-10-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "cmp.table.r2.label",
+            "name": "table.r2.label",
+            "type": "text",
+            "x": 16,
+            "y": 118,
+            "w": 120,
+            "h": 16,
+            "text": "Precio",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-10-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "cmp.table.r3.label",
+            "name": "table.r3.label",
+            "type": "text",
+            "x": 16,
+            "y": 142,
+            "w": 120,
+            "h": 16,
+            "text": "Costo total",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-10-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "cmp.table.r4.label",
+            "name": "table.r4.label",
+            "type": "text",
+            "x": 16,
+            "y": 166,
+            "w": 120,
+            "h": 16,
+            "text": "Costo / km",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-10-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "cmp.table.r0.a",
+            "name": "table.r0.a",
+            "type": "text",
+            "x": 150,
+            "y": 70,
+            "w": 100,
+            "h": 16,
+            "text": "420 km",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-10-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "cmp.table.r1.a",
+            "name": "table.r1.a",
+            "type": "text",
+            "x": 150,
+            "y": 94,
+            "w": 100,
+            "h": 16,
+            "text": "14.2 km/L",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-10-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "cmp.table.r2.a",
+            "name": "table.r2.a",
+            "type": "text",
+            "x": 150,
+            "y": 118,
+            "w": 100,
+            "h": 16,
+            "text": "$24.10 /L",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-10-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "cmp.table.r3.a",
+            "name": "table.r3.a",
+            "type": "text",
+            "x": 150,
+            "y": 142,
+            "w": 100,
+            "h": 16,
+            "text": "$712.60",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-10-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "cmp.table.r4.a",
+            "name": "table.r4.a",
+            "type": "text",
+            "x": 150,
+            "y": 166,
+            "w": 100,
+            "h": 16,
+            "text": "$1.70",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-10-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "cmp.table.r0.b",
+            "name": "table.r0.b",
+            "type": "text",
+            "x": 262,
+            "y": 70,
+            "w": 100,
+            "h": 16,
+            "text": "380 km",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-10-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "cmp.table.r1.b",
+            "name": "table.r1.b",
+            "type": "text",
+            "x": 262,
+            "y": 94,
+            "w": 100,
+            "h": 16,
+            "text": "15.8 km/L",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-10-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "cmp.table.r2.b",
+            "name": "table.r2.b",
+            "type": "text",
+            "x": 262,
+            "y": 118,
+            "w": 100,
+            "h": 16,
+            "text": "$25.40 /L",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-10-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "cmp.table.r3.b",
+            "name": "table.r3.b",
+            "type": "text",
+            "x": 262,
+            "y": 142,
+            "w": 100,
+            "h": 16,
+            "text": "$610.20",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-10-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "cmp.table.r4.b",
+            "name": "table.r4.b",
+            "type": "text",
+            "x": 262,
+            "y": 166,
+            "w": 100,
+            "h": 16,
+            "text": "$1.61",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-10-400",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "cmp.presets",
+        "name": "cmp.presets",
+        "type": "frame",
+        "x": 16,
+        "y": 358,
+        "w": 379,
+        "h": 150,
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 20
+        },
+        "children": [
+          {
+            "id": "cmp.presets.title",
+            "name": "presets.title",
+            "type": "text",
+            "x": 16,
+            "y": 14,
+            "w": 290,
+            "h": 22,
+            "text": "Escenario rápido",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-15-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "cmp.presets.subtitle",
+            "name": "presets.subtitle",
+            "type": "text",
+            "x": 16,
+            "y": 40,
+            "w": 290,
+            "h": 16,
+            "text": "Preguntas puntuales con un toque",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-10-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "cmp.preset.distance",
+            "name": "cmp.preset.distance",
+            "type": "frame",
+            "x": 16,
+            "y": 64,
+            "w": 170,
+            "h": 32,
+            "style": {
+              "fill": "c-45adbf",
+              "radius": 16
+            },
+            "children": [
+              {
+                "id": "cmp.preset.distance.label",
+                "name": "cmp.preset.distance.label",
+                "type": "text",
+                "x": 12,
+                "y": 7,
+                "w": 146,
+                "h": 15,
+                "text": "Misma distancia",
+                "style": {
+                  "color": "c-ffffff",
+                  "font": "f-roboto-10-400",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "cmp.preset.consumption",
+            "name": "cmp.preset.consumption",
+            "type": "frame",
+            "x": 194,
+            "y": 64,
+            "w": 170,
+            "h": 32,
+            "style": {
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 16
+            },
+            "children": [
+              {
+                "id": "cmp.preset.consumption.label",
+                "name": "cmp.preset.consumption.label",
+                "type": "text",
+                "x": 12,
+                "y": 7,
+                "w": 146,
+                "h": 15,
+                "text": "Mismo consumo",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-10-400",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "cmp.preset.spend",
+            "name": "cmp.preset.spend",
+            "type": "frame",
+            "x": 16,
+            "y": 104,
+            "w": 170,
+            "h": 32,
+            "style": {
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 16
+            },
+            "children": [
+              {
+                "id": "cmp.preset.spend.label",
+                "name": "cmp.preset.spend.label",
+                "type": "text",
+                "x": 12,
+                "y": 7,
+                "w": 146,
+                "h": 15,
+                "text": "Mismo gasto",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-10-400",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "cmp.preset.mixed",
+            "name": "cmp.preset.mixed",
+            "type": "frame",
+            "x": 194,
+            "y": 104,
+            "w": 170,
+            "h": 32,
+            "style": {
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 16
+            },
+            "children": [
+              {
+                "id": "cmp.preset.mixed.label",
+                "name": "cmp.preset.mixed.label",
+                "type": "text",
+                "x": 12,
+                "y": 7,
+                "w": 146,
+                "h": 15,
+                "text": "Distancia A · consumo B",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-10-400",
+                  "align": "left"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cmp.builder",
+        "name": "cmp.builder",
+        "type": "frame",
+        "x": 16,
+        "y": 514,
+        "w": 379,
+        "h": 330,
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 20
+        },
+        "children": [
+          {
+            "id": "cmp.builder.title",
+            "name": "builder.title",
+            "type": "text",
+            "x": 16,
+            "y": 14,
+            "w": 290,
+            "h": 22,
+            "text": "Constructor",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-15-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "cmp.builder.subtitle",
+            "name": "builder.subtitle",
+            "type": "text",
+            "x": 16,
+            "y": 40,
+            "w": 290,
+            "h": 16,
+            "text": "Elige de dónde sale cada dato",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-10-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "cmp.distance.label",
+            "name": "distance.label",
+            "type": "text",
+            "x": 16,
+            "y": 79,
+            "w": 74,
+            "h": 18,
+            "text": "Distancia",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-11-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "cmp.distance.field",
+            "name": "distance.field",
+            "type": "frame",
+            "x": 94,
+            "y": 68,
+            "w": 190,
+            "h": 40,
+            "style": {
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 10
+            },
+            "children": [
+              {
+                "id": "cmp.distance.value",
+                "name": "distance.value",
+                "type": "text",
+                "x": 12,
+                "y": 10,
+                "w": 140,
+                "h": 20,
+                "text": "30,000 km",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-12-400",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "cmp.distance.chevron",
+                "name": "expand_more",
+                "type": "icon",
+                "x": 160,
+                "y": 11,
+                "w": 18,
+                "h": 18,
+                "style": {
+                  "color": "c-6b7280"
+                }
+              }
+            ]
+          },
+          {
+            "id": "cmp.distance.source",
+            "name": "distance.source",
+            "type": "frame",
+            "x": 292,
+            "y": 68,
+            "w": 71,
+            "h": 40,
+            "style": {
+              "fill": "c-eff5f5",
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 10
+            },
+            "children": [
+              {
+                "id": "cmp.distance.source.label",
+                "name": "distance.source.label",
+                "type": "text",
+                "x": 0,
+                "y": 11,
+                "w": 71,
+                "h": 18,
+                "text": "A",
+                "style": {
+                  "color": "c-45adbf",
+                  "font": "f-roboto-11-600",
+                  "align": "center"
+                }
+              }
+            ]
+          },
+          {
+            "id": "cmp.consumption.label",
+            "name": "consumption.label",
+            "type": "text",
+            "x": 16,
+            "y": 139,
+            "w": 74,
+            "h": 18,
+            "text": "Consumo",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-11-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "cmp.consumption.field",
+            "name": "consumption.field",
+            "type": "frame",
+            "x": 94,
+            "y": 128,
+            "w": 190,
+            "h": 40,
+            "style": {
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 10
+            },
+            "children": [
+              {
+                "id": "cmp.consumption.value",
+                "name": "consumption.value",
+                "type": "text",
+                "x": 12,
+                "y": 10,
+                "w": 140,
+                "h": 20,
+                "text": "32 mi/gal",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-12-400",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "cmp.consumption.chevron",
+                "name": "expand_more",
+                "type": "icon",
+                "x": 160,
+                "y": 11,
+                "w": 18,
+                "h": 18,
+                "style": {
+                  "color": "c-6b7280"
+                }
+              }
+            ]
+          },
+          {
+            "id": "cmp.consumption.source",
+            "name": "consumption.source",
+            "type": "frame",
+            "x": 292,
+            "y": 128,
+            "w": 71,
+            "h": 40,
+            "style": {
+              "fill": "c-eff5f5",
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 10
+            },
+            "children": [
+              {
+                "id": "cmp.consumption.source.label",
+                "name": "consumption.source.label",
+                "type": "text",
+                "x": 0,
+                "y": 11,
+                "w": 71,
+                "h": 18,
+                "text": "B",
+                "style": {
+                  "color": "c-45adbf",
+                  "font": "f-roboto-11-600",
+                  "align": "center"
+                }
+              }
+            ]
+          },
+          {
+            "id": "cmp.price.label",
+            "name": "price.label",
+            "type": "text",
+            "x": 16,
+            "y": 199,
+            "w": 74,
+            "h": 18,
+            "text": "Precio",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-11-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "cmp.price.field",
+            "name": "price.field",
+            "type": "frame",
+            "x": 94,
+            "y": 188,
+            "w": 190,
+            "h": 40,
+            "style": {
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 10
+            },
+            "children": [
+              {
+                "id": "cmp.price.value",
+                "name": "price.value",
+                "type": "text",
+                "x": 12,
+                "y": 10,
+                "w": 140,
+                "h": 20,
+                "text": "$4.20 /gal",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-12-400",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "cmp.price.chevron",
+                "name": "expand_more",
+                "type": "icon",
+                "x": 160,
+                "y": 11,
+                "w": 18,
+                "h": 18,
+                "style": {
+                  "color": "c-6b7280"
+                }
+              }
+            ]
+          },
+          {
+            "id": "cmp.price.source",
+            "name": "price.source",
+            "type": "frame",
+            "x": 292,
+            "y": 188,
+            "w": 71,
+            "h": 40,
+            "style": {
+              "fill": "c-eff5f5",
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 10
+            },
+            "children": [
+              {
+                "id": "cmp.price.source.label",
+                "name": "price.source.label",
+                "type": "text",
+                "x": 0,
+                "y": 11,
+                "w": 71,
+                "h": 18,
+                "text": "Manual",
+                "style": {
+                  "color": "c-45adbf",
+                  "font": "f-roboto-11-600",
+                  "align": "center"
+                }
+              }
+            ]
+          },
+          {
+            "id": "cmp.result",
+            "name": "result",
+            "type": "frame",
+            "x": 16,
+            "y": 244,
+            "w": 347,
+            "h": 70,
+            "style": {
+              "fill": "c-f9f9f9",
+              "radius": 12
+            },
+            "children": [
+              {
+                "id": "cmp.result.title",
+                "name": "result.title",
+                "type": "text",
+                "x": 12,
+                "y": 8,
+                "w": 200,
+                "h": 18,
+                "text": "Resultado",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-12-600",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "cmp.result.cost",
+                "name": "result.cost",
+                "type": "text",
+                "x": 12,
+                "y": 28,
+                "w": 200,
+                "h": 18,
+                "text": "Costo estimado: $118.40",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-12-600",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "cmp.result.diff",
+                "name": "result.diff",
+                "type": "text",
+                "x": 12,
+                "y": 46,
+                "w": 300,
+                "h": 16,
+                "text": "Diferencia: -$6.20 vs A",
+                "style": {
+                  "color": "c-2bc281",
+                  "font": "f-roboto-10-400",
+                  "align": "left"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cmp.footer",
+        "name": "cmp.footer",
+        "type": "frame",
+        "x": 16,
+        "y": 860,
+        "w": 379,
+        "h": 44,
+        "style": {
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 12
+        },
+        "children": [
+          {
+            "id": "cmp.footer.label",
+            "name": "footer.label",
+            "type": "text",
+            "x": 0,
+            "y": 12,
+            "w": 379,
+            "h": 20,
+            "text": "Cerrar",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-12-600",
+              "align": "center"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "interactions": [
+    {
+      "from": "cmp.close",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "cmp.footer",
+      "trigger": "click",
+      "action": "close-overlay"
+    }
+  ],
+  "rev": 3
+}

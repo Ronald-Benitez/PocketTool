@@ -14,6 +14,10 @@ describe('feature routes', () => {
       feature: 'budget',
       redirect: '/',
     });
+    expect(resolveRouteFeature(['(ai)'])).toEqual({
+      feature: 'ai',
+      redirect: '/',
+    });
   });
 
   it('maps the financings tab inside commitments', () => {

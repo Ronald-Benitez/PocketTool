@@ -1,5 +1,9 @@
 import { buildFuelMetrics } from './units';
-import { analyzeFuelEntries, groupFuelSegments } from './fuel';
+import {
+  analyzeFuelEntries,
+  groupFuelSegments,
+  segmentCostCents,
+} from './fuel';
 import type {
   FuelEntryLike,
   FuelMetrics,
@@ -58,13 +62,13 @@ type Bucket = {
   completedSegments: number;
 };
 
-const calendarPeriod = (date: number) => {
+const calendarPeriod = (date: number, language: string) => {
   const value = new Date(date);
   const year = value.getFullYear();
   const month = value.getMonth();
   return {
     key: `calendar-${year}-${month}`,
-    label: value.toLocaleDateString(undefined, {
+    label: value.toLocaleDateString(language, {
       month: 'short',
       year: 'numeric',
     }),
@@ -100,10 +104,11 @@ const periodFor = (
   groupId: number | null | undefined,
   mode: VehicleHistoryMode,
   groups: Map<number, VehicleGroupLike>,
-  unlinkedLabel: string
+  unlinkedLabel: string,
+  language: string
 ) =>
   mode === 'calendar'
-    ? calendarPeriod(date)
+    ? calendarPeriod(date, language)
     : groupPeriod(groupId, groups, unlinkedLabel);
 
 const bucketFor = (
@@ -135,7 +140,8 @@ export const buildFuelHistory = (
   entries: VehicleFuelHistoryEntry[],
   mode: VehicleHistoryMode,
   groups: VehicleGroupLike[],
-  unlinkedLabel: string
+  unlinkedLabel: string,
+  language = 'en'
 ): FuelPeriodSummary[] => {
   const groupMap = groupMapOf(groups);
   const buckets = new Map<string, Bucket>();
@@ -146,7 +152,8 @@ export const buildFuelHistory = (
       entry.record_group_id,
       mode,
       groupMap,
-      unlinkedLabel
+      unlinkedLabel,
+      language
     );
     const bucket = bucketFor(
       buckets,
@@ -164,7 +171,8 @@ export const buildFuelHistory = (
       (analysis.entry as VehicleFuelHistoryEntry).record_group_id,
       mode,
       groupMap,
-      unlinkedLabel
+      unlinkedLabel,
+      language
     );
     const bucket = bucketFor(
       buckets,
@@ -185,7 +193,8 @@ export const buildFuelHistory = (
       (segment.endEntry as VehicleFuelHistoryEntry).record_group_id,
       mode,
       groupMap,
-      unlinkedLabel
+      unlinkedLabel,
+      language
     );
     const bucket = bucketFor(
       buckets,
@@ -195,9 +204,7 @@ export const buildFuelHistory = (
     );
     bucket.segmentDistanceKm += segment.metrics.distanceKm;
     bucket.segmentVolumeL += segment.metrics.volumeL;
-    bucket.segmentCostCents += segment.metrics.pricePerL
-      ? segment.metrics.pricePerL * segment.metrics.volumeL * 100
-      : 0;
+    bucket.segmentCostCents += segmentCostCents(segment);
     bucket.completedSegments += 1;
   }
 
@@ -237,7 +244,8 @@ export const buildMaintenanceHistory = (
   entries: VehicleMaintenanceHistoryEntry[],
   mode: VehicleHistoryMode,
   groups: VehicleGroupLike[],
-  unlinkedLabel: string
+  unlinkedLabel: string,
+  language = 'en'
 ): MaintenancePeriodSummary[] => {
   const groupMap = groupMapOf(groups);
   const buckets = new Map<
@@ -251,7 +259,8 @@ export const buildMaintenanceHistory = (
       entry.record_group_id,
       mode,
       groupMap,
-      unlinkedLabel
+      unlinkedLabel,
+      language
     );
     const current = buckets.get(period.key) ?? {
       key: period.key,

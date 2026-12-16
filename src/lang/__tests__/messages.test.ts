@@ -39,4 +39,24 @@ describe('translations', () => {
     expect(Object.values(en.months)).toHaveLength(12);
     expect(Object.values(es.months)).toHaveLength(12);
   });
+
+  it('localizes selector defaults and record titles', () => {
+    expect(translate('es', 'selectPlaceholder')).toBe('Selecciona una opción');
+    expect(translate('es', 'noOptions')).toBe('No hay opciones disponibles');
+    expect(translate('es', 'item.add')).toBe('Crear registro');
+    expect(translate('en', 'item.edit')).toBe('Edit record');
+  });
+
+  it('keeps shopping plurals for singular and plural counts', () => {
+    expect(translate('es', 'shopping.list.itemsOne', { count: 1 })).toBe(
+      '1 artículo'
+    );
+    expect(translate('es', 'shopping.list.itemsOther', { count: 0 })).toBe(
+      '0 artículos'
+    );
+    expect(translate('es', 'shopping.list.checkedOne', {
+      checked: 1,
+      total: 1,
+    })).toBe('1 de 1 marcado');
+  });
 });

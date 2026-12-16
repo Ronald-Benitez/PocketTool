@@ -5,6 +5,7 @@ import useRecordsStore from '@/src/stores/RecordsStore';
 import { useResumesStore } from '@/src/stores/ResumesStore';
 import { StatTile } from '@/src/ui/data-display/StatTile';
 import { SummaryBlock } from '@/src/ui/data-display/SummaryBlock';
+import { MoneySourceProvider } from '@/src/ui/money';
 import { Row, Stack } from '@/src/ui/primitives/Stack';
 import { useTheme } from '@/src/ui/theme/ThemeProvider';
 
@@ -16,30 +17,54 @@ export const DashboardSummaryBlock = () => {
 
   return (
     <Stack gap='md'>
-      <SummaryBlock
-        label={t('resume.consumptionBalance')}
-        cents={balance}
-        size='xl'
-        labelVariant='subtitle'
-        valueColorOverride={colors.text}
-        accentColor={colors.primary}
-      />
+      <MoneySourceProvider
+        source={{
+          kind: 'summary',
+          name: t('resume.consumptionBalance'),
+          scope: 'dashboard',
+        }}
+      >
+        <SummaryBlock
+          label={t('resume.consumptionBalance')}
+          cents={balance}
+          size='xl'
+          labelVariant='subtitle'
+          valueColorOverride={colors.text}
+          accentColor={colors.primary}
+        />
+      </MoneySourceProvider>
       <Row gap='md'>
-        <StatTile
-          label={t('resume.cashBalance')}
-          cents={cashBalance}
-          size='sm'
-          valueColor={colors.text}
-          style={{ flex: 1 }}
-        />
-        <StatTile
-          label={t('resume.goal')}
-          cents={group?.goal}
-          size='sm'
-          valueColor={colors.text}
-          accentColor={colors.goal}
-          style={{ flex: 1 }}
-        />
+        <MoneySourceProvider
+          source={{
+            kind: 'summary',
+            name: t('resume.cashBalance'),
+            scope: 'dashboard',
+          }}
+        >
+          <StatTile
+            label={t('resume.cashBalance')}
+            cents={cashBalance}
+            size='sm'
+            valueColor={colors.text}
+            style={{ flex: 1 }}
+          />
+        </MoneySourceProvider>
+        <MoneySourceProvider
+          source={{
+            kind: 'summary',
+            name: t('resume.goal'),
+            scope: 'dashboard',
+          }}
+        >
+          <StatTile
+            label={t('resume.goal')}
+            cents={group?.goal}
+            size='sm'
+            valueColor={colors.text}
+            accentColor={colors.goal}
+            style={{ flex: 1 }}
+          />
+        </MoneySourceProvider>
       </Row>
     </Stack>
   );

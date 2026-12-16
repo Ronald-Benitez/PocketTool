@@ -1,0 +1,718 @@
+{
+  "schema": 2,
+  "id": "26e-importar",
+  "title": "26e · Importar",
+  "page": "main",
+  "size": {
+    "w": 411,
+    "h": 720
+  },
+  "root": {
+    "id": "root",
+    "name": "26e · Importar",
+    "type": "frame",
+    "x": 0,
+    "y": 0,
+    "w": 411,
+    "h": 720,
+    "style": {
+      "fill": "c-ffffff"
+    },
+    "children": [
+      {
+        "id": "n1",
+        "name": "status.time",
+        "x": 18,
+        "y": 6,
+        "w": 40,
+        "h": 16,
+        "type": "text",
+        "text": "7:40",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-11-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n2",
+        "name": "signal_cellular_alt",
+        "type": "icon",
+        "x": 307,
+        "y": 5,
+        "w": 16,
+        "h": 16,
+        "style": {
+          "color": "c-1f2933"
+        }
+      },
+      {
+        "id": "n3",
+        "name": "wifi",
+        "type": "icon",
+        "x": 327,
+        "y": 5,
+        "w": 16,
+        "h": 16,
+        "style": {
+          "color": "c-1f2933"
+        }
+      },
+      {
+        "id": "n4",
+        "name": "battery_full",
+        "type": "icon",
+        "x": 347,
+        "y": 5,
+        "w": 16,
+        "h": 16,
+        "style": {
+          "color": "c-1f2933"
+        }
+      },
+      {
+        "id": "n5",
+        "name": "header.bg",
+        "x": 0,
+        "y": 24,
+        "w": 411,
+        "h": 56,
+        "type": "frame",
+        "style": {
+          "fill": "c-ffffff"
+        },
+        "children": [
+          {
+            "id": "n6",
+            "name": "menu",
+            "type": "icon",
+            "x": 16,
+            "y": 16,
+            "w": 24,
+            "h": 24,
+            "style": {
+              "color": "c-1f2933"
+            }
+          },
+          {
+            "id": "n7",
+            "name": "header.title",
+            "x": 60,
+            "y": 14,
+            "w": 150,
+            "h": 30,
+            "type": "text",
+            "text": "Importar",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-20-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n9",
+            "name": "group.pill",
+            "x": 222,
+            "y": 16,
+            "w": 173,
+            "h": 40,
+            "type": "frame",
+            "style": {
+              "fill": "c-f9f9f9",
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 20
+            },
+            "children": [
+              {
+                "id": "n10",
+                "name": "folder",
+                "type": "icon",
+                "x": 10,
+                "y": 11,
+                "w": 18,
+                "h": 18,
+                "style": {
+                  "color": "c-45adbf"
+                }
+              },
+              {
+                "id": "n11",
+                "name": "group.name",
+                "x": 32,
+                "y": 5,
+                "w": 115,
+                "h": 16,
+                "type": "text",
+                "text": "Diciembre 2026",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-11-600",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "n12",
+                "name": "group.period",
+                "x": 32,
+                "y": 21,
+                "w": 115,
+                "h": 14,
+                "type": "text",
+                "text": "12 · 2026",
+                "style": {
+                  "color": "c-6b7280",
+                  "font": "f-roboto-9-400",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "n13",
+                "name": "expand_more",
+                "type": "icon",
+                "x": 151,
+                "y": 11,
+                "w": 16,
+                "h": 16,
+                "style": {
+                  "color": "c-6b7280"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "n8",
+        "name": "header.divider",
+        "x": 0,
+        "y": 80,
+        "w": 411,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "n14",
+        "name": "import.title",
+        "x": 16,
+        "y": 110,
+        "w": 300,
+        "h": 24,
+        "type": "text",
+        "text": "Importa datos de una IA",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-20-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n15",
+        "name": "import.subtitle",
+        "x": 16,
+        "y": 138,
+        "w": 340,
+        "h": 18,
+        "type": "text",
+        "text": "Pega el JSON o elige un archivo.",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-11-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n16",
+        "name": "import.input.card",
+        "x": 16,
+        "y": 164,
+        "w": 379,
+        "h": 200,
+        "type": "frame",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 20
+        },
+        "children": [
+          {
+            "id": "n17",
+            "name": "import.input.label",
+            "x": 16,
+            "y": 14,
+            "w": 250,
+            "h": 16,
+            "type": "text",
+            "text": "JSON o Markdown",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-11-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n18",
+            "name": "import.input.area",
+            "x": 16,
+            "y": 36,
+            "w": 347,
+            "h": 130,
+            "type": "frame",
+            "style": {
+              "fill": "c-ffffff",
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 12
+            },
+            "children": [
+              {
+                "id": "n19",
+                "name": "data_object",
+                "type": "icon",
+                "x": 12,
+                "y": 14,
+                "w": 20,
+                "h": 20,
+                "style": {
+                  "color": "c-45adbf"
+                }
+              },
+              {
+                "id": "n20",
+                "name": "import.input.placeholder",
+                "x": 40,
+                "y": 12,
+                "w": 280,
+                "h": 60,
+                "type": "text",
+                "text": "Pega aquí el JSON de pockettool-ai…",
+                "style": {
+                  "color": "c-6b7280",
+                  "font": "f-roboto-11-400",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n21",
+            "name": "import.input.count",
+            "x": 284,
+            "y": 170,
+            "w": 79,
+            "h": 14,
+            "type": "text",
+            "text": "0 / 5 MB",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-9-400",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n22",
+        "name": "import.file.bg",
+        "x": 16,
+        "y": 384,
+        "w": 379,
+        "h": 48,
+        "type": "frame",
+        "style": {
+          "stroke": "c-45adbf",
+          "strokeWidth": 1,
+          "radius": 12
+        },
+        "children": [
+          {
+            "id": "n23",
+            "name": "folder_open",
+            "type": "icon",
+            "x": 16,
+            "y": 14,
+            "w": 20,
+            "h": 20,
+            "style": {
+              "color": "c-45adbf"
+            }
+          },
+          {
+            "id": "n24",
+            "name": "import.file.label",
+            "x": 46,
+            "y": 16,
+            "w": 300,
+            "h": 20,
+            "type": "text",
+            "text": "Elegir archivo",
+            "style": {
+              "color": "c-45adbf",
+              "font": "f-roboto-13-600",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n25",
+        "name": "import.clip.bg",
+        "x": 16,
+        "y": 440,
+        "w": 379,
+        "h": 48,
+        "type": "frame",
+        "style": {
+          "stroke": "c-45adbf",
+          "strokeWidth": 1,
+          "radius": 12
+        },
+        "children": [
+          {
+            "id": "n26",
+            "name": "content_paste",
+            "type": "icon",
+            "x": 16,
+            "y": 14,
+            "w": 20,
+            "h": 20,
+            "style": {
+              "color": "c-45adbf"
+            }
+          },
+          {
+            "id": "n27",
+            "name": "import.clip.label",
+            "x": 46,
+            "y": 16,
+            "w": 300,
+            "h": 20,
+            "type": "text",
+            "text": "Pegar del portapapeles",
+            "style": {
+              "color": "c-45adbf",
+              "font": "f-roboto-13-600",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n28",
+        "name": "import.hint.bg",
+        "x": 16,
+        "y": 504,
+        "w": 379,
+        "h": 64,
+        "type": "frame",
+        "style": {
+          "fill": "c-e6f4f8",
+          "stroke": "c-007a9e",
+          "strokeWidth": 1,
+          "radius": 12
+        },
+        "children": [
+          {
+            "id": "n29",
+            "name": "info",
+            "type": "icon",
+            "x": 12,
+            "y": 12,
+            "w": 18,
+            "h": 18,
+            "style": {
+              "color": "c-007a9e"
+            }
+          },
+          {
+            "id": "n30",
+            "name": "import.hint.text",
+            "x": 38,
+            "y": 10,
+            "w": 329,
+            "h": 48,
+            "type": "text",
+            "text": "Formatos aceptados: .json, .md y .txt. Se usa el primer bloque json.",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-10-400",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n31",
+        "name": "import.validate.bg",
+        "x": 16,
+        "y": 592,
+        "w": 379,
+        "h": 48,
+        "type": "frame",
+        "style": {
+          "fill": "c-45adbf",
+          "radius": 12
+        },
+        "children": [
+          {
+            "id": "n32",
+            "name": "import.validate.label",
+            "x": 8,
+            "y": 15,
+            "w": 363,
+            "h": 18,
+            "type": "text",
+            "text": "Validar y revisar",
+            "style": {
+              "color": "c-0f172a",
+              "font": "f-roboto-14-600",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n33",
+        "name": "import.validate.hit",
+        "x": 16,
+        "y": 592,
+        "w": 379,
+        "h": 48,
+        "type": "rect",
+        "style": {
+          "fill": "c-ffffff",
+          "radius": 12,
+          "fillOpacity": 0.01
+        }
+      },
+      {
+        "id": "n34",
+        "name": "tabbar.bg",
+        "x": 0,
+        "y": 656,
+        "w": 411,
+        "h": 64,
+        "type": "frame",
+        "style": {
+          "fill": "c-ffffff"
+        },
+        "children": [
+          {
+            "id": "n35",
+            "name": "tabbar.border",
+            "x": 0,
+            "y": 0,
+            "w": 411,
+            "h": 1,
+            "type": "rect",
+            "style": {
+              "fill": "c-e5e7eb"
+            }
+          },
+          {
+            "id": "n36",
+            "name": "ios_share",
+            "type": "icon",
+            "x": 56.5,
+            "y": 10,
+            "w": 24,
+            "h": 24,
+            "style": {
+              "color": "c-6b7280"
+            }
+          },
+          {
+            "id": "n37",
+            "name": "tab.export.label",
+            "x": 34.5,
+            "y": 38,
+            "w": 68,
+            "h": 14,
+            "type": "text",
+            "text": "Exportar",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-10-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n38",
+            "name": "file_download",
+            "type": "icon",
+            "x": 193.5,
+            "y": 10,
+            "w": 24,
+            "h": 24,
+            "style": {
+              "color": "c-45adbf"
+            }
+          },
+          {
+            "id": "n39",
+            "name": "tab.import.label",
+            "x": 171.5,
+            "y": 38,
+            "w": 68,
+            "h": 14,
+            "type": "text",
+            "text": "Importar",
+            "style": {
+              "color": "c-45adbf",
+              "font": "f-roboto-10-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n40",
+            "name": "smart_toy",
+            "type": "icon",
+            "x": 330.5,
+            "y": 10,
+            "w": 24,
+            "h": 24,
+            "style": {
+              "color": "c-6b7280"
+            }
+          },
+          {
+            "id": "n41",
+            "name": "tab.agent.label",
+            "x": 308.5,
+            "y": 38,
+            "w": 68,
+            "h": 14,
+            "type": "text",
+            "text": "Agente",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-10-600",
+              "align": "left"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "interactions": [
+    {
+      "from": "n6",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "11-drawer"
+    },
+    {
+      "from": "n9",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n10",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n11",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n12",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n13",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n18",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26f-importar-validando"
+    },
+    {
+      "from": "n22",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26f-importar-validando"
+    },
+    {
+      "from": "n24",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26f-importar-validando"
+    },
+    {
+      "from": "n25",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26f-importar-validando"
+    },
+    {
+      "from": "n27",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26f-importar-validando"
+    },
+    {
+      "from": "n32",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26f-importar-validando"
+    },
+    {
+      "from": "n33",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26f-importar-validando"
+    },
+    {
+      "from": "n36",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26-datos-e-ia-exportar"
+    },
+    {
+      "from": "n37",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26-datos-e-ia-exportar"
+    },
+    {
+      "from": "n38",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26e-importar"
+    },
+    {
+      "from": "n39",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26e-importar"
+    },
+    {
+      "from": "n40",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26j-agente"
+    },
+    {
+      "from": "n41",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "26j-agente"
+    }
+  ],
+  "rev": 2
+}

@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { View } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
+import { useRouter } from 'expo-router';
 
 import { isHelpTopicEnabled, useFeatures } from '@/src/features';
 import { useLanguage } from '@/src/lang/LanguageContext';
@@ -11,10 +12,12 @@ import { IconButton } from '@/src/ui/actions/IconButton';
 import { ListItem } from '@/src/ui/data-display/ListItem';
 import { InlineMessage } from '@/src/ui/feedback/InlineMessage';
 import { AppText } from '@/src/ui/primitives/AppText';
-import { Stack } from '@/src/ui/primitives/Stack';
+import { Row, Stack } from '@/src/ui/primitives/Stack';
 import { Surface } from '@/src/ui/primitives/Surface';
 import { useTheme } from '@/src/ui/theme/ThemeProvider';
 import { radii, spacing } from '@/src/ui/theme/tokens';
+
+import { HelpShareSheet } from './HelpShareSheet';
 
 type HelpTopicViewProps = {
   topic: HelpTopic;
@@ -29,7 +32,9 @@ export const HelpTopicView = ({
 }: HelpTopicViewProps) => {
   const { t } = useLanguage();
   const { colors } = useTheme();
+  const router = useRouter();
   const enabled = useFeatures((state) => state.enabled);
+  const [shareOpen, setShareOpen] = useState(false);
 
   const bodyText = [
     t(topic.sections.what.bodyKey),
@@ -46,23 +51,56 @@ export const HelpTopicView = ({
     .filter((item) => isHelpTopicEnabled(item.id, enabled));
 
   return (
-    <Stack gap='lg'>
-      <Button
-        label={t('help.hub.back')}
-        variant='ghost'
-        size='sm'
-        onPress={onBack}
-        leftIcon={<MaterialIcons name='arrow-back' size={18} color={colors.primary} />}
-        style={{ alignSelf: 'flex-start' }}
-      />
+    <>
+      <Stack gap='lg'>
+        <Row gap='sm' align='center' justify='space-between'>
+          <Button
+            label={t('help.hub.back')}
+            variant='ghost'
+            size='sm'
+            onPress={onBack}
+            leftIcon={
+              <MaterialIcons
+                name='arrow-back'
+                size={18}
+                color={colors.primary}
+              />
+            }
+          />
+          <Button
+            label={t('help.share.action')}
+            variant='outline'
+            size='sm'
+            onPress={() => setShareOpen(true)}
+            leftIcon={
+              <MaterialIcons name='share' size={18} color={colors.primary} />
+            }
+          />
+        </Row>
 
-      <Stack gap='xs'>
-        <AppText variant='title'>{t(topic.titleKey)}</AppText>
-        <AppText color='muted'>{t(topic.summaryKey)}</AppText>
-        <AppText variant='caption' color='muted'>
-          {t('help.hub.readTime', { minutes })}
-        </AppText>
-      </Stack>
+        <Stack gap='xs'>
+          <AppText variant='title'>{t(topic.titleKey)}</AppText>
+          <AppText color='muted'>{t(topic.summaryKey)}</AppText>
+          <AppText variant='caption' color='muted'>
+            {t('help.hub.readTime', { minutes })}
+          </AppText>
+          {topic.id === 'aiData' ? (
+            <Button
+              label={t('help.share.openAiData')}
+              variant='primary'
+              size='sm'
+              onPress={() => router.push('/(ai)')}
+              leftIcon={
+                <MaterialIcons
+                  name='auto-awesome'
+                  size={18}
+                  color={colors.onPrimary}
+                />
+              }
+              style={{ alignSelf: 'flex-start' }}
+            />
+          ) : null}
+        </Stack>
 
       <Stack gap='md'>
         <AppText variant='subtitle'>{t(topic.sections.what.titleKey)}</AppText>
@@ -157,6 +195,12 @@ export const HelpTopicView = ({
           </Surface>
         </Stack>
       ) : null}
-    </Stack>
+      </Stack>
+      <HelpShareSheet
+        visible={shareOpen}
+        topic={topic}
+        onClose={() => setShareOpen(false)}
+      />
+    </>
   );
 };

@@ -5,12 +5,15 @@ import type { PersonStatement } from '@/src/db';
 import type { Person } from '@/src/interfaces/schema';
 import type { TranslationKey } from '@/src/lang/messages';
 import { useLanguage } from '@/src/lang/LanguageContext';
+import { PersonBalanceSummary } from '@/src/components/people/PersonBalanceSummary';
+import { useFormatDate } from '@/src/hooks/useFormatDate';
 import { formatMoneyWithSymbol } from '@/src/utils';
 import { Button } from '@/src/ui/actions/Button';
 import { Badge } from '@/src/ui/data-display/Badge';
 import { FinanceValue } from '@/src/ui/data-display/FinanceValue';
 import { EmptyState } from '@/src/ui/feedback/EmptyState';
 import { Modal } from '@/src/ui/overlays/Modal';
+import { MoneySourceProvider } from '@/src/ui/money';
 import { AppText } from '@/src/ui/primitives/AppText';
 import { Row, Stack } from '@/src/ui/primitives/Stack';
 import { Surface } from '@/src/ui/primitives/Surface';
@@ -41,6 +44,7 @@ export const PersonStatementModal = ({
   onRegisterPayment,
 }: PersonStatementModalProps) => {
   const { t } = useLanguage();
+  const { formatDate } = useFormatDate();
   const entries = statement?.entries ?? [];
   const summary = statement?.summary;
   const showSummary = Boolean(
@@ -74,43 +78,7 @@ export const PersonStatementModal = ({
     >
       <Stack gap='md'>
         {showSummary && summary ? (
-          <Surface variant='muted' padding='md'>
-            <Stack gap='xs'>
-              <Row justify='space-between'>
-                <AppText color='muted'>{t('shared.paidByYou')}</AppText>
-                <AppText weight='600'>
-                  {formatMoneyWithSymbol(summary.paidByMeCents)}
-                </AppText>
-              </Row>
-              <Row justify='space-between'>
-                <AppText color='muted'>{t('shared.paidByThem')}</AppText>
-                <AppText weight='600'>
-                  {formatMoneyWithSymbol(summary.paidByPersonCents)}
-                </AppText>
-              </Row>
-              <Row justify='space-between' align='center'>
-                <AppText weight='600'>{t('shared.balance')}</AppText>
-                <FinanceValue
-                  cents={summary.balanceCents}
-                  size='md'
-                  tone={
-                    summary.balanceCents > 0
-                      ? 'income'
-                      : summary.balanceCents < 0
-                        ? 'expense'
-                        : 'neutral'
-                  }
-                />
-              </Row>
-              <AppText variant='caption' color='muted'>
-                {summary.balanceCents > 0
-                  ? t('shared.balanceInYourFavor')
-                  : summary.balanceCents < 0
-                    ? t('shared.balanceInTheirFavor')
-                    : t('shared.settled')}
-              </AppText>
-            </Stack>
-          </Surface>
+          <PersonBalanceSummary summary={summary} personName={person?.name} />
         ) : null}
 
         {entries.length === 0 ? (
@@ -139,7 +107,16 @@ export const PersonStatementModal = ({
                     0;
 
               return (
-                <Surface key={entry.key} variant='outlined' padding='md'>
+                <MoneySourceProvider
+                  key={entry.key}
+                  source={{
+                    kind: isSettlement ? 'settlement' : 'person',
+                    name: entry.label || t('shared.settlement'),
+                    date: entry.date,
+                    scope: isSettlement ? 'settlement' : 'people',
+                  }}
+                >
+                <Surface variant='outlined' padding='md'>
                   <Stack gap='xs'>
                     <Row justify='space-between' align='center' gap='sm'>
                       <Stack gap='xxs' style={{ flex: 1 }}>
@@ -147,7 +124,7 @@ export const PersonStatementModal = ({
                           {entry.label || t('shared.settlement')}
                         </AppText>
                         <AppText variant='caption' color='muted'>
-                          {new Date(entry.date).toLocaleDateString()} ·{' '}
+                          {formatDate(entry.date)} ·{' '}
                           {sourceLabel(t, entry.source)}
                           {isPurchase && entry.sharePercent != null
                             ? ` · ${entry.sharePercent.toFixed(0)}%`
@@ -219,6 +196,7 @@ export const PersonStatementModal = ({
                     )}
                   </Stack>
                 </Surface>
+                </MoneySourceProvider>
               );
             })}
           </Stack>

@@ -18,6 +18,7 @@ import {
   computeGoalProgress,
 } from '@/src/domain/savings/goals';
 import { validateSavingRecordMatch } from '@/src/domain/savings/movements';
+import { canEditSavingMovementDate } from '@/src/domain/savings/editing';
 import type {
   SavingChartPoint,
   SavingContributionSummary,
@@ -258,6 +259,65 @@ export const syncSavingTotals = async (
         : saving.goal_alerted_at ?? null,
   });
   return snapshot;
+};
+
+/**
+ * Withdraws the payment amount from a saving and links the movement to its
+ * record. Idempotent per record so editing a payment does not duplicate it.
+ */
+export const applySavingWithdrawal = async (
+  txn: Parameters<typeof withExclusiveTransaction>[0],
+  input: {
+    savingId: number;
+    amountCents: number;
+    date: number;
+    groupId?: number | null;
+    recordTypeId?: number | null;
+    recordId: number;
+  }
+) => {
+  const saving = (await new ORM(txn, 'Savings').getById(
+    input.savingId
+  )) as Saving | null;
+  if (!saving) throw new Error('SAVING_NOT_FOUND');
+  const history = new ORM(txn, 'SavingsHistory');
+  const existing = (await history
+    .where('record_id', input.recordId)
+    .first()) as SavingsHistoryEntry | null;
+  if (existing) return existing.id ?? null;
+
+  const movementId = await insertSavingMovement(
+    txn,
+    {
+      savings_id: input.savingId,
+      kind: 'withdrawal',
+      amount_cents: input.amountCents,
+      change_date: input.date,
+      group_id: input.groupId ?? null,
+      record_type_id: input.recordTypeId ?? null,
+    },
+    saving,
+    input.recordId
+  );
+  await syncSavingTotals(txn, input.savingId);
+  return movementId;
+};
+
+/** Removes the movements of a record that is being deleted and resyncs. */
+export const removeSavingMovementsForRecord = async (
+  txn: Parameters<typeof withExclusiveTransaction>[0],
+  recordId: number
+) => {
+  const history = new ORM(txn, 'SavingsHistory');
+  const movements = (await history
+    .where('record_id', recordId)
+    .getAll()) as SavingsHistoryEntry[];
+  for (const movement of movements) {
+    if (movement.id !== undefined) await history.delete(movement.id);
+    if (movement.savings_id != null) {
+      await syncSavingTotals(txn, movement.savings_id);
+    }
+  }
 };
 
 export const useSavingsRepository = () => {
@@ -642,6 +702,33 @@ export const useSavingsRepository = () => {
     }
   };
 
+  /**
+   * Hotfix: backups created before the repair migration can keep an initial
+   * movement with a wrong date, which distorts the savings chart. Only the
+   * initial movement can be adjusted, and only its date (plus the derived
+   * period) changes; the amount and every other movement stay read-only.
+   */
+  const updateInitialMovementDate = async (id: number, date: number) => {
+    try {
+      await withExclusiveTransaction(db, async (txn) => {
+        const history = new ORM(txn, 'SavingsHistory');
+        const movement = (await history.getById(id)) as SavingsHistoryEntry | null;
+        if (!movement) throw new Error('MOVEMENT_NOT_FOUND');
+        if (!canEditSavingMovementDate(movement.kind)) {
+          throw new Error('ONLY_INITIAL_MOVEMENT');
+        }
+        const period = periodOf(date);
+        await history.update(id, {
+          change_date: date,
+          period_year: period.year,
+          period_month: period.month,
+        });
+      });
+    } catch (error) {
+      throw mapDatabaseError(error, 'Could not update initial saving movement');
+    }
+  };
+
   const searchRecords = async ({
     from,
     to,
@@ -737,6 +824,7 @@ export const useSavingsRepository = () => {
     deleteSaving,
     addMovement,
     deleteMovement,
+    updateInitialMovementDate,
     searchRecords,
     fetchParticipantTotals,
     fetchSettings,

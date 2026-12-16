@@ -35,7 +35,8 @@ export const featuresEn = {
             },
             summaries: {
                 label: 'Summaries',
-                description: 'Breakdown by category, payment method and type.',
+                description:
+                    'Breakdown by category, method and type, plus the Evolution charts.',
             },
             fixeds: {
                 label: 'Commitments',
@@ -84,6 +85,16 @@ export const featuresEn = {
             shared: {
                 label: 'Shared purchases',
                 description: 'Participants, payer and shared amounts.',
+            },
+            ai: {
+                label: 'Data & AI',
+                description:
+                    'Export blocks, import results and build prompts for an external AI. Everything stays on your phone.',
+            },
+            reminders: {
+                label: 'Reminders',
+                description:
+                    'Manual reminders and local notices for commitments, financings, cards and vehicle.',
             },
             advancedCatalogs: {
                 label: 'Advanced catalogs',
@@ -160,7 +171,8 @@ export const featuresEs: MessageShape<typeof featuresEn> = {
             },
             summaries: {
                 label: 'Resúmenes',
-                description: 'Desglose por categoría, método de pago y tipo.',
+                description:
+                    'Desglose por categoría, método y tipo, más los gráficos de Evolución.',
             },
             fixeds: {
                 label: 'Compromisos',
@@ -213,6 +225,16 @@ export const featuresEs: MessageShape<typeof featuresEn> = {
             shared: {
                 label: 'Compras compartidas',
                 description: 'Participantes, pagador y montos compartidos.',
+            },
+            ai: {
+                label: 'Datos e IA',
+                description:
+                    'Exporta bloques, importa resultados y crea prompts para una IA externa. Todo queda en tu teléfono.',
+            },
+            reminders: {
+                label: 'Recordatorios',
+                description:
+                    'Recordatorios manuales y avisos locales de compromisos, financiamientos, tarjetas y vehículo.',
             },
             advancedCatalogs: {
                 label: 'Catálogos avanzados',

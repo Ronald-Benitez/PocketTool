@@ -34,7 +34,6 @@ import { Row, Stack } from '@/src/ui/primitives/Stack';
 import { Screen } from '@/src/ui/primitives/Screen';
 import { useTheme } from '@/src/ui/theme/ThemeProvider';
 import { spacing } from '@/src/ui/theme/tokens';
-import GroupSelector from '@/src/components/groups/group-selector';
 import { DashboardBlock } from './DashboardBlock';
 import { DashboardEditor } from './DashboardEditor';
 import {
@@ -249,11 +248,6 @@ export const DashboardScreen = () => {
                   />
                 </Row>
               )}
-              {!editing ? (
-                <Row justify='center'>
-                  <GroupSelector />
-                </Row>
-              ) : null}
             </Stack>
 
             {editing ? (

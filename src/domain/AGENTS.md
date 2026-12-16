@@ -1,8 +1,9 @@
 # AGENTS.md — src/domain
 
 Reglas locales de la lógica pura. El procedimiento está en la skill
-`pockettool-domain` y la referencia en
+`pockettool-domain` y el índice en
 [`../../docs/architecture/domains.md`](../../docs/architecture/domains.md).
+Lee solo el archivo del área en `docs/architecture/domains/<área>.md`.
 
 - El dominio es puro: sin React, sin UI, sin SQLite, sin AsyncStorage y sin
   efectos secundarios.

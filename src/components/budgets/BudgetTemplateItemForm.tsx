@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import { useDataStore } from '@/src/stores';
 import { useConfigs } from '@/src/hooks/useConfigs';
 import { useBudgetTemplatesRepository } from '@/src/db';
+import { mapDatabaseError } from '@/src/db/errors';
 import type { BudgetTemplateItemView } from '@/src/domain/budgets/types';
 import { useLanguage } from '@/src/lang/LanguageContext';
 import { Button } from '@/src/ui/actions/Button';
@@ -110,8 +111,10 @@ export const BudgetTemplateItemForm = ({
       showToast({ message: t('budget.toast.templateSaved'), type: 'success' });
       onSaved();
       onClose();
-    } catch {
-      setError(t('budget.toast.error'));
+    } catch (cause) {
+      if (__DEV__) console.warn('[budgets] template item save failed', cause);
+      const mapped = mapDatabaseError(cause, t('budget.toast.error'));
+      setError(t(`dbErrors.${mapped.code}` as never));
     } finally {
       setSaving(false);
     }

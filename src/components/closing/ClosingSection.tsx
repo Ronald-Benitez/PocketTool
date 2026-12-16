@@ -9,6 +9,7 @@ import { Button } from '@/src/ui/actions/Button';
 import { IconButton } from '@/src/ui/actions/IconButton';
 import { Badge } from '@/src/ui/data-display/Badge';
 import { FinanceValue } from '@/src/ui/data-display/FinanceValue';
+import { MoneySourceProvider } from '@/src/ui/money';
 import { SectionCard } from '@/src/ui/data-display/SectionCard';
 import { AppText } from '@/src/ui/primitives/AppText';
 import { Divider } from '@/src/ui/primitives/Divider';
@@ -70,6 +71,9 @@ export const ClosingSection = ({
   const visibleLines = lines.filter((line) => line.section === section);
 
   return (
+    <MoneySourceProvider
+      source={{ kind: 'closing', name: title, scope: 'closing' }}
+    >
     <SectionCard
       title={title}
       tooltip={{ title, body: hint }}
@@ -120,6 +124,14 @@ export const ClosingSection = ({
                     ) : null}
                   </Row>
                   {difference != null ? (
+                    <MoneySourceProvider
+                      source={{
+                        kind: 'closing',
+                        id: line.id ?? null,
+                        name: line.label,
+                        scope: 'closingLine',
+                      }}
+                    >
                     <AppText
                       variant='caption'
                       color={difference === 0 ? 'muted' : undefined}
@@ -139,6 +151,7 @@ export const ClosingSection = ({
                       {t('closing.cards.difference')}:{' '}
                       {formatMoneyWithSymbol(difference)}
                     </AppText>
+                    </MoneySourceProvider>
                   ) : null}
                   {line.reason ? (
                     <AppText variant='caption' color='muted'>
@@ -152,10 +165,19 @@ export const ClosingSection = ({
                   ) : null}
                 </View>
                 <Row gap='xs' align='center'>
+                  <MoneySourceProvider
+                    source={{
+                      kind: 'closing',
+                      id: line.id ?? null,
+                      name: line.label,
+                      scope: 'closingLine',
+                    }}
+                  >
                   <AppText variant='body' color={isSubtract ? 'muted' : 'default'}>
                     {isSubtract ? '-' : ''}
                     {formatMoneyWithSymbol(line.amountCents)}
                   </AppText>
+                  </MoneySourceProvider>
                   {!readOnly ? (
                     <>
                       <IconButton
@@ -200,6 +222,7 @@ export const ClosingSection = ({
         ) : null}
       </Stack>
     </SectionCard>
+    </MoneySourceProvider>
   );
 };
 

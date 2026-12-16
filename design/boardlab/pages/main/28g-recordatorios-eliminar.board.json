@@ -1,0 +1,1042 @@
+{
+  "schema": 2,
+  "id": "28g-recordatorios-eliminar",
+  "title": "28g · Recordatorios · Eliminar",
+  "page": "main",
+  "size": {
+    "w": 411,
+    "h": 820
+  },
+  "root": {
+    "id": "root",
+    "name": "28g · Recordatorios · Eliminar",
+    "type": "frame",
+    "x": 0,
+    "y": 0,
+    "w": 411,
+    "h": 820,
+    "style": {
+      "fill": "c-ffffff"
+    },
+    "children": [
+      {
+        "id": "n1",
+        "name": "7:40",
+        "x": 18,
+        "y": 6,
+        "w": 34,
+        "h": 19,
+        "type": "text",
+        "text": "7:40",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-12-500",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n2",
+        "name": "signal_cellular_alt",
+        "type": "icon",
+        "x": 307,
+        "y": 5,
+        "w": 17.6,
+        "h": 17.6,
+        "style": {
+          "color": "c-1f2933"
+        }
+      },
+      {
+        "id": "n3",
+        "name": "wifi",
+        "type": "icon",
+        "x": 327,
+        "y": 5,
+        "w": 17.6,
+        "h": 17.6,
+        "style": {
+          "color": "c-1f2933"
+        }
+      },
+      {
+        "id": "n4",
+        "name": "battery_full",
+        "type": "icon",
+        "x": 347,
+        "y": 5,
+        "w": 17.6,
+        "h": 17.6,
+        "style": {
+          "color": "c-1f2933"
+        }
+      },
+      {
+        "id": "n5",
+        "name": "header.bg",
+        "x": 0,
+        "y": 24,
+        "w": 411,
+        "h": 56,
+        "type": "frame",
+        "style": {
+          "fill": "c-ffffff"
+        },
+        "children": [
+          {
+            "id": "n6",
+            "name": "menu",
+            "type": "icon",
+            "x": 16,
+            "y": 16,
+            "w": 26.4,
+            "h": 26.4,
+            "style": {
+              "color": "c-1f2933"
+            }
+          },
+          {
+            "id": "n8",
+            "name": "group.pill",
+            "x": 222,
+            "y": 16,
+            "w": 173,
+            "h": 40,
+            "type": "frame",
+            "style": {
+              "fill": "c-eff5f5",
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 20
+            },
+            "children": [
+              {
+                "id": "n9",
+                "name": "folder",
+                "type": "icon",
+                "x": 10,
+                "y": 11,
+                "w": 18,
+                "h": 18,
+                "style": {
+                  "color": "c-45adbf"
+                }
+              },
+              {
+                "id": "n10",
+                "name": "group.name",
+                "x": 34,
+                "y": 6,
+                "w": 115,
+                "h": 16,
+                "type": "text",
+                "text": "Default Group",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-11-600",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "n11",
+                "name": "group.period",
+                "x": 34,
+                "y": 22,
+                "w": 115,
+                "h": 14,
+                "type": "text",
+                "text": "Diciembre 2026",
+                "style": {
+                  "color": "c-6b7280",
+                  "font": "f-roboto-9-400",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "n12",
+                "name": "expand_more",
+                "type": "icon",
+                "x": 151,
+                "y": 11,
+                "w": 16,
+                "h": 16,
+                "style": {
+                  "color": "c-6b7280"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n13",
+            "name": "header.title",
+            "x": 60,
+            "y": 15,
+            "w": 138,
+            "h": 27,
+            "type": "text",
+            "text": "Recordatorios",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-22-400",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n7",
+        "name": "header.divider",
+        "x": 0,
+        "y": 80,
+        "w": 411,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "n14",
+        "name": "chip.all",
+        "x": 16,
+        "y": 96,
+        "w": 62,
+        "h": 32,
+        "type": "frame",
+        "style": {
+          "fill": "c-45adbf",
+          "radius": 16
+        },
+        "children": [
+          {
+            "id": "n15",
+            "name": "chip.all.label",
+            "x": 12,
+            "y": 7,
+            "w": 34,
+            "h": 15,
+            "type": "text",
+            "text": "Todos",
+            "style": {
+              "color": "c-ffffff",
+              "font": "f-roboto-12-400",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n16",
+        "name": "chip.manual",
+        "x": 86,
+        "y": 96,
+        "w": 78,
+        "h": 32,
+        "type": "frame",
+        "style": {
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 16
+        },
+        "children": [
+          {
+            "id": "n17",
+            "name": "chip.manual.label",
+            "x": 12,
+            "y": 7,
+            "w": 53,
+            "h": 15,
+            "type": "text",
+            "text": "Manuales",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-12-400",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n18",
+        "name": "chip.fixed",
+        "x": 172,
+        "y": 96,
+        "w": 104,
+        "h": 32,
+        "type": "frame",
+        "style": {
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 16
+        },
+        "children": [
+          {
+            "id": "n19",
+            "name": "chip.fixed.label",
+            "x": 12,
+            "y": 7,
+            "w": 76,
+            "h": 15,
+            "type": "text",
+            "text": "Compromisos",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-12-400",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n20",
+        "name": "chip.vehicle",
+        "x": 284,
+        "y": 96,
+        "w": 82,
+        "h": 32,
+        "type": "frame",
+        "style": {
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 16
+        },
+        "children": [
+          {
+            "id": "n21",
+            "name": "chip.vehicle.label",
+            "x": 12,
+            "y": 7,
+            "w": 46,
+            "h": 15,
+            "type": "text",
+            "text": "Vehículo",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-12-400",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n22",
+        "name": "section.today",
+        "x": 16,
+        "y": 144,
+        "w": 22,
+        "h": 14,
+        "type": "text",
+        "text": "HOY",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-11-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n23",
+        "name": "card.today",
+        "x": 16,
+        "y": 164,
+        "w": 379,
+        "h": 232,
+        "type": "frame",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 20
+        },
+        "children": [
+          {
+            "id": "n24",
+            "name": "event_repeat",
+            "type": "icon",
+            "x": 16,
+            "y": 28,
+            "w": 28,
+            "h": 28,
+            "style": {
+              "color": "c-1f2933"
+            }
+          },
+          {
+            "id": "n25",
+            "name": "row.t0.title",
+            "x": 48,
+            "y": 20,
+            "w": 39,
+            "h": 18,
+            "type": "text",
+            "text": "Renta",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-15-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n26",
+            "name": "row.t0.meta",
+            "x": 48,
+            "y": 44,
+            "w": 105,
+            "h": 14,
+            "type": "text",
+            "text": "Compromisos · 09:00",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-11-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n27",
+            "name": "row.t0.badge",
+            "x": 310,
+            "y": 32,
+            "w": 69,
+            "h": 26,
+            "type": "frame",
+            "style": {
+              "fill": "c-e8f5f7",
+              "radius": 13
+            },
+            "children": [
+              {
+                "id": "n28",
+                "name": "row.t0.badge.label",
+                "x": 10,
+                "y": 5,
+                "w": 40,
+                "h": 14,
+                "type": "text",
+                "text": "$850.00",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-11-400",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n29",
+            "name": "notifications",
+            "type": "icon",
+            "x": 16,
+            "y": 100,
+            "w": 28,
+            "h": 28,
+            "style": {
+              "color": "c-45adbf"
+            }
+          },
+          {
+            "id": "n30",
+            "name": "row.t1.title",
+            "x": 48,
+            "y": 92,
+            "w": 107,
+            "h": 18,
+            "type": "text",
+            "text": "Llamar al banco",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-15-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n31",
+            "name": "row.t1.meta",
+            "x": 48,
+            "y": 116,
+            "w": 73,
+            "h": 14,
+            "type": "text",
+            "text": "Manual · 16:30",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-11-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n32",
+            "name": "row.t1.badge",
+            "x": 317,
+            "y": 104,
+            "w": 62,
+            "h": 26,
+            "type": "frame",
+            "style": {
+              "fill": "c-f3f4f6",
+              "radius": 13
+            },
+            "children": [
+              {
+                "id": "n33",
+                "name": "row.t1.badge.label",
+                "x": 10,
+                "y": 5,
+                "w": 37,
+                "h": 14,
+                "type": "text",
+                "text": "Manual",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-11-400",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n34",
+            "name": "row.t1.div",
+            "x": 48,
+            "y": 84,
+            "w": 331,
+            "h": 1,
+            "type": "rect",
+            "style": {
+              "fill": "c-e5e7eb"
+            }
+          },
+          {
+            "id": "n35",
+            "name": "directions_car",
+            "type": "icon",
+            "x": 16,
+            "y": 172,
+            "w": 28,
+            "h": 28,
+            "style": {
+              "color": "c-d97706"
+            }
+          },
+          {
+            "id": "n38",
+            "name": "row.t2.badge",
+            "x": 296,
+            "y": 176,
+            "w": 83,
+            "h": 26,
+            "type": "frame",
+            "style": {
+              "fill": "c-fff4e5",
+              "radius": 13
+            },
+            "children": []
+          },
+          {
+            "id": "n40",
+            "name": "row.t2.div",
+            "x": 48,
+            "y": 156,
+            "w": 331,
+            "h": 1,
+            "type": "rect",
+            "style": {
+              "fill": "c-e5e7eb"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n41",
+        "name": "section.tomorrow",
+        "x": 16,
+        "y": 412,
+        "w": 48,
+        "h": 14,
+        "type": "text",
+        "text": "MAÑANA",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-11-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n42",
+        "name": "card.tomorrow",
+        "x": 16,
+        "y": 432,
+        "w": 379,
+        "h": 160,
+        "type": "frame",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 20
+        },
+        "children": [
+          {
+            "id": "n43",
+            "name": "credit_card",
+            "type": "icon",
+            "x": 16,
+            "y": 28,
+            "w": 28,
+            "h": 28,
+            "style": {
+              "color": "c-1f2933"
+            }
+          },
+          {
+            "id": "n46",
+            "name": "row.m0.badge",
+            "x": 296,
+            "y": 32,
+            "w": 83,
+            "h": 26,
+            "type": "frame",
+            "style": {
+              "fill": "c-e8f5f7",
+              "radius": 13
+            },
+            "children": []
+          },
+          {
+            "id": "n48",
+            "name": "savings",
+            "type": "icon",
+            "x": 16,
+            "y": 100,
+            "w": 28,
+            "h": 28,
+            "style": {
+              "color": "c-1f2933"
+            }
+          },
+          {
+            "id": "n49",
+            "name": "row.m1.title",
+            "x": 48,
+            "y": 92,
+            "w": 89,
+            "h": 18,
+            "type": "text",
+            "text": "Cuota Toyota",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-15-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n50",
+            "name": "row.m1.meta",
+            "x": 48,
+            "y": 116,
+            "w": 105,
+            "h": 14,
+            "type": "text",
+            "text": "Compromisos · 09:00",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-11-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n51",
+            "name": "row.m1.badge",
+            "x": 310,
+            "y": 104,
+            "w": 69,
+            "h": 26,
+            "type": "frame",
+            "style": {
+              "fill": "c-e8f5f7",
+              "radius": 13
+            },
+            "children": [
+              {
+                "id": "n52",
+                "name": "row.m1.badge.label",
+                "x": 10,
+                "y": 5,
+                "w": 40,
+                "h": 14,
+                "type": "text",
+                "text": "$320.00",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-11-400",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n53",
+            "name": "row.m1.div",
+            "x": 48,
+            "y": 84,
+            "w": 331,
+            "h": 1,
+            "type": "rect",
+            "style": {
+              "fill": "c-e5e7eb"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n54",
+        "name": "section.week",
+        "x": 16,
+        "y": 608,
+        "w": 74,
+        "h": 14,
+        "type": "text",
+        "text": "ESTA SEMANA",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-11-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n55",
+        "name": "card.week",
+        "x": 16,
+        "y": 628,
+        "w": 379,
+        "h": 160,
+        "type": "frame",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 20
+        },
+        "children": [
+          {
+            "id": "n56",
+            "name": "build",
+            "type": "icon",
+            "x": 16,
+            "y": 28,
+            "w": 28,
+            "h": 28,
+            "style": {
+              "color": "c-d97706"
+            }
+          },
+          {
+            "id": "n57",
+            "name": "row.w0.title",
+            "x": 48,
+            "y": 20,
+            "w": 127,
+            "h": 18,
+            "type": "text",
+            "text": "Servicio 20,000 km",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-15-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n58",
+            "name": "row.w0.meta",
+            "x": 48,
+            "y": 44,
+            "w": 110,
+            "h": 14,
+            "type": "text",
+            "text": "Vehículo · Honda Civic",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-11-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n59",
+            "name": "row.w0.badge",
+            "x": 296,
+            "y": 32,
+            "w": 83,
+            "h": 26,
+            "type": "frame",
+            "style": {
+              "fill": "c-fdecec",
+              "radius": 13
+            },
+            "children": [
+              {
+                "id": "n60",
+                "name": "row.w0.badge.label",
+                "x": 10,
+                "y": 5,
+                "w": 45,
+                "h": 14,
+                "type": "text",
+                "text": "En 5 días",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-11-400",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n61",
+            "name": "sticky_note_2",
+            "type": "icon",
+            "x": 16,
+            "y": 100,
+            "w": 28,
+            "h": 28,
+            "style": {
+              "color": "c-45adbf"
+            }
+          },
+          {
+            "id": "n62",
+            "name": "row.w1.title",
+            "x": 48,
+            "y": 92,
+            "w": 104,
+            "h": 18,
+            "type": "text",
+            "text": "Renovar seguro",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-15-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n63",
+            "name": "row.w1.meta",
+            "x": 48,
+            "y": 116,
+            "w": 69,
+            "h": 14,
+            "type": "text",
+            "text": "Manual · 3 dic",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-11-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n64",
+            "name": "row.w1.badge",
+            "x": 317,
+            "y": 104,
+            "w": 62,
+            "h": 26,
+            "type": "frame",
+            "style": {
+              "fill": "c-f3f4f6",
+              "radius": 13
+            },
+            "children": [
+              {
+                "id": "n65",
+                "name": "row.w1.badge.label",
+                "x": 10,
+                "y": 5,
+                "w": 37,
+                "h": 14,
+                "type": "text",
+                "text": "Manual",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-11-400",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n66",
+            "name": "row.w1.div",
+            "x": 48,
+            "y": 84,
+            "w": 331,
+            "h": 1,
+            "type": "rect",
+            "style": {
+              "fill": "c-e5e7eb"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n73",
+        "name": "overlay.dim",
+        "x": 0,
+        "y": 0,
+        "w": 411,
+        "h": 820,
+        "type": "rect",
+        "style": {
+          "fill": "c-000000",
+          "fillOpacity": 0.5
+        }
+      },
+      {
+        "id": "n74",
+        "name": "dialog",
+        "x": 36,
+        "y": 300,
+        "w": 339,
+        "h": 220,
+        "type": "frame",
+        "style": {
+          "fill": "c-ffffff",
+          "radius": 20
+        },
+        "children": [
+          {
+            "id": "n75",
+            "name": "dialog.title",
+            "x": 20,
+            "y": 28,
+            "w": 175,
+            "h": 21,
+            "type": "text",
+            "text": "¿Eliminar recordatorio?",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-17-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n77",
+            "name": "dialog.cancel",
+            "x": 20,
+            "y": 124,
+            "w": 145,
+            "h": 44,
+            "type": "frame",
+            "style": {
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 12
+            },
+            "children": [
+              {
+                "id": "n78",
+                "name": "dialog.cancel.label",
+                "x": 44,
+                "y": 12,
+                "w": 52,
+                "h": 16,
+                "type": "text",
+                "text": "Cancelar",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-13-400",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n79",
+            "name": "dialog.delete",
+            "x": 181,
+            "y": 124,
+            "w": 138,
+            "h": 44,
+            "type": "frame",
+            "style": {
+              "fill": "c-dc2626",
+              "radius": 12
+            },
+            "children": [
+              {
+                "id": "n80",
+                "name": "dialog.delete.label",
+                "x": 37,
+                "y": 12,
+                "w": 47,
+                "h": 16,
+                "type": "text",
+                "text": "Eliminar",
+                "style": {
+                  "color": "c-ffffff",
+                  "font": "f-roboto-13-400",
+                  "align": "left"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "n76",
+        "name": "dialog.body",
+        "x": 56,
+        "y": 358,
+        "w": 339,
+        "h": 32,
+        "type": "text",
+        "text": "“Llamar al banco” dejará de recordarse. Esta acción no mueve dinero.",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-12-400",
+          "align": "left"
+        }
+      }
+    ]
+  },
+  "interactions": [
+    {
+      "from": "n6",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "11-drawer"
+    },
+    {
+      "from": "n8",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n9",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n10",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n12",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12c-grupo"
+    },
+    {
+      "from": "n77",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "28g-recordatorios-eliminar"
+    },
+    {
+      "from": "n79",
+      "trigger": "click",
+      "action": "navigate",
+      "to": "28g-recordatorios-eliminar"
+    }
+  ],
+  "rev": 5
+}

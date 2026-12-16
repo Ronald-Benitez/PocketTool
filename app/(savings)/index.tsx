@@ -11,13 +11,17 @@ import { SavingsGoalTrophy } from '@/src/components/savings/SavingsGoalTrophy';
 import { usePeopleRepository, useSavings } from '@/src/db';
 import { mapDatabaseError } from '@/src/db/errors';
 import { buildSavingChartSpec } from '@/src/domain/savings/charts';
+import { sortSavingMovements } from '@/src/domain/savings/ordering';
 import type { SavingMovementView, SavingView } from '@/src/db/repositories/savings';
 import { FeatureGate } from '@/src/features';
 import { useLanguage } from '@/src/lang/LanguageContext';
+import { movementKindKey } from '@/src/components/savings/movementKind';
+import { useFormatDate } from '@/src/hooks/useFormatDate';
 import useRecordsStore from '@/src/stores/RecordsStore';
 import { useGroupRefresh } from '@/src/hooks/useGroupRefresh';
 import useSavingsStore from '@/src/stores/SavingsStore';
 import { formatMoneyWithSymbol } from '@/src/utils';
+import { MoneySourceProvider } from '@/src/ui/money';
 import { Button } from '@/src/ui/actions/Button';
 import { IconButton } from '@/src/ui/actions/IconButton';
 import { InfoHint } from '@/src/ui/overlays/InfoHint';
@@ -56,6 +60,7 @@ const contributionTone = (status: string) => {
 
 const Index = () => {
   const { t } = useLanguage();
+  const { formatDate } = useFormatDate();
   const { colors } = useTheme();
   const { showToast } = useToast();
   const repository = useSavings();
@@ -212,19 +217,23 @@ const Index = () => {
   const chart = useMemo(
     () =>
       view
-        ? buildSavingChartSpec(view.chart, {
-            total: t('savings.chart.total'),
-            own: t('savings.chart.own'),
-            shared: t('savings.chart.shared'),
-          })
+        ? buildSavingChartSpec(
+            view.chart,
+            {
+              total: t('savings.chart.total'),
+              own: t('savings.chart.own'),
+              shared: t('savings.chart.shared'),
+            },
+            view.participants.length > 0
+          )
         : null,
     [view, t]
   );
 
-  const orderedMovements = useMemo(() => {
-    const rows = view?.movements ?? [];
-    return movementOrder === 'asc' ? rows : [...rows].reverse();
-  }, [view?.movements, movementOrder]);
+  const orderedMovements = useMemo(
+    () => sortSavingMovements(view?.movements ?? [], movementOrder),
+    [view?.movements, movementOrder]
+  );
 
   const detailPersonName =
     detailMovement?.person_id != null
@@ -282,6 +291,32 @@ const Index = () => {
     } catch (cause) {
       const mapped = mapDatabaseError(cause, t('toast.error'));
       showToast({ message: t(`dbErrors.${mapped.code}` as never), type: 'error' });
+    }
+  };
+
+  const updateInitialMovementDate = async (date: number) => {
+    if (!detailMovement?.id) return;
+    try {
+      await repository.updateInitialMovementDate(detailMovement.id, date);
+      const next = new Date(date);
+      setDetailMovement({
+        ...detailMovement,
+        change_date: date,
+        period_year: next.getFullYear(),
+        period_month: next.getMonth() + 1,
+      });
+      showToast({
+        message: t('savings.movement.dateUpdated'),
+        type: 'success',
+      });
+      refresh();
+    } catch (cause) {
+      const mapped = mapDatabaseError(cause, t('toast.error'));
+      showToast({
+        message: t(`dbErrors.${mapped.code}` as never),
+        type: 'error',
+      });
+      throw cause;
     }
   };
 
@@ -387,6 +422,14 @@ const Index = () => {
 
           {view ? (
             <>
+              <MoneySourceProvider
+                source={{
+                  kind: 'saving',
+                  id: view.id,
+                  name: view.saving_name,
+                  scope: 'saving',
+                }}
+              >
               <SectionCard
                 title={view.saving_name}
                 subtitle={formatMoneyWithSymbol(view.amount)}
@@ -442,31 +485,41 @@ const Index = () => {
                     </Row>
                   ) : null}
 
-                  <Row gap='md'>
+                  {view.participants.length > 0 ? (
+                    <Row gap='md'>
+                      <SummaryBlock
+                        label={t('savings.summary.total')}
+                        cents={view.snapshot.totalCents}
+                        size='md'
+                        accentColor={colors.chartPlanned}
+                        style={{ flex: 1 }}
+                      />
+                      <SummaryBlock
+                        label={t('savings.summary.own')}
+                        cents={view.snapshot.ownCents}
+                        size='md'
+                        accentColor={colors.primary}
+                        style={{ flex: 1 }}
+                      />
+                      <SummaryBlock
+                        label={t('savings.summary.shared')}
+                        cents={view.snapshot.sharedCents}
+                        size='md'
+                        accentColor={colors.textMuted}
+                        style={{ flex: 1 }}
+                      />
+                    </Row>
+                  ) : (
                     <SummaryBlock
                       label={t('savings.summary.total')}
                       cents={view.snapshot.totalCents}
                       size='md'
                       accentColor={colors.chartPlanned}
-                      style={{ flex: 1 }}
                     />
-                    <SummaryBlock
-                      label={t('savings.summary.own')}
-                      cents={view.snapshot.ownCents}
-                      size='md'
-                      accentColor={colors.primary}
-                      style={{ flex: 1 }}
-                    />
-                    <SummaryBlock
-                      label={t('savings.summary.shared')}
-                      cents={view.snapshot.sharedCents}
-                      size='md'
-                      accentColor={colors.textMuted}
-                      style={{ flex: 1 }}
-                    />
-                  </Row>
+                  )}
                 </Stack>
               </SectionCard>
+              </MoneySourceProvider>
 
               <SectionCard
                 title={t('savings.contribution.title')}
@@ -475,20 +528,22 @@ const Index = () => {
                   body: t('savings.contribution.noRuleHint'),
                 }}
                 action={
-                  <Row gap='xs'>
-                    <Button
-                      label={t('savings.scope.own')}
-                      size='sm'
-                      variant={scope === 'own' ? 'primary' : 'outline'}
-                      onPress={() => setScope('own')}
-                    />
-                    <Button
-                      label={t('savings.scope.global')}
-                      size='sm'
-                      variant={scope === 'global' ? 'primary' : 'outline'}
-                      onPress={() => setScope('global')}
-                    />
-                  </Row>
+                  view.participants.length > 0 ? (
+                    <Row gap='xs'>
+                      <Button
+                        label={t('savings.scope.own')}
+                        size='sm'
+                        variant={scope === 'own' ? 'primary' : 'outline'}
+                        onPress={() => setScope('own')}
+                      />
+                      <Button
+                        label={t('savings.scope.global')}
+                        size='sm'
+                        variant={scope === 'global' ? 'primary' : 'outline'}
+                        onPress={() => setScope('global')}
+                      />
+                    </Row>
+                  ) : undefined
                 }
               >
                 <Stack gap='md'>
@@ -537,13 +592,13 @@ const Index = () => {
                         {view.goal.actualDate ? (
                           <Row justify='space-between' gap='sm'>
                             <AppText color='muted'>{t('savings.goal.actualProjection')}</AppText>
-                            <AppText>{new Date(view.goal.actualDate).toLocaleDateString()}</AppText>
+                            <AppText>{formatDate(view.goal.actualDate)}</AppText>
                           </Row>
                         ) : null}
                         {view.goal.expectedDate ? (
                           <Row justify='space-between' gap='sm'>
                             <AppText color='muted'>{t('savings.goal.expectedProjection')}</AppText>
-                            <AppText>{new Date(view.goal.expectedDate).toLocaleDateString()}</AppText>
+                            <AppText>{formatDate(view.goal.expectedDate)}</AppText>
                           </Row>
                         ) : null}
                       </>
@@ -603,8 +658,8 @@ const Index = () => {
                     return (
                       <ListItem
                         key={movement.id}
-                        title={t(`savings.movement.kinds.${movement.kind}` as never)}
-                        subtitle={`${new Date(movement.change_date).toLocaleDateString()} · ${personName}${
+                        title={t(movementKindKey(movement.kind) as never)}
+                        subtitle={`${formatDate(movement.change_date)} · ${personName}${
                           movement.note ? ` · ${movement.note}` : ''
                         }`}
                         leading={
@@ -620,7 +675,16 @@ const Index = () => {
                         }
                         trailing={
                           <Row gap='xs' align='center'>
-                            <AppText>{formatMoneyWithSymbol(movement.amount_cents)}</AppText>
+                            <Stack gap='xxs' style={{ alignItems: 'flex-end' }}>
+                              <AppText>
+                                {formatMoneyWithSymbol(movement.amount_cents)}
+                              </AppText>
+                              <AppText variant='caption' color='muted'>
+                                {`${t(
+                                  'savings.history.runningBalance'
+                                )}: ${formatMoneyWithSymbol(movement.new_amount)}`}
+                              </AppText>
+                            </Stack>
                             <IconButton
                               label={t('savings.history.delete')}
                               size='sm'
@@ -655,6 +719,7 @@ const Index = () => {
         movement={detailMovement}
         personName={detailPersonName}
         onClose={() => setDetailMovement(null)}
+        onUpdateInitialDate={updateInitialMovementDate}
       />
       <ConfirmDialog
         visible={deleteVisible}

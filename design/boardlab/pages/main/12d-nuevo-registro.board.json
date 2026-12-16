@@ -1,0 +1,595 @@
+{
+  "schema": 2,
+  "id": "12d-nuevo-registro",
+  "title": "12d · Nuevo registro",
+  "page": "main",
+  "size": {
+    "w": 360,
+    "h": 632
+  },
+  "root": {
+    "id": "root",
+    "name": "12d · Nuevo registro",
+    "type": "frame",
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 632,
+    "style": {
+      "fill": "c-ffffff"
+    },
+    "children": [
+      {
+        "id": "n1",
+        "name": "Crear item",
+        "x": 20,
+        "y": 16,
+        "w": 122,
+        "h": 30,
+        "type": "text",
+        "text": "Crear registro",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-20-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n2",
+        "name": "close",
+        "type": "icon",
+        "x": 320,
+        "y": 18,
+        "w": 22,
+        "h": 22,
+        "style": {
+          "color": "c-6b7280"
+        }
+      },
+      {
+        "id": "n3",
+        "name": "record.divider",
+        "x": 0,
+        "y": 56,
+        "w": 360,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "n4",
+        "name": "Nombre",
+        "x": 20,
+        "y": 76,
+        "w": 55,
+        "h": 22,
+        "type": "text",
+        "text": "Nombre",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-14-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n5",
+        "name": "record.Nombre",
+        "x": 20,
+        "y": 98,
+        "w": 320,
+        "h": 48,
+        "type": "frame",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 8
+        },
+        "children": [
+          {
+            "id": "n6",
+            "name": "Nombre",
+            "x": 14,
+            "y": 14,
+            "w": 62,
+            "h": 25,
+            "type": "text",
+            "text": "Nombre",
+            "style": {
+              "color": "c-9ca3af",
+              "font": "f-roboto-16-400",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n7",
+        "name": "Tipo",
+        "x": 20,
+        "y": 154,
+        "w": 39,
+        "h": 22,
+        "type": "text",
+        "text": "Tipo",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-14-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n8",
+        "name": "*",
+        "x": 55,
+        "y": 154,
+        "w": 15,
+        "h": 22,
+        "type": "text",
+        "text": "*",
+        "style": {
+          "color": "c-d22626",
+          "font": "f-roboto-14-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n9",
+        "name": "record.Tipo",
+        "x": 20,
+        "y": 176,
+        "w": 320,
+        "h": 48,
+        "type": "frame",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 8
+        },
+        "children": [
+          {
+            "id": "n10",
+            "name": "record.strip.Tipo",
+            "x": 6,
+            "y": 8,
+            "w": 4,
+            "h": 32,
+            "type": "rect",
+            "style": {
+              "fill": "c-b6b6b6",
+              "radius": 2
+            }
+          },
+          {
+            "id": "n11",
+            "name": "Tipo",
+            "x": 20,
+            "y": 14,
+            "w": 44,
+            "h": 25,
+            "type": "text",
+            "text": "Tipo",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-16-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n12",
+            "name": "expand_more",
+            "type": "icon",
+            "x": 294,
+            "y": 14,
+            "w": 22,
+            "h": 22,
+            "style": {
+              "color": "c-6b7280"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n13",
+        "name": "Categoría",
+        "x": 20,
+        "y": 232,
+        "w": 80,
+        "h": 22,
+        "type": "text",
+        "text": "Categoría",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-14-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n14",
+        "name": "*",
+        "x": 94,
+        "y": 232,
+        "w": 15,
+        "h": 22,
+        "type": "text",
+        "text": "*",
+        "style": {
+          "color": "c-d22626",
+          "font": "f-roboto-14-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n15",
+        "name": "record.Categoría",
+        "x": 20,
+        "y": 254,
+        "w": 320,
+        "h": 48,
+        "type": "frame",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 8
+        },
+        "children": [
+          {
+            "id": "n16",
+            "name": "Selecciona una categoría",
+            "x": 14,
+            "y": 14,
+            "w": 229,
+            "h": 25,
+            "type": "text",
+            "text": "Selecciona una opción",
+            "style": {
+              "color": "c-9ca3af",
+              "font": "f-roboto-16-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n17",
+            "name": "expand_more",
+            "type": "icon",
+            "x": 294,
+            "y": 14,
+            "w": 22,
+            "h": 22,
+            "style": {
+              "color": "c-6b7280"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n18",
+        "name": "Método de pago",
+        "x": 20,
+        "y": 310,
+        "w": 106,
+        "h": 22,
+        "type": "text",
+        "text": "Método de pago",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-14-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n19",
+        "name": "*",
+        "x": 132,
+        "y": 310,
+        "w": 15,
+        "h": 22,
+        "type": "text",
+        "text": "*",
+        "style": {
+          "color": "c-d22626",
+          "font": "f-roboto-14-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n20",
+        "name": "record.Método de pago",
+        "x": 20,
+        "y": 332,
+        "w": 320,
+        "h": 48,
+        "type": "frame",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 8
+        },
+        "children": [
+          {
+            "id": "n21",
+            "name": "record.strip.Método de pago",
+            "x": 6,
+            "y": 8,
+            "w": 4,
+            "h": 32,
+            "type": "rect",
+            "style": {
+              "fill": "c-b6b6b6",
+              "radius": 2
+            }
+          },
+          {
+            "id": "n22",
+            "name": "Selecciona un método",
+            "x": 20,
+            "y": 14,
+            "w": 192,
+            "h": 25,
+            "type": "text",
+            "text": "Seleccione un método de pago",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-16-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n23",
+            "name": "expand_more",
+            "type": "icon",
+            "x": 294,
+            "y": 14,
+            "w": 22,
+            "h": 22,
+            "style": {
+              "color": "c-6b7280"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n24",
+        "name": "Monto",
+        "x": 20,
+        "y": 388,
+        "w": 47,
+        "h": 22,
+        "type": "text",
+        "text": "Monto",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-14-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n25",
+        "name": "*",
+        "x": 63,
+        "y": 388,
+        "w": 15,
+        "h": 22,
+        "type": "text",
+        "text": "*",
+        "style": {
+          "color": "c-d22626",
+          "font": "f-roboto-14-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n26",
+        "name": "record.Monto",
+        "x": 20,
+        "y": 410,
+        "w": 320,
+        "h": 48,
+        "type": "frame",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 8
+        },
+        "children": [
+          {
+            "id": "n27",
+            "name": "$",
+            "x": 14,
+            "y": 14,
+            "w": 16,
+            "h": 25,
+            "type": "text",
+            "text": "$",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-16-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n28",
+            "name": "0.00",
+            "x": 254,
+            "y": 14,
+            "w": 44,
+            "h": 25,
+            "type": "text",
+            "text": "0.00",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-16-400",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n29",
+        "name": "Fecha",
+        "x": 20,
+        "y": 466,
+        "w": 47,
+        "h": 22,
+        "type": "text",
+        "text": "Fecha",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-14-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n30",
+        "name": "record.Fecha",
+        "x": 20,
+        "y": 488,
+        "w": 320,
+        "h": 48,
+        "type": "frame",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 8
+        },
+        "children": [
+          {
+            "id": "n31",
+            "name": "Domingo 29 Noviembre 2026",
+            "x": 14,
+            "y": 14,
+            "w": 238,
+            "h": 25,
+            "type": "text",
+            "text": "Miércoles 9 Diciembre 2026",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-16-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n32",
+            "name": "calendar_today",
+            "type": "icon",
+            "x": 292,
+            "y": 14,
+            "w": 22,
+            "h": 22,
+            "style": {
+              "color": "c-6b7280"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n33",
+        "name": "record.footer.divider",
+        "x": 0,
+        "y": 540,
+        "w": 360,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "n34",
+        "name": "record.cancel",
+        "x": 20,
+        "y": 556,
+        "w": 152,
+        "h": 44,
+        "type": "frame",
+        "style": {
+          "stroke": "c-45adbf",
+          "strokeWidth": 1,
+          "radius": 8
+        },
+        "children": [
+          {
+            "id": "n35",
+            "name": "Cancelar",
+            "x": 38.5,
+            "y": 10.8,
+            "w": 81,
+            "h": 25,
+            "type": "text",
+            "text": "Cancelar",
+            "style": {
+              "color": "c-45adbf",
+              "font": "f-roboto-16-600",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n36",
+        "name": "record.save",
+        "x": 188,
+        "y": 556,
+        "w": 152,
+        "h": 44,
+        "type": "frame",
+        "style": {
+          "fill": "c-45adbf",
+          "radius": 8
+        },
+        "children": [
+          {
+            "id": "n37",
+            "name": "Guardar",
+            "x": 43.5,
+            "y": 10.8,
+            "w": 71,
+            "h": 25,
+            "type": "text",
+            "text": "Guardar",
+            "style": {
+              "color": "c-0f172a",
+              "font": "f-roboto-16-600",
+              "align": "left"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "interactions": [
+    {
+      "from": "n2",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "n34",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "n35",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "n36",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "n37",
+      "trigger": "click",
+      "action": "close-overlay"
+    }
+  ],
+  "rev": 4
+}

@@ -1,0 +1,33 @@
+PocketTool es tu espacio privado y offline para tus finanzas personales. Controla ingresos, gastos, presupuestos, ahorros, créditos, cuentas fijas y vehículo en un solo lugar, sin crear una cuenta ni enviar tus datos financieros a un servidor.
+
+TUS DATOS SON TUYOS
+Todo se guarda en tu teléfono. PocketTool no recopila, vende, sincroniza ni comparte tu información financiera con nadie. Sin cuentas, sin nube y sin compartir datos. Tus datos son tuyos y se quedan en tu dispositivo.
+
+LO QUE PUEDES HACER
+• Grupos: separa hogar, trabajo o viajes con su propio periodo, meta y registros.
+• Registros: anota ingresos, gastos y transferencias con categorías, métodos de pago y grupos personalizados.
+• Presupuestos: planifica cada periodo y compara lo planificado con el gasto real.
+• Ahorros: crea metas, aporta y sigue tu progreso con el tiempo.
+• Créditos: controla límites, uso, fechas de corte y pagos pendientes.
+• Cuentas fijas: mira qué toca pagar y qué ya está pagado.
+• Personas y gastos compartidos: reparte gastos y mantén los saldos claros.
+• Resumen: desglosa el gasto por categoría, método y tipo de pago.
+• Vehículo: combustible, mantenimiento, recordatorios y consumo real.
+• Listas de compras y bolsas: organiza compras y aparta dinero para metas concretas.
+• Cierre: revisa lo que tienes y lo que debes en un periodo sin modificar tus registros.
+• Datos e IA: exporta o importa tus datos en un formato portátil y úsalos con tus propias herramientas de IA.
+
+PARA QUIÉN ES
+• Personas que quieren entender su dinero sin hojas de cálculo.
+• Parejas y familias que comparten gastos.
+• Profesionales independientes y personas con ingresos variables.
+• Quienes valoran la privacidad y las apps offline.
+
+PENSADA PARA EL DÍA A DÍA
+• Funciona sin conexión.
+• Sin registro.
+• Ligera y rápida.
+• Disponible en inglés y español.
+• Diseñada para Android.
+
+Toma el control de tu dinero con una app que respeta tu privacidad. PocketTool es gratis.

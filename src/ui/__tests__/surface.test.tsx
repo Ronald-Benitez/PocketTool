@@ -6,15 +6,6 @@ import renderer, { act } from 'react-test-renderer';
 import { Surface } from '../primitives/Surface';
 import { AppText } from '../primitives/AppText';
 
-jest.mock('expo-linear-gradient', () => {
-  const React = require('react');
-  const { View } = require('react-native');
-  return {
-    LinearGradient: (props: Record<string, unknown>) =>
-      React.createElement(View, props, props.children as React.ReactNode),
-  };
-});
-
 jest.mock('../theme/ThemeProvider', () => {
   const { brightBase, buildColorScheme } = require('../theme/colors');
   return {
@@ -25,14 +16,14 @@ jest.mock('../theme/ThemeProvider', () => {
   };
 });
 
-describe('Surface glass', () => {
-  it('renders a translucent background with a border and keeps children', () => {
+describe('Surface', () => {
+  it('renders an opaque outlined surface with a border and keeps children', () => {
     let tree: renderer.ReactTestRenderer;
 
     act(() => {
       tree = renderer.create(
-        <Surface variant='glass'>
-          <AppText>Glass content</AppText>
+        <Surface variant='outlined'>
+          <AppText>Outlined content</AppText>
         </Surface>
       );
     });
@@ -41,8 +32,8 @@ describe('Surface glass', () => {
     const style = StyleSheet.flatten(view.props.style);
 
     expect(style.borderWidth).toBe(1);
-    expect(style.backgroundColor).toMatch(/^#[0-9A-F]{8}$/);
-    expect(JSON.stringify(tree!.toJSON())).toContain('Glass content');
+    expect(style.backgroundColor).toMatch(/^#[0-9A-F]{6}$/);
+    expect(JSON.stringify(tree!.toJSON())).toContain('Outlined content');
   });
 
   it('keeps the flat surface opaque and borderless', () => {

@@ -105,6 +105,122 @@ export const whatsNewEn = {
       title: 'More Android devices',
       body: 'PocketTool no longer requires portrait support on Android, so it can be installed on more devices such as tablets and foldables. The app still opens in portrait.',
     },
+    experienceLevels: {
+      title: 'Levels that fit you',
+      body: 'Essential, Balanced and Complete show only the modules you need, and you can turn each one on or off. Hiding a module never deletes its data or changes calculations; Home, the menu and help follow your choice.',
+    },
+    quickCapture: {
+      title: 'Faster records',
+      body: 'Quick add leaves Type, Amount, Category, Payment method and Date at hand and moves the rest to More options. Remember last values can fill in the last type, category, payment method and payment target after a successful save.',
+    },
+    homeDashboard: {
+      title: 'A Home you can shape',
+      body: 'The new start screen brings together balance, pending payments, budget, savings, people, credits, vehicle and closing in blocks. Reorder or hide blocks, choose up to four quick actions and reset the layout whenever you want. Data refreshes when you return to Home.',
+    },
+    budgetExpected: {
+      title: 'Expected balance',
+      body: 'Budgets now use the group period and show planned and actual income, expenses and net, plus the expected end balance for consumption and cash. It includes pending commitments, financings, savings contributions, vehicle reminders and card payments, warns you if money is short and suggests what to complete. It is still a calculation: it does not create or move records.',
+    },
+    shoppingList: {
+      title: 'Shopping lists',
+      body: 'Create open or closed lists, add items with optional price, quantity and unit, and check what you bought. The total uses checked items with a price, closing locks the list, and you can create, link or skip the purchase record.',
+    },
+    bags: {
+      title: 'Bags',
+      body: 'A bag is a calculation notebook: hold any amount with $ to copy it, then add or subtract values and see the total. Each value keeps the source name and date, bags are global, and nothing moves money or changes records, budgets or savings.',
+    },
+    dataAi: {
+      title: 'Data & AI',
+      body: 'Export your data by blocks as JSON or Markdown, import results with a preview and an automatic backup, and copy prompts for an external AI, including tasks for budgets, shopping, savings, commitments and vehicles. The app does not call an AI service or send your data.',
+    },
+    backupRestore: {
+      title: 'Backups you can restore',
+      body: 'Save the backup file on your device as well as sharing it, and restore the copy saved before an import. After restoring, PocketTool offers to restart so every screen loads the recovered data, including experience, dashboard and chart settings.',
+    },
+    polish: {
+      title: 'Clearer screens and details',
+      body: 'Screens use solid surfaces and a cleaner hierarchy, with optional explanations in tooltips. Dates and units follow the app language, money fields are easier to edit, and people statements separate purchases from payments. Credit limits, savings history and several record, purchase and group details were corrected.',
+    },
+    androidWidgets: {
+      title: 'Widgets on Android',
+      body: 'Add the Summary, Shopping, Fuel and Reminders widgets to your home screen. Choose the two figures in Summary and which purchase Shopping shows, hide amounts as ••••, pick Automatic, Normal or Large text, and update them from Settings → Widgets. Every action opens PocketTool so you confirm before saving; the widget never moves money on its own. Only Android has widgets.',
+    },
+    reminders: {
+      title: 'Reminders and local notices',
+      body: 'Create manual reminders with a title, optional note, date and time. Reminders also lists upcoming commitments, financings and vehicle deadlines by date. In Settings → Notifications allow the permission, turn notices on, choose the time, the days before and the sources, hide amounts and send a test. The phone schedules them with no server or account, timing is approximate, they refresh when you open the app, and nothing moves money or creates records.',
+    },
+    updateReliability: {
+      title: 'More reliable updates',
+      body: 'Schema updates now run on the same connection and retry once if the database is busy, so opening a new version no longer gets stuck on startup.',
+    },
+    fuelComparison: {
+      title: 'Fuel comparison and simulation',
+      body: 'Select two or more fuel segments and compare distance, consumption, price, total cost and cost per distance side by side. Simulate the same distance, the same consumption or the same spend, review the values used and read the equivalent spend difference. The comparison uses full precision with a configurable display.',
+    },
+    fuelPrecision: {
+      title: 'Fuel settings, filters and summary',
+      body: 'The fuel section keeps all settings in one collapsible card: consumption format, volume unit, 1–6 decimals, trim trailing zeros and group filter. The general summary shows the same pills as each segment, the compare button floats with cancel selection, and chart labels no longer get cut off.',
+    },
+    savingsPayments: {
+      title: 'Pay with savings',
+      body: 'Fixed expenses, financings, shopping purchases and maintenance can use a savings account as the payment source. The withdrawal is linked to the record, updates the savings balance and is removed with the record.',
+    },
+    fuelPartialFills: {
+      title: 'Partial fills and baseline',
+      body: 'A partial fill without odometer or distance works when a baseline exists, even if it was recorded later the same day. Fuel costs use integer cents and full precision for averages.',
+    },
+    drawerSections: {
+      title: 'A menu by sections',
+      body: 'The menu now groups the app into Daily activity, Planning and control, and Specialized modules. One section opens at a time, and the section you are in opens automatically when you show the menu. In Settings → Menu choose the first section, hide the ones you do not use and reset the menu. Hiding a section only removes it from the menu; it does not disable its modules.',
+    },
+    navigationHubs: {
+      title: 'Fewer tabs, same tools',
+      body: 'Finance now has Records and Catalogs; Commitments has Commitments, Financings and Analysis; and Summary has Summary, Analysis and Evolution. Catalogs brings together payment methods, categories, payment types and record types. Analysis groups totals by record type, category, payment method and payment type. Old screens still open from widgets, Home and deep links.',
+    },
+    groupEvolution: {
+      title: 'Evolution by groups',
+      body: 'Evolution compares the last 3, 6 or 12 groups, or the groups you select, using the same Consumption/Cash and Your share/Shared/Total/Gross paid selectors and the record types chosen in Settings. See balance by group, cash flow, accumulated flow, where the money went, a heatmap by record type, payment type, category or payment method, and a calendar by group or calendar month. Tap a cell, row or day to see its records. Accumulated flow is not your account balance.',
+    },
+    cardReminders: {
+      title: 'Card cut-off and payment reminders',
+      body: 'Credit cards now create two independent notices: cut-off date and payment date, each with its own switch and days before in Settings → Notifications. Reminders lists both and adds card and financing filters. Notices stay on your phone, never move money and never create records.',
+    },
+    financingExtraPayment: {
+      title: 'One extra payment',
+      body: 'Financing payments now include an optional extra payment inside the breakdown. Choose whether it reduces the term or the payment: reducing the term keeps the payment and shortens the schedule; reducing the payment keeps the term and lowers the next payment. The app checks that the extra fits in the amount paid, shows what is available and reconciles the breakdown total. Payment history shows the extra and the strategy.',
+    },
+    budgetCreationError: {
+      title: 'Budgets without generic errors',
+      body: 'Creating a template, adding a category to a template or adding a line to a budget no longer fails with a generic message. Duplicate names say the value already exists, and field errors appear next to the field or in the form message.',
+    },
+    evolutionWidgets: {
+      title: 'Heatmap and calendar widgets',
+      body: 'Android adds the Value heatmap and Calendar widgets. The heatmap shows income and expenses by record type for the active group; the calendar shows the active group month with daily intensity. Both open Evolution and refresh when you open the app or save a change. Refresh chips are now easier to tap (36 dp, 28 dp on Shopping).',
+    },
+    remindersFilters: {
+      title: 'Reminders within reach',
+      body: 'The reminders screen now scrolls, notification settings sit at the top, and the seven filters became one row of chips with a count per source.',
+    },
+    evolutionTransfers: {
+      title: 'Transfers and refunds in Evolution',
+      body: 'Transfers show their amount without changing the balance, income or expenses. Refunds are netted against expenses in the heatmap, top categories and calendar, the cash flow adds a Net series, and transfers get their own category chart and flow series.',
+    },
+    evolutionMemory: {
+      title: 'Evolution remembers your choices',
+      body: 'Range, groups, chart mode, heatmap dimension, calendar mode, visible flow series and top size are kept when you come back. Tap a bar in “Where the money went” and use the action below the chart to open that category’s records.',
+    },
+    vehicleScenarios: {
+      title: 'Vehicle scenarios and builder',
+      body: 'The three comparison presets stay, now with point shortcuts such as distance from A with consumption from B. The builder takes distance, consumption and price from A, B or manual, shows each value’s origin, the volume and the cost, and converts units consistently.',
+    },
+    longSelectors: {
+      title: 'Selectors that search themselves',
+      body: 'Selectors with more than five options turn on search automatically, unless the screen turns it off.',
+    },
+    summaryTransfers: {
+      title: 'Transfers in summaries',
+      body: 'Summary lists show the transfer amount in a muted color, even in Cash mode, without adding it to the balance or the block total.',
+    },
   },
 } as const;
 
@@ -216,6 +332,122 @@ export const whatsNewEs = {
     androidAvailability: {
       title: 'Más dispositivos Android',
       body: 'PocketTool ya no exige compatibilidad con pantalla vertical en Android, así que se puede instalar en más dispositivos, como tablets y plegables. La app sigue abriéndose en vertical.',
+    },
+    experienceLevels: {
+      title: 'Niveles a tu medida',
+      body: 'Esencial, Equilibrado y Completo muestran solo los módulos que necesitas, y puedes activar o desactivar cada uno. Ocultar un módulo nunca borra sus datos ni cambia los cálculos; Inicio, el menú y la ayuda siguen tu elección.',
+    },
+    quickCapture: {
+      title: 'Registros más rápidos',
+      body: 'El alta rápida deja a mano Tipo, Monto, Categoría, Método de pago y Fecha, y mueve el resto a Más opciones. Recordar últimos valores puede completar el último tipo, categoría, método de pago y método a pagar después de guardar correctamente.',
+    },
+    homeDashboard: {
+      title: 'Un Inicio a tu medida',
+      body: 'La nueva pantalla de inicio reúne saldo, pagos pendientes, presupuesto, ahorros, personas, créditos, vehículo y cierre en bloques. Reordena u oculta bloques, elige hasta cuatro acciones rápidas y restablece el diseño cuando quieras. Los datos se actualizan al volver a Inicio.',
+    },
+    budgetExpected: {
+      title: 'Saldo esperado',
+      body: 'Presupuestos ahora usa el periodo del grupo y muestra ingresos, gastos y neto planificados y reales, además del saldo esperado al cierre de consumo y caja. Incluye compromisos pendientes, financiamientos, aportes a ahorros, recordatorios de vehículo y pagos de tarjeta, avisa si falta dinero y sugiere qué completar. Sigue siendo un cálculo: no crea ni mueve registros.',
+    },
+    shoppingList: {
+      title: 'Listas de compras',
+      body: 'Crea listas abiertas o cerradas, agrega artículos con precio, cantidad y unidad opcionales, y marca lo que compraste. El total usa los artículos marcados con precio, cerrar bloquea la lista y puedes crear, vincular u omitir el registro de compra.',
+    },
+    bags: {
+      title: 'Bolsas',
+      body: 'Una bolsa es un cuaderno de cálculo: mantén pulsado cualquier monto con $ para copiarlo, luego suma o resta valores y consulta el total. Cada valor conserva el nombre y la fecha del origen, las bolsas son globales y nada mueve dinero ni cambia registros, presupuestos o ahorros.',
+    },
+    dataAi: {
+      title: 'Datos e IA',
+      body: 'Exporta tus datos por bloques como JSON o Markdown, importa resultados con vista previa y respaldo automático, y copia prompts para una IA externa, incluidas tareas de presupuestos, compras, ahorros, compromisos y vehículo. La app no llama a un servicio de IA ni envía tus datos.',
+    },
+    backupRestore: {
+      title: 'Respaldos que puedes restaurar',
+      body: 'Guarda el archivo de respaldo en tu dispositivo además de compartirlo, y restaura la copia guardada antes de una importación. Después de restaurar, PocketTool ofrece reiniciar para que cada pantalla cargue los datos recuperados, incluidas las preferencias de experiencia, Inicio y gráficos.',
+    },
+    polish: {
+      title: 'Pantallas y detalles más claros',
+      body: 'Las pantallas usan superficies sólidas y una jerarquía más limpia, con explicaciones opcionales en tooltips. Las fechas y unidades siguen el idioma de la app, los campos de dinero son más fáciles de editar y el estado de cuenta de personas separa compras de pagos. Se corrigieron límites de crédito, historial de ahorros y varios detalles de registros, compras y grupos.',
+    },
+    androidWidgets: {
+      title: 'Widgets en Android',
+      body: 'Agrega los widgets Resumen, Compras, Gasolina y Recordatorios a la pantalla de inicio. Elige las dos cifras del Resumen y qué compra muestra Compras, oculta montos como ••••, escoge texto Automático, Normal o Grande y actualízalos desde Ajustes → Widgets. Cada acción abre PocketTool para que confirmes antes de guardar; el widget nunca mueve dinero por su cuenta. Los widgets solo existen en Android.',
+    },
+    reminders: {
+      title: 'Recordatorios y avisos locales',
+      body: 'Crea recordatorios manuales con título, nota opcional, fecha y hora. Recordatorios también lista los próximos compromisos, financiamientos y vencimientos del vehículo por fecha. En Ajustes → Notificaciones permite el permiso, activa los avisos, elige la hora, los días antes y las fuentes, oculta montos y envía una prueba. El teléfono los programa sin servidor ni cuenta, la hora es aproximada, se actualizan al abrir la app y nada mueve dinero ni crea registros.',
+    },
+    updateReliability: {
+      title: 'Actualizaciones más confiables',
+      body: 'Las actualizaciones del esquema ahora usan la misma conexión y reintentan una vez si la base está ocupada, así que abrir una versión nueva ya no se queda trabado al iniciar.',
+    },
+    fuelComparison: {
+      title: 'Comparación y simulación de gasolina',
+      body: 'Selecciona dos o más segmentos de gasolina y compara distancia, consumo, precio, costo total y costo por distancia lado a lado. Simula misma distancia, mismo consumo o mismo gasto, revisa los datos usados y consulta la diferencia de gasto equivalente. La comparación usa precisión completa con visualización configurable.',
+    },
+    fuelPrecision: {
+      title: 'Configuración, filtros y resumen de gasolina',
+      body: 'La sección de gasolina reúne su configuración en una tarjeta colapsable: formato de consumo, unidad de volumen, 1–6 decimales, recorte de ceros y filtro de grupos. El resumen general muestra las mismas pills que cada segmento, el botón comparar flota con cancelar selección y las etiquetas de los gráficos ya no se cortan.',
+    },
+    savingsPayments: {
+      title: 'Paga con ahorros',
+      body: 'Los gastos fijos, financiamientos, compras y mantenimiento pueden usar un ahorro como origen del pago. El retiro queda vinculado al registro, actualiza el saldo del ahorro y se elimina con el registro.',
+    },
+    fuelPartialFills: {
+      title: 'Cargas parciales y base',
+      body: 'Una carga parcial sin odómetro ni distancia funciona si existe una base, aunque se haya registrado más tarde el mismo día. Los costos de combustible usan centavos enteros y precisión completa en los promedios.',
+    },
+    drawerSections: {
+      title: 'Un menú por secciones',
+      body: 'El menú ahora agrupa la app en Movimiento diario, Planificación y control y Módulos especializados. Se abre una sección a la vez, y la sección en la que estás se expande sola al mostrar el menú. En Ajustes → Menú elige la primera sección, oculta las que no uses y restablece el menú. Ocultar una sección solo la quita del menú; no desactiva sus módulos.',
+    },
+    navigationHubs: {
+      title: 'Menos pestañas, las mismas herramientas',
+      body: 'Finanzas ahora tiene Registros y Catálogos; Compromisos tiene Compromisos, Financiamientos y Análisis; y Resumen tiene Resumen, Análisis y Evolución. Catálogos reúne métodos de pago, categorías, tipos de pago y tipos de registro. Análisis agrupa totales por tipo de registro, categoría, método de pago y tipo de pago. Las pantallas anteriores siguen abriéndose desde widgets, Inicio y enlaces directos.',
+    },
+    groupEvolution: {
+      title: 'Evolución por grupos',
+      body: 'Evolución compara los últimos 3, 6 o 12 grupos, o los grupos que elijas, con los mismos selectores Consumo/Caja y Tu parte/Compartido/Total/Propio bruto, además de los tipos de registro elegidos en Ajustes. Consulta balance por grupo, flujo de caja, flujo acumulado, dónde se fue el dinero, un mapa de calor por tipo de registro, tipo de pago, categoría o método de pago, y un calendario por grupo o mes calendario. Toca una celda, fila o día para ver sus registros. El flujo acumulado no es el saldo de tus cuentas.',
+    },
+    cardReminders: {
+      title: 'Avisos de corte y pago de tarjetas',
+      body: 'Las tarjetas de crédito ahora crean dos avisos independientes: fecha de corte y fecha de pago, cada uno con su interruptor y días antes en Ajustes → Notificaciones. Recordatorios lista ambos y agrega filtros de tarjeta y financiamiento. Los avisos se quedan en tu teléfono, nunca mueven dinero ni crean registros.',
+    },
+    financingExtraPayment: {
+      title: 'Un solo abono extra',
+      body: 'Los pagos de financiamientos ahora incluyen un abono extra opcional dentro del desglose. Elige si reduce el plazo o la cuota: reducir plazo conserva la cuota y acorta el calendario; reducir cuota conserva el plazo y baja la próxima cuota. La app comprueba que el abono quepa en el monto pagado, muestra lo disponible y reconcilia el total del desglose. El historial de pagos muestra el abono y la estrategia.',
+    },
+    budgetCreationError: {
+      title: 'Presupuestos sin errores genéricos',
+      body: 'Crear una plantilla, agregar una categoría a una plantilla o agregar una línea a un presupuesto ya no falla con un mensaje genérico. Los nombres duplicados dicen que el valor ya existe, y los errores de campo aparecen junto al campo o en el mensaje del formulario.',
+    },
+    evolutionWidgets: {
+      title: 'Widgets de mapa de calor y calendario',
+      body: 'Android agrega los widgets Mapa de valor y Calendario. El mapa muestra ingresos y gastos por tipo de registro del grupo activo; el calendario muestra el mes del grupo activo con intensidad por día. Ambos abren Evolución y se actualizan al abrir la app o guardar un cambio. Los chips de recarga ahora son más fáciles de tocar (36 dp; 28 dp en Compras).',
+    },
+    remindersFilters: {
+      title: 'Recordatorios a la mano',
+      body: 'La pantalla de recordatorios ahora hace scroll, la configuración de notificaciones queda arriba y los siete filtros se convirtieron en una fila de chips con conteo por fuente.',
+    },
+    evolutionTransfers: {
+      title: 'Transferencias y retornos en Evolución',
+      body: 'Las transferencias muestran su monto sin cambiar el balance, los ingresos ni los gastos. Los retornos se netean contra los gastos en el mapa de calor, el top de categorías y el calendario, el flujo de caja agrega una serie Neta, y las transferencias tienen su propio gráfico por categoría y serie en el flujo.',
+    },
+    evolutionMemory: {
+      title: 'Evolución recuerda tus elecciones',
+      body: 'El rango, los grupos, el modo de gráfico, la dimensión del mapa de calor, el modo del calendario, las series visibles del flujo y el tamaño del top se conservan al volver. Toca una barra de “Dónde se fue el dinero” y usa la acción debajo del gráfico para abrir los registros de esa categoría.',
+    },
+    vehicleScenarios: {
+      title: 'Escenarios y constructor del vehículo',
+      body: 'Se conservan los tres presets de comparación, ahora con atajos puntuales como distancia de A con consumo de B. El constructor toma distancia, consumo y precio de A, B o manual, muestra el origen de cada dato, el volumen y el costo, y convierte las unidades de forma coherente.',
+    },
+    longSelectors: {
+      title: 'Selectores que buscan solos',
+      body: 'Los selectores con más de cinco opciones activan la búsqueda automáticamente, salvo que la pantalla la desactive.',
+    },
+    summaryTransfers: {
+      title: 'Transferencias en los resúmenes',
+      body: 'Las listas de resumen muestran el monto de la transferencia en color atenuado, incluso en modo Caja, sin sumarlo al balance ni al total del bloque.',
     },
   },
 } as const;

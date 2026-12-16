@@ -1,0 +1,545 @@
+{
+  "schema": 2,
+  "id": "15d-estado-de-cuenta",
+  "title": "15d · Estado de cuenta",
+  "page": "main",
+  "size": {
+    "w": 360,
+    "h": 720
+  },
+  "root": {
+    "id": "root",
+    "name": "15d · Estado de cuenta",
+    "type": "frame",
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 720,
+    "style": {
+      "fill": "c-ffffff"
+    },
+    "children": [
+      {
+        "id": "n1",
+        "name": "Estado de cuenta · Maria",
+        "x": 20,
+        "y": 16,
+        "w": 285,
+        "h": 30,
+        "type": "text",
+        "text": "Estado de cuenta · Maria",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-20-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n2",
+        "name": "close",
+        "type": "icon",
+        "x": 320,
+        "y": 18,
+        "w": 22,
+        "h": 22,
+        "style": {
+          "color": "c-6b7280"
+        }
+      },
+      {
+        "id": "n3",
+        "name": "st.div",
+        "x": 0,
+        "y": 56,
+        "w": 360,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "n4",
+        "name": "st.summary",
+        "x": 20,
+        "y": 76,
+        "w": 320,
+        "h": 140,
+        "type": "frame",
+        "style": {
+          "fill": "c-f9f9f9",
+          "radius": 8
+        },
+        "children": [
+          {
+            "id": "n5",
+            "name": "Pagado por ti",
+            "x": 16,
+            "y": 14,
+            "w": 112,
+            "h": 22,
+            "type": "text",
+            "text": "Pagado por ti",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-14-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n6",
+            "name": "$100.00",
+            "x": 230,
+            "y": 10,
+            "w": 80,
+            "h": 28,
+            "type": "text",
+            "text": "$100.00",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-18-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n7",
+            "name": "Pagado por ella",
+            "x": 16,
+            "y": 44,
+            "w": 128,
+            "h": 22,
+            "type": "text",
+            "text": "Pagado por ella",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-14-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n8",
+            "name": "$20.00",
+            "x": 242,
+            "y": 40,
+            "w": 69,
+            "h": 28,
+            "type": "text",
+            "text": "$20.00",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-18-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n9",
+            "name": "Saldo",
+            "x": 16,
+            "y": 74,
+            "w": 53,
+            "h": 25,
+            "type": "text",
+            "text": "Saldo",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-16-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n10",
+            "name": "$30.00",
+            "x": 242,
+            "y": 72,
+            "w": 69,
+            "h": 28,
+            "type": "text",
+            "text": "$30.00",
+            "style": {
+              "color": "c-2bc281",
+              "font": "f-roboto-18-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n11",
+            "name": "A tu favor",
+            "x": 16,
+            "y": 100,
+            "w": 76,
+            "h": 19,
+            "type": "text",
+            "text": "A tu favor",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-12-400",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n12",
+        "name": "st.entry1",
+        "x": 20,
+        "y": 232,
+        "w": 320,
+        "h": 100,
+        "type": "frame",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 8
+        },
+        "children": [
+          {
+            "id": "n13",
+            "name": "Pago parcial de Maria",
+            "x": 16,
+            "y": 14,
+            "w": 226,
+            "h": 28,
+            "type": "text",
+            "text": "Pago parcial de Maria",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-18-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n14",
+            "name": "st.badge1",
+            "x": 268,
+            "y": 10,
+            "w": 40,
+            "h": 20,
+            "type": "frame",
+            "style": {
+              "fill": "c-e6f4f8",
+              "radius": 10
+            },
+            "children": [
+              {
+                "id": "n15",
+                "name": "Pago",
+                "x": 9,
+                "y": 3,
+                "w": 30,
+                "h": 16,
+                "type": "text",
+                "text": "Pago",
+                "style": {
+                  "color": "c-0b5c73",
+                  "font": "f-roboto-10-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n16",
+            "name": "11 / 26 / 2026 · Pago",
+            "x": 16,
+            "y": 42,
+            "w": 125,
+            "h": 19,
+            "type": "text",
+            "text": "11/26/2026 · Pago",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-12-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n17",
+            "name": "Ella me pagó",
+            "x": 16,
+            "y": 66,
+            "w": 104,
+            "h": 22,
+            "type": "text",
+            "text": "Ella me pagó",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-14-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n18",
+            "name": "$20.00",
+            "x": 260,
+            "y": 66,
+            "w": 55,
+            "h": 22,
+            "type": "text",
+            "text": "$20.00",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-14-600",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n19",
+        "name": "st.entry2",
+        "x": 20,
+        "y": 344,
+        "w": 320,
+        "h": 130,
+        "type": "frame",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 8
+        },
+        "children": [
+          {
+            "id": "n20",
+            "name": "Cena compartida",
+            "x": 16,
+            "y": 14,
+            "w": 163,
+            "h": 28,
+            "type": "text",
+            "text": "Cena compartida",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-18-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n21",
+            "name": "st.badge2",
+            "x": 250,
+            "y": 10,
+            "w": 54,
+            "h": 20,
+            "type": "frame",
+            "style": {
+              "fill": "c-45adbf",
+              "radius": 10
+            },
+            "children": [
+              {
+                "id": "n22",
+                "name": "Compra",
+                "x": 9,
+                "y": 3,
+                "w": 41,
+                "h": 16,
+                "type": "text",
+                "text": "Compra",
+                "style": {
+                  "color": "c-0f172a",
+                  "font": "f-roboto-10-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "n23",
+            "name": "11 / 19 / 2026 · Registro · 50%",
+            "x": 16,
+            "y": 42,
+            "w": 194,
+            "h": 19,
+            "type": "text",
+            "text": "11/19/2026 · Registro · 50%",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-12-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n24",
+            "name": "Total de la compra: $100.00",
+            "x": 16,
+            "y": 64,
+            "w": 210,
+            "h": 21,
+            "type": "text",
+            "text": "Total de la compra: $100.00",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-13-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n25",
+            "name": "Tu parte: $50.00 · Su parte: $50",
+            "x": 16,
+            "y": 84,
+            "w": 270,
+            "h": 21,
+            "type": "text",
+            "text": "Tu parte: $50.00 · Su parte: $50.00",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-13-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n26",
+            "name": "$50.00",
+            "x": 260,
+            "y": 74,
+            "w": 55,
+            "h": 22,
+            "type": "text",
+            "text": "$50.00",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-14-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n27",
+            "name": "Pagado por ti",
+            "x": 16,
+            "y": 104,
+            "w": 97,
+            "h": 19,
+            "type": "text",
+            "text": "Pagado por ti",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-12-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n28",
+            "name": "Te debe",
+            "x": 260,
+            "y": 96,
+            "w": 55,
+            "h": 19,
+            "type": "text",
+            "text": "Te debe",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-12-400",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n29",
+        "name": "st.footer.div",
+        "x": 0,
+        "y": 620,
+        "w": 360,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "n30",
+        "name": "st.pay",
+        "x": 20,
+        "y": 636,
+        "w": 152,
+        "h": 44,
+        "type": "frame",
+        "style": {
+          "fill": "c-45adbf",
+          "radius": 8
+        },
+        "children": [
+          {
+            "id": "n31",
+            "name": "Registrar pago",
+            "x": 19,
+            "y": 12.2,
+            "w": 120,
+            "h": 22,
+            "type": "text",
+            "text": "Registrar pago",
+            "style": {
+              "color": "c-0f172a",
+              "font": "f-roboto-14-600",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n32",
+        "name": "st.close",
+        "x": 188,
+        "y": 636,
+        "w": 152,
+        "h": 44,
+        "type": "frame",
+        "style": {
+          "stroke": "c-45adbf",
+          "strokeWidth": 1,
+          "radius": 8
+        },
+        "children": [
+          {
+            "id": "n33",
+            "name": "Cerrar",
+            "x": 51.5,
+            "y": 12.2,
+            "w": 55,
+            "h": 22,
+            "type": "text",
+            "text": "Cerrar",
+            "style": {
+              "color": "c-45adbf",
+              "font": "f-roboto-14-600",
+              "align": "left"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "interactions": [
+    {
+      "from": "n2",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "n30",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "15e-persona-pago"
+    },
+    {
+      "from": "n31",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "15e-persona-pago"
+    },
+    {
+      "from": "n32",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "n33",
+      "trigger": "click",
+      "action": "close-overlay"
+    }
+  ],
+  "rev": 2
+}

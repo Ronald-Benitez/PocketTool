@@ -12,6 +12,7 @@ import {
 import { planCurrentGroup } from '@/src/domain/groups/auto';
 import type { GroupPeriodMode } from '@/src/domain/groups/types';
 import { mapDatabaseError } from '@/src/db/errors';
+import { notifyDataChanged } from '@/src/db/dataEvents';
 import { withExclusiveTransaction } from '@/src/db/transaction';
 import {
   clearOwnerParticipants,
@@ -186,18 +187,28 @@ export const useTableRepository = <T extends TableName>(table: T) => {
 
   const existsById = async (id: number) => (await orm.getById(id)) !== null;
 
-  const add = async (values: object) => orm.insert(values as never);
+  const add = async (values: object) => {
+    const id = await orm.insert(values as never);
+    notifyDataChanged();
+    return id;
+  };
 
   const edit = async (values: object & { id?: number }) => {
     const { id, ...rest } = values as Record<string, unknown> & { id?: number };
     if (!id) throw new Error(`Cannot update ${table} without an id`);
     await orm.update(id, rest as never);
+    notifyDataChanged();
   };
 
-  const deleteById = async (id: number) => orm.delete(id);
+  const deleteById = async (id: number) => {
+    await orm.delete(id);
+    notifyDataChanged();
+  };
 
-  const deleteWithWhere = async (column: string, value: string | number | boolean | null) =>
-    orm.deleteWhere(column, value);
+  const deleteWithWhere = async (column: string, value: string | number | boolean | null) => {
+    await orm.deleteWhere(column, value);
+    notifyDataChanged();
+  };
 
   return {
     fetchAll,
@@ -497,6 +508,25 @@ export const useRecordsRepository = () => {
     return rows.map(flattenRecord);
   };
 
+  const fetchRecordsBetween = async (
+    start: number,
+    end: number
+  ): Promise<RecordEntry[]> =>
+    recordsOrm
+      .where('date', [start, end], 'BETWEEN')
+      .order('date', 'ASC')
+      .getAll();
+
+  const fetchRecordsForGroups = async (
+    groupIds: readonly number[]
+  ): Promise<RecordEntry[]> => {
+    if (groupIds.length === 0) return [];
+    return recordsOrm
+      .where('group_id', [...groupIds], 'IN')
+      .order('date', 'ASC')
+      .getAll();
+  };
+
   /**
    * Returns the minimal data needed to detect whether a fixed transaction was
    * already recorded in another group. Used by pending fixed deduplication.
@@ -624,6 +654,8 @@ export const useRecordsRepository = () => {
     fetchRecordsPage,
     countRecords,
     fetchRecordsWithMultipleWhere,
+    fetchRecordsBetween,
+    fetchRecordsForGroups,
     fetchFixedRecords,
     fetchCredits,
     fetchPaidCredits,
@@ -903,11 +935,13 @@ export const usePaymentMethodsRepository = () => {
     method: z.infer<typeof paymentMethodInputSchema>
   ) => {
     const parsed = paymentMethodInputSchema.parse(method);
-    return methodsOrm.insert({
+    const id = await methodsOrm.insert({
       is_credit_card: 0,
       visual_kind: 'other',
       ...parsed,
     } as Insertable<PaymentMethod>);
+    notifyDataChanged();
+    return id;
   };
 
   const updatePaymentMethod = async (
@@ -915,9 +949,13 @@ export const usePaymentMethodsRepository = () => {
     method: z.infer<typeof paymentMethodUpdateSchema>
   ) => {
     await methodsOrm.update(id, paymentMethodUpdateSchema.parse(method));
+    notifyDataChanged();
   };
 
-  const deletePaymentMethod = async (id: number) => methodsOrm.delete(id);
+  const deletePaymentMethod = async (id: number) => {
+    await methodsOrm.delete(id);
+    notifyDataChanged();
+  };
 
   return {
     fetchPaymentMethods,
@@ -982,4 +1020,8 @@ export type {
   RecordSource,
   RecordSourcesRepository,
 } from './recordSources';
+
+export { useBagsRepository } from './bags';
+export type { BagDetail, BagSummary, BagsRepository } from './bags';
+export { useRemindersRepository } from './reminders';
 

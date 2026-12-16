@@ -1,0 +1,576 @@
+{
+  "schema": 2,
+  "id": "21e-carga-de-combustible",
+  "title": "21e · Carga de combustible",
+  "page": "main",
+  "size": {
+    "w": 340,
+    "h": 860
+  },
+  "root": {
+    "id": "root",
+    "name": "21e · Carga de combustible",
+    "type": "frame",
+    "x": 0,
+    "y": 0,
+    "w": 340,
+    "h": 860,
+    "style": {
+      "fill": "c-ffffff"
+    },
+    "children": [
+      {
+        "id": "n1",
+        "name": "fuel.f.title",
+        "x": 20,
+        "y": 16,
+        "w": 280,
+        "h": 30,
+        "type": "text",
+        "text": "Agregar carga",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-20-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n2",
+        "name": "close",
+        "type": "icon",
+        "x": 300,
+        "y": 18,
+        "w": 22,
+        "h": 22,
+        "style": {
+          "color": "c-1f2933"
+        }
+      },
+      {
+        "id": "n3",
+        "name": "fuel.f.div",
+        "x": 0,
+        "y": 56,
+        "w": 340,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "n4",
+        "name": "fuel.f.base.label",
+        "x": 20,
+        "y": 76,
+        "w": 240,
+        "h": 20,
+        "type": "text",
+        "text": "Registrar solo odómetro (base)",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-12-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n5",
+        "name": "fuel.f.base.switch",
+        "x": 300,
+        "y": 74,
+        "w": 40,
+        "h": 22,
+        "type": "frame",
+        "style": {
+          "fill": "c-e5e7eb",
+          "radius": 11
+        },
+        "children": [
+          {
+            "id": "n6",
+            "name": "fuel.f.base.knob",
+            "x": 4,
+            "y": 3,
+            "w": 16,
+            "h": 16,
+            "type": "rect",
+            "style": {
+              "fill": "c-ffffff",
+              "radius": 8
+            }
+          }
+        ]
+      },
+      {
+        "id": "n7",
+        "name": "fuel.f.Fecha.label",
+        "x": 20,
+        "y": 120,
+        "w": 200,
+        "h": 18,
+        "type": "text",
+        "text": "Fecha",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-12-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n8",
+        "name": "fuel.f.Fecha.field",
+        "x": 20,
+        "y": 140,
+        "w": 300,
+        "h": 42,
+        "type": "frame",
+        "style": {
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 10
+        },
+        "children": [
+          {
+            "id": "n9",
+            "name": "calendar_today",
+            "type": "icon",
+            "x": 274,
+            "y": 10,
+            "w": 18,
+            "h": 18,
+            "style": {
+              "color": "c-6b7280"
+            }
+          },
+          {
+            "id": "n10",
+            "name": "fuel.f.Fecha.value",
+            "x": 14,
+            "y": 10,
+            "w": 250,
+            "h": 20,
+            "type": "text",
+            "text": "2 dic 2026",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-13-400",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n11",
+        "name": "fuel.f.Gasto.label",
+        "x": 20,
+        "y": 196,
+        "w": 200,
+        "h": 18,
+        "type": "text",
+        "text": "Gasto",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-12-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n12",
+        "name": "fuel.f.Gasto.field",
+        "x": 20,
+        "y": 216,
+        "w": 300,
+        "h": 42,
+        "type": "frame",
+        "style": {
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 10
+        },
+        "children": [
+          {
+            "id": "n13",
+            "name": "expand_more",
+            "type": "icon",
+            "x": 274,
+            "y": 10,
+            "w": 18,
+            "h": 18,
+            "style": {
+              "color": "c-6b7280"
+            }
+          },
+          {
+            "id": "n14",
+            "name": "fuel.f.Gasto.value",
+            "x": 14,
+            "y": 10,
+            "w": 250,
+            "h": 20,
+            "type": "text",
+            "text": "Crear un gasto nuevo",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-13-400",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n15",
+        "name": "fuel.f.Odómetro.label",
+        "x": 20,
+        "y": 272,
+        "w": 200,
+        "h": 18,
+        "type": "text",
+        "text": "Odómetro",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-12-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n16",
+        "name": "fuel.f.Odómetro.field",
+        "x": 20,
+        "y": 292,
+        "w": 300,
+        "h": 42,
+        "type": "frame",
+        "style": {
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 10
+        },
+        "children": [
+          {
+            "id": "n17",
+            "name": "fuel.f.Odómetro.value",
+            "x": 14,
+            "y": 10,
+            "w": 250,
+            "h": 20,
+            "type": "text",
+            "text": "12,450",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-13-400",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n18",
+        "name": "fuel.f.Volumen.label",
+        "x": 20,
+        "y": 348,
+        "w": 200,
+        "h": 18,
+        "type": "text",
+        "text": "Volumen",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-12-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n19",
+        "name": "fuel.f.Volumen.field",
+        "x": 20,
+        "y": 368,
+        "w": 300,
+        "h": 42,
+        "type": "frame",
+        "style": {
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 10
+        },
+        "children": [
+          {
+            "id": "n20",
+            "name": "fuel.f.Volumen.value",
+            "x": 14,
+            "y": 10,
+            "w": 250,
+            "h": 20,
+            "type": "text",
+            "text": "10.5 gal",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-13-400",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n21",
+        "name": "fuel.f.Total.label",
+        "x": 20,
+        "y": 424,
+        "w": 200,
+        "h": 18,
+        "type": "text",
+        "text": "Total",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-12-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n22",
+        "name": "fuel.f.Total.field",
+        "x": 20,
+        "y": 444,
+        "w": 300,
+        "h": 42,
+        "type": "frame",
+        "style": {
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 10
+        },
+        "children": [
+          {
+            "id": "n23",
+            "name": "fuel.f.Total.value",
+            "x": 14,
+            "y": 10,
+            "w": 250,
+            "h": 20,
+            "type": "text",
+            "text": "$42.00",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-13-400",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n24",
+        "name": "fuel.f.Estación.label",
+        "x": 20,
+        "y": 500,
+        "w": 200,
+        "h": 18,
+        "type": "text",
+        "text": "Estación",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-12-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n25",
+        "name": "fuel.f.Estación.field",
+        "x": 20,
+        "y": 520,
+        "w": 300,
+        "h": 42,
+        "type": "frame",
+        "style": {
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 10
+        },
+        "children": [
+          {
+            "id": "n26",
+            "name": "fuel.f.Estación.value",
+            "x": 14,
+            "y": 10,
+            "w": 250,
+            "h": 20,
+            "type": "text",
+            "text": "Estación Central",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-13-400",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n27",
+        "name": "fuel.f.Notas.label",
+        "x": 20,
+        "y": 576,
+        "w": 200,
+        "h": 18,
+        "type": "text",
+        "text": "Notas",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-12-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n28",
+        "name": "fuel.f.Notas.field",
+        "x": 20,
+        "y": 596,
+        "w": 300,
+        "h": 64,
+        "type": "frame",
+        "style": {
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 10
+        },
+        "children": [
+          {
+            "id": "n29",
+            "name": "fuel.f.Notas.value",
+            "x": 14,
+            "y": 10,
+            "w": 250,
+            "h": 20,
+            "type": "text",
+            "text": "Tanque lleno",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-13-400",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n30",
+        "name": "fuel.f.tank.label",
+        "x": 20,
+        "y": 664,
+        "w": 200,
+        "h": 18,
+        "type": "text",
+        "text": "Tanque lleno",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-12-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n31",
+        "name": "fuel.f.tank.switch",
+        "x": 300,
+        "y": 662,
+        "w": 40,
+        "h": 22,
+        "type": "frame",
+        "style": {
+          "fill": "c-45adbf",
+          "radius": 11
+        },
+        "children": [
+          {
+            "id": "n32",
+            "name": "fuel.f.tank.knob",
+            "x": 20,
+            "y": 3,
+            "w": 16,
+            "h": 16,
+            "type": "rect",
+            "style": {
+              "fill": "c-0f172a",
+              "radius": 8
+            }
+          }
+        ]
+      },
+      {
+        "id": "n33",
+        "name": "fuel.f.footer.div",
+        "x": 0,
+        "y": 800,
+        "w": 340,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "n34",
+        "name": "fuel.f.cancel",
+        "x": 20,
+        "y": 816,
+        "w": 144,
+        "h": 44,
+        "type": "frame",
+        "style": {
+          "stroke": "c-45adbf",
+          "strokeWidth": 1,
+          "radius": 12
+        },
+        "children": [
+          {
+            "id": "n35",
+            "name": "fuel.f.cancel.label",
+            "x": 0,
+            "y": 11,
+            "w": 144,
+            "h": 22,
+            "type": "text",
+            "text": "Cancelar",
+            "style": {
+              "color": "c-45adbf",
+              "font": "f-roboto-14-600",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n36",
+        "name": "fuel.f.accept",
+        "x": 176,
+        "y": 816,
+        "w": 144,
+        "h": 44,
+        "type": "frame",
+        "style": {
+          "fill": "c-45adbf",
+          "radius": 12
+        },
+        "children": [
+          {
+            "id": "n37",
+            "name": "fuel.f.accept.label",
+            "x": 0,
+            "y": 11,
+            "w": 144,
+            "h": 22,
+            "type": "text",
+            "text": "Guardar",
+            "style": {
+              "color": "c-0f172a",
+              "font": "f-roboto-14-600",
+              "align": "left"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "interactions": [
+    {
+      "from": "n2",
+      "trigger": "click",
+      "action": "close-overlay"
+    }
+  ],
+  "rev": 2
+}

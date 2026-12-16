@@ -151,6 +151,36 @@ describe('person statement', () => {
     expect(entries.reduce((total, entry) => total + entry.balanceDeltaCents, 0)).toBe(5000);
   });
 
+  it('nets two purchases paid by different people', () => {
+    const userPaid = buildPurchaseEntry({
+      ...basePurchase,
+      key: 'user-paid',
+      totalCents: 10000,
+      ownCents: 5000,
+      sharedCents: 5000,
+      personShareCents: 5000,
+      paidByPersonId: null,
+    });
+    const personPaid = buildPurchaseEntry({
+      ...basePurchase,
+      key: 'person-paid',
+      recordId: 11,
+      totalCents: 5000,
+      ownCents: 2500,
+      sharedCents: 2500,
+      personShareCents: 2500,
+      paidByPersonId: 1,
+    });
+
+    const summary = summarizePersonStatement([userPaid, personPaid]);
+
+    expect(summary.purchasePaidByMeCents).toBe(10000);
+    expect(summary.purchasePaidByPersonCents).toBe(5000);
+    expect(summary.theyOweMeCents).toBe(5000);
+    expect(summary.iOweThemCents).toBe(2500);
+    expect(summary.balanceCents).toBe(2500);
+  });
+
   it('summarizes totals and net balance', () => {    const entries: PersonStatementEntry[] = [
       buildPurchaseEntry(basePurchase),
       buildPurchaseEntry({

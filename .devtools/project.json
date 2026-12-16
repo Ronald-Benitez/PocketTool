@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "id": "pockettool",
+  "name": "PocketTool",
+  "builds": {
+    "dirs": [
+      "dist/apk-local"
+    ],
+    "packages": [
+      {
+        "id": "com.empanada.pokettool",
+        "package": "com.empanada.PoketTool",
+        "label": "com.empanada.PoketTool"
+      }
+    ]
+  },
+  "design": {
+    "workspace": "design/boardlab"
+  }
+}

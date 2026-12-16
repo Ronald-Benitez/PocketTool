@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { View } from 'react-native';
 
 import { useLanguage } from '@/src/lang/LanguageContext';
+import { useFormatDate } from '@/src/hooks/useFormatDate';
 import { FinanceValue } from '@/src/ui/data-display/FinanceValue';
 import { ListItem } from '@/src/ui/data-display/ListItem';
 import { EmptyState } from '@/src/ui/feedback/EmptyState';
@@ -48,6 +49,7 @@ export const RecordPicker = <T extends RecordPickerOption>({
   footerLabel,
 }: RecordPickerProps<T>) => {
   const { t } = useLanguage();
+  const { formatDate } = useFormatDate();
   const fetcherRef = useRef(fetcher);
   fetcherRef.current = fetcher;
 
@@ -99,7 +101,7 @@ export const RecordPicker = <T extends RecordPickerOption>({
           <View>
             {options.map((option, index) => {
               const meta = [
-                new Date(option.date).toLocaleDateString(),
+                formatDate(option.date),
                 option.categoryName,
                 option.paymentMethodName,
                 option.groupName,

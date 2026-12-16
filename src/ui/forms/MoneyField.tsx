@@ -19,18 +19,27 @@ export const MoneyField = ({
   value,
   onChangeCents,
   allowNegative = false,
+  placeholder = '0.00',
+  disabled = false,
+  editable,
   leftIcon,
   inputStyle,
   onFocus,
   onBlur,
   ...rest
 }: MoneyFieldProps) => {
-  const [text, setText] = useState(() => centsToInput(value));
+  const readOnly = disabled || editable === false;
+  const showEmptyForZero = !readOnly && value === 0;
+  const [text, setText] = useState(() =>
+    showEmptyForZero ? '' : centsToInput(value)
+  );
   const [focused, setFocused] = useState(false);
 
   useEffect(() => {
-    if (!focused) setText(centsToInput(value));
-  }, [value, focused]);
+    if (!focused) {
+      setText(value === 0 && !readOnly ? '' : centsToInput(value));
+    }
+  }, [value, focused, readOnly]);
 
   const handleChange = (next: string) => {
     const allowed = allowNegative ? /[^0-9.,-]/g : /[^0-9.,]/g;
@@ -40,8 +49,10 @@ export const MoneyField = ({
   };
 
   const handleBlur: NonNullable<TextInputProps['onBlur']> = (event) => {
+    const cents = parseMoneyToCents(text);
     setFocused(false);
-    setText(centsToInput(parseMoneyToCents(text)));
+    setText(cents === 0 && !readOnly ? '' : centsToInput(cents));
+    onChangeCents(cents);
     onBlur?.(event);
   };
 
@@ -51,6 +62,10 @@ export const MoneyField = ({
       value={text}
       onChangeText={handleChange}
       keyboardType='decimal-pad'
+      placeholder={placeholder}
+      selectTextOnFocus={value !== 0}
+      disabled={disabled}
+      editable={editable}
       leftIcon={leftIcon ?? <AppText color='muted'>$</AppText>}
       inputStyle={[{ textAlign: 'right' }, inputStyle]}
       onFocus={(event) => {

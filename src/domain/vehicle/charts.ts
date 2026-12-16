@@ -70,9 +70,11 @@ const buildSegmentPoints = (
         price:
           volumeUnit === 'L' ? metrics.pricePerL : metrics.pricePerGal,
         total:
-          metrics.pricePerL != null
-            ? metrics.pricePerL * metrics.volumeL
-            : null,
+          entry.segmentCostCents != null
+            ? entry.segmentCostCents / 100
+            : metrics.pricePerL != null
+              ? metrics.pricePerL * metrics.volumeL
+              : null,
         distanceKm: metrics.distanceKm,
       },
     ];
@@ -100,7 +102,7 @@ export const buildVolumeChart = (
         tone: 'distance',
         points: points.map((point) => ({
           x: point.date,
-          y: Number(point.volume.toFixed(3)),
+          y: point.volume,
         })),
       },
     ],
@@ -130,7 +132,8 @@ export const buildPriceChart = (
         tone: 'fuel',
         points: points.map((point) => ({
           x: point.date,
-          y: Math.round(point.price * 100),
+          // Cents without rounding; the axis formatter rounds for display.
+          y: point.price * 100,
         })),
       },
     ],
@@ -160,7 +163,8 @@ export const buildTotalSpendChart = (
         tone: 'fuel',
         points: points.map((point) => ({
           x: point.date,
-          y: Math.round(point.total * 100),
+          // Cents without rounding; the axis formatter rounds for display.
+          y: point.total * 100,
         })),
       },
     ],
@@ -197,17 +201,17 @@ export const buildMobilityComparisonChart = (
   if (points.length < 2) return null;
   const first = points[0];
   const volumeValues = points.map(
-    (point) => Number(((point.volume / first.volume) * 100).toFixed(2))
+    (point) => (point.volume / first.volume) * 100
   );
   const distanceValues = points.map(
-    (point) => Number(((point.distance / first.distance) * 100).toFixed(2))
+    (point) => (point.distance / first.distance) * 100
   );
   const totalValues = points.map(
-    (point) => Number(((point.total / first.total) * 100).toFixed(2))
+    (point) => (point.total / first.total) * 100
   );
-  const volumeRaw = points.map((point) => Number(point.volume.toFixed(3)));
-  const distanceRaw = points.map((point) => Number(point.distance.toFixed(3)));
-  const totalRaw = points.map((point) => Number(point.total.toFixed(2)));
+  const volumeRaw = points.map((point) => point.volume);
+  const distanceRaw = points.map((point) => point.distance);
+  const totalRaw = points.map((point) => point.total);
   const volumeLabel = volumeUnit === 'L' ? 'L' : 'gal';
   const distanceLabel = distanceUnit === 'km' ? 'km' : 'mi';
   const plotted = (index: number, raw: number[], indexed: number[]) =>
@@ -340,16 +344,19 @@ export const buildMonthlySpendChart = (
   entries: { date: number; total_cost: number | null }[],
   title: string
 ): ChartSpec | null => {
-  const months = new Map<string, { label: string; total: number; sort: number }>();
+  const months = new Map<
+    string,
+    { label: string; totalCostCents: number; sort: number }
+  >();
   for (const entry of entries) {
     const date = new Date(entry.date);
     const key = `${date.getFullYear()}-${date.getMonth()}`;
     const current = months.get(key) ?? {
       label: `${date.toLocaleString('en', { month: 'short' })} ${date.getFullYear()}`,
-      total: 0,
+      totalCostCents: 0,
       sort: date.getFullYear() * 12 + date.getMonth(),
     };
-    current.total += (entry.total_cost ?? 0) / 100;
+    current.totalCostCents += entry.total_cost ?? 0;
     months.set(key, current);
   }
   const rows = [...months.values()].sort((a, b) => a.sort - b.sort);
@@ -367,7 +374,7 @@ export const buildMonthlySpendChart = (
         tone: 'fuel',
         points: rows.map((row) => ({
           x: row.label,
-          y: Math.round(row.total * 100),
+          y: row.totalCostCents,
         })),
       },
     ],

@@ -14,6 +14,8 @@ export type FeatureId =
   | 'closing'
   | 'people'
   | 'shared'
+  | 'ai'
+  | 'reminders'
   | 'advancedCatalogs'
   | 'quickAdd'
   | 'smartDefaults';

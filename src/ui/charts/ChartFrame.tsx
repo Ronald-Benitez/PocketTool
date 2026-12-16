@@ -4,6 +4,7 @@ import Svg, { G, Line, Text as SvgText } from 'react-native-svg';
 import type { ChartSpec } from '@/src/domain/charts/types';
 import { useTheme } from '@/src/ui/theme/ThemeProvider';
 import { ellipsize, formatChartValue, formatChartXValue } from './format';
+import { fitAxisLabel, resolveLeftPadding } from './layout';
 
 export type ChartPlot = {
   left: number;
@@ -16,12 +17,16 @@ export type ChartPlot = {
 
 export const CHART_PADDING = { top: 14, right: 14, bottom: 34, left: 48 };
 
-export const chartPlot = (width: number, height: number): ChartPlot => ({
-  left: CHART_PADDING.left,
+export const chartPlot = (
+  width: number,
+  height: number,
+  leftPadding = CHART_PADDING.left
+): ChartPlot => ({
+  left: leftPadding,
   top: CHART_PADDING.top,
   right: width - CHART_PADDING.right,
   bottom: height - CHART_PADDING.bottom,
-  width: Math.max(1, width - CHART_PADDING.left - CHART_PADDING.right),
+  width: Math.max(1, width - leftPadding - CHART_PADDING.right),
   height: Math.max(1, height - CHART_PADDING.top - CHART_PADDING.bottom),
 });
 
@@ -49,9 +54,13 @@ export const ChartFrame = ({
   children,
 }: ChartFrameProps) => {
   const { colors } = useTheme();
-  const plot = chartPlot(width, height);
   const format = spec.yAxis?.format ?? 'number';
   const unit = spec.yAxis?.unit;
+  const yLabels = yTicks.map((tick) =>
+    formatChartValue(tick, format, unit, true)
+  );
+  const leftPadding = resolveLeftPadding(yLabels, width);
+  const plot = chartPlot(width, height, leftPadding);
   const rotateLabels =
     xLabels.length > 6 && plot.width / Math.max(1, xLabels.length) < 58;
   const spanMs =
@@ -82,7 +91,10 @@ export const ChartFrame = ({
               fontSize={10}
               textAnchor='end'
             >
-              {formatChartValue(tick, format, unit, true)}
+              {fitAxisLabel(
+                formatChartValue(tick, format, unit, true),
+                leftPadding
+              )}
             </SvgText>
           </G>
         );

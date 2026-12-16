@@ -8,7 +8,6 @@ const CategoriesScreen = () => (
     titleKey='resume.summaryByCategories'
     column='Records.category_id'
     fixed
-    showGroupSelector={false}
     filterByRecordType={false}
   />
 );

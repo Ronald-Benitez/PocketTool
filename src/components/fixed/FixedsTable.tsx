@@ -1,9 +1,10 @@
-import { View } from 'react-native'
+import { Pressable, View } from 'react-native'
 import React, { useEffect, useState } from 'react'
 import { MaterialIcons } from '@expo/vector-icons'
 
 import { useLanguage } from '@/src/lang/LanguageContext'
 import { SwipeAction } from '@/src/ui/actions/SwipeAction'
+import { MoneySourceProvider, useMoneyCapture } from '@/src/ui/money'
 import { ScrollView } from 'react-native-gesture-handler'
 import { useToast } from '@/src/ui/feedback/ToastProvider'
 import AddItem from './AddFixed'
@@ -24,6 +25,7 @@ const FixedsTable = () => {
     const { colors } = useTheme()
     const { Fixeds, setFixeds } = useDataStore()
     const { fetchFixeds, handler: fixedsHandler } = useFixeds()
+    const { handler: captureHandler } = useMoneyCapture()
 
     useEffect(() => {
         let active = true
@@ -91,13 +93,39 @@ const FixedsTable = () => {
                                     handleUpdate={() => handleUpdate(index)}
                                     key={item.id}
                                 >
-                                    <RecordRow
-                                        dayLabel={String(item.fixed_day)}
-                                        title={item.fixed_name}
-                                        ownCents={item.fixed_amount}
-                                        accentColor={item.PaymentMethods?.PaymentTypes?.payment_color}
-                                        bottomColor={item.RecordTypes?.record_color}
-                                    />
+                                    <Pressable
+                                        delayLongPress={400}
+                                        onLongPress={() => {
+                                            const cents = Math.abs(item.fixed_amount ?? 0)
+                                            if (cents <= 0) return
+                                            captureHandler?.(
+                                                [{ cents, sign: 1, raw: '', index: 0 }],
+                                                {
+                                                    kind: 'fixed',
+                                                    id: item.id ?? null,
+                                                    name: item.fixed_name,
+                                                    scope: 'fixed',
+                                                }
+                                            )
+                                        }}
+                                    >
+                                        <MoneySourceProvider
+                                            source={{
+                                                kind: 'fixed',
+                                                id: item.id ?? null,
+                                                name: item.fixed_name,
+                                                scope: 'fixed',
+                                            }}
+                                        >
+                                            <RecordRow
+                                                dayLabel={String(item.fixed_day)}
+                                                title={item.fixed_name}
+                                                ownCents={item.fixed_amount}
+                                                accentColor={item.PaymentMethods?.PaymentTypes?.payment_color}
+                                                bottomColor={item.RecordTypes?.record_color}
+                                            />
+                                        </MoneySourceProvider>
+                                    </Pressable>
                                 </SwipeAction>
                             ))}
                         </View>

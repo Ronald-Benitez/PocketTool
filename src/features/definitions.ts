@@ -20,6 +20,8 @@ export const FEATURE_IDS: FeatureId[] = [
   'closing',
   'people',
   'shared',
+  'ai',
+  'reminders',
   'charts',
   'filters',
   'advancedCatalogs',
@@ -136,6 +138,16 @@ export const FEATURE_DEFINITIONS: Record<FeatureId, FeatureDefinition> = {
     { essential: false, balanced: false, complete: true },
     ['people']
   ),
+  ai: definition('ai', 'modules', {
+    essential: true,
+    balanced: true,
+    complete: true,
+  }),
+  reminders: definition('reminders', 'modules', {
+    essential: true,
+    balanced: true,
+    complete: true,
+  }),
   charts: definition('charts', 'advanced', {
     essential: false,
     balanced: true,

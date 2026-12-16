@@ -8,6 +8,7 @@ import {
 } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 
+import { useLanguage } from '@/src/lang/LanguageContext';
 import { useTheme } from '../theme/ThemeProvider';
 import { controlHeight, radii, spacing } from '../theme/tokens';
 import { AppText } from '../primitives/AppText';
@@ -46,6 +47,7 @@ export type SelectFieldProps<T extends string | number = string> = {
   extra?: React.ReactNode;
   searchable?: boolean;
   searchPlaceholder?: string;
+  accessibilityLabel?: string;
 };
 
 export const SelectField = <T extends string | number,>({
@@ -54,9 +56,9 @@ export const SelectField = <T extends string | number,>({
   hint,
   error,
   tooltip,
-  placeholder = 'Select an option',
+  placeholder,
   title,
-  emptyMessage = 'No options available',
+  emptyMessage,
   closeLabel,
   value,
   options,
@@ -67,15 +69,22 @@ export const SelectField = <T extends string | number,>({
   renderOption,
   renderTrigger,
   extra,
-  searchable = false,
-  searchPlaceholder = 'Search',
+  searchable,
+  searchPlaceholder,
+  accessibilityLabel,
 }: SelectFieldProps<T>) => {
+  const { t } = useLanguage();
   const { colors } = useTheme();
+  const resolvedPlaceholder = placeholder ?? t('selectPlaceholder');
+  const resolvedEmptyMessage = emptyMessage ?? t('noOptions');
+  const resolvedSearchPlaceholder = searchPlaceholder ?? t('searchPlaceholder');
   const [visible, setVisible] = useState(false);
   const [search, setSearch] = useState('');
   const selected = options.find((option) => option.value === value);
   const normalizedSearch = search.trim().toLowerCase();
-  const visibleOptions = searchable && normalizedSearch
+  // Long lists get search automatically; callers can still opt out.
+  const canSearch = searchable ?? options.length > 5;
+  const visibleOptions = canSearch && normalizedSearch
     ? options.filter((option) => option.label.toLowerCase().includes(normalizedSearch))
     : options;
 
@@ -104,7 +113,7 @@ export const SelectField = <T extends string | number,>({
         onPress={disabled ? undefined : open}
         disabled={disabled}
         accessibilityRole='button'
-        accessibilityLabel={label}
+        accessibilityLabel={accessibilityLabel ?? label}
         accessibilityHint={hint}
         accessibilityState={{ disabled, expanded: visible }}
         style={
@@ -132,7 +141,7 @@ export const SelectField = <T extends string | number,>({
                   color={selected ? 'default' : 'muted'}
                   numberOfLines={1}
                 >
-                  {selected?.label ?? placeholder}
+                  {selected?.label ?? resolvedPlaceholder}
                 </AppText>
               )}
             </View>
@@ -147,15 +156,15 @@ export const SelectField = <T extends string | number,>({
           setVisible(false);
           setSearch('');
         }}
-        title={title ?? label ?? placeholder}
+        title={title ?? label ?? resolvedPlaceholder}
         closeLabel={closeLabel}
         scrollable
       >
-        {searchable ? (
+        {canSearch ? (
           <TextField
             value={search}
             onChangeText={setSearch}
-            placeholder={searchPlaceholder}
+            placeholder={resolvedSearchPlaceholder}
             autoCapitalize='none'
             autoCorrect={false}
             leftIcon={<MaterialIcons name='search' size={18} color={colors.textMuted} />}
@@ -164,7 +173,7 @@ export const SelectField = <T extends string | number,>({
         {extra ? <View style={{ paddingBottom: spacing.md }}>{extra}</View> : null}
         {visibleOptions.length === 0 ? (
           <AppText color='muted' align='center'>
-            {emptyMessage}
+            {resolvedEmptyMessage}
           </AppText>
         ) : (
           <View style={styles.options}>

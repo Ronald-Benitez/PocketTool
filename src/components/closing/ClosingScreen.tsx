@@ -9,11 +9,11 @@ import {
 import { groupPeriodFromRow } from '@/src/domain/groups/period';
 import type { ClosingStatus } from '@/src/domain/closing/types';
 import { ClosingEditor } from '@/src/components/closing/ClosingEditor';
-import GroupSelector from '@/src/components/groups/group-selector';
 import { useClosings } from '@/src/hooks/useClosings';
 import { useConfigs } from '@/src/hooks/useConfigs';
 import { useGroupRefresh } from '@/src/hooks/useGroupRefresh';
 import { useLanguage } from '@/src/lang/LanguageContext';
+import { useFormatDate } from '@/src/hooks/useFormatDate';
 import useRecordsStore from '@/src/stores/RecordsStore';
 import type { GroupClosingView } from '@/src/interfaces/schema';
 import { formatMoneyWithSymbol } from '@/src/utils';
@@ -22,6 +22,7 @@ import { IconButton } from '@/src/ui/actions/IconButton';
 import { LinkButton } from '@/src/ui/actions/LinkButton';
 import { Badge } from '@/src/ui/data-display/Badge';
 import { FinanceValue } from '@/src/ui/data-display/FinanceValue';
+import { MoneySourceProvider } from '@/src/ui/money';
 import { EmptyState } from '@/src/ui/feedback/EmptyState';
 import { InlineMessage } from '@/src/ui/feedback/InlineMessage';
 import { LoadingState } from '@/src/ui/feedback/LoadingState';
@@ -35,6 +36,7 @@ import { useTheme } from '@/src/ui/theme/ThemeProvider';
 
 export const ClosingScreen = () => {
   const { t } = useLanguage();
+  const { formatDate } = useFormatDate();
   const { colors } = useTheme();
   const { group } = useRecordsStore();
   const { configs } = useConfigs();
@@ -113,9 +115,6 @@ export const ClosingScreen = () => {
   if (!group?.id) {
     return (
       <Stack gap='lg'>
-        <Row justify='center'>
-          <GroupSelector />
-        </Row>
         <EmptyState title={t('closing.noGroup')} />
       </Stack>
     );
@@ -138,10 +137,6 @@ export const ClosingScreen = () => {
 
   return (
     <Stack gap='xl'>
-      <Row justify='center'>
-        <GroupSelector />
-      </Row>
-
       <InlineMessage variant='info' message={t('closing.notice')} />
 
       <SectionCard
@@ -191,14 +186,22 @@ export const ClosingScreen = () => {
           {closings.map((closing) => {
             const editable = isClosingEditable(closing.editable_until);
             const status = closing.status as ClosingStatus;
-            const period = `${new Date(
+            const period = `${formatDate(
               closing.period_start
-            ).toLocaleDateString()} – ${new Date(
-              closing.period_end
-            ).toLocaleDateString()}`;
+            )} – ${formatDate(closing.period_end)}`;
             const result = closing.result_cents;
             return (
-              <Surface key={closing.id} variant='outlined' padding='md'>
+              <MoneySourceProvider
+                key={closing.id}
+                source={{
+                  kind: 'closing',
+                  id: closing.id ?? null,
+                  name: closing.close_name,
+                  date: closing.close_date,
+                  scope: 'closing',
+                }}
+              >
+              <Surface variant='outlined' padding='md'>
                 <Stack gap='sm'>
                   <Pressable onPress={() => openExisting(closing.id as number)}>
                     <Row justify='space-between' align='center' gap='sm'>
@@ -230,7 +233,7 @@ export const ClosingScreen = () => {
                         </AppText>
                         <AppText variant='caption' color='muted'>
                           {t('closing.period.editableUntil')}:{' '}
-                          {new Date(closing.editable_until).toLocaleDateString()}
+                          {formatDate(closing.editable_until)}
                         </AppText>
                       </View>
                       <View style={{ alignItems: 'flex-end' }}>
@@ -303,6 +306,7 @@ export const ClosingScreen = () => {
                   </Row>
                 </Stack>
               </Surface>
+              </MoneySourceProvider>
             );
           })}
         </Stack>

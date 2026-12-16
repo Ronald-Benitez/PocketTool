@@ -62,7 +62,7 @@ export const SectionCard = ({
   defaultCollapsed = false,
   onToggle,
   padded = true,
-  variant = 'glass',
+  variant = 'outlined',
   radius = 'xl',
   style,
   contentStyle,
