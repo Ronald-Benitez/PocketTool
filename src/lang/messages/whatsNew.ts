@@ -197,6 +197,30 @@ export const whatsNewEn = {
       title: 'Heatmap and calendar widgets',
       body: 'Android adds the Value heatmap and Calendar widgets. The heatmap shows income and expenses by record type for the active group; the calendar shows the active group month with daily intensity. Both open Evolution and refresh when you open the app or save a change. Refresh chips are now easier to tap (36 dp, 28 dp on Shopping).',
     },
+    remindersFilters: {
+      title: 'Reminders within reach',
+      body: 'The reminders screen now scrolls, notification settings sit at the top, and the seven filters became one row of chips with a count per source.',
+    },
+    evolutionTransfers: {
+      title: 'Transfers and refunds in Evolution',
+      body: 'Transfers show their amount without changing the balance, income or expenses. Refunds are netted against expenses in the heatmap, top categories and calendar, the cash flow adds a Net series, and transfers get their own category chart and flow series.',
+    },
+    evolutionMemory: {
+      title: 'Evolution remembers your choices',
+      body: 'Range, groups, chart mode, heatmap dimension, calendar mode, visible flow series and top size are kept when you come back. Tap a bar in “Where the money went” and use the action below the chart to open that category’s records.',
+    },
+    vehicleScenarios: {
+      title: 'Vehicle scenarios and builder',
+      body: 'The three comparison presets stay, now with point shortcuts such as distance from A with consumption from B. The builder takes distance, consumption and price from A, B or manual, shows each value’s origin, the volume and the cost, and converts units consistently.',
+    },
+    longSelectors: {
+      title: 'Selectors that search themselves',
+      body: 'Selectors with more than five options turn on search automatically, unless the screen turns it off.',
+    },
+    summaryTransfers: {
+      title: 'Transfers in summaries',
+      body: 'Summary lists show the transfer amount in a muted color, even in Cash mode, without adding it to the balance or the block total.',
+    },
   },
 } as const;
 
@@ -400,6 +424,30 @@ export const whatsNewEs = {
     evolutionWidgets: {
       title: 'Widgets de mapa de calor y calendario',
       body: 'Android agrega los widgets Mapa de valor y Calendario. El mapa muestra ingresos y gastos por tipo de registro del grupo activo; el calendario muestra el mes del grupo activo con intensidad por día. Ambos abren Evolución y se actualizan al abrir la app o guardar un cambio. Los chips de recarga ahora son más fáciles de tocar (36 dp; 28 dp en Compras).',
+    },
+    remindersFilters: {
+      title: 'Recordatorios a la mano',
+      body: 'La pantalla de recordatorios ahora hace scroll, la configuración de notificaciones queda arriba y los siete filtros se convirtieron en una fila de chips con conteo por fuente.',
+    },
+    evolutionTransfers: {
+      title: 'Transferencias y retornos en Evolución',
+      body: 'Las transferencias muestran su monto sin cambiar el balance, los ingresos ni los gastos. Los retornos se netean contra los gastos en el mapa de calor, el top de categorías y el calendario, el flujo de caja agrega una serie Neta, y las transferencias tienen su propio gráfico por categoría y serie en el flujo.',
+    },
+    evolutionMemory: {
+      title: 'Evolución recuerda tus elecciones',
+      body: 'El rango, los grupos, el modo de gráfico, la dimensión del mapa de calor, el modo del calendario, las series visibles del flujo y el tamaño del top se conservan al volver. Toca una barra de “Dónde se fue el dinero” y usa la acción debajo del gráfico para abrir los registros de esa categoría.',
+    },
+    vehicleScenarios: {
+      title: 'Escenarios y constructor del vehículo',
+      body: 'Se conservan los tres presets de comparación, ahora con atajos puntuales como distancia de A con consumo de B. El constructor toma distancia, consumo y precio de A, B o manual, muestra el origen de cada dato, el volumen y el costo, y convierte las unidades de forma coherente.',
+    },
+    longSelectors: {
+      title: 'Selectores que buscan solos',
+      body: 'Los selectores con más de cinco opciones activan la búsqueda automáticamente, salvo que la pantalla la desactive.',
+    },
+    summaryTransfers: {
+      title: 'Transferencias en los resúmenes',
+      body: 'Las listas de resumen muestran el monto de la transferencia en color atenuado, incluso en modo Caja, sin sumarlo al balance ni al total del bloque.',
     },
   },
 } as const;

@@ -120,4 +120,16 @@ export const RELEASE_NOTES: ReleaseNote[] = [
       whatsNewItem('evolutionWidgets', 'feature'),
     ],
   },
+  {
+    version: '4.3.0',
+    date: '2026-12-15',
+    items: [
+      whatsNewItem('remindersFilters', 'improvement'),
+      whatsNewItem('evolutionTransfers', 'feature'),
+      whatsNewItem('evolutionMemory', 'improvement'),
+      whatsNewItem('vehicleScenarios', 'feature'),
+      whatsNewItem('longSelectors', 'improvement'),
+      whatsNewItem('summaryTransfers', 'improvement'),
+    ],
+  },
 ];
