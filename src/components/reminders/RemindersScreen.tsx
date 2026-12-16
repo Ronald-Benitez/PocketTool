@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ScrollView } from 'react-native';
 import { useRouter } from 'expo-router';
 import { MaterialIcons } from '@expo/vector-icons';
 
@@ -21,6 +22,22 @@ import { useTheme } from '@/src/ui/theme/ThemeProvider';
 import { ReminderForm } from './ReminderForm';
 
 type FilterId = 'all' | ReminderSourceId;
+
+export const countReminderSources = (
+  items: readonly ReminderItem[]
+): Record<FilterId, number> => {
+  const counts: Record<FilterId, number> = {
+    all: items.length,
+    manual: 0,
+    fixed: 0,
+    financing: 0,
+    cardCut: 0,
+    cardPayment: 0,
+    vehicle: 0,
+  };
+  for (const item of items) counts[item.source] += 1;
+  return counts;
+};
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -95,6 +112,8 @@ export const RemindersScreen = () => {
     () => (filter === 'all' ? items : items.filter((item) => item.source === filter)),
     [filter, items]
   );
+
+  const counts = useMemo(() => countReminderSources(items), [items]);
 
   const groups = useMemo(() => {
     const today = startOfDay(now);
@@ -192,21 +211,34 @@ export const RemindersScreen = () => {
     { id: 'vehicle', label: t('reminders.filterVehicle') },
   ];
 
+  const openSettings = () => router.push('/(settings)/reminders' as never);
+
   return (
     <Stack gap='md' style={{ padding: 16 }}>
       <AppText color='muted'>{t('reminders.subtitle')}</AppText>
 
-      <Row gap='sm' wrap>
-        {filters.map((entry) => (
-          <Button
-            key={entry.id}
-            label={entry.label}
-            size='sm'
-            variant={filter === entry.id ? 'primary' : 'outline'}
-            onPress={() => setFilter(entry.id)}
-          />
-        ))}
-      </Row>
+      <LinkButton
+        label={t('reminders.settingsLink')}
+        rightIcon={<AppText color='muted'>›</AppText>}
+        onPress={openSettings}
+      />
+
+      <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+        <Row gap='sm'>
+          {filters.map((entry) => (
+            <Button
+              key={entry.id}
+              label={t('reminders.filterCount', {
+                label: entry.label,
+                count: counts[entry.id],
+              })}
+              size='sm'
+              variant={filter === entry.id ? 'primary' : 'outline'}
+              onPress={() => setFilter(entry.id)}
+            />
+          ))}
+        </Row>
+      </ScrollView>
 
       {sections.length === 0 ? (
         <EmptyState
@@ -233,12 +265,6 @@ export const RemindersScreen = () => {
       ) : null}
 
       <Button label={t('reminders.add')} onPress={openNew} />
-
-      <LinkButton
-        label={t('reminders.settingsLink')}
-        rightIcon={<AppText color='muted'>›</AppText>}
-        onPress={() => router.push('/(settings)/reminders' as never)}
-      />
 
       <ReminderForm
         visible={formVisible}
