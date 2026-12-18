@@ -221,6 +221,22 @@ export const whatsNewEn = {
       title: 'Transfers in summaries',
       body: 'Summary lists show the transfer amount in a muted color, even in Cash mode, without adding it to the balance or the block total.',
     },
+    categoryIcons: {
+      title: 'Icons for your categories',
+      body: 'Give each category a preset icon, an emoji or your own image, with the color you like. The icon appears in the catalog, in every category selector, in records, summaries and Evolution, including the heatmap and the top chart X axis, which can switch between name and icon.',
+    },
+    recordRow: {
+      title: 'Clearer record rows',
+      body: 'The record row now uses a dot and a label instead of colored borders. The two color indicators are still the record type and the payment type.',
+    },
+    zipBackup: {
+      title: 'Backups with your icons',
+      body: 'Exporting the database now creates a ZIP with the database and your category icon images, so they travel with your data. Import accepts ZIP or older .sql backups; the copy saved before importing stays .sql, so importing only SQL on another device leaves the images behind.',
+    },
+    swipeFixes: {
+      title: 'Swiping and groups',
+      body: 'Swipe actions now work inside modals, and swiping a group edits that group instead of the active one.',
+    },
   },
 } as const;
 
@@ -448,6 +464,22 @@ export const whatsNewEs = {
     summaryTransfers: {
       title: 'Transferencias en los resúmenes',
       body: 'Las listas de resumen muestran el monto de la transferencia en color atenuado, incluso en modo Caja, sin sumarlo al balance ni al total del bloque.',
+    },
+    categoryIcons: {
+      title: 'Iconos para tus categorías',
+      body: 'Dale a cada categoría un icono predefinido, un emoji o tu propia imagen, con el color que quieras. El icono se muestra en el catálogo, en todos los selectores de categoría, en registros, resúmenes y Evolución, incluidos el mapa de calor y el eje X del top, que puede alternar entre nombre e icono.',
+    },
+    recordRow: {
+      title: 'Filas de registros más claras',
+      body: 'La fila de registro ahora usa un punto y una etiqueta en vez de bordes de color. Los dos indicadores de color siguen siendo el tipo de registro y el tipo de pago.',
+    },
+    zipBackup: {
+      title: 'Respaldos con tus iconos',
+      body: 'Exportar la base de datos ahora crea un ZIP con la base y las imágenes de tus iconos de categoría, para que viajen con tus datos. Importar acepta respaldos ZIP o .sql antiguos; la copia guardada antes de importar sigue siendo .sql, así que importar solo SQL en otro dispositivo deja las imágenes atrás.',
+    },
+    swipeFixes: {
+      title: 'Deslizar y grupos',
+      body: 'Las acciones de deslizar ahora funcionan dentro de modales, y deslizar un grupo edita ese grupo en vez del activo.',
     },
   },
 } as const;
