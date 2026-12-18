@@ -5,6 +5,10 @@ import {
   RecordsModal,
   type RecordsModalRef,
 } from '@/src/components/records/RecordsModal';
+import {
+  CategoryOption,
+  indexCategories,
+} from '@/src/components/catalogs/categories';
 import { useDataStore } from '@/src/stores';
 import { useConfigs } from '@/src/hooks/useConfigs';
 import { useBudgetPlansRepository } from '@/src/db';
@@ -88,6 +92,7 @@ export const BudgetLineForm = ({
       ? []
       : [{ label: category.category_name, value: category.id }]
   );
+  const categoryIndex = indexCategories(Categories ?? []);
   const fixedOptions = (Fixeds ?? []).flatMap((fixed) =>
     fixed.id === undefined ||
     fixed.record_type_id === null ||
@@ -266,6 +271,18 @@ export const BudgetLineForm = ({
                 onChange={(value) => setCategoryId(value)}
                 searchable
                 searchPlaceholder={t('budget.lines.category')}
+                renderValue={(option) => (
+                  <CategoryOption
+                    label={option?.label ?? t('budget.lines.category')}
+                    category={option ? categoryIndex.get(option.value) : undefined}
+                  />
+                )}
+                renderOption={(option) => (
+                  <CategoryOption
+                    label={option.label}
+                    category={categoryIndex.get(option.value)}
+                  />
+                )}
               />
             </>
           )}

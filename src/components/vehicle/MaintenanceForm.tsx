@@ -13,7 +13,12 @@ import type {
   VehicleExpenseOption,
   VehicleMaintenanceView,
 } from '@/src/db/repositories/vehicle';
+import {
+  CategoryOption,
+  indexCategories,
+} from '@/src/components/catalogs/categories';
 import type {
+  Category,
   RecordType,
   Vehicle,
   VehicleSetting,
@@ -106,7 +111,7 @@ export const MaintenanceForm = ({
   const [items, setItems] = useState<MaintenanceItemDraft[]>([]);
   const [itemFormVisible, setItemFormVisible] = useState(false);
   const [editingItem, setEditingItem] = useState<MaintenanceItemDraft | null>(null);
-  const [categories, setCategories] = useState<{ id?: number; category_name: string }[]>([]);
+  const [categories, setCategories] = useState<Category[]>([]);
   const [paymentMethods, setPaymentMethods] = useState<{ id?: number; method_name: string }[]>([]);
   const [recordTypes, setRecordTypes] = useState<RecordType[]>([]);
   const [settings, setSettings] = useState<VehicleSetting[]>([]);
@@ -229,6 +234,7 @@ export const MaintenanceForm = ({
       ),
     [categories]
   );
+  const categoryIndex = useMemo(() => indexCategories(categories), [categories]);
   const paymentOptions = useMemo(
     () =>
       paymentMethods.flatMap((method) =>
@@ -551,6 +557,18 @@ export const MaintenanceForm = ({
                 options={categoryOptions}
                 onChange={setCategoryId}
                 searchable
+                renderValue={(option) => (
+                  <CategoryOption
+                    label={option?.label ?? t('vehicle.records.category')}
+                    category={option ? categoryIndex.get(option.value) : undefined}
+                  />
+                )}
+                renderOption={(option) => (
+                  <CategoryOption
+                    label={option.label}
+                    category={categoryIndex.get(option.value)}
+                  />
+                )}
               />
               <SelectField
                 label={t('vehicle.records.paymentMethod')}

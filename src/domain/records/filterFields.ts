@@ -8,6 +8,7 @@ import {
   type FilterField,
   type FilterKind,
   type FilterOption,
+  type FilterOptionIcon,
 } from '@/src/domain/filters/types';
 import { filterColumnKey } from '@/src/lang/keys';
 import type { TranslationKey } from '@/src/lang/messages';
@@ -15,12 +16,19 @@ import type { TranslationKey } from '@/src/lang/messages';
 export type RecordFilterOptionSource = {
   id?: number;
   label: string;
+  icon?: FilterOptionIcon;
 };
 
 export type RecordFilterFieldInputs = {
   t: (key: TranslationKey) => string;
   recordTypes?: { id?: number; type_name: string }[];
-  categories?: { id?: number; category_name: string }[];
+  categories?: {
+    id?: number;
+    category_name: string;
+    icon_kind?: string | null;
+    icon_value?: string | null;
+    icon_color?: string | null;
+  }[];
   paymentMethods?: { id?: number; method_name: string }[];
   groups?: { id?: number; group_name: string; month: number; year: number }[];
   fixeds?: { id?: number; fixed_name: string }[];
@@ -29,7 +37,9 @@ export type RecordFilterFieldInputs = {
 
 const toOptions = (items: RecordFilterOptionSource[] = []): FilterOption[] =>
   items.flatMap((item) =>
-    typeof item.id === 'number' ? [{ label: item.label, value: item.id }] : []
+    typeof item.id === 'number'
+      ? [{ label: item.label, value: item.id, icon: item.icon }]
+      : []
   );
 
 const columnLabel = (column: string, t: (key: TranslationKey) => string) =>
@@ -79,7 +89,15 @@ export const buildRecordFilterFields = ({
     recordTypes.map((type) => ({ id: type.id, label: type.type_name }))
   );
   const categoryOptions = toOptions(
-    categories.map((category) => ({ id: category.id, label: category.category_name }))
+    categories.map((category) => ({
+      id: category.id,
+      label: category.category_name,
+      icon: {
+        kind: category.icon_kind ?? 'none',
+        value: category.icon_value ?? null,
+        color: category.icon_color ?? null,
+      },
+    }))
   );
   const paymentMethodOptions = toOptions(
     paymentMethods.map((method) => ({ id: method.id, label: method.method_name }))

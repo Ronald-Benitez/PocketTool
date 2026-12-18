@@ -11,7 +11,12 @@ import {
 } from '@/src/db';
 import { calculatePaymentCents } from '@/src/domain/credits/amortization';
 import { computeParticipantShares } from '@/src/domain/shared/split';
+import {
+  CategoryOption,
+  indexCategories,
+} from '@/src/components/catalogs/categories';
 import type {
+  Category,
   FinancingWithRelations,
   Person,
   RecordType,
@@ -98,11 +103,10 @@ export const FinancingForm = ({
   const [paymentMethods, setPaymentMethods] = useState<
     { id?: number; method_name: string; is_credit_card?: boolean | number | null }[]
   >([]);
-  const [categories, setCategories] = useState<
-    { id?: number; category_name: string }[]
-  >([]);
+  const [categories, setCategories] = useState<Category[]>([]);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const categoryIndex = useMemo(() => indexCategories(categories), [categories]);
 
   useEffect(() => {
     if (!visible) return;
@@ -517,6 +521,18 @@ export const FinancingForm = ({
           )}
           onChange={setCategoryId}
           searchable
+          renderValue={(option) => (
+            <CategoryOption
+              label={option?.label ?? t('financings.category')}
+              category={option ? categoryIndex.get(option.value) : undefined}
+            />
+          )}
+          renderOption={(option) => (
+            <CategoryOption
+              label={option.label}
+              category={categoryIndex.get(option.value)}
+            />
+          )}
         />
         <TextField
           label={t('financings.notes')}

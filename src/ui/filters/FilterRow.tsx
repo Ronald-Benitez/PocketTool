@@ -7,6 +7,7 @@ import {
   getDefaultOperator,
   type DataFilter,
   type FilterField,
+  type FilterOption,
 } from '@/src/domain/filters/types';
 import { useLanguage } from '@/src/lang/LanguageContext';
 import { IconButton } from '../actions/IconButton';
@@ -23,6 +24,7 @@ export type FilterRowProps = {
   advanced: boolean;
   onChange: (filter: DataFilter) => void;
   onRemove: () => void;
+  renderFilterOption?: (option: FilterOption) => React.ReactNode;
 };
 
 export const FilterRow = ({
@@ -31,6 +33,7 @@ export const FilterRow = ({
   advanced,
   onChange,
   onRemove,
+  renderFilterOption,
 }: FilterRowProps) => {
   const { t } = useLanguage();
   const { colors } = useTheme();
@@ -107,6 +110,7 @@ export const FilterRow = ({
               operator={filter.operator}
               value={filter.value}
               onChange={(value) => onChange({ ...filter, value })}
+              renderFilterOption={renderFilterOption}
             />
           </View>
         ) : null}

@@ -6,7 +6,11 @@ import {
   useTableRepository,
   useVehicleSettingsRepository,
 } from '@/src/db';
-import type { RecordType, VehicleSetting } from '@/src/interfaces/schema';
+import {
+  CategoryOption,
+  indexCategories,
+} from '@/src/components/catalogs/categories';
+import type { Category, RecordType, VehicleSetting } from '@/src/interfaces/schema';
 import { useLanguage } from '@/src/lang/LanguageContext';
 import { useToast } from '@/src/ui/feedback/ToastProvider';
 import { SelectField } from '@/src/ui/forms/SelectField';
@@ -32,7 +36,7 @@ export const VehicleSettingsPanel = () => {
   const paymentsRepository = usePaymentMethods();
   const recordTypesRepository = useTableRepository('RecordTypes');
   const [settings, setSettings] = useState<VehicleSetting[]>([]);
-  const [categories, setCategories] = useState<{ id?: number; category_name: string }[]>([]);
+  const [categories, setCategories] = useState<Category[]>([]);
   const [payments, setPayments] = useState<{ id?: number; method_name: string }[]>([]);
   const [recordTypes, setRecordTypes] = useState<RecordType[]>([]);
 
@@ -60,6 +64,7 @@ export const VehicleSettingsPanel = () => {
       ? []
       : [{ label: category.category_name, value: category.id }]
   );
+  const categoryIndex = indexCategories(categories);
   const paymentOptions = payments.flatMap((method) =>
     method.id === undefined ? [] : [{ label: method.method_name, value: method.id }]
   );
@@ -133,6 +138,20 @@ export const VehicleSettingsPanel = () => {
                 )
               }
               searchable
+              renderValue={(option) =>
+                option ? (
+                  <CategoryOption
+                    label={option.label}
+                    category={categoryIndex.get(option.value)}
+                  />
+                ) : null
+              }
+              renderOption={(option) => (
+                <CategoryOption
+                  label={option.label}
+                  category={categoryIndex.get(option.value)}
+                />
+              )}
             />
             <SelectField
               label={`${t('vehicle.settings.paymentMethod')} · ${key}`}
