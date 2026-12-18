@@ -13,6 +13,15 @@ instancias `type: "component"` con `props` y `overrides` explícitos.
 | `card.summary` | 379×120 | `title`, `value`, `caption`, `valueColor` | Tarjeta de resumen |
 | `badge.status` | 100×24 | `label`, `bg`, `fg` | Badge/estado tipo pill |
 | `list.row` | 347×72 | `title`, `subtitle`, `value`, `valueColor` | Fila de lista con valor |
+| `category.icon.preset` | 32×32 | `bg`, `fg` | Badge de categoría con MaterialIcons |
+| `category.icon.emoji` | 32×32 | `emoji`, `bg`, `font` | Badge de categoría con emoji |
+| `category.icon.image` | 32×32 | `bg`, `fg` | Badge de categoría con imagen propia |
+| `category.icon.fallback` | 32×32 | `label`, `bg`, `fg`, `font` | Badge de categoría con la inicial |
+
+`category.icon.*` sigue el contrato de `CategoryIcon` en la app: fondo
+`withAlpha(color, 0.15)`, glifo a color pleno y tamaños `sm` 24 · `md` 32 ·
+`lg` 44 (la instancia ajusta `w`/`h`; el glifo va de 14 a 24). La imagen no se
+tiñe; el fallback usa la primera letra del nombre.
 
 Ejemplo de instancia:
 

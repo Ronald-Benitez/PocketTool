@@ -21,6 +21,18 @@
     },
     "list.row": {
       "template": "components/list.row.json"
+    },
+    "category.icon.preset": {
+      "template": "components/category.icon.preset.json"
+    },
+    "category.icon.emoji": {
+      "template": "components/category.icon.emoji.json"
+    },
+    "category.icon.image": {
+      "template": "components/category.icon.image.json"
+    },
+    "category.icon.fallback": {
+      "template": "components/category.icon.fallback.json"
     }
   }
 }

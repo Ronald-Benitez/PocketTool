@@ -896,16 +896,31 @@
             }
           },
           {
-            "id": "n57",
-            "name": "pie_chart_outline",
-            "type": "icon",
+            "id": "cat.badge.groceries",
+            "name": "category.icon.preset",
             "x": 16,
-            "y": 276,
-            "w": 24.2,
-            "h": 24.2,
+            "y": 268,
+            "w": 28,
+            "h": 28,
+            "type": "frame",
             "style": {
-              "color": "c-45adbf"
-            }
+              "fill": "c-fff7e6",
+              "radius": 8
+            },
+            "children": [
+              {
+                "id": "cat.badge.groceries.glyph",
+                "name": "shopping_cart",
+                "type": "icon",
+                "x": 5,
+                "y": 5,
+                "w": 18,
+                "h": 18,
+                "style": {
+                  "color": "c-f59e0b"
+                }
+              }
+            ]
           },
           {
             "id": "n58",
@@ -953,16 +968,31 @@
             }
           },
           {
-            "id": "n61",
-            "name": "pie_chart_outline",
-            "type": "icon",
+            "id": "cat.badge.rent",
+            "name": "category.icon.preset",
             "x": 16,
-            "y": 336,
-            "w": 24.2,
-            "h": 24.2,
+            "y": 328,
+            "w": 28,
+            "h": 28,
+            "type": "frame",
             "style": {
-              "color": "c-45adbf"
-            }
+              "fill": "c-e6f4f8",
+              "radius": 8
+            },
+            "children": [
+              {
+                "id": "cat.badge.rent.glyph",
+                "name": "home",
+                "type": "icon",
+                "x": 5,
+                "y": 5,
+                "w": 18,
+                "h": 18,
+                "style": {
+                  "color": "c-2f80ed"
+                }
+              }
+            ]
           },
           {
             "id": "n62",
@@ -1010,16 +1040,33 @@
             }
           },
           {
-            "id": "n65",
-            "name": "pie_chart_outline",
-            "type": "icon",
+            "id": "cat.badge.entertainment",
+            "name": "category.icon.emoji",
             "x": 16,
-            "y": 396,
-            "w": 24.2,
-            "h": 24.2,
+            "y": 388,
+            "w": 28,
+            "h": 28,
+            "type": "frame",
             "style": {
-              "color": "c-45adbf"
-            }
+              "fill": "c-f3f4f6",
+              "radius": 8
+            },
+            "children": [
+              {
+                "id": "cat.badge.entertainment.emoji",
+                "name": "emoji",
+                "type": "text",
+                "x": 0,
+                "y": 4,
+                "w": 28,
+                "h": 20,
+                "text": "🎬",
+                "style": {
+                  "font": "f-roboto-14-400",
+                  "align": "center"
+                }
+              }
+            ]
           },
           {
             "id": "n66",
@@ -1495,5 +1542,5 @@
       "to": "16e-evolucion"
     }
   ],
-  "rev": 4
+  "rev": 5
 }

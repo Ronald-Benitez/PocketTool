@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "id": "category.icon.preset",
+  "description": "Badge de icono de categoría con preset de MaterialIcons (32 px, radio 8, fondo tenue y glifo a color pleno).",
+  "props": {
+    "bg": {
+      "type": "token",
+      "default": "c-e8f5f7"
+    },
+    "fg": {
+      "type": "token",
+      "default": "c-45adbf"
+    }
+  },
+  "root": {
+    "id": "root",
+    "name": "category.icon.preset",
+    "type": "frame",
+    "x": 0,
+    "y": 0,
+    "w": 32,
+    "h": 32,
+    "style": {
+      "fill": "{{bg}}",
+      "radius": 8
+    },
+    "children": [
+      {
+        "id": "glyph",
+        "name": "glyph",
+        "type": "icon",
+        "x": 7,
+        "y": 7,
+        "w": 18,
+        "h": 18,
+        "style": {
+          "color": "{{fg}}"
+        }
+      }
+    ]
+  }
+}

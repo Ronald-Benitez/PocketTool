@@ -237,9 +237,36 @@
             }
           },
           {
+            "id": "cat.icon.groceries",
+            "name": "category.icon.preset",
+            "type": "frame",
+            "x": 16,
+            "y": 82,
+            "w": 32,
+            "h": 32,
+            "style": {
+              "fill": "c-fff7e6",
+              "radius": 8
+            },
+            "children": [
+              {
+                "id": "cat.icon.groceries.glyph",
+                "name": "shopping_cart",
+                "type": "icon",
+                "x": 7,
+                "y": 7,
+                "w": 18,
+                "h": 18,
+                "style": {
+                  "color": "c-f59e0b"
+                }
+              }
+            ]
+          },
+          {
             "id": "n13",
             "name": "Groceries",
-            "x": 16,
+            "x": 60,
             "y": 84,
             "w": 100,
             "h": 28,
@@ -264,9 +291,36 @@
             }
           },
           {
+            "id": "cat.icon.gas",
+            "name": "category.icon.preset",
+            "type": "frame",
+            "x": 16,
+            "y": 138,
+            "w": 32,
+            "h": 32,
+            "style": {
+              "fill": "c-e6f4f8",
+              "radius": 8
+            },
+            "children": [
+              {
+                "id": "cat.icon.gas.glyph",
+                "name": "local_gas_station",
+                "type": "icon",
+                "x": 7,
+                "y": 7,
+                "w": 18,
+                "h": 18,
+                "style": {
+                  "color": "c-2f80ed"
+                }
+              }
+            ]
+          },
+          {
             "id": "n15",
             "name": "Gas",
-            "x": 16,
+            "x": 60,
             "y": 140,
             "w": 38,
             "h": 28,
@@ -291,9 +345,38 @@
             }
           },
           {
+            "id": "cat.icon.entertainment",
+            "name": "category.icon.emoji",
+            "type": "frame",
+            "x": 16,
+            "y": 194,
+            "w": 32,
+            "h": 32,
+            "style": {
+              "fill": "c-f3f4f6",
+              "radius": 8
+            },
+            "children": [
+              {
+                "id": "cat.icon.entertainment.emoji",
+                "name": "emoji",
+                "type": "text",
+                "x": 0,
+                "y": 4,
+                "w": 32,
+                "h": 22,
+                "text": "🎬",
+                "style": {
+                  "font": "f-roboto-14-400",
+                  "align": "center"
+                }
+              }
+            ]
+          },
+          {
             "id": "n17",
             "name": "Entertainment",
-            "x": 16,
+            "x": 60,
             "y": 196,
             "w": 142,
             "h": 28,
@@ -318,9 +401,36 @@
             }
           },
           {
+            "id": "cat.icon.utilities",
+            "name": "category.icon.image",
+            "type": "frame",
+            "x": 16,
+            "y": 250,
+            "w": 32,
+            "h": 32,
+            "style": {
+              "fill": "c-e6f4f8",
+              "radius": 8
+            },
+            "children": [
+              {
+                "id": "cat.icon.utilities.glyph",
+                "name": "image",
+                "type": "icon",
+                "x": 7,
+                "y": 7,
+                "w": 18,
+                "h": 18,
+                "style": {
+                  "color": "c-0b5c73"
+                }
+              }
+            ]
+          },
+          {
             "id": "n19",
             "name": "Utilities",
-            "x": 16,
+            "x": 60,
             "y": 252,
             "w": 100,
             "h": 28,
@@ -345,9 +455,39 @@
             }
           },
           {
+            "id": "cat.icon.rent",
+            "name": "category.icon.fallback",
+            "type": "frame",
+            "x": 16,
+            "y": 306,
+            "w": 32,
+            "h": 32,
+            "style": {
+              "fill": "c-f3f4f6",
+              "radius": 8
+            },
+            "children": [
+              {
+                "id": "cat.icon.rent.letter",
+                "name": "letter",
+                "type": "text",
+                "x": 0,
+                "y": 7,
+                "w": 32,
+                "h": 18,
+                "text": "R",
+                "style": {
+                  "color": "c-6b7280",
+                  "font": "f-roboto-14-600",
+                  "align": "center"
+                }
+              }
+            ]
+          },
+          {
             "id": "n21",
             "name": "Rent",
-            "x": 16,
+            "x": 60,
             "y": 308,
             "w": 48,
             "h": 28,
@@ -372,9 +512,36 @@
             }
           },
           {
+            "id": "cat.icon.salary",
+            "name": "category.icon.preset",
+            "type": "frame",
+            "x": 16,
+            "y": 362,
+            "w": 32,
+            "h": 32,
+            "style": {
+              "fill": "c-e8f7ef",
+              "radius": 8
+            },
+            "children": [
+              {
+                "id": "cat.icon.salary.glyph",
+                "name": "payments",
+                "type": "icon",
+                "x": 7,
+                "y": 7,
+                "w": 18,
+                "h": 18,
+                "style": {
+                  "color": "c-2bc281"
+                }
+              }
+            ]
+          },
+          {
             "id": "n23",
             "name": "Salary",
-            "x": 16,
+            "x": 60,
             "y": 364,
             "w": 69,
             "h": 28,
@@ -650,7 +817,79 @@
       "trigger": "click",
       "action": "navigate",
       "to": "13e-tipos-de-registro"
+    },
+    {
+      "from": "cat.icon.groceries",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "13i-categoria"
+    },
+    {
+      "from": "n13",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "13i-categoria"
+    },
+    {
+      "from": "cat.icon.gas",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "13i-categoria"
+    },
+    {
+      "from": "n15",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "13i-categoria"
+    },
+    {
+      "from": "cat.icon.entertainment",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "13i-categoria"
+    },
+    {
+      "from": "n17",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "13i-categoria"
+    },
+    {
+      "from": "cat.icon.utilities",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "13i-categoria"
+    },
+    {
+      "from": "n19",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "13i-categoria"
+    },
+    {
+      "from": "cat.icon.rent",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "13i-categoria"
+    },
+    {
+      "from": "n21",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "13i-categoria"
+    },
+    {
+      "from": "cat.icon.salary",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "13i-categoria"
+    },
+    {
+      "from": "n23",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "13i-categoria"
     }
   ],
-  "rev": 4
+  "rev": 5
 }

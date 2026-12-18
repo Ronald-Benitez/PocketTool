@@ -5,7 +5,7 @@
   "page": "main",
   "size": {
     "w": 360,
-    "h": 600
+    "h": 800
   },
   "root": {
     "id": "root",
@@ -14,7 +14,7 @@
     "x": 0,
     "y": 0,
     "w": 360,
-    "h": 600,
+    "h": 800,
     "style": {
       "fill": "c-ffffff"
     },
@@ -304,7 +304,7 @@
         "id": "n21",
         "name": "filters.footer.div",
         "x": 0,
-        "y": 508,
+        "y": 700,
         "w": 360,
         "h": 1,
         "type": "rect",
@@ -316,7 +316,7 @@
         "id": "n22",
         "name": "filters.cancel",
         "x": 20,
-        "y": 524,
+        "y": 716,
         "w": 152,
         "h": 44,
         "type": "frame",
@@ -347,7 +347,7 @@
         "id": "n24",
         "name": "filters.accept",
         "x": 188,
-        "y": 524,
+        "y": 716,
         "w": 152,
         "h": 44,
         "type": "frame",
@@ -372,6 +372,256 @@
             }
           }
         ]
+      },
+      {
+        "id": "filters.category.label",
+        "name": "Selector de valor · Categoría (ejemplo)",
+        "x": 20,
+        "y": 444,
+        "w": 300,
+        "h": 18,
+        "type": "text",
+        "text": "Selector de valor · Categoría (ejemplo)",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-12-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "filters.category.options",
+        "name": "select.options",
+        "x": 20,
+        "y": 466,
+        "w": 300,
+        "h": 168,
+        "type": "frame",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 8
+        },
+        "children": [
+          {
+            "id": "filters.category.option0",
+            "name": "option.Comida",
+            "x": 0,
+            "y": 0,
+            "w": 300,
+            "h": 56,
+            "type": "frame",
+            "style": {
+              "fill": "c-e6f4f8"
+            },
+            "children": [
+              {
+                "id": "filters.category.option0.badge",
+                "name": "category.icon.sm",
+                "x": 12,
+                "y": 16,
+                "w": 24,
+                "h": 24,
+                "type": "frame",
+                "style": {
+                  "fill": "c-fff7e6",
+                  "radius": 6
+                },
+                "children": [
+                  {
+                    "id": "filters.category.option0.glyph",
+                    "name": "restaurant",
+                    "x": 5,
+                    "y": 5,
+                    "w": 14,
+                    "h": 14,
+                    "type": "icon",
+                    "style": {
+                      "color": "c-f59e0b"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "filters.category.option0.label",
+                "name": "Comida",
+                "x": 44,
+                "y": 17,
+                "w": 190,
+                "h": 22,
+                "type": "text",
+                "text": "Comida",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-14-400",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "filters.category.option0.check",
+                "name": "check",
+                "x": 268,
+                "y": 18,
+                "w": 18,
+                "h": 18,
+                "type": "icon",
+                "style": {
+                  "color": "c-45adbf"
+                }
+              }
+            ]
+          },
+          {
+            "id": "filters.category.div1",
+            "name": "div",
+            "x": 0,
+            "y": 56,
+            "w": 300,
+            "h": 1,
+            "type": "rect",
+            "style": {
+              "fill": "c-e5e7eb"
+            }
+          },
+          {
+            "id": "filters.category.option1",
+            "name": "option.Gas",
+            "x": 0,
+            "y": 57,
+            "w": 300,
+            "h": 56,
+            "type": "frame",
+            "style": {},
+            "children": [
+              {
+                "id": "filters.category.option1.badge",
+                "name": "category.icon.sm",
+                "x": 12,
+                "y": 16,
+                "w": 24,
+                "h": 24,
+                "type": "frame",
+                "style": {
+                  "fill": "c-e6f4f8",
+                  "radius": 6
+                },
+                "children": [
+                  {
+                    "id": "filters.category.option1.glyph",
+                    "name": "local_gas_station",
+                    "x": 5,
+                    "y": 5,
+                    "w": 14,
+                    "h": 14,
+                    "type": "icon",
+                    "style": {
+                      "color": "c-2f80ed"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "filters.category.option1.label",
+                "name": "Gas",
+                "x": 44,
+                "y": 17,
+                "w": 190,
+                "h": 22,
+                "type": "text",
+                "text": "Gas",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-14-400",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "filters.category.div2",
+            "name": "div",
+            "x": 0,
+            "y": 113,
+            "w": 300,
+            "h": 1,
+            "type": "rect",
+            "style": {
+              "fill": "c-e5e7eb"
+            }
+          },
+          {
+            "id": "filters.category.option2",
+            "name": "option.Entretenimiento",
+            "x": 0,
+            "y": 114,
+            "w": 300,
+            "h": 54,
+            "type": "frame",
+            "style": {},
+            "children": [
+              {
+                "id": "filters.category.option2.badge",
+                "name": "category.icon.sm",
+                "x": 12,
+                "y": 16,
+                "w": 24,
+                "h": 24,
+                "type": "frame",
+                "style": {
+                  "fill": "c-f3f4f6",
+                  "radius": 6
+                },
+                "children": [
+                  {
+                    "id": "filters.category.option2.emoji",
+                    "name": "emoji",
+                    "x": 0,
+                    "y": 3,
+                    "w": 24,
+                    "h": 18,
+                    "type": "text",
+                    "text": "🎬",
+                    "style": {
+                      "color": "c-1f2933",
+                      "font": "f-roboto-11-400",
+                      "align": "center"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "filters.category.option2.label",
+                "name": "Entretenimiento",
+                "x": 44,
+                "y": 17,
+                "w": 190,
+                "h": 22,
+                "type": "text",
+                "text": "Entretenimiento",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-14-400",
+                  "align": "left"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "filters.category.note",
+        "name": "Requiere extender FilterOption con un leading opcional (plan Fase 36).",
+        "x": 20,
+        "y": 644,
+        "w": 300,
+        "h": 34,
+        "type": "text",
+        "text": "Requiere extender FilterOption con un leading opcional (plan Fase 36).",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-11-400",
+          "align": "left"
+        }
       }
     ]
   },
@@ -402,5 +652,5 @@
       "action": "close-overlay"
     }
   ],
-  "rev": 2
+  "rev": 3
 }

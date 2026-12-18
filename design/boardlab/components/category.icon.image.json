@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "id": "category.icon.image",
+  "description": "Badge de icono de categoría con imagen propia (placeholder de foto, 32 px, radio 8). La imagen no se tiñe.",
+  "props": {
+    "bg": {
+      "type": "token",
+      "default": "c-e6f4f8"
+    },
+    "fg": {
+      "type": "token",
+      "default": "c-0b5c73"
+    }
+  },
+  "root": {
+    "id": "root",
+    "name": "category.icon.image",
+    "type": "frame",
+    "x": 0,
+    "y": 0,
+    "w": 32,
+    "h": 32,
+    "style": {
+      "fill": "{{bg}}",
+      "radius": 8
+    },
+    "children": [
+      {
+        "id": "glyph",
+        "name": "glyph",
+        "type": "icon",
+        "x": 7,
+        "y": 7,
+        "w": 18,
+        "h": 18,
+        "style": {
+          "color": "{{fg}}"
+        }
+      }
+    ]
+  }
+}
