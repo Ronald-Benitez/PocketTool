@@ -55,6 +55,7 @@ por parte.
 | 33 | [`fase-33-navegacion-menu.md`](fase-33-navegacion-menu.md) | Drawer por secciones, configuración del menú y hubs de catálogos/análisis. |
 | 34 | [`fase-34-arranque.md`](fase-34-arranque.md) | Estabilidad de arranque: `SafeAreaProvider`, splash, SQLite y parche de Expo Router. |
 | 35 | [`fase-35-revision-notificaciones-evolucion-vehiculo.md`](fase-35-revision-notificaciones-evolucion-vehiculo.md) | Recordatorios con scroll y filtros, evolución con transferencias/neto/memoria y constructor de vehículo. |
+| 36 | [`fase-36-iconos-categorias.md`](fase-36-iconos-categorias.md) | Iconos de categoría (preset/emoji/imagen) con color, fila de registros A, backup ZIP y unique parcial. |
 
 Fase 24 (escaneo de facturas) está en espera y su plan vive en
 [`../plans/fase-24-escaneo-facturas-plan.md`](../plans/fase-24-escaneo-facturas-plan.md).
