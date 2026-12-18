@@ -3,7 +3,7 @@
 > Documento generado por `scripts/generate-db-artifacts.js`. No editar a mano.
 > Fuente de verdad: `src/db/schema/tables.ts`.
 
-Versión de esquema: **32**
+Versión de esquema: **34**
 
 ## Convenciones
 
@@ -23,41 +23,41 @@ completo.
 | `Groups` | `groups` | `Group` | 11 | 2 | 62 |
 | `PaymentTypes` | `payment_types` | `PaymentType` | 6 | 0 | 86 |
 | `PaymentMethods` | `payment_methods` | `PaymentMethod` | 17 | 1 | 101 |
-| `Categories` | `categories` | `Category` | 5 | 0 | 132 |
-| `RecordTypes` | `record_types` | `RecordType` | 7 | 0 | 146 |
-| `Fixed` | `fixed_records` | `FixedRecord` | 10 | 4 | 162 |
-| `People` | `people` | `Person` | 7 | 1 | 189 |
-| `Records` | `records` | `RecordEntry` | 18 | 7 | 208 |
-| `PaidCredits` | `paid_credits` | `PaidCredit` | 8 | 3 | 246 |
-| `Financings` | `financings` | `Financing` | 27 | 2 | 270 |
-| `FinancingPayments` | `financing_payments` | `FinancingPayment` | 19 | 2 | 312 |
-| `FinancingAdjustments` | `financing_adjustments` | `FinancingAdjustment` | 13 | 1 | 346 |
-| `PersonSettlements` | `person_settlements` | `PersonSettlement` | 10 | 2 | 373 |
-| `SharedExpenseParticipants` | `shared_expense_participants` | `SharedExpenseParticipant` | 11 | 2 | 398 |
-| `SharedPaymentAllocations` | `shared_payment_allocations` | `SharedPaymentAllocation` | 13 | 3 | 424 |
-| `BudgetTemplates` | `budget_templates` | `BudgetTemplate` | 8 | 0 | 453 |
-| `BudgetTemplateItems` | `budget_template_items` | `BudgetTemplateItem` | 13 | 4 | 470 |
-| `BudgetPlans` | `budget_plans` | `BudgetPlan` | 10 | 2 | 500 |
-| `BudgetLines` | `budget_lines` | `BudgetLine` | 15 | 6 | 525 |
-| `Savings` | `savings` | `Saving` | 21 | 1 | 559 |
-| `SavingsHistory` | `savings_history` | `SavingsHistoryEntry` | 17 | 4 | 592 |
-| `SavingsSettings` | `savings_settings` | `SavingsSetting` | 9 | 0 | 626 |
-| `GroupClosings` | `group_closings` | `GroupClosing` | 18 | 2 | 646 |
-| `GroupClosingLines` | `group_closing_lines` | `GroupClosingLine` | 20 | 9 | 679 |
-| `ChartPreferences` | `chart_preferences` | `ChartPreference` | 11 | 1 | 721 |
-| `ShoppingLists` | `shopping_lists` | `ShoppingList` | 10 | 2 | 744 |
-| `ShoppingListItems` | `shopping_list_items` | `ShoppingListItem` | 11 | 1 | 769 |
-| `Bags` | `bags` | `Bag` | 5 | 1 | 794 |
-| `BagItems` | `bag_items` | `BagItem` | 13 | 1 | 811 |
-| `Migrations` | `migrations` | `Migration` | 3 | 0 | 838 |
-| `Vehicles` | `vehicles` | `Vehicle` | 19 | 1 | 848 |
-| `VehicleFuelEntries` | `vehicle_fuel_entries` | `VehicleFuelEntry` | 19 | 2 | 879 |
-| `VehicleMaintenance` | `vehicle_maintenance` | `VehicleMaintenanceEntry` | 13 | 2 | 913 |
-| `VehicleMaintenanceItems` | `vehicle_maintenance_items` | `VehicleMaintenanceItem` | 10 | 1 | 941 |
-| `VehicleReminders` | `vehicle_reminders` | `VehicleReminder` | 17 | 1 | 965 |
-| `VehicleSettings` | `vehicle_settings` | `VehicleSetting` | 7 | 0 | 996 |
-| `VehicleExpenseLinks` | `vehicle_expense_links` | `VehicleExpenseLink` | 6 | 3 | 1014 |
-| `Reminders` | `reminders` | `Reminder` | 8 | 1 | 1036 |
+| `Categories` | `categories` | `Category` | 8 | 1 | 132 |
+| `RecordTypes` | `record_types` | `RecordType` | 7 | 0 | 152 |
+| `Fixed` | `fixed_records` | `FixedRecord` | 10 | 4 | 168 |
+| `People` | `people` | `Person` | 7 | 1 | 195 |
+| `Records` | `records` | `RecordEntry` | 18 | 7 | 214 |
+| `PaidCredits` | `paid_credits` | `PaidCredit` | 8 | 3 | 252 |
+| `Financings` | `financings` | `Financing` | 27 | 2 | 276 |
+| `FinancingPayments` | `financing_payments` | `FinancingPayment` | 19 | 2 | 318 |
+| `FinancingAdjustments` | `financing_adjustments` | `FinancingAdjustment` | 13 | 1 | 352 |
+| `PersonSettlements` | `person_settlements` | `PersonSettlement` | 10 | 2 | 379 |
+| `SharedExpenseParticipants` | `shared_expense_participants` | `SharedExpenseParticipant` | 11 | 2 | 404 |
+| `SharedPaymentAllocations` | `shared_payment_allocations` | `SharedPaymentAllocation` | 13 | 3 | 430 |
+| `BudgetTemplates` | `budget_templates` | `BudgetTemplate` | 8 | 0 | 459 |
+| `BudgetTemplateItems` | `budget_template_items` | `BudgetTemplateItem` | 13 | 4 | 476 |
+| `BudgetPlans` | `budget_plans` | `BudgetPlan` | 10 | 2 | 506 |
+| `BudgetLines` | `budget_lines` | `BudgetLine` | 15 | 6 | 531 |
+| `Savings` | `savings` | `Saving` | 21 | 1 | 565 |
+| `SavingsHistory` | `savings_history` | `SavingsHistoryEntry` | 17 | 4 | 598 |
+| `SavingsSettings` | `savings_settings` | `SavingsSetting` | 9 | 0 | 632 |
+| `GroupClosings` | `group_closings` | `GroupClosing` | 18 | 2 | 652 |
+| `GroupClosingLines` | `group_closing_lines` | `GroupClosingLine` | 20 | 9 | 685 |
+| `ChartPreferences` | `chart_preferences` | `ChartPreference` | 11 | 1 | 727 |
+| `ShoppingLists` | `shopping_lists` | `ShoppingList` | 10 | 2 | 750 |
+| `ShoppingListItems` | `shopping_list_items` | `ShoppingListItem` | 11 | 1 | 775 |
+| `Bags` | `bags` | `Bag` | 5 | 1 | 800 |
+| `BagItems` | `bag_items` | `BagItem` | 13 | 1 | 817 |
+| `Migrations` | `migrations` | `Migration` | 3 | 0 | 844 |
+| `Vehicles` | `vehicles` | `Vehicle` | 19 | 1 | 854 |
+| `VehicleFuelEntries` | `vehicle_fuel_entries` | `VehicleFuelEntry` | 19 | 2 | 885 |
+| `VehicleMaintenance` | `vehicle_maintenance` | `VehicleMaintenanceEntry` | 13 | 2 | 919 |
+| `VehicleMaintenanceItems` | `vehicle_maintenance_items` | `VehicleMaintenanceItem` | 10 | 1 | 947 |
+| `VehicleReminders` | `vehicle_reminders` | `VehicleReminder` | 17 | 1 | 971 |
+| `VehicleSettings` | `vehicle_settings` | `VehicleSetting` | 7 | 0 | 1002 |
+| `VehicleExpenseLinks` | `vehicle_expense_links` | `VehicleExpenseLink` | 6 | 3 | 1020 |
+| `Reminders` | `reminders` | `Reminder` | 8 | 1 | 1042 |
 
 ## Groups (`groups`)
 
@@ -136,10 +136,16 @@ Entidad TypeScript: `Category`
 | Columna | SQL | TS | Notas |
 | --- | --- | --- | --- |
 | `id` | `INTEGER` | `number` | PK, autoincrement |
-| `category_name` | `TEXT` | `string` | NOT NULL, UNIQUE |
+| `category_name` | `TEXT` | `string` | NOT NULL |
+| `icon_kind` | `TEXT` | `string` | NOT NULL, default="none" |
+| `icon_value` | `TEXT` | `string` |  |
+| `icon_color` | `TEXT` | `string` |  |
 | `created_at` | `INTEGER` | `TimestampMs` | kind=timestamp, default=null |
 | `updated_at` | `INTEGER` | `TimestampMs` | kind=timestamp, default=null |
 | `deleted_at` | `INTEGER` | `TimestampMs` | kind=timestamp, default=null |
+
+Índices:
+- `idx_categories_category_name_unique` (category_name) UNIQUE WHERE deleted_at IS NULL
 
 Triggers de auditoría: `created_at`/`updated_at` gestionados automáticamente.
 

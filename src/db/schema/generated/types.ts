@@ -54,6 +54,9 @@ export interface PaymentMethod extends Entity, SoftDeletable {
 
 export interface Category extends Entity, SoftDeletable {
   category_name: string;
+  icon_kind: string;
+  icon_value?: string | null;
+  icon_color?: string | null;
   created_at?: TimestampMs | null;
   updated_at?: TimestampMs | null;
 }

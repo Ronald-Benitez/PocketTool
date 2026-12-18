@@ -243,6 +243,13 @@ export const prepareReferenceTables = async (db: SQLiteDatabase) => {
     if (await needsRebuild(db, table)) {
       await rebuildTable(db, table);
     }
+    // `seedReferenceData` runs before `ensureIndexes` (and imported dumps do
+    // not carry indexes). Create them now so `INSERT OR IGNORE` still honors
+    // unique constraints, e.g. the partial unique index on
+    // `categories.category_name`, instead of inserting duplicates.
+    for (const sql of createIndexSql(table)) {
+      await db.execAsync(sql);
+    }
   }
   await seedReferenceData(db);
 };

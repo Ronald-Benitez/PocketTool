@@ -185,6 +185,27 @@ async function testLegacyMigration() {
   const december = q(raw, "SELECT * FROM groups WHERE group_name = 'Legacy December'")[0];
   assert.strictEqual(december.month, 11, '1-based December should become zero-based');
 
+  const categoryColumns = q(raw, 'PRAGMA table_info(categories)');
+  const iconKind = categoryColumns.find((column) => column.name === 'icon_kind');
+  assert.ok(iconKind, 'categories should have icon_kind');
+  assert.strictEqual(iconKind.notnull, 1, 'icon_kind should be NOT NULL');
+  assert.strictEqual(iconKind.dflt_value, "'none'", "icon_kind should default to 'none'");
+  for (const name of ['icon_value', 'icon_color']) {
+    assert.ok(
+      categoryColumns.some((column) => column.name === name),
+      `categories should have ${name}`
+    );
+  }
+  assert.ok(
+    q(raw, 'SELECT icon_kind FROM categories').every((row) => row.icon_kind === 'none'),
+    'legacy categories should default to icon_kind none'
+  );
+  assert.strictEqual(
+    q(raw, 'PRAGMA user_version')[0].user_version,
+    SCHEMA_VERSION,
+    'legacy database should migrate to the current schema version'
+  );
+
   const records = q(raw, 'SELECT * FROM records ORDER BY id');
   assert.strictEqual(records.length, 2);
   assert.deepStrictEqual(records.map(r => r.amount), [100025, 20075]);
@@ -2427,6 +2448,201 @@ async function testShoppingUnitNormalizationMigration() {  const raw = new Datab
   console.log('shopping unit normalization: OK');
 }
 
+async function testCategoryIconsMigration() {
+  const raw = new DatabaseSync(':memory:');
+  raw.exec(`
+    CREATE TABLE Categories (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      category_name TEXT NOT NULL UNIQUE,
+      created_at INTEGER,
+      updated_at INTEGER,
+      deleted_at INTEGER
+    );
+    CREATE TABLE Migrations (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      migration_name TEXT NOT NULL UNIQUE,
+      applied_at INTEGER NOT NULL
+    );
+    INSERT INTO Migrations (migration_name, applied_at) VALUES ('0032_reminders', 0);
+    INSERT INTO Categories (category_name) VALUES
+      ('🏠 Casa'), ('🍕 Comida'), ('Comida'), ('Mascotas'), ('😀');
+    PRAGMA user_version = 32;
+  `);
+
+  const db = shim(raw);
+  await migrateDb(db);
+
+  assert.strictEqual(
+    q(raw, 'PRAGMA user_version')[0].user_version,
+    SCHEMA_VERSION,
+    'category icons database should be at the current schema version'
+  );
+
+  const casa = q(raw, "SELECT * FROM categories WHERE category_name = 'Casa'")[0];
+  assert.ok(casa, 'the emoji prefix should be trimmed from the name');
+  assert.strictEqual(casa.icon_kind, 'emoji');
+  assert.strictEqual(casa.icon_value, '🏠');
+
+  const collision = q(raw, "SELECT * FROM categories WHERE category_name = '🍕 Comida'")[0];
+  assert.ok(collision, 'a colliding name keeps its original text');
+  assert.strictEqual(collision.icon_kind, 'emoji');
+  assert.strictEqual(collision.icon_value, '🍕');
+
+  const plain = q(raw, "SELECT * FROM categories WHERE category_name = 'Mascotas'")[0];
+  assert.strictEqual(plain.icon_kind, 'none');
+  assert.strictEqual(plain.icon_value, null);
+
+  const emojiOnly = q(raw, "SELECT * FROM categories WHERE category_name = '😀'")[0];
+  assert.strictEqual(emojiOnly.icon_kind, 'emoji');
+  assert.strictEqual(emojiOnly.icon_value, '😀');
+
+  const selectIcons =
+    'SELECT id, category_name, icon_kind, icon_value FROM categories ORDER BY id';
+  const snapshot = q(raw, selectIcons);
+
+  await migrateDb(db);
+  assert.deepStrictEqual(
+    q(raw, selectIcons),
+    snapshot,
+    'second run should not duplicate rows or rename again'
+  );
+
+  const migration = require(path.join(
+    ROOT,
+    'src/db/migrations/0033_category_icons.ts'
+  )).default;
+  await migration.up(shim(raw));
+  assert.deepStrictEqual(q(raw, selectIcons), snapshot, 'migration up should be idempotent');
+
+  raw.close();
+  console.log('category icons migration: OK');
+}
+
+async function testCategoriesPartialUniqueMigration() {
+  const raw = new DatabaseSync(':memory:');
+  raw.exec(`
+    CREATE TABLE Categories (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      category_name TEXT NOT NULL UNIQUE,
+      icon_kind TEXT NOT NULL DEFAULT 'none',
+      icon_value TEXT,
+      icon_color TEXT,
+      created_at INTEGER,
+      updated_at INTEGER,
+      deleted_at INTEGER
+    );
+    CREATE TABLE Migrations (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      migration_name TEXT NOT NULL UNIQUE,
+      applied_at INTEGER NOT NULL
+    );
+    INSERT INTO Migrations (migration_name, applied_at) VALUES ('0033_category_icons', 0);
+    INSERT INTO Categories (id, category_name, icon_kind, icon_value, created_at, updated_at, deleted_at) VALUES
+      (1, 'Custom One', 'none', NULL, 1000, 1000, NULL),
+      (2, 'Custom Two', 'emoji', '🛒', 2000, 2000, 3000),
+      (3, 'Custom Three', 'none', NULL, 3000, 3000, NULL),
+      (5, 'Custom Four', 'none', NULL, 5000, 5000, 4000);
+    PRAGMA user_version = 33;
+  `);
+
+  const db = shim(raw);
+  await migrateDb(db);
+
+  assert.strictEqual(
+    q(raw, 'PRAGMA user_version')[0].user_version,
+    34,
+    'the partial unique migration should leave user_version at 34'
+  );
+
+  const selectColumns =
+    'id, category_name, icon_kind, icon_value, created_at, updated_at, deleted_at';
+  assert.deepStrictEqual(
+    q(raw, `SELECT ${selectColumns} FROM categories WHERE id IN (1, 2, 3, 5) ORDER BY id`).map(
+      (row) => ({ ...row })
+    ),
+    [
+      { id: 1, category_name: 'Custom One', icon_kind: 'none', icon_value: null, created_at: 1000, updated_at: 1000, deleted_at: null },
+      { id: 2, category_name: 'Custom Two', icon_kind: 'emoji', icon_value: '🛒', created_at: 2000, updated_at: 2000, deleted_at: 3000 },
+      { id: 3, category_name: 'Custom Three', icon_kind: 'none', icon_value: null, created_at: 3000, updated_at: 3000, deleted_at: null },
+      { id: 5, category_name: 'Custom Four', icon_kind: 'none', icon_value: null, created_at: 5000, updated_at: 5000, deleted_at: 4000 },
+    ],
+    'existing rows, ids and columns should survive the table rebuild'
+  );
+
+  const indexes = q(raw, "PRAGMA index_list('categories')");
+  assert.ok(
+    !indexes.some((index) => index.origin === 'u'),
+    'the inline UNIQUE autoindex should be gone'
+  );
+  const partial = indexes.find(
+    (index) => index.name === 'idx_categories_category_name_unique'
+  );
+  assert.ok(partial, 'the partial unique index should exist');
+  assert.strictEqual(partial.unique, 1);
+  assert.strictEqual(partial.partial, 1, 'the index should be partial');
+  assert.deepStrictEqual(
+    q(raw, "PRAGMA index_info('idx_categories_category_name_unique')").map(
+      (column) => column.name
+    ),
+    ['category_name']
+  );
+
+  const triggers = q(
+    raw,
+    "SELECT name FROM sqlite_master WHERE type = 'trigger' AND tbl_name = 'categories'"
+  ).map((trigger) => trigger.name);
+  assert.ok(triggers.includes('trg_categories_timestamps_insert'));
+  assert.ok(triggers.includes('trg_categories_timestamps_update'));
+
+  // A soft-deleted row must not reserve its name for INSERT...
+  raw.prepare("INSERT INTO categories (category_name) VALUES ('Custom Two')").run();
+  assert.strictEqual(
+    q(raw, "SELECT COUNT(*) AS c FROM categories WHERE category_name = 'Custom Two' AND deleted_at IS NULL")[0].c,
+    1
+  );
+
+  // ...nor for UPDATE.
+  raw.prepare("UPDATE categories SET category_name = 'Custom Four' WHERE id = 3").run();
+  assert.strictEqual(
+    q(raw, 'SELECT category_name FROM categories WHERE id = 3')[0].category_name,
+    'Custom Four'
+  );
+
+  // Active duplicates are still rejected.
+  assert.throws(
+    () => raw.prepare("INSERT INTO categories (category_name) VALUES ('Custom One')").run(),
+    /UNIQUE constraint failed/
+  );
+  assert.throws(
+    () => raw.prepare("UPDATE categories SET category_name = 'Custom Two' WHERE id = 1").run(),
+    /UNIQUE constraint failed/
+  );
+
+  const snapshot = q(raw, 'SELECT * FROM categories ORDER BY id');
+  const migration = require(path.join(
+    ROOT,
+    'src/db/migrations/0034_categories_partial_unique.ts'
+  )).default;
+  await migration.up(shim(raw));
+  await migrateDb(db);
+  assert.deepStrictEqual(
+    q(raw, 'SELECT * FROM categories ORDER BY id'),
+    snapshot,
+    'running the migration again should not rebuild or duplicate rows'
+  );
+  assert.strictEqual(q(raw, 'PRAGMA user_version')[0].user_version, 34);
+  assert.strictEqual(
+    q(raw, "PRAGMA index_list('categories')").find(
+      (index) => index.name === 'idx_categories_category_name_unique'
+    ).partial,
+    1,
+    'the index should stay partial after a second run'
+  );
+
+  raw.close();
+  console.log('categories partial unique migration: OK');
+}
+
 async function testRecordSources() {
   const raw = new DatabaseSync(':memory:');
   const db = shim(raw);
@@ -2633,6 +2849,8 @@ async function testRecordSources() {
   await testShoppingLists();
   await testBags();
   await testShoppingUnitNormalizationMigration();
+  await testCategoryIconsMigration();
+  await testCategoriesPartialUniqueMigration();
   await testImportWithLegacyForeignKeys();
   await testRecordSources();
   await testVehicleSettingsRecordTypeMigration();
