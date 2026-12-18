@@ -1,10 +1,11 @@
 import React from 'react';
-import { MaterialIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 
+import { CategoryIcon } from '@/src/components/catalogs/categories/CategoryIcon';
 import { useBudgetProjection } from '@/src/hooks/useBudgetProjection';
 import { useSummaryMode } from '@/src/hooks/useSummaryMode';
 import { useLanguage } from '@/src/lang/LanguageContext';
+import { useDataStore } from '@/src/stores';
 import useRecordsStore from '@/src/stores/RecordsStore';
 import { formatMoneyWithSymbol } from '@/src/utils';
 import { LinkButton } from '@/src/ui/actions/LinkButton';
@@ -16,11 +17,15 @@ import { AppText } from '@/src/ui/primitives/AppText';
 import { Row, Stack } from '@/src/ui/primitives/Stack';
 import { useTheme } from '@/src/ui/theme/ThemeProvider';
 
+/** The boards draw category badges at 28 px inside list rows. */
+const categoryBadge = { width: 28, height: 28, borderRadius: 8 } as const;
+
 export const BudgetSummaryBlock = () => {
   const { t } = useLanguage();
   const { colors } = useTheme();
   const router = useRouter();
   const { group } = useRecordsStore();
+  const { Categories } = useDataStore();
   const { mode } = useSummaryMode();
   const { plan, consumptionBalance, cashBalance } = useBudgetProjection(
     group?.id,
@@ -94,24 +99,34 @@ export const BudgetSummaryBlock = () => {
               }
             />
           ) : null}
-          {expenseLines.map((line, index) => (
+          {expenseLines.map((line, index) => {
+            const category =
+              line.categoryId != null
+                ? Categories.find((item) => item.id === line.categoryId)
+                : undefined;
+            const fallbackName =
+              line.categoryName || t('budget.lines.noCategory');
+            return (
               <ListItem
                 key={line.lineId}
-                title={line.categoryName || t('budget.lines.noCategory')}
+                title={fallbackName}
                 subtitle={`${t('budget.totals.planned')}: ${formatMoneyWithSymbol(
                   line.plannedCents
                 )}`}
                 leading={
-                  <MaterialIcons
-                    name='pie-chart-outline'
-                    size={18}
-                    color={colors.primary}
+                  <CategoryIcon
+                    category={
+                      category ?? { category_name: fallbackName }
+                    }
+                    size='sm'
+                    style={categoryBadge}
                   />
                 }
                 trailing={<FinanceValue cents={line.actualCents} size='sm' />}
                 showDivider={index < expenseLines.length - 1}
               />
-            ))}
+            );
+          })}
           {plan.lines.length === 0 ? (
             <AppText color='muted'>{t('budget.emptyPlanBody')}</AppText>
           ) : null}

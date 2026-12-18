@@ -78,9 +78,14 @@ const FinancingsGroup = ({ payments, onPress }: FinancingsGroupProps) => {
                 totalCents={item.summary.monthlyPaymentCents}
                 sharedCents={item.summary.sharedPaymentCents}
                 showOwnLabel={Boolean(item.financing.is_shared)}
-                accentColor={item.financing.RecordTypes?.record_color}
-                bottomColor={
+                category={item.financing.Categories}
+                recordTypeColor={item.financing.RecordTypes?.record_color}
+                recordTypeLabel={item.financing.RecordTypes?.type_name}
+                paymentColor={
                   item.financing.PaymentMethods?.PaymentTypes?.payment_color
+                }
+                paymentLabel={
+                  item.financing.PaymentMethods?.PaymentTypes?.payment_type_name
                 }
               />
             </MoneySourceProvider>

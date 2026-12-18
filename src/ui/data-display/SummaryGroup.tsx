@@ -30,6 +30,8 @@ export type SummaryGroupProps = {
   title: string;
   totalCents: number;
   items: SummaryGroupItem[];
+  /** Optional badge rendered before the title, for example a category icon. */
+  leading?: React.ReactNode;
   /** Explains a total that does not include informational rows. */
   note?: string;
   onPress?: () => void;
@@ -41,6 +43,7 @@ export const SummaryGroup = ({
   title,
   totalCents,
   items,
+  leading,
   note,
   onPress,
   source,
@@ -81,6 +84,7 @@ export const SummaryGroup = ({
           align='center'
           style={[styles.header, { borderBottomColor: colors.border }]}
         >
+          {leading ? <View style={styles.leading}>{leading}</View> : null}
           <AppText variant='label' numberOfLines={2} style={{ flex: 1 }}>
             {title}
           </AppText>
@@ -134,6 +138,9 @@ const styles = StyleSheet.create({
   },
   items: {
     marginTop: spacing.sm,
+  },
+  leading: {
+    flexShrink: 0,
   },
   note: {
     marginTop: spacing.xs,

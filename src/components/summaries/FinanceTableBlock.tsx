@@ -1,6 +1,7 @@
 import { View } from "react-native";
 
 import { useLanguage } from "@/src/lang/LanguageContext";
+import { CategoryIcon } from "@/src/components/catalogs/categories/CategoryIcon";
 import {
     pickSummaryAmount,
     useSummaryMode,
@@ -19,6 +20,9 @@ import {
 } from "@/src/ui/data-display/SummaryGroup";
 import { AppText } from "@/src/ui/primitives/AppText";
 import { Stack } from "@/src/ui/primitives/Stack";
+
+/** The boards draw category badges at 28 px inside list rows. */
+const categoryBadge = { width: 28, height: 28, borderRadius: 8 } as const;
 
 type SummaryValue =
     Resumes['balanceByPaymentMethod'][number]
@@ -128,6 +132,15 @@ const SummaryList = ({
                     key={value.id ?? index}
                     title={summaryTitle(value)}
                     totalCents={signedSummaryAmount(value, mode)}
+                    leading={
+                        'category_name' in value ? (
+                            <CategoryIcon
+                                category={value}
+                                size='sm'
+                                style={categoryBadge}
+                            />
+                        ) : undefined
+                    }
                     note={hasTransfer ? transferNote : undefined}
                     items={toGroupItems(value, mode, onSummarySelected, scope)}
                     source={{

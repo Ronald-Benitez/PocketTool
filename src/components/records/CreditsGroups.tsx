@@ -64,8 +64,8 @@ export const CreditsGroups = ({ credits, selectedPaymentCreditType, onCreditPaym
                                 date={item.date ?? 0}
                                 title={item.record_name ?? ''}
                                 ownCents={item.amount ?? 0}
-                                accentColor={selectedPaymentCreditType?.record_color}
-                                bottomColor={selectedPaymentCreditType?.record_color}
+                                recordTypeColor={selectedPaymentCreditType?.record_color}
+                                recordTypeLabel={selectedPaymentCreditType?.type_name}
                             />
                         </MoneySourceProvider>
                     </Pressable>
