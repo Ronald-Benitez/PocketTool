@@ -1,158 +1,130 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 
+import {
+  CategoryFormModal,
+  CategoryIcon,
+} from '@/src/components/catalogs/categories';
+import { useCategories } from '@/src/db';
+import {
+  deleteCategoryImage,
+  sweepCategoryImages,
+} from '@/src/db/categoryIcons';
+import type { Category } from '@/src/interfaces/schema';
 import { useLanguage } from '@/src/lang/LanguageContext';
-import { SwipeAction } from '@/src/ui/actions/SwipeAction';
-import { useToast } from '@/src/ui/feedback/ToastProvider';
-import { Category } from '@/src/interfaces/schema';
 import { useDataStore } from '@/src/stores';
-import { useTableRepository } from '@/src/db';
-import { Button } from '@/src/ui/actions/Button';
 import { LinkButton } from '@/src/ui/actions/LinkButton';
+import { SwipeAction } from '@/src/ui/actions/SwipeAction';
 import { ListItem } from '@/src/ui/data-display/ListItem';
 import { SectionCard } from '@/src/ui/data-display/SectionCard';
-import { TextField } from '@/src/ui/forms/TextField';
-import { Modal } from '@/src/ui/overlays/Modal';
-import { Row, Stack } from '@/src/ui/primitives/Stack';
-import { Screen } from '@/src/ui/primitives/Screen';
+import { useToast } from '@/src/ui/feedback/ToastProvider';
 import { AppText } from '@/src/ui/primitives/AppText';
+import { Screen } from '@/src/ui/primitives/Screen';
+import { Stack } from '@/src/ui/primitives/Stack';
 
 const CategoriesScreen = () => {
-    const { t } = useLanguage();
-    const [visible, setVisible] = useState(false);
-    const [category_name, setCategoryName] = useState('');
-    const [editingId, setEditingId] = useState<number | undefined>(undefined);
-    const { Categories, setCategories } = useDataStore()
-    const { showToast } = useToast()
-    const repository = useTableRepository("Categories");
+  const { t } = useLanguage();
+  const { Categories, setCategories } = useDataStore();
+  const { showToast } = useToast();
+  const repository = useCategories();
+  const [formVisible, setFormVisible] = useState(false);
+  const [editing, setEditing] = useState<Category | null>(null);
 
-    useEffect(() => {
-        const loadData = async () => {
-            const result = await repository.fetchAll();
-            setCategories(result);
-        };
-        loadData();
-    }, []);
-
-    const resetForm = () => {
-        setCategoryName('');
-        setEditingId(undefined);
+  const loadCategories = async () => {
+    const rows = await repository.fetchCategories();
+    setCategories(rows);
+    try {
+      // Only files referenced by active rows survive: interrupted saves and
+      // images restored from an old SQL backup are cleaned here.
+      sweepCategoryImages(
+        rows.flatMap((row) =>
+          row.icon_kind === 'image' && row.icon_value ? [row.icon_value] : []
+        )
+      );
+    } catch (cause) {
+      if (__DEV__) console.warn('[categories] icon sweep failed', cause);
     }
+  };
 
-    const openCreate = () => {
-        resetForm();
-        setVisible(true);
+  useEffect(() => {
+    loadCategories().catch((cause) => {
+      console.error(cause);
+      showToast({ message: t('toast.error'), type: 'error' });
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const openCreate = () => {
+    setEditing(null);
+    setFormVisible(true);
+  };
+
+  const openEdit = (category: Category) => {
+    setEditing(category);
+    setFormVisible(true);
+  };
+
+  const closeForm = () => {
+    setFormVisible(false);
+    setEditing(null);
+  };
+
+  const handleDelete = async (category: Category) => {
+    if (typeof category.id !== 'number') return;
+    try {
+      await repository.deleteCategory(category.id);
+      if (category.icon_kind === 'image' && category.icon_value) {
+        try {
+          deleteCategoryImage(category.icon_value);
+        } catch (cause) {
+          // The sweep on the next open removes it.
+          if (__DEV__) console.warn('[categories] icon image delete failed', cause);
+        }
+      }
+      await loadCategories();
+      showToast({ message: t('toast.deleted'), type: 'success' });
+    } catch (cause) {
+      console.error(cause);
+      showToast({ message: t('toast.error'), type: 'error' });
     }
+  };
 
-    const handleAddOrUpdate = async () => {
-        if (!category_name.trim()) {
-            showToast({ message: t('toast.empty'), type: 'warning' })
-            return;
-        }
-        const newData: Category = { category_name: category_name.trim() };
-
-        try {
-            if (editingId) {
-                await repository.edit({ ...newData, id: editingId });
-                showToast({ message: t('toast.edited'), type: 'success' })
-            } else {
-                await repository.add(newData);
-                showToast({ message: t('toast.added'), type: 'success' })
-            }
-
-            const result = await repository.fetchAll();
-            setCategories(result);
-            resetForm();
-            setVisible(false);
-        } catch (error) {
-            console.error(error);
-            showToast({ message: t('toast.error'), type: 'error' })
-        }
-    };
-
-    const handleEdit = (data: Category) => {
-        setCategoryName(data.category_name);
-        setEditingId(data.id);
-        setVisible(true);
-    };
-
-    const handleDelete = async (id: number | undefined) => {
-        if (!id) return;
-        try {
-            await repository.deleteById(id);
-            const result = await repository.fetchAll();
-            setCategories(result);
-            showToast({ message: t('toast.deleted'), type: 'success' });
-        } catch (error) {
-            console.error(error);
-        }
-    };
-
-    return (
-        <Screen scroll edges={['left', 'right']}>
-            <Stack gap='xl'>
-                <SectionCard
-                    title={t('headers.categories')}
-                    action={
-                        <LinkButton
-                            label={t('add.category')}
-                            onPress={openCreate}
-                        />
-                    }
-                    padded={false}
-                >
-                    {Categories?.length ? (
-                        Categories.map((item, index) => (
-                            <SwipeAction
-                                key={item.id ?? index}
-                                handleDelete={() => handleDelete(item.id)}
-                                handleUpdate={() => handleEdit(item)}
-                            >
-                                <ListItem
-                                    title={item.category_name}
-                                    showDivider
-                                />
-                            </SwipeAction>
-                        ))
-                    ) : (
-                        <AppText color='muted' style={{ padding: 16 }}>
-                            {t('resume.noData')}
-                        </AppText>
-                    )}
-                </SectionCard>
-            </Stack>
-
-            <Modal
-                visible={visible}
-                onClose={() => setVisible(false)}
-                title={editingId ? t('edit.category') : t('add.category')}
-                closeLabel={t('cancel')}
-                scrollable
-                footer={
-                    <Row gap='sm' style={{ flex: 1 }}>
-                        <Button
-                            label={t('cancel')}
-                            variant='outline'
-                            onPress={() => setVisible(false)}
-                            style={{ flex: 1 }}
-                        />
-                        <Button
-                            label={t('confirm')}
-                            onPress={handleAddOrUpdate}
-                            style={{ flex: 1 }}
-                        />
-                    </Row>
-                }
-            >
-                <TextField
-                    label={t('categories.categoryName')}
-                    required
-                    placeholder={t('categories.categoryName')}
-                    value={category_name}
-                    onChangeText={setCategoryName}
+  return (
+    <Screen scroll edges={['left', 'right']}>
+      <Stack gap='xl'>
+        <SectionCard
+          title={t('headers.categories')}
+          action={<LinkButton label={t('add.category')} onPress={openCreate} />}
+          padded={false}
+        >
+          {Categories?.length ? (
+            Categories.map((item, index) => (
+              <SwipeAction
+                key={item.id ?? index}
+                handleDelete={() => handleDelete(item)}
+                handleUpdate={() => openEdit(item)}
+              >
+                <ListItem
+                  title={item.category_name}
+                  leading={<CategoryIcon category={item} size='md' />}
+                  showDivider
                 />
-            </Modal>
-        </Screen>
-    );
+              </SwipeAction>
+            ))
+          ) : (
+            <AppText color='muted' style={{ padding: 16 }}>
+              {t('resume.noData')}
+            </AppText>
+          )}
+        </SectionCard>
+      </Stack>
+
+      <CategoryFormModal
+        visible={formVisible}
+        category={editing}
+        onClose={closeForm}
+      />
+    </Screen>
+  );
 };
 
 export default CategoriesScreen;
