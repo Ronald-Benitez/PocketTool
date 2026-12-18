@@ -11,7 +11,11 @@ import { useTheme } from '@/src/ui/theme/ThemeProvider';
 import { Chart } from './Chart';
 import { useChartPreferences } from './ChartPreferencesProvider';
 import { ChartLegend, legendSeriesForSpec } from './legend';
-import type { ChartActivePoint, ChartTooltipEntry } from './types';
+import type {
+  ChartActivePoint,
+  ChartTooltipEntry,
+  ChartXLabelRenderer,
+} from './types';
 
 export type ChartCardProps = {
   chartKey: string;
@@ -25,6 +29,8 @@ export type ChartCardProps = {
   zoomable?: boolean;
   actions?: React.ReactNode;
   onPointPress?: (point: ChartActivePoint, entry?: ChartTooltipEntry) => void;
+  /** Optional custom X label renderer, forwarded to the chart frame. */
+  renderXLabel?: ChartXLabelRenderer;
 };
 
 export const ChartCard = ({
@@ -39,6 +45,7 @@ export const ChartCard = ({
   zoomable = true,
   actions,
   onPointPress,
+  renderXLabel,
 }: ChartCardProps) => {
   const { t } = useLanguage();
   const { colors } = useTheme();
@@ -91,6 +98,7 @@ export const ChartCard = ({
               showDataToggle={showDataToggle}
               zoomable={zoomable}
               onPointPress={onPointPress}
+              renderXLabel={renderXLabel}
             />
           </>
         )}

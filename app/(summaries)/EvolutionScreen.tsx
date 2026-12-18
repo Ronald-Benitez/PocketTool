@@ -4,10 +4,15 @@ import { useFocusEffect } from 'expo-router';
 import RecordsModal, {
   type RecordsModalRef,
 } from '@/src/components/records/RecordsModal';
+import { CategoryIcon } from '@/src/components/catalogs/categories/CategoryIcon';
 import { BalanceModeToggle } from '@/src/components/summaries/BalanceModeToggle';
 import { SummaryModeToggle } from '@/src/components/summaries/SummaryModeToggle';
+import { CategoryXAxisLabel } from '@/src/components/summaries/CategoryXAxisLabel';
 import { EvolutionCalendar } from '@/src/components/summaries/EvolutionCalendar';
-import { EvolutionHeatmapCard } from '@/src/components/summaries/EvolutionHeatmap';
+import {
+  EvolutionHeatmapCard,
+  type EvolutionHeatmapRow,
+} from '@/src/components/summaries/EvolutionHeatmap';
 import {
   useGroups,
   usePersonSettlementsRepository,
@@ -39,7 +44,11 @@ import { useLanguage } from '@/src/lang/LanguageContext';
 import { useDataStore } from '@/src/stores';
 import { formatDate } from '@/src/utils/date';
 import { Button } from '@/src/ui/actions/Button';
-import { ChartCard, useChartPreferences } from '@/src/ui/charts';
+import {
+  ChartCard,
+  useChartPreferences,
+  type ChartXLabelRenderArgs,
+} from '@/src/ui/charts';
 import { FinanceValue } from '@/src/ui/data-display/FinanceValue';
 import { ListItem } from '@/src/ui/data-display/ListItem';
 import { SectionCard } from '@/src/ui/data-display/SectionCard';
@@ -107,11 +116,13 @@ const EvolutionScreen = () => {
     heatmapDimension,
     calendarMode,
     topLimit,
+    topLabelMode,
     setSelectedGroupIds,
     setChartMode,
     setHeatmapDimension,
     setCalendarMode,
     setTopLimit,
+    setTopLabelMode,
     applyLastRange,
   } = useEvolutionSelectors(sortedGroupIds);
 
@@ -298,6 +309,18 @@ const EvolutionScreen = () => {
     [Categories]
   );
 
+  const categoryById = useMemo(
+    () =>
+      new Map(
+        (Categories ?? []).flatMap((category) =>
+          category.id === undefined
+            ? []
+            : [[category.id, category] as const]
+        )
+      ),
+    [Categories]
+  );
+
   const transferCategories = useMemo(
     () =>
       buildTransferCategories({
@@ -364,6 +387,54 @@ const EvolutionScreen = () => {
         t('resume.evolution.expense')
       ),
     [displayedTopCategoryRows, t]
+  );
+  const topRowByLabel = useMemo(
+    () => new Map(displayedTopCategoryRows.map((row) => [row.label, row])),
+    [displayedTopCategoryRows]
+  );
+  const renderTopXLabel = useCallback(
+    ({ label, text, x, y, index, rotation }: ChartXLabelRenderArgs) => {
+      const row = topRowByLabel.get(String(label));
+      const category =
+        row?.categoryId != null ? categoryById.get(row.categoryId) : undefined;
+      return (
+        <CategoryXAxisLabel
+          key={`top-x-${index}`}
+          category={category}
+          text={text}
+          x={x}
+          y={y}
+          rotation={rotation}
+        />
+      );
+    },
+    [categoryById, topRowByLabel]
+  );
+
+  const renderHeatmapRowLabel = useCallback(
+    (row: EvolutionHeatmapRow) => {
+      const category = categoryById.get(Number(row.key));
+      if (!category) {
+        return (
+          <AppText variant='caption' numberOfLines={1}>
+            {row.label}
+          </AppText>
+        );
+      }
+      return (
+        <Row gap='xxs' align='center'>
+          <CategoryIcon category={category} size='sm' />
+          <AppText
+            variant='caption'
+            numberOfLines={1}
+            style={{ flexShrink: 1 }}
+          >
+            {row.label}
+          </AppText>
+        </Row>
+      );
+    },
+    [categoryById]
   );
 
   const paymentTypeByMethod = useMemo(
@@ -684,6 +755,16 @@ const EvolutionScreen = () => {
                       <ListItem
                         key={row.categoryId ?? 'none'}
                         title={row.label}
+                        leading={
+                          <CategoryIcon
+                            category={
+                              categoryById.get(row.categoryId ?? -1) ?? {
+                                category_name: row.label,
+                              }
+                            }
+                            size='sm'
+                          />
+                        }
                         subtitle={t('resume.evolution.transferCount', {
                           count: row.count,
                         })}
@@ -717,6 +798,25 @@ const EvolutionScreen = () => {
                       />
                     ))}
                   </Row>
+                  <Row gap='xs' wrap>
+                    <AppText variant='caption' color='muted'>
+                      {t('resume.evolution.topLabel')}
+                    </AppText>
+                    <Button
+                      label={t('resume.evolution.topLabelName')}
+                      accessibilityLabel={`${t('resume.evolution.topLabel')}: ${t('resume.evolution.topLabelName')}`}
+                      size='sm'
+                      variant={topLabelMode === 'name' ? 'primary' : 'outline'}
+                      onPress={() => setTopLabelMode('name')}
+                    />
+                    <Button
+                      label={t('resume.evolution.topLabelIcon')}
+                      accessibilityLabel={`${t('resume.evolution.topLabel')}: ${t('resume.evolution.topLabelIcon')}`}
+                      size='sm'
+                      variant={topLabelMode === 'icon' ? 'primary' : 'outline'}
+                      onPress={() => setTopLabelMode('icon')}
+                    />
+                  </Row>
                   <ChartCard
                     chartKey='summaries.topCategories'
                     title={t('resume.evolution.topTitle')}
@@ -726,6 +826,9 @@ const EvolutionScreen = () => {
                     spec={topCategories}
                     height={topLimit <= 5 ? 240 : 240 + (topLimit - 5) * 14}
                     empty={empty}
+                    renderXLabel={
+                      topLabelMode === 'icon' ? renderTopXLabel : undefined
+                    }
                     onPointPress={(point) => {
                       const row = displayedTopCategoryRows.find(
                         (entry) => entry.label === point.label
@@ -742,6 +845,11 @@ const EvolutionScreen = () => {
                   dimension={heatmapDimension}
                   onDimensionChange={setHeatmapDimension}
                   onCellPress={openDay}
+                  renderRowLabel={
+                    heatmapDimension === 'category'
+                      ? renderHeatmapRowLabel
+                      : undefined
+                  }
                   title={t('resume.evolution.heatmapTitle')}
                   empty={t('resume.evolution.heatmapEmpty')}
                   dimensions={{

@@ -9,6 +9,7 @@ export type EvolutionRange = 3 | 6 | 12;
 export type EvolutionChartMode = 'balance' | 'accumulated';
 export type EvolutionCalendarMode = 'group' | 'month';
 export type EvolutionTopLimit = 5 | 10 | 15 | 20;
+export type EvolutionTopLabelMode = 'name' | 'icon';
 
 export type EvolutionSelectors = {
   range: EvolutionRange;
@@ -17,6 +18,7 @@ export type EvolutionSelectors = {
   heatmapDimension: EvolutionHeatmapDimension;
   calendarMode: EvolutionCalendarMode;
   topLimit: EvolutionTopLimit;
+  topLabelMode: EvolutionTopLabelMode;
 };
 
 export const EVOLUTION_TOP_LIMITS: EvolutionTopLimit[] = [5, 10, 15, 20];
@@ -35,6 +37,7 @@ export const DEFAULT_EVOLUTION_SELECTORS: EvolutionSelectors = {
   heatmapDimension: 'type',
   calendarMode: 'group',
   topLimit: 5,
+  topLabelMode: 'name',
 };
 
 const isRange = (value: unknown): value is EvolutionRange =>
@@ -48,6 +51,9 @@ const isCalendarMode = (value: unknown): value is EvolutionCalendarMode =>
 
 const isTopLimit = (value: unknown): value is EvolutionTopLimit =>
   EVOLUTION_TOP_LIMITS.includes(value as EvolutionTopLimit);
+
+const isTopLabelMode = (value: unknown): value is EvolutionTopLabelMode =>
+  value === 'name' || value === 'icon';
 
 const isHeatmapDimension = (
   value: unknown
@@ -130,6 +136,9 @@ export const normalizeEvolutionSelectors = (
     topLimit: isTopLimit(stored.topLimit)
       ? stored.topLimit
       : DEFAULT_EVOLUTION_SELECTORS.topLimit,
+    topLabelMode: isTopLabelMode(stored.topLabelMode)
+      ? stored.topLabelMode
+      : DEFAULT_EVOLUTION_SELECTORS.topLabelMode,
   };
 };
 
@@ -144,6 +153,7 @@ const pickSelectors = ({
   heatmapDimension,
   calendarMode,
   topLimit,
+  topLabelMode,
 }: EvolutionSelectorsState): EvolutionSelectors => ({
   range,
   selectedGroupIds,
@@ -151,6 +161,7 @@ const pickSelectors = ({
   heatmapDimension,
   calendarMode,
   topLimit,
+  topLabelMode,
 });
 
 const sameIds = (left: readonly number[], right: readonly number[]) =>
@@ -250,6 +261,10 @@ export const useEvolutionSelectors = (groupIds: readonly number[]) => {
     (topLimit: EvolutionTopLimit) => update({ topLimit }),
     [update]
   );
+  const setTopLabelMode = useCallback(
+    (topLabelMode: EvolutionTopLabelMode) => update({ topLabelMode }),
+    [update]
+  );
   const applyLastRange = useCallback((range: EvolutionRange) => {
     setState((current) => ({
       ...current,
@@ -265,6 +280,7 @@ export const useEvolutionSelectors = (groupIds: readonly number[]) => {
     heatmapDimension: state.heatmapDimension,
     calendarMode: state.calendarMode,
     topLimit: state.topLimit,
+    topLabelMode: state.topLabelMode,
     restored: state.restored,
     setRange,
     setSelectedGroupIds,
@@ -272,6 +288,7 @@ export const useEvolutionSelectors = (groupIds: readonly number[]) => {
     setHeatmapDimension,
     setCalendarMode,
     setTopLimit,
+    setTopLabelMode,
     applyLastRange,
   };
 };

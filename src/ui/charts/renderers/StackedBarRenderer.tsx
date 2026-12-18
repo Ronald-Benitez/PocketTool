@@ -15,6 +15,7 @@ export const StackedBarRenderer = ({
   language,
   onPointPress,
   activeKey,
+  renderXLabel,
 }: ChartRendererProps) => {
   const { colors } = useTheme();
   const totals = stackedTotals(spec);
@@ -40,6 +41,7 @@ export const StackedBarRenderer = ({
       xLabels={geometry.xLabels}
       xPositions={geometry.xPositions}
       language={language}
+      renderXLabel={renderXLabel}
     >
       {() => (
         <G>

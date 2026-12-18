@@ -5,6 +5,7 @@ import type { ChartSpec } from '@/src/domain/charts/types';
 import { useTheme } from '@/src/ui/theme/ThemeProvider';
 import { ellipsize, formatChartValue, formatChartXValue } from './format';
 import { fitAxisLabel, resolveLeftPadding } from './layout';
+import type { ChartXLabelRenderer } from './types';
 
 export type ChartPlot = {
   left: number;
@@ -39,6 +40,8 @@ type ChartFrameProps = {
   xLabels: (string | number)[];
   xPositions: number[];
   language: string;
+  /** Optional custom X label renderer; the default text label is kept when absent. */
+  renderXLabel?: ChartXLabelRenderer;
   children: (plot: ChartPlot) => React.ReactNode;
 };
 
@@ -51,6 +54,7 @@ export const ChartFrame = ({
   xLabels,
   xPositions,
   language,
+  renderXLabel,
   children,
 }: ChartFrameProps) => {
   const { colors } = useTheme();
@@ -116,17 +120,26 @@ export const ChartFrame = ({
           language,
           spanMs
         );
+        const y = plot.bottom + 14;
+        const rotation = rotateLabels ? -35 : 0;
+        if (renderXLabel) {
+          return (
+            <React.Fragment key={`x-${index}`}>
+              {renderXLabel({ label, text, x, y, index, rotation })}
+            </React.Fragment>
+          );
+        }
         return (
           <SvgText
             key={`x-${index}`}
             x={x}
-            y={plot.bottom + 14}
+            y={y}
             fill={colors.textMuted}
             fontSize={9}
             textAnchor={rotateLabels ? 'end' : 'middle'}
-            rotation={rotateLabels ? -35 : 0}
+            rotation={rotation}
             originX={x}
-            originY={plot.bottom + 14}
+            originY={y}
           >
             {ellipsize(text, rotateLabels ? 12 : 10)}
           </SvgText>

@@ -17,6 +17,7 @@ export const AreaRenderer = ({
   width,
   height,
   language,
+  renderXLabel,
 }: ChartRendererProps) => {
   const { colors } = useTheme();
   const isTime = spec.xAxis?.type === 'time';
@@ -40,6 +41,7 @@ export const AreaRenderer = ({
       xLabels={xLabels}
       xPositions={xPositions}
       language={language}
+      renderXLabel={renderXLabel}
     >
       {() => (
         <G>

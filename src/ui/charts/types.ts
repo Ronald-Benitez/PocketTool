@@ -1,4 +1,4 @@
-import type { ComponentType } from 'react';
+import type { ComponentType, ReactNode } from 'react';
 
 import type {
   ChartKind,
@@ -30,6 +30,21 @@ export type ChartActivePoint = {
   entries?: ChartTooltipEntry[];
 };
 
+export type ChartXLabelRenderArgs = {
+  label: string | number;
+  /** X label already formatted for the axis (before truncation). */
+  text: string;
+  x: number;
+  y: number;
+  index: number;
+  /** Degrees the default text label would rotate; 0 when it fits. */
+  rotation: number;
+};
+
+export type ChartXLabelRenderer = (
+  args: ChartXLabelRenderArgs
+) => ReactNode;
+
 export type ChartRendererProps = {
   spec: ChartSpec;
   width: number;
@@ -37,6 +52,8 @@ export type ChartRendererProps = {
   language: string;
   onPointPress: (point: ChartActivePoint) => void;
   activeKey?: string | null;
+  /** Optional custom X label renderer, forwarded by renderers to ChartFrame. */
+  renderXLabel?: ChartXLabelRenderer;
 };
 
 export type ChartRenderer = ComponentType<ChartRendererProps>;
