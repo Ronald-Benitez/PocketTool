@@ -6,7 +6,7 @@ histórico de PocketTool.
 la arquitectura. Las reglas no viven aquí.
 **Secciones:** Estado · Fase activa · Histórico · Decisiones.
 
-**Última actualización:** 2026-12-15
+**Última actualización:** 2026-12-18
 
 ## Estado
 
@@ -51,27 +51,23 @@ la arquitectura. Las reglas no viven aquí.
 | Fase 33 — Navegación y menú | ✅ Finalizada | 2026-12-09 |
 | Fase 34 — Estabilidad de arranque | ✅ Finalizada | 2026-12-09 |
 | Fase 35 — Revisión de notificaciones, evolución y vehículo | ✅ Finalizada | 2026-12-15 |
+| Fase 36 — Iconos de categoría y rediseño de registros | ✅ Finalizada | 2026-12-18 |
 
 ## Fase activa
 
 No hay fase activa.
 
-## Resultado Fase 35
+## Resultado Fase 36
 
-- Recordatorios: scroll, configuración arriba y filtros con conteo.
-- Evolución: transferencias `=` visibles, retornos neteados, serie neta y
-  selectores recordados.
-- Vehículo: presets puntuales y constructor A/B/manual con unidades coherentes.
-- Verificación: typecheck, `test:db`, 630 tests, lint, `docs:audit`,
-  `expo export` y PocketDeploy doctor; APK vc94 instalado. `expo doctor`
-  reporta 4 dependencias desactualizadas preexistentes.
-- Continuación post-QA: monto visible de `=` con nota en resumen,
-  transferencias por categoría en flujo, top configurable con acción de
-  detalle, series del flujo seleccionables y búsqueda automática en selectores
-  largos. APK vc101 y 635 tests.
-- Detalle: [`legacy/fase-35-revision-notificaciones-evolucion-vehiculo.md`](legacy/fase-35-revision-notificaciones-evolucion-vehiculo.md).
+- Categorías con icono preset, emoji o imagen y color; se muestran en catálogo,
+  selectores, filas, resumen, evolución, mapa de calor y eje X del top.
+- Fila de registros A (punto + etiqueta) sin bordes de color; backup ZIP con
+  imágenes; unique parcial de `category_name`; esquema v34.
+- Verificación: typecheck, `test:db`, 687 tests, lint, `docs:audit`, BoardLab
+  validate/audit y APK vc107 probado en el teléfono.
+- Detalle: [`legacy/fase-36-iconos-categorias.md`](legacy/fase-36-iconos-categorias.md).
 
-Commits de la fase: bd10a50 · de08a50 · 1fed73d · 1bccd47.
+Commits de la fase: ffbb8f7 · abcc00a · 9ded272 · a62c799 · efb4bab · 30ad6f6 · 4795e33 · 4dfa04d.
 
 ## Resumen histórico
 

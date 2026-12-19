@@ -5,7 +5,7 @@
   "page": "main",
   "size": {
     "w": 340,
-    "h": 376
+    "h": 1466
   },
   "root": {
     "id": "root",
@@ -14,194 +14,1297 @@
     "x": 0,
     "y": 0,
     "w": 340,
-    "h": 376,
+    "h": 1466,
     "style": {
-      "fill": "c-ffffff"
+      "fill": "c-f3f4f6"
     },
     "children": [
       {
-        "id": "n1",
-        "name": "Agregar categoría",
-        "x": 20,
-        "y": 16,
-        "w": 204,
-        "h": 30,
-        "type": "text",
-        "text": "Agregar categoría",
-        "style": {
-          "color": "c-1f2933",
-          "font": "f-roboto-20-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n2",
-        "name": "close",
-        "type": "icon",
-        "x": 300,
-        "y": 18,
-        "w": 22,
-        "h": 22,
-        "style": {
-          "color": "c-6b7280"
-        }
-      },
-      {
-        "id": "n3",
-        "name": "s.div",
+        "id": "modal.preset",
+        "name": "Modal · Predefinido",
         "x": 0,
-        "y": 56,
+        "y": 0,
         "w": 340,
-        "h": 1,
-        "type": "rect",
-        "style": {
-          "fill": "c-e5e7eb"
-        }
-      },
-      {
-        "id": "n4",
-        "name": "Nombre",
-        "x": 20,
-        "y": 76,
-        "w": 55,
-        "h": 22,
-        "type": "text",
-        "text": "Nombre",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-14-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n5",
-        "name": "*",
-        "x": 84,
-        "y": 76,
-        "w": 15,
-        "h": 22,
-        "type": "text",
-        "text": "*",
-        "style": {
-          "color": "c-d22626",
-          "font": "f-roboto-14-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n6",
-        "name": "s.name",
-        "x": 20,
-        "y": 98,
-        "w": 300,
-        "h": 48,
+        "h": 684,
         "type": "frame",
         "style": {
-          "fill": "c-ffffff",
-          "stroke": "c-e5e7eb",
-          "strokeWidth": 1,
-          "radius": 8
+          "fill": "c-ffffff"
         },
         "children": [
           {
-            "id": "n7",
+            "id": "n1",
+            "name": "Agregar categoría",
+            "x": 20,
+            "y": 16,
+            "w": 204,
+            "h": 30,
+            "type": "text",
+            "text": "Agregar categoría",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-20-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n2",
+            "name": "close",
+            "x": 300,
+            "y": 18,
+            "w": 22,
+            "h": 22,
+            "type": "icon",
+            "style": {
+              "color": "c-6b7280"
+            }
+          },
+          {
+            "id": "n3",
+            "name": "s.div",
+            "x": 0,
+            "y": 56,
+            "w": 340,
+            "h": 1,
+            "type": "rect",
+            "style": {
+              "fill": "c-e5e7eb"
+            }
+          },
+          {
+            "id": "n4",
             "name": "Nombre",
-            "x": 14,
-            "y": 14,
-            "w": 62,
-            "h": 25,
+            "x": 20,
+            "y": 74,
+            "w": 55,
+            "h": 22,
             "type": "text",
             "text": "Nombre",
             "style": {
-              "color": "c-9ca3af",
-              "font": "f-roboto-16-400",
+              "color": "c-6b7280",
+              "font": "f-roboto-14-600",
               "align": "left"
+            }
+          },
+          {
+            "id": "n5",
+            "name": "*",
+            "x": 80,
+            "y": 74,
+            "w": 15,
+            "h": 22,
+            "type": "text",
+            "text": "*",
+            "style": {
+              "color": "c-d22626",
+              "font": "f-roboto-14-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n6",
+            "name": "s.name",
+            "x": 20,
+            "y": 96,
+            "w": 300,
+            "h": 48,
+            "type": "frame",
+            "style": {
+              "fill": "c-ffffff",
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 8
+            },
+            "children": [
+              {
+                "id": "n7",
+                "name": "Comida",
+                "x": 14,
+                "y": 13,
+                "w": 260,
+                "h": 25,
+                "type": "text",
+                "text": "Comida",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-16-400",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "preview.badge",
+            "name": "category.icon.lg",
+            "x": 20,
+            "y": 160,
+            "w": 44,
+            "h": 44,
+            "type": "frame",
+            "style": {
+              "fill": "c-fff7e6",
+              "radius": 12
+            },
+            "children": [
+              {
+                "id": "preview.glyph",
+                "name": "restaurant",
+                "x": 11,
+                "y": 11,
+                "w": 22,
+                "h": 22,
+                "type": "icon",
+                "style": {
+                  "color": "c-f59e0b"
+                }
+              }
+            ]
+          },
+          {
+            "id": "preview.caption",
+            "name": "Vista previa",
+            "x": 76,
+            "y": 162,
+            "w": 160,
+            "h": 18,
+            "type": "text",
+            "text": "Vista previa",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-12-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "preview.name",
+            "name": "Comida",
+            "x": 76,
+            "y": 182,
+            "w": 160,
+            "h": 28,
+            "type": "text",
+            "text": "Comida",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-18-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "icon.label",
+            "name": "Icono",
+            "x": 20,
+            "y": 220,
+            "w": 80,
+            "h": 22,
+            "type": "text",
+            "text": "Icono",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-14-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "kind.none",
+            "name": "kind.none",
+            "x": 20,
+            "y": 242,
+            "w": 70,
+            "h": 36,
+            "type": "frame",
+            "style": {
+              "stroke": "c-45adbf",
+              "strokeWidth": 1,
+              "radius": 18
+            },
+            "children": [
+              {
+                "id": "kind.none.label",
+                "name": "Sin icono",
+                "x": 0,
+                "y": 8,
+                "w": 70,
+                "h": 20,
+                "type": "text",
+                "text": "Sin icono",
+                "style": {
+                  "color": "c-45adbf",
+                  "font": "f-roboto-12-600",
+                  "align": "center"
+                }
+              }
+            ]
+          },
+          {
+            "id": "kind.preset",
+            "name": "kind.preset",
+            "x": 96,
+            "y": 242,
+            "w": 88,
+            "h": 36,
+            "type": "frame",
+            "style": {
+              "fill": "c-45adbf",
+              "radius": 18
+            },
+            "children": [
+              {
+                "id": "kind.preset.label",
+                "name": "Predefinido",
+                "x": 0,
+                "y": 8,
+                "w": 88,
+                "h": 20,
+                "type": "text",
+                "text": "Predefinido",
+                "style": {
+                  "color": "c-0f172a",
+                  "font": "f-roboto-12-600",
+                  "align": "center"
+                }
+              }
+            ]
+          },
+          {
+            "id": "kind.emoji",
+            "name": "kind.emoji",
+            "x": 190,
+            "y": 242,
+            "w": 58,
+            "h": 36,
+            "type": "frame",
+            "style": {
+              "stroke": "c-45adbf",
+              "strokeWidth": 1,
+              "radius": 18
+            },
+            "children": [
+              {
+                "id": "kind.emoji.label",
+                "name": "Emoji",
+                "x": 0,
+                "y": 8,
+                "w": 58,
+                "h": 20,
+                "type": "text",
+                "text": "Emoji",
+                "style": {
+                  "color": "c-45adbf",
+                  "font": "f-roboto-12-600",
+                  "align": "center"
+                }
+              }
+            ]
+          },
+          {
+            "id": "kind.image",
+            "name": "kind.image",
+            "x": 254,
+            "y": 242,
+            "w": 64,
+            "h": 36,
+            "type": "frame",
+            "style": {
+              "stroke": "c-45adbf",
+              "strokeWidth": 1,
+              "radius": 18
+            },
+            "children": [
+              {
+                "id": "kind.image.label",
+                "name": "Imagen",
+                "x": 0,
+                "y": 8,
+                "w": 64,
+                "h": 20,
+                "type": "text",
+                "text": "Imagen",
+                "style": {
+                  "color": "c-45adbf",
+                  "font": "f-roboto-12-600",
+                  "align": "center"
+                }
+              }
+            ]
+          },
+          {
+            "id": "preset.group.food",
+            "name": "Comida",
+            "x": 20,
+            "y": 292,
+            "w": 120,
+            "h": 16,
+            "type": "text",
+            "text": "Comida",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-12-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "preset.food1.0",
+            "name": "preset.selected",
+            "x": 20,
+            "y": 312,
+            "w": 44,
+            "h": 44,
+            "type": "frame",
+            "style": {
+              "fill": "c-e8f5f7",
+              "stroke": "c-45adbf",
+              "strokeWidth": 2,
+              "radius": 10
+            },
+            "children": [
+              {
+                "id": "preset.food1.0.glyph",
+                "name": "restaurant",
+                "x": 11,
+                "y": 11,
+                "w": 22,
+                "h": 22,
+                "type": "icon",
+                "style": {
+                  "color": "c-45adbf"
+                }
+              }
+            ]
+          },
+          {
+            "id": "preset.food1.1",
+            "name": "preset.cell",
+            "x": 68,
+            "y": 312,
+            "w": 44,
+            "h": 44,
+            "type": "frame",
+            "style": {
+              "fill": "c-f3f4f6",
+              "radius": 10
+            },
+            "children": [
+              {
+                "id": "preset.food1.1.glyph",
+                "name": "local_cafe",
+                "x": 11,
+                "y": 11,
+                "w": 22,
+                "h": 22,
+                "type": "icon",
+                "style": {
+                  "color": "c-6b7280"
+                }
+              }
+            ]
+          },
+          {
+            "id": "preset.food1.2",
+            "name": "preset.cell",
+            "x": 116,
+            "y": 312,
+            "w": 44,
+            "h": 44,
+            "type": "frame",
+            "style": {
+              "fill": "c-f3f4f6",
+              "radius": 10
+            },
+            "children": [
+              {
+                "id": "preset.food1.2.glyph",
+                "name": "shopping_cart",
+                "x": 11,
+                "y": 11,
+                "w": 22,
+                "h": 22,
+                "type": "icon",
+                "style": {
+                  "color": "c-6b7280"
+                }
+              }
+            ]
+          },
+          {
+            "id": "preset.food1.3",
+            "name": "preset.cell",
+            "x": 164,
+            "y": 312,
+            "w": 44,
+            "h": 44,
+            "type": "frame",
+            "style": {
+              "fill": "c-f3f4f6",
+              "radius": 10
+            },
+            "children": [
+              {
+                "id": "preset.food1.3.glyph",
+                "name": "fastfood",
+                "x": 11,
+                "y": 11,
+                "w": 22,
+                "h": 22,
+                "type": "icon",
+                "style": {
+                  "color": "c-6b7280"
+                }
+              }
+            ]
+          },
+          {
+            "id": "preset.food1.4",
+            "name": "preset.cell",
+            "x": 212,
+            "y": 312,
+            "w": 44,
+            "h": 44,
+            "type": "frame",
+            "style": {
+              "fill": "c-f3f4f6",
+              "radius": 10
+            },
+            "children": [
+              {
+                "id": "preset.food1.4.glyph",
+                "name": "local_pizza",
+                "x": 11,
+                "y": 11,
+                "w": 22,
+                "h": 22,
+                "type": "icon",
+                "style": {
+                  "color": "c-6b7280"
+                }
+              }
+            ]
+          },
+          {
+            "id": "preset.food1.5",
+            "name": "preset.cell",
+            "x": 260,
+            "y": 312,
+            "w": 44,
+            "h": 44,
+            "type": "frame",
+            "style": {
+              "fill": "c-f3f4f6",
+              "radius": 10
+            },
+            "children": [
+              {
+                "id": "preset.food1.5.glyph",
+                "name": "lunch_dining",
+                "x": 11,
+                "y": 11,
+                "w": 22,
+                "h": 22,
+                "type": "icon",
+                "style": {
+                  "color": "c-6b7280"
+                }
+              }
+            ]
+          },
+          {
+            "id": "preset.food2.0",
+            "name": "preset.cell",
+            "x": 20,
+            "y": 360,
+            "w": 44,
+            "h": 44,
+            "type": "frame",
+            "style": {
+              "fill": "c-f3f4f6",
+              "radius": 10
+            },
+            "children": [
+              {
+                "id": "preset.food2.0.glyph",
+                "name": "local_bar",
+                "x": 11,
+                "y": 11,
+                "w": 22,
+                "h": 22,
+                "type": "icon",
+                "style": {
+                  "color": "c-6b7280"
+                }
+              }
+            ]
+          },
+          {
+            "id": "preset.food2.1",
+            "name": "preset.cell",
+            "x": 68,
+            "y": 360,
+            "w": 44,
+            "h": 44,
+            "type": "frame",
+            "style": {
+              "fill": "c-f3f4f6",
+              "radius": 10
+            },
+            "children": [
+              {
+                "id": "preset.food2.1.glyph",
+                "name": "bakery_dining",
+                "x": 11,
+                "y": 11,
+                "w": 22,
+                "h": 22,
+                "type": "icon",
+                "style": {
+                  "color": "c-6b7280"
+                }
+              }
+            ]
+          },
+          {
+            "id": "preset.food2.2",
+            "name": "preset.cell",
+            "x": 116,
+            "y": 360,
+            "w": 44,
+            "h": 44,
+            "type": "frame",
+            "style": {
+              "fill": "c-f3f4f6",
+              "radius": 10
+            },
+            "children": [
+              {
+                "id": "preset.food2.2.glyph",
+                "name": "ramen_dining",
+                "x": 11,
+                "y": 11,
+                "w": 22,
+                "h": 22,
+                "type": "icon",
+                "style": {
+                  "color": "c-6b7280"
+                }
+              }
+            ]
+          },
+          {
+            "id": "preset.food2.3",
+            "name": "preset.cell",
+            "x": 164,
+            "y": 360,
+            "w": 44,
+            "h": 44,
+            "type": "frame",
+            "style": {
+              "fill": "c-f3f4f6",
+              "radius": 10
+            },
+            "children": [
+              {
+                "id": "preset.food2.3.glyph",
+                "name": "icecream",
+                "x": 11,
+                "y": 11,
+                "w": 22,
+                "h": 22,
+                "type": "icon",
+                "style": {
+                  "color": "c-6b7280"
+                }
+              }
+            ]
+          },
+          {
+            "id": "preset.food2.4",
+            "name": "preset.cell",
+            "x": 212,
+            "y": 360,
+            "w": 44,
+            "h": 44,
+            "type": "frame",
+            "style": {
+              "fill": "c-f3f4f6",
+              "radius": 10
+            },
+            "children": [
+              {
+                "id": "preset.food2.4.glyph",
+                "name": "set_meal",
+                "x": 11,
+                "y": 11,
+                "w": 22,
+                "h": 22,
+                "type": "icon",
+                "style": {
+                  "color": "c-6b7280"
+                }
+              }
+            ]
+          },
+          {
+            "id": "preset.food2.5",
+            "name": "preset.cell",
+            "x": 260,
+            "y": 360,
+            "w": 44,
+            "h": 44,
+            "type": "frame",
+            "style": {
+              "fill": "c-f3f4f6",
+              "radius": 10
+            },
+            "children": [
+              {
+                "id": "preset.food2.5.glyph",
+                "name": "coffee",
+                "x": 11,
+                "y": 11,
+                "w": 22,
+                "h": 22,
+                "type": "icon",
+                "style": {
+                  "color": "c-6b7280"
+                }
+              }
+            ]
+          },
+          {
+            "id": "preset.group.transport",
+            "name": "Transporte",
+            "x": 20,
+            "y": 416,
+            "w": 120,
+            "h": 16,
+            "type": "text",
+            "text": "Transporte",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-12-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "preset.transport.0",
+            "name": "preset.cell",
+            "x": 20,
+            "y": 436,
+            "w": 44,
+            "h": 44,
+            "type": "frame",
+            "style": {
+              "fill": "c-f3f4f6",
+              "radius": 10
+            },
+            "children": [
+              {
+                "id": "preset.transport.0.glyph",
+                "name": "directions_car",
+                "x": 11,
+                "y": 11,
+                "w": 22,
+                "h": 22,
+                "type": "icon",
+                "style": {
+                  "color": "c-6b7280"
+                }
+              }
+            ]
+          },
+          {
+            "id": "preset.transport.1",
+            "name": "preset.cell",
+            "x": 68,
+            "y": 436,
+            "w": 44,
+            "h": 44,
+            "type": "frame",
+            "style": {
+              "fill": "c-f3f4f6",
+              "radius": 10
+            },
+            "children": [
+              {
+                "id": "preset.transport.1.glyph",
+                "name": "local_gas_station",
+                "x": 11,
+                "y": 11,
+                "w": 22,
+                "h": 22,
+                "type": "icon",
+                "style": {
+                  "color": "c-6b7280"
+                }
+              }
+            ]
+          },
+          {
+            "id": "preset.transport.2",
+            "name": "preset.cell",
+            "x": 116,
+            "y": 436,
+            "w": 44,
+            "h": 44,
+            "type": "frame",
+            "style": {
+              "fill": "c-f3f4f6",
+              "radius": 10
+            },
+            "children": [
+              {
+                "id": "preset.transport.2.glyph",
+                "name": "flight",
+                "x": 11,
+                "y": 11,
+                "w": 22,
+                "h": 22,
+                "type": "icon",
+                "style": {
+                  "color": "c-6b7280"
+                }
+              }
+            ]
+          },
+          {
+            "id": "preset.transport.3",
+            "name": "preset.cell",
+            "x": 164,
+            "y": 436,
+            "w": 44,
+            "h": 44,
+            "type": "frame",
+            "style": {
+              "fill": "c-f3f4f6",
+              "radius": 10
+            },
+            "children": [
+              {
+                "id": "preset.transport.3.glyph",
+                "name": "train",
+                "x": 11,
+                "y": 11,
+                "w": 22,
+                "h": 22,
+                "type": "icon",
+                "style": {
+                  "color": "c-6b7280"
+                }
+              }
+            ]
+          },
+          {
+            "id": "preset.transport.4",
+            "name": "preset.cell",
+            "x": 212,
+            "y": 436,
+            "w": 44,
+            "h": 44,
+            "type": "frame",
+            "style": {
+              "fill": "c-f3f4f6",
+              "radius": 10
+            },
+            "children": [
+              {
+                "id": "preset.transport.4.glyph",
+                "name": "directions_bike",
+                "x": 11,
+                "y": 11,
+                "w": 22,
+                "h": 22,
+                "type": "icon",
+                "style": {
+                  "color": "c-6b7280"
+                }
+              }
+            ]
+          },
+          {
+            "id": "preset.transport.5",
+            "name": "preset.cell",
+            "x": 260,
+            "y": 436,
+            "w": 44,
+            "h": 44,
+            "type": "frame",
+            "style": {
+              "fill": "c-f3f4f6",
+              "radius": 10
+            },
+            "children": [
+              {
+                "id": "preset.transport.5.glyph",
+                "name": "local_taxi",
+                "x": 11,
+                "y": 11,
+                "w": 22,
+                "h": 22,
+                "type": "icon",
+                "style": {
+                  "color": "c-6b7280"
+                }
+              }
+            ]
+          },
+          {
+            "id": "color.label",
+            "name": "Color del icono",
+            "x": 20,
+            "y": 492,
+            "w": 160,
+            "h": 22,
+            "type": "text",
+            "text": "Color del icono",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-14-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "color.field",
+            "name": "s.color",
+            "x": 20,
+            "y": 514,
+            "w": 300,
+            "h": 48,
+            "type": "frame",
+            "style": {
+              "fill": "c-ffffff",
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 8
+            },
+            "children": [
+              {
+                "id": "color.swatch",
+                "name": "swatch",
+                "x": 12,
+                "y": 14,
+                "w": 20,
+                "h": 20,
+                "type": "rect",
+                "style": {
+                  "fill": "c-f59e0b",
+                  "radius": 10
+                }
+              },
+              {
+                "id": "color.hex",
+                "name": "#F59E0B",
+                "x": 40,
+                "y": 13,
+                "w": 120,
+                "h": 25,
+                "type": "text",
+                "text": "#F59E0B",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-16-400",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "color.optional",
+                "name": "Opcional",
+                "x": 220,
+                "y": 16,
+                "w": 68,
+                "h": 20,
+                "type": "text",
+                "text": "Opcional",
+                "style": {
+                  "color": "c-9ca3af",
+                  "font": "f-roboto-12-400",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "footer.div",
+            "name": "s.footer.div",
+            "x": 0,
+            "y": 612,
+            "w": 340,
+            "h": 1,
+            "type": "rect",
+            "style": {
+              "fill": "c-e5e7eb"
+            }
+          },
+          {
+            "id": "s.cancel",
+            "name": "s.cancel",
+            "x": 20,
+            "y": 628,
+            "w": 144,
+            "h": 40,
+            "type": "frame",
+            "style": {
+              "stroke": "c-45adbf",
+              "strokeWidth": 1,
+              "radius": 8
+            },
+            "children": [
+              {
+                "id": "n22",
+                "name": "Cancelar",
+                "x": 37,
+                "y": 9.5,
+                "w": 76,
+                "h": 23,
+                "type": "text",
+                "text": "Cancelar",
+                "style": {
+                  "color": "c-45adbf",
+                  "font": "f-roboto-15-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "s.accept",
+            "name": "s.accept",
+            "x": 176,
+            "y": 628,
+            "w": 144,
+            "h": 40,
+            "type": "frame",
+            "style": {
+              "fill": "c-45adbf",
+              "radius": 8
+            },
+            "children": [
+              {
+                "id": "n24",
+                "name": "Aceptar",
+                "x": 41.5,
+                "y": 9.5,
+                "w": 67,
+                "h": 23,
+                "type": "text",
+                "text": "Aceptar",
+                "style": {
+                  "color": "c-0f172a",
+                  "font": "f-roboto-15-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "color.preset.0",
+            "name": "swatch.0",
+            "x": 20,
+            "y": 574,
+            "w": 20,
+            "h": 20,
+            "type": "rect",
+            "style": {
+              "fill": "c-d22626",
+              "radius": 10
+            }
+          },
+          {
+            "id": "color.preset.1",
+            "name": "swatch.1",
+            "x": 48,
+            "y": 574,
+            "w": 20,
+            "h": 20,
+            "type": "rect",
+            "style": {
+              "fill": "c-f59e0b",
+              "radius": 10
+            }
+          },
+          {
+            "id": "color.preset.2",
+            "name": "swatch.2",
+            "x": 76,
+            "y": 574,
+            "w": 20,
+            "h": 20,
+            "type": "rect",
+            "style": {
+              "fill": "c-2bc281",
+              "radius": 10
+            }
+          },
+          {
+            "id": "color.preset.3",
+            "name": "swatch.3",
+            "x": 104,
+            "y": 574,
+            "w": 20,
+            "h": 20,
+            "type": "rect",
+            "style": {
+              "fill": "c-007a9e",
+              "radius": 10
+            }
+          },
+          {
+            "id": "color.preset.4",
+            "name": "swatch.4",
+            "x": 132,
+            "y": 574,
+            "w": 20,
+            "h": 20,
+            "type": "rect",
+            "style": {
+              "fill": "c-45adbf",
+              "radius": 10
+            }
+          },
+          {
+            "id": "color.preset.5",
+            "name": "swatch.5",
+            "x": 160,
+            "y": 574,
+            "w": 20,
+            "h": 20,
+            "type": "rect",
+            "style": {
+              "fill": "c-9b51e0",
+              "radius": 10
+            }
+          },
+          {
+            "id": "color.preset.6",
+            "name": "swatch.6",
+            "x": 188,
+            "y": 574,
+            "w": 20,
+            "h": 20,
+            "type": "rect",
+            "style": {
+              "fill": "c-eb5757",
+              "radius": 10
             }
           }
         ]
       },
       {
-        "id": "n8",
-        "name": "Color",
-        "x": 20,
-        "y": 166,
-        "w": 47,
-        "h": 22,
+        "id": "state.emoji.label",
+        "name": "Estado · Emoji",
+        "x": 0,
+        "y": 708,
+        "w": 220,
+        "h": 18,
         "type": "text",
-        "text": "Color",
+        "text": "Estado · Emoji",
         "style": {
           "color": "c-6b7280",
-          "font": "f-roboto-14-600",
+          "font": "f-roboto-13-600",
           "align": "left"
         }
       },
       {
-        "id": "n9",
-        "name": "*",
-        "x": 66,
-        "y": 166,
-        "w": 15,
-        "h": 22,
-        "type": "text",
-        "text": "*",
-        "style": {
-          "color": "c-d22626",
-          "font": "f-roboto-14-600",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n10",
-        "name": "s.color",
-        "x": 20,
-        "y": 188,
-        "w": 300,
-        "h": 48,
+        "id": "panel.emoji",
+        "name": "Panel · Emoji",
+        "x": 0,
+        "y": 734,
+        "w": 340,
+        "h": 264,
         "type": "frame",
         "style": {
           "fill": "c-ffffff",
           "stroke": "c-e5e7eb",
           "strokeWidth": 1,
-          "radius": 8
+          "radius": 12
         },
         "children": [
           {
-            "id": "n11",
-            "name": "#000000",
-            "x": 14,
+            "id": "panel.emoji.title",
+            "name": "Emoji",
+            "x": 16,
             "y": 14,
-            "w": 71,
-            "h": 25,
+            "w": 160,
+            "h": 22,
             "type": "text",
-            "text": "#000000",
+            "text": "Emoji",
             "style": {
               "color": "c-1f2933",
-              "font": "f-roboto-16-400",
+              "font": "f-roboto-16-600",
               "align": "left"
             }
+          },
+          {
+            "id": "panel.emoji.sub",
+            "name": "El badge muestra el emoji centrado.",
+            "x": 16,
+            "y": 38,
+            "w": 300,
+            "h": 18,
+            "type": "text",
+            "text": "El badge muestra el emoji centrado.",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-12-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "panel.emoji.badge",
+            "name": "category.icon.lg",
+            "x": 16,
+            "y": 64,
+            "w": 44,
+            "h": 44,
+            "type": "frame",
+            "style": {
+              "fill": "c-fff7e6",
+              "radius": 12
+            },
+            "children": [
+              {
+                "id": "panel.emoji.badge.text",
+                "name": "🛒",
+                "x": 0,
+                "y": 8,
+                "w": 44,
+                "h": 28,
+                "type": "text",
+                "text": "🛒",
+                "style": {
+                  "color": "c-8a5a00",
+                  "font": "f-roboto-20-400",
+                  "align": "center"
+                }
+              }
+            ]
+          },
+          {
+            "id": "panel.emoji.field",
+            "name": "s.emoji",
+            "x": 76,
+            "y": 64,
+            "w": 140,
+            "h": 48,
+            "type": "frame",
+            "style": {
+              "fill": "c-ffffff",
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 8
+            },
+            "children": [
+              {
+                "id": "panel.emoji.value",
+                "name": "🛒",
+                "x": 12,
+                "y": 8,
+                "w": 80,
+                "h": 32,
+                "type": "text",
+                "text": "🛒",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-24-600",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "panel.emoji.counter",
+                "name": "1/4",
+                "x": 104,
+                "y": 16,
+                "w": 26,
+                "h": 18,
+                "type": "text",
+                "text": "1/4",
+                "style": {
+                  "color": "c-9ca3af",
+                  "font": "f-roboto-11-400",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "panel.emoji.hint",
+            "name": "Máximo 4 caracteres (icon_value).",
+            "x": 76,
+            "y": 118,
+            "w": 248,
+            "h": 18,
+            "type": "text",
+            "text": "Máximo 4 caracteres (icon_value).",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-11-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "panel.emoji.color",
+            "name": "Color del icono",
+            "x": 16,
+            "y": 152,
+            "w": 160,
+            "h": 22,
+            "type": "text",
+            "text": "Color del icono",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-14-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "panel.emoji.color.field",
+            "name": "s.color",
+            "x": 16,
+            "y": 174,
+            "w": 308,
+            "h": 48,
+            "type": "frame",
+            "style": {
+              "fill": "c-ffffff",
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 8
+            },
+            "children": [
+              {
+                "id": "panel.emoji.color.swatch",
+                "name": "swatch",
+                "x": 12,
+                "y": 14,
+                "w": 20,
+                "h": 20,
+                "type": "rect",
+                "style": {
+                  "fill": "c-f59e0b",
+                  "radius": 10
+                }
+              },
+              {
+                "id": "panel.emoji.color.hex",
+                "name": "#F59E0B",
+                "x": 40,
+                "y": 13,
+                "w": 120,
+                "h": 25,
+                "type": "text",
+                "text": "#F59E0B",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-16-400",
+                  "align": "left"
+                }
+              }
+            ]
           }
         ]
       },
       {
-        "id": "n12",
-        "name": "HEX",
-        "x": 34,
-        "y": 226,
-        "w": 27,
-        "h": 19,
-        "type": "text",
-        "text": "HEX",
-        "style": {
-          "color": "c-6b7280",
-          "font": "f-roboto-12-400",
-          "align": "left"
-        }
-      },
-      {
-        "id": "n13",
-        "name": "s.swatch0",
-        "x": 24,
-        "y": 254,
+        "id": "panel.emoji.swatch.0",
+        "name": "swatch.0",
+        "x": 16,
+        "y": 966,
         "w": 20,
         "h": 20,
         "type": "rect",
@@ -211,10 +1314,10 @@
         }
       },
       {
-        "id": "n14",
-        "name": "s.swatch1",
-        "x": 52,
-        "y": 254,
+        "id": "panel.emoji.swatch.1",
+        "name": "swatch.1",
+        "x": 44,
+        "y": 966,
         "w": 20,
         "h": 20,
         "type": "rect",
@@ -224,10 +1327,10 @@
         }
       },
       {
-        "id": "n15",
-        "name": "s.swatch2",
-        "x": 80,
-        "y": 254,
+        "id": "panel.emoji.swatch.2",
+        "name": "swatch.2",
+        "x": 72,
+        "y": 966,
         "w": 20,
         "h": 20,
         "type": "rect",
@@ -237,10 +1340,10 @@
         }
       },
       {
-        "id": "n16",
-        "name": "s.swatch3",
-        "x": 108,
-        "y": 254,
+        "id": "panel.emoji.swatch.3",
+        "name": "swatch.3",
+        "x": 100,
+        "y": 966,
         "w": 20,
         "h": 20,
         "type": "rect",
@@ -250,10 +1353,10 @@
         }
       },
       {
-        "id": "n17",
-        "name": "s.swatch4",
-        "x": 136,
-        "y": 254,
+        "id": "panel.emoji.swatch.4",
+        "name": "swatch.4",
+        "x": 128,
+        "y": 966,
         "w": 20,
         "h": 20,
         "type": "rect",
@@ -263,10 +1366,10 @@
         }
       },
       {
-        "id": "n18",
-        "name": "s.swatch5",
-        "x": 164,
-        "y": 254,
+        "id": "panel.emoji.swatch.5",
+        "name": "swatch.5",
+        "x": 156,
+        "y": 966,
         "w": 20,
         "h": 20,
         "type": "rect",
@@ -276,10 +1379,10 @@
         }
       },
       {
-        "id": "n19",
-        "name": "s.swatch6",
-        "x": 192,
-        "y": 254,
+        "id": "panel.emoji.swatch.6",
+        "name": "swatch.6",
+        "x": 184,
+        "y": 966,
         "w": 20,
         "h": 20,
         "type": "rect",
@@ -289,77 +1392,401 @@
         }
       },
       {
-        "id": "n21",
-        "name": "s.cancel",
-        "x": 20,
-        "y": 312,
-        "w": 144,
-        "h": 40,
-        "type": "frame",
-        "style": {
-          "stroke": "c-45adbf",
-          "strokeWidth": 1,
-          "radius": 8
-        },
-        "children": [
-          {
-            "id": "n22",
-            "name": "Cancelar",
-            "x": 37,
-            "y": 9.5,
-            "w": 76,
-            "h": 23,
-            "type": "text",
-            "text": "Cancelar",
-            "style": {
-              "color": "c-45adbf",
-              "font": "f-roboto-15-600",
-              "align": "left"
-            }
-          }
-        ]
-      },
-      {
-        "id": "n23",
-        "name": "s.accept",
-        "x": 176,
-        "y": 312,
-        "w": 144,
-        "h": 40,
-        "type": "frame",
-        "style": {
-          "fill": "c-45adbf",
-          "radius": 8
-        },
-        "children": [
-          {
-            "id": "n24",
-            "name": "Aceptar",
-            "x": 41.5,
-            "y": 9.5,
-            "w": 67,
-            "h": 23,
-            "type": "text",
-            "text": "Aceptar",
-            "style": {
-              "color": "c-0f172a",
-              "font": "f-roboto-15-600",
-              "align": "left"
-            }
-          }
-        ]
-      },
-      {
-        "id": "s.footer.div.new",
-        "name": "s.footer.div",
-        "type": "rect",
+        "id": "state.image.label",
+        "name": "Estado · Imagen",
         "x": 0,
-        "y": 296,
-        "w": 340,
-        "h": 1,
+        "y": 1022,
+        "w": 220,
+        "h": 18,
+        "type": "text",
+        "text": "Estado · Imagen",
         "style": {
-          "fill": "c-e5e7eb"
+          "color": "c-6b7280",
+          "font": "f-roboto-13-600",
+          "align": "left"
         }
+      },
+      {
+        "id": "panel.image",
+        "name": "Panel · Imagen",
+        "x": 0,
+        "y": 1048,
+        "w": 340,
+        "h": 276,
+        "type": "frame",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 12
+        },
+        "children": [
+          {
+            "id": "panel.image.title",
+            "name": "Imagen",
+            "x": 16,
+            "y": 14,
+            "w": 160,
+            "h": 22,
+            "type": "text",
+            "text": "Imagen",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-16-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "panel.image.sub",
+            "name": "Foto propia guardada en el dispositivo.",
+            "x": 16,
+            "y": 38,
+            "w": 300,
+            "h": 18,
+            "type": "text",
+            "text": "Foto propia guardada en el dispositivo.",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-12-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "panel.image.thumb",
+            "name": "thumb",
+            "x": 16,
+            "y": 64,
+            "w": 96,
+            "h": 96,
+            "type": "frame",
+            "style": {
+              "fill": "c-e6f4f8",
+              "radius": 8
+            },
+            "children": [
+              {
+                "id": "panel.image.thumb.icon",
+                "name": "image",
+                "x": 34,
+                "y": 26,
+                "w": 28,
+                "h": 28,
+                "type": "icon",
+                "style": {
+                  "color": "c-0b5c73"
+                }
+              },
+              {
+                "id": "panel.image.thumb.name",
+                "name": "foto.jpg",
+                "x": 8,
+                "y": 72,
+                "w": 80,
+                "h": 14,
+                "type": "text",
+                "text": "foto.jpg",
+                "style": {
+                  "color": "c-0b5c73",
+                  "font": "f-roboto-9-400",
+                  "align": "center"
+                }
+              }
+            ]
+          },
+          {
+            "id": "panel.image.gallery",
+            "name": "btn.gallery",
+            "x": 124,
+            "y": 64,
+            "w": 200,
+            "h": 32,
+            "type": "frame",
+            "style": {
+              "stroke": "c-45adbf",
+              "strokeWidth": 1,
+              "radius": 8
+            },
+            "children": [
+              {
+                "id": "panel.image.gallery.icon",
+                "name": "photo-library",
+                "x": 12,
+                "y": 8,
+                "w": 16,
+                "h": 16,
+                "type": "icon",
+                "style": {
+                  "color": "c-45adbf"
+                }
+              },
+              {
+                "id": "panel.image.gallery.label",
+                "name": "Galería",
+                "x": 36,
+                "y": 7,
+                "w": 120,
+                "h": 20,
+                "type": "text",
+                "text": "Galería",
+                "style": {
+                  "color": "c-45adbf",
+                  "font": "f-roboto-13-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "panel.image.camera",
+            "name": "btn.camera",
+            "x": 124,
+            "y": 102,
+            "w": 200,
+            "h": 32,
+            "type": "frame",
+            "style": {
+              "stroke": "c-45adbf",
+              "strokeWidth": 1,
+              "radius": 8
+            },
+            "children": [
+              {
+                "id": "panel.image.camera.icon",
+                "name": "photo-camera",
+                "x": 12,
+                "y": 8,
+                "w": 16,
+                "h": 16,
+                "type": "icon",
+                "style": {
+                  "color": "c-45adbf"
+                }
+              },
+              {
+                "id": "panel.image.camera.label",
+                "name": "Cámara",
+                "x": 36,
+                "y": 7,
+                "w": 120,
+                "h": 20,
+                "type": "text",
+                "text": "Cámara",
+                "style": {
+                  "color": "c-45adbf",
+                  "font": "f-roboto-13-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "panel.image.remove",
+            "name": "btn.remove",
+            "x": 124,
+            "y": 140,
+            "w": 200,
+            "h": 32,
+            "type": "frame",
+            "style": {
+              "stroke": "c-d22626",
+              "strokeWidth": 1,
+              "radius": 8
+            },
+            "children": [
+              {
+                "id": "panel.image.remove.icon",
+                "name": "delete-outline",
+                "x": 12,
+                "y": 8,
+                "w": 16,
+                "h": 16,
+                "type": "icon",
+                "style": {
+                  "color": "c-d22626"
+                }
+              },
+              {
+                "id": "panel.image.remove.label",
+                "name": "Quitar",
+                "x": 36,
+                "y": 7,
+                "w": 120,
+                "h": 20,
+                "type": "text",
+                "text": "Quitar",
+                "style": {
+                  "color": "c-d22626",
+                  "font": "f-roboto-13-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "panel.image.hint",
+            "name": "JPG, PNG o WEBP · máximo 1 MB · recorte 1:1.",
+            "x": 16,
+            "y": 172,
+            "w": 308,
+            "h": 18,
+            "type": "text",
+            "text": "JPG, PNG o WEBP · máximo 1 MB · recorte 1:1.",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-11-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "panel.image.error",
+            "name": "inline.message",
+            "x": 16,
+            "y": 196,
+            "w": 308,
+            "h": 40,
+            "type": "frame",
+            "style": {
+              "fill": "c-fdecec",
+              "radius": 8
+            },
+            "children": [
+              {
+                "id": "panel.image.error.icon",
+                "name": "error-outline",
+                "x": 12,
+                "y": 12,
+                "w": 16,
+                "h": 16,
+                "type": "icon",
+                "style": {
+                  "color": "c-8a1c1c"
+                }
+              },
+              {
+                "id": "panel.image.error.text",
+                "name": "La imagen supera 1 MB. Elige otra.",
+                "x": 36,
+                "y": 11,
+                "w": 260,
+                "h": 18,
+                "type": "text",
+                "text": "La imagen supera 1 MB. Elige otra.",
+                "style": {
+                  "color": "c-8a1c1c",
+                  "font": "f-roboto-12-400",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
+            "id": "panel.image.note",
+            "name": "Las imágenes no se tiñen: el color del icono no aplica.",
+            "x": 16,
+            "y": 248,
+            "w": 308,
+            "h": 18,
+            "type": "text",
+            "text": "Las imágenes no se tiñen: el color del icono no aplica.",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-11-400",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "state.none.label",
+        "name": "Estado · Sin icono",
+        "x": 0,
+        "y": 1348,
+        "w": 220,
+        "h": 18,
+        "type": "text",
+        "text": "Estado · Sin icono",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-13-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "panel.none",
+        "name": "Panel · Sin icono",
+        "x": 0,
+        "y": 1374,
+        "w": 340,
+        "h": 72,
+        "type": "frame",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 12
+        },
+        "children": [
+          {
+            "id": "panel.none.badge",
+            "name": "category.icon.fallback",
+            "x": 16,
+            "y": 20,
+            "w": 32,
+            "h": 32,
+            "type": "frame",
+            "style": {
+              "fill": "c-f3f4f6",
+              "radius": 8
+            },
+            "children": [
+              {
+                "id": "panel.none.letter",
+                "name": "C",
+                "x": 0,
+                "y": 7,
+                "w": 32,
+                "h": 18,
+                "type": "text",
+                "text": "C",
+                "style": {
+                  "color": "c-6b7280",
+                  "font": "f-roboto-14-600",
+                  "align": "center"
+                }
+              }
+            ]
+          },
+          {
+            "id": "panel.none.title",
+            "name": "Sin icono",
+            "x": 60,
+            "y": 18,
+            "w": 200,
+            "h": 18,
+            "type": "text",
+            "text": "Sin icono",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-13-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "panel.none.desc",
+            "name": "Se muestra la inicial del nombre; no hay controles de icono ni color.",
+            "x": 60,
+            "y": 38,
+            "w": 264,
+            "h": 30,
+            "type": "text",
+            "text": "Se muestra la inicial del nombre; no hay controles de icono ni color.",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-12-400",
+              "align": "left"
+            }
+          }
+        ]
       }
     ]
   },
@@ -370,17 +1797,12 @@
       "action": "close-overlay"
     },
     {
-      "from": "n21",
-      "trigger": "click",
-      "action": "close-overlay"
-    },
-    {
       "from": "n22",
       "trigger": "click",
       "action": "close-overlay"
     },
     {
-      "from": "n23",
+      "from": "s.cancel",
       "trigger": "click",
       "action": "close-overlay"
     },
@@ -388,7 +1810,12 @@
       "from": "n24",
       "trigger": "click",
       "action": "close-overlay"
+    },
+    {
+      "from": "s.accept",
+      "trigger": "click",
+      "action": "close-overlay"
     }
   ],
-  "rev": 4
+  "rev": 5
 }

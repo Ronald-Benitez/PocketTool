@@ -66,8 +66,11 @@ const FixedsGroup = ({ fixeds, onCreditPayment }: FixedsGroupProps) => {
                                 title={item.record_name ?? ''}
                                 ownCents={item.own_amount_cents ?? item.amount ?? 0}
                                 sharedCents={item.shared_amount_cents ?? 0}
-                                accentColor={item.RecordTypes?.record_color}
-                                bottomColor={item.PaymentMethods?.PaymentTypes?.payment_color}
+                                category={item.Categories}
+                                recordTypeColor={item.RecordTypes?.record_color}
+                                recordTypeLabel={item.RecordTypes?.type_name}
+                                paymentColor={item.PaymentMethods?.PaymentTypes?.payment_color}
+                                paymentLabel={item.PaymentMethods?.PaymentTypes?.payment_type_name}
                             />
                         </MoneySourceProvider>
                     </Pressable>

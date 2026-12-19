@@ -1,6 +1,10 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import {
+  CategoryOption,
+  indexCategories,
+} from '@/src/components/catalogs/categories';
 import { useDataStore } from '@/src/stores';
 import { useConfigs } from '@/src/hooks/useConfigs';
 import { useBudgetTemplatesRepository } from '@/src/db';
@@ -80,6 +84,7 @@ export const BudgetTemplateItemForm = ({
       ? []
       : [{ label: category.category_name, value: category.id }]
   );
+  const categoryIndex = indexCategories(Categories ?? []);
   const fixedOptions = (Fixeds ?? []).flatMap((fixed) =>
     fixed.id === undefined ? [] : [{ label: `${fixed.fixed_name} · ${fixed.fixed_day}`, value: fixed.id }]
   );
@@ -211,6 +216,18 @@ export const BudgetTemplateItemForm = ({
             onChange={(value) => setCategoryId(value)}
             searchable
             searchPlaceholder={t('budget.templates.category')}
+            renderValue={(option) => (
+              <CategoryOption
+                label={option?.label ?? t('budget.templates.category')}
+                category={option ? categoryIndex.get(option.value) : undefined}
+              />
+            )}
+            renderOption={(option) => (
+              <CategoryOption
+                label={option.label}
+                category={categoryIndex.get(option.value)}
+              />
+            )}
           />
           <MoneyField
             label={t('budget.templates.amount')}

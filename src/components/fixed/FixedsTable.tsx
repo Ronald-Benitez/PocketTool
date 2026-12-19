@@ -121,8 +121,11 @@ const FixedsTable = () => {
                                                 dayLabel={String(item.fixed_day)}
                                                 title={item.fixed_name}
                                                 ownCents={item.fixed_amount}
-                                                accentColor={item.PaymentMethods?.PaymentTypes?.payment_color}
-                                                bottomColor={item.RecordTypes?.record_color}
+                                                category={item.Categories}
+                                                recordTypeColor={item.RecordTypes?.record_color}
+                                                recordTypeLabel={item.RecordTypes?.type_name}
+                                                paymentColor={item.PaymentMethods?.PaymentTypes?.payment_color}
+                                                paymentLabel={item.PaymentMethods?.PaymentTypes?.payment_type_name}
                                             />
                                         </MoneySourceProvider>
                                     </Pressable>

@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "id": "category.icon.fallback",
+  "description": "Badge de fallback de icono de categoría con la inicial del nombre (32 px, radio 8). Se usa cuando falta el preset, el emoji o el archivo de imagen.",
+  "props": {
+    "label": {
+      "type": "string",
+      "default": "C"
+    },
+    "bg": {
+      "type": "token",
+      "default": "c-f3f4f6"
+    },
+    "fg": {
+      "type": "token",
+      "default": "c-6b7280"
+    },
+    "font": {
+      "type": "token",
+      "default": "f-roboto-14-600"
+    }
+  },
+  "root": {
+    "id": "root",
+    "name": "category.icon.fallback",
+    "type": "frame",
+    "x": 0,
+    "y": 0,
+    "w": 32,
+    "h": 32,
+    "style": {
+      "fill": "{{bg}}",
+      "radius": 8
+    },
+    "children": [
+      {
+        "id": "label",
+        "name": "label",
+        "type": "text",
+        "x": 0,
+        "y": 7,
+        "w": 32,
+        "h": 18,
+        "text": "{{label}}",
+        "style": {
+          "color": "{{fg}}",
+          "font": "{{font}}",
+          "align": "center"
+        }
+      }
+    ]
+  }
+}

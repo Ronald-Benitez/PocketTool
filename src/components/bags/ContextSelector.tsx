@@ -64,6 +64,7 @@ export const ContextSelector = ({
   const [groups, setGroups] = useState<Group[]>([]);
   const [summaries, setSummaries] = useState<BagSummary[]>([]);
   const [openUpdate, setOpenUpdate] = useState(false);
+  const [editTarget, setEditTarget] = useState<Group | null>(null);
   const [openCreate, setOpenCreate] = useState(false);
   const [bagForm, setBagForm] = useState<{
     visible: boolean;
@@ -316,7 +317,10 @@ export const ContextSelector = ({
                       await groupsRepository.deleteGroup(item.id);
                       await loadGroups();
                     }}
-                    handleUpdate={() => setOpenUpdate(true)}
+                    handleUpdate={() => {
+                      setEditTarget(item);
+                      setOpenUpdate(true);
+                    }}
                   >
                     <ListItem
                       title={item.group_name}
@@ -421,7 +425,14 @@ export const ContextSelector = ({
       <AddGroup
         openUpdate={openUpdate}
         mode='edit'
-        onClose={() => setOpenUpdate(false)}
+        editTarget={editTarget}
+        onClose={() => {
+          setOpenUpdate(false);
+          setEditTarget(null);
+        }}
+        onSaved={async () => {
+          await loadGroups();
+        }}
       />
       <AddGroup
         open={openCreate}

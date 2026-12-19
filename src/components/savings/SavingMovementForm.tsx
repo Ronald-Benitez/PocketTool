@@ -15,7 +15,11 @@ import type {
   SavingView,
 } from '@/src/db/repositories/savings';
 import { mapDatabaseError } from '@/src/db/errors';
-import type { RecordType } from '@/src/interfaces/schema';
+import {
+  CategoryOption,
+  indexCategories,
+} from '@/src/components/catalogs/categories';
+import type { Category, RecordType } from '@/src/interfaces/schema';
 import { useLanguage } from '@/src/lang/LanguageContext';
 import useRecordsStore from '@/src/stores/RecordsStore';
 import { formatMoneyWithSymbol } from '@/src/utils';
@@ -70,7 +74,7 @@ export const SavingMovementForm = ({
   const [savingBusy, setSavingBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [people, setPeople] = useState<{ id?: number; name: string }[]>([]);
-  const [categories, setCategories] = useState<{ id?: number; category_name: string }[]>([]);
+  const [categories, setCategories] = useState<Category[]>([]);
   const [payments, setPayments] = useState<{ id?: number; method_name: string }[]>([]);
   const [recordTypes, setRecordTypes] = useState<RecordType[]>([]);
 
@@ -124,6 +128,7 @@ export const SavingMovementForm = ({
       ? []
       : [{ label: category.category_name, value: category.id }]
   );
+  const categoryIndex = indexCategories(categories);
   const paymentOptions = payments.flatMap((payment) =>
     payment.id === undefined
       ? []
@@ -332,6 +337,18 @@ export const SavingMovementForm = ({
                     options={categoryOptions}
                     onChange={setCategoryId}
                     searchable
+                    renderValue={(option) => (
+                      <CategoryOption
+                        label={option?.label ?? t('savings.records.category')}
+                        category={option ? categoryIndex.get(option.value) : undefined}
+                      />
+                    )}
+                    renderOption={(option) => (
+                      <CategoryOption
+                        label={option.label}
+                        category={categoryIndex.get(option.value)}
+                      />
+                    )}
                   />
                   <SelectField<number>
                     label={t('savings.records.paymentMethod')}

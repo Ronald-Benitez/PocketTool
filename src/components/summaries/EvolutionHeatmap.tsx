@@ -13,11 +13,15 @@ import { Surface } from '@/src/ui/primitives/Surface';
 import { EmptyState } from '@/src/ui/feedback/EmptyState';
 import { useTheme } from '@/src/ui/theme/ThemeProvider';
 
+export type EvolutionHeatmapRow = EvolutionHeatmap['rows'][number];
+
 type EvolutionHeatmapProps = {
   heatmap: EvolutionHeatmap;
   dimension: EvolutionHeatmapDimension;
   onDimensionChange: (dimension: EvolutionHeatmapDimension) => void;
   onCellPress: (records: EvolutionRecord[]) => void;
+  /** Optional row label renderer, e.g. to add the category icon. */
+  renderRowLabel?: (row: EvolutionHeatmapRow) => React.ReactNode;
   title: string;
   empty: string;
   dimensions: {
@@ -42,6 +46,7 @@ export const EvolutionHeatmapCard = ({
   dimension,
   onDimensionChange,
   onCellPress,
+  renderRowLabel,
   title,
   empty,
   dimensions,
@@ -106,9 +111,13 @@ export const EvolutionHeatmapCard = ({
                 {heatmap.rows.map((row) => (
                   <Row key={row.key} gap='xs' align='center'>
                     <View style={{ width: 92 }}>
-                      <AppText variant='caption' numberOfLines={1}>
-                        {row.label}
-                      </AppText>
+                      {renderRowLabel ? (
+                        renderRowLabel(row)
+                      ) : (
+                        <AppText variant='caption' numberOfLines={1}>
+                          {row.label}
+                        </AppText>
+                      )}
                     </View>
                     {row.values.map((value, index) => {
                       const ratio =

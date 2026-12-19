@@ -16,6 +16,7 @@ import {
 } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { useTheme } from '../theme/ThemeProvider';
 import { radii, shadows, spacing } from '../theme/tokens';
@@ -150,76 +151,80 @@ export const Modal = ({
       animationType={isBottom ? 'slide' : 'fade'}
       statusBarTranslucent
     >
-      <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-        style={styles.keyboard}
-      >
-        <View
-          style={[
-            styles.backdrop,
-            {
-              backgroundColor: colors.overlay,
-              justifyContent: isBottom ? 'flex-end' : 'center',
-              paddingBottom: isBottom
-                ? Math.max(spacing.md, insets.bottom)
-                : spacing.md,
-            },
-          ]}
+      {/* Native Modals render in a separate window on Android; gestures
+          (SwipeAction) only work if the modal content has its own root view. */}
+      <GestureHandlerRootView style={styles.root}>
+        <KeyboardAvoidingView
+          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+          style={styles.keyboard}
         >
-        <Pressable
-          style={StyleSheet.absoluteFill}
-          onPress={dismissOnBackdrop ? onClose : undefined}
-          accessibilityRole='button'
-          accessibilityLabel={closeLabel}
-        />
-        <View
-          accessibilityViewIsModal
-          onAccessibilityEscape={onClose}
-          style={[
-            styles.card,
-            shadows.floating,
-            {
-              backgroundColor: colors.surface,
-              shadowColor: colors.shadow,
-              borderTopLeftRadius: isBottom ? radii.xl : radii.lg,
-              borderTopRightRadius: isBottom ? radii.xl : radii.lg,
-              borderBottomLeftRadius: isBottom ? 0 : radii.lg,
-              borderBottomRightRadius: isBottom ? 0 : radii.lg,
-              maxWidth: isBottom ? undefined : maxWidth,
-              width: isBottom ? '100%' : '92%',
-              maxHeight: isBottom ? bottomMaxHeight : '85%',
-            },
-          ]}
-        >
-          {isBottom ? (
-            <View style={[styles.handle, { backgroundColor: colors.border }]} />
-          ) : null}
+          <View
+            style={[
+              styles.backdrop,
+              {
+                backgroundColor: colors.overlay,
+                justifyContent: isBottom ? 'flex-end' : 'center',
+                paddingBottom: isBottom
+                  ? Math.max(spacing.md, insets.bottom)
+                  : spacing.md,
+              },
+            ]}
+          >
+            <Pressable
+              style={StyleSheet.absoluteFill}
+              onPress={dismissOnBackdrop ? onClose : undefined}
+              accessibilityRole='button'
+              accessibilityLabel={closeLabel}
+            />
+            <View
+              accessibilityViewIsModal
+              onAccessibilityEscape={onClose}
+              style={[
+                styles.card,
+                shadows.floating,
+                {
+                  backgroundColor: colors.surface,
+                  shadowColor: colors.shadow,
+                  borderTopLeftRadius: isBottom ? radii.xl : radii.lg,
+                  borderTopRightRadius: isBottom ? radii.xl : radii.lg,
+                  borderBottomLeftRadius: isBottom ? 0 : radii.lg,
+                  borderBottomRightRadius: isBottom ? 0 : radii.lg,
+                  maxWidth: isBottom ? undefined : maxWidth,
+                  width: isBottom ? '100%' : '92%',
+                  maxHeight: isBottom ? bottomMaxHeight : '85%',
+                },
+              ]}
+            >
+              {isBottom ? (
+                <View style={[styles.handle, { backgroundColor: colors.border }]} />
+              ) : null}
 
-          {title || showCloseButton ? (
-            <View style={[styles.header, { borderBottomColor: colors.border }]}>
-              <AppText variant='subtitle' style={styles.headerTitle} numberOfLines={2}>
-                {title ?? ''}
-              </AppText>
-              {showCloseButton ? (
-                <IconButton
-                  label={closeLabel}
-                  size='sm'
-                  variant='ghost'
-                  icon={<MaterialIcons name='close' size={22} color={colors.textMuted} />}
-                  onPress={onClose}
-                />
+              {title || showCloseButton ? (
+                <View style={[styles.header, { borderBottomColor: colors.border }]}>
+                  <AppText variant='subtitle' style={styles.headerTitle} numberOfLines={2}>
+                    {title ?? ''}
+                  </AppText>
+                  {showCloseButton ? (
+                    <IconButton
+                      label={closeLabel}
+                      size='sm'
+                      variant='ghost'
+                      icon={<MaterialIcons name='close' size={22} color={colors.textMuted} />}
+                      onPress={onClose}
+                    />
+                  ) : null}
+                </View>
+              ) : null}
+
+              {body}
+
+              {footer ? (
+                <View style={[styles.footer, { borderTopColor: colors.border }]}>{footer}</View>
               ) : null}
             </View>
-          ) : null}
-
-          {body}
-
-          {footer ? (
-            <View style={[styles.footer, { borderTopColor: colors.border }]}>{footer}</View>
-          ) : null}
-        </View>
-        </View>
-      </KeyboardAvoidingView>
+          </View>
+        </KeyboardAvoidingView>
+      </GestureHandlerRootView>
     </RNModal>
   );
 };
@@ -229,6 +234,9 @@ export const BottomSheet = (props: Omit<ModalProps, 'placement'>) => (
 );
 
 const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+  },
   keyboard: {
     flex: 1,
   },

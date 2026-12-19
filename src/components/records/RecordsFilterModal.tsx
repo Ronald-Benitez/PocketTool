@@ -1,6 +1,7 @@
 import type { OrderCondition } from '@/src/orm';
 import type { DataOrder } from '@/src/domain/filters/types';
 import type { RecordFilter } from '@/src/domain/records/filtering';
+import { CategoryOption } from '@/src/components/catalogs/categories';
 import { FilterModal } from '@/src/ui/filters/FilterModal';
 import { useRecordFilterFields } from './useRecordFilterFields';
 
@@ -52,6 +53,19 @@ const RecordsFilterModal = ({
       title={title}
       allowOrder={allowOrder}
       storageKey={storageKey === null ? undefined : storageKey}
+      renderFilterOption={(option) =>
+        option.icon ? (
+          <CategoryOption
+            label={option.label}
+            category={{
+              category_name: option.label,
+              icon_kind: option.icon.kind,
+              icon_value: option.icon.value ?? null,
+              icon_color: option.icon.color ?? null,
+            }}
+          />
+        ) : null
+      }
     />
   );
 };

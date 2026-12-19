@@ -13,7 +13,11 @@ import type {
   ShoppingPurchaseMode,
   ShoppingRecordOption,
 } from '@/src/db/repositories/shoppingLists';
-import type { RecordType } from '@/src/interfaces/schema';
+import {
+  CategoryOption,
+  indexCategories,
+} from '@/src/components/catalogs/categories';
+import type { Category, RecordType } from '@/src/interfaces/schema';
 import { useLanguage } from '@/src/lang/LanguageContext';
 import useRecordsStore from '@/src/stores/RecordsStore';
 import type { RecordPickerOption } from '@/src/components/records/RecordPicker';
@@ -76,9 +80,7 @@ export const ShoppingPurchaseForm = ({
   const [categoryId, setCategoryId] = useState<number | null>(null);
   const [paymentMethodId, setPaymentMethodId] = useState<number | null>(null);
   const [recordTypes, setRecordTypes] = useState<RecordType[]>([]);
-  const [categories, setCategories] = useState<
-    { id?: number; category_name: string }[]
-  >([]);
+  const [categories, setCategories] = useState<Category[]>([]);
   const [payments, setPayments] = useState<
     { id?: number; method_name: string }[]
   >([]);
@@ -125,6 +127,7 @@ export const ShoppingPurchaseForm = ({
     category.id == null ? []
       : [{ label: category.category_name, value: category.id }]
   );
+  const categoryIndex = indexCategories(categories);
   const paymentOptions = payments.flatMap((payment) =>
     payment.id == null ? [] : [{ label: payment.method_name, value: payment.id }]
   );
@@ -350,6 +353,18 @@ export const ShoppingPurchaseForm = ({
                 options={categoryOptions}
                 onChange={setCategoryId}
                 searchable
+                renderValue={(option) => (
+                  <CategoryOption
+                    label={option?.label ?? t('shopping.record.category')}
+                    category={option ? categoryIndex.get(option.value) : undefined}
+                  />
+                )}
+                renderOption={(option) => (
+                  <CategoryOption
+                    label={option.label}
+                    category={categoryIndex.get(option.value)}
+                  />
+                )}
               />
               <SelectField<number>
                 label={t('shopping.record.paymentMethod')}

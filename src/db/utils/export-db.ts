@@ -18,6 +18,13 @@ import { useConfigs } from '@/src/hooks/useConfigs';
 import { useSummaryMode } from '@/src/hooks/useSummaryMode';
 import { useLanguage } from '@/src/lang/LanguageContext';
 import { useToast } from '@/src/ui/feedback/ToastProvider';
+import { importCategoryImage, readCategoryImage } from '../categoryIcons';
+import { APP_SCHEMA } from '../schema';
+import {
+  buildBackupArchive,
+  readBackupFile,
+  type BackupArchiveIcon,
+} from './backup-archive';
 import {
   createBackupSql,
   parseBackupMetadata,
@@ -27,27 +34,46 @@ import { validateSqlDump } from './sql-dump';
 
 const LAST_BACKUP_KEY = 'lastImportBackupUri';
 
+const ZIP_MIME = 'application/zip';
+
+const BACKUP_MIME_TYPES = [
+  ZIP_MIME,
+  'application/x-zip-compressed',
+  'application/x-sql',
+  'text/plain',
+];
+
 const appVersion = () => Constants.expoConfig?.version ?? 'unknown';
 
-const writeDumpFile = (
+const timestampName = (prefix: string, extension: 'sql' | 'zip'): string => {
+  const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
+  return `${prefix}-${timestamp}.${extension}`;
+};
+
+const writeTextFile = async (
+  directory: Directory,
   fileName: string,
-  sqlDump: string,
-  directory: Directory = Paths.cache
-): File => {
+  text: string
+): Promise<File> => {
   const file = new File(directory, fileName);
-  file.write(sqlDump);
+  await file.write(text);
   return file;
 };
 
-const timestampName = (prefix: string) => {
-  const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
-  return `${prefix}-${timestamp}.sql`;
+const writeBinaryFile = async (
+  directory: Directory,
+  fileName: string,
+  bytes: Uint8Array
+): Promise<File> => {
+  const file = new File(directory, fileName);
+  await file.write(bytes);
+  return file;
 };
 
-const pickSqlFile = async (): Promise<string | null> => {
+const pickBackupFile = async (): Promise<Uint8Array | null> => {
   if (Platform.OS === 'web') {
     const result = await DocumentPicker.getDocumentAsync({
-      type: ['application/x-sql', 'text/plain'],
+      type: BACKUP_MIME_TYPES,
     });
 
     if (result.canceled || !result.assets) return null;
@@ -55,15 +81,13 @@ const pickSqlFile = async (): Promise<string | null> => {
     const selectedFile = result.assets[0].file;
     if (!selectedFile) throw new Error('No se pudo leer el archivo seleccionado');
 
-    return selectedFile.text();
+    return new Uint8Array(await selectedFile.arrayBuffer());
   }
 
-  const result = await File.pickFileAsync({
-    mimeTypes: ['application/x-sql', 'text/plain'],
-  });
+  const result = await File.pickFileAsync({ mimeTypes: BACKUP_MIME_TYPES });
 
   if (result.canceled) return null;
-  return result.result.text();
+  return result.result.bytes();
 };
 
 const pickSaveDirectory = async (): Promise<Directory | null> => {
@@ -101,16 +125,52 @@ const applySettings = async (settings?: BackupSettings) => {
 const getErrorMessage = (error: unknown): string =>
   error instanceof Error ? error.message : String(error);
 
-/** Writes a complete SQL dump to app storage and returns its URI. */
-const writeBackupDump = async (
+/** Collects the icon files referenced by active categories. */
+const collectCategoryIcons = async (
   db: SQLite.SQLiteDatabase
-): Promise<string> => {
+): Promise<BackupArchiveIcon[]> => {
+  const table = APP_SCHEMA.Categories.sqlName;
+  const rows = await db.getAllAsync<{ file: string | null }>(
+    `SELECT icon_value AS file FROM "${table}" WHERE deleted_at IS NULL AND icon_kind = 'image' AND icon_value IS NOT NULL;`
+  );
+
+  const icons: BackupArchiveIcon[] = [];
+  const seen = new Set<string>();
+  for (const row of rows) {
+    const file = row.file;
+    if (!file || seen.has(file)) continue;
+    seen.add(file);
+    try {
+      const bytes = await readCategoryImage(file);
+      if (!bytes) {
+        console.warn(`[backup] Imagen de categoría ausente: ${file}`);
+        continue;
+      }
+      icons.push({ name: file, bytes });
+    } catch (error) {
+      console.warn(`[backup] No se pudo leer la imagen ${file}:`, error);
+    }
+  }
+  return icons;
+};
+
+const createBackupArchiveBytes = async (
+  db: SQLite.SQLiteDatabase
+): Promise<Uint8Array> => {
+  const settings = await collectSettings();
+  const sql = await createBackupSql(db, appVersion(), settings);
+  const icons = await collectCategoryIcons(db);
+  return buildBackupArchive({ sql, icons });
+};
+
+/** Writes a complete SQL dump to app storage and returns its URI. */
+const writeBackupDump = async (db: SQLite.SQLiteDatabase): Promise<string> => {
   const settings = await collectSettings();
   const sqlDump = await createBackupSql(db, appVersion(), settings);
-  const file = writeDumpFile(
-    timestampName('backup-before-import'),
-    sqlDump,
-    Paths.document
+  const file = await writeTextFile(
+    Paths.document,
+    timestampName('backup-before-import', 'sql'),
+    sqlDump
   );
   return file.uri;
 };
@@ -176,14 +236,31 @@ export const useDBExport = function () {
     await AsyncStorage.setItem(LAST_BACKUP_KEY, backupUri);
   };
 
+  /**
+   * Copies the images of a restored ZIP backup. A failure only means that the
+   * category falls back to its letter icon, so it never aborts the import.
+   */
+  const restoreCategoryIcons = async (icons: BackupArchiveIcon[]) => {
+    for (const icon of icons) {
+      try {
+        await importCategoryImage(icon.name, icon.bytes);
+      } catch (error) {
+        console.warn(`No se pudo restaurar la imagen ${icon.name}:`, error);
+      }
+    }
+  };
+
   const exportDatabase = async () => {
     try {
-      const settings = await collectSettings();
-      const sqlDump = await createBackupSql(db, appVersion(), settings);
-      const dumpFile = writeDumpFile('backup.sql', sqlDump);
+      const bytes = await createBackupArchiveBytes(db);
+      const archiveFile = await writeBinaryFile(
+        Paths.cache,
+        timestampName('pockettool-backup', 'zip'),
+        bytes
+      );
 
       if (await Sharing.isAvailableAsync()) {
-        await Sharing.shareAsync(dumpFile.uri);
+        await Sharing.shareAsync(archiveFile.uri, { mimeType: ZIP_MIME });
         showToast({
           title: t('settings.export'),
           message: t('settings.exportReady'),
@@ -192,7 +269,7 @@ export const useDBExport = function () {
       } else {
         showToast({
           title: t('settings.export'),
-          message: dumpFile.uri,
+          message: archiveFile.uri,
           type: 'success',
           duration: 6000,
         });
@@ -210,16 +287,16 @@ export const useDBExport = function () {
 
   const saveDatabase = async () => {
     try {
-      const settings = await collectSettings();
-      const sqlDump = await createBackupSql(db, appVersion(), settings);
       const directory = await pickSaveDirectory();
       if (!directory) return;
 
+      const bytes = await createBackupArchiveBytes(db);
       const file = directory.createFile(
-        timestampName('pockettool-backup'),
-        'application/x-sql'
+        timestampName('pockettool-backup', 'zip'),
+        ZIP_MIME
       );
-      file.write(sqlDump);
+      await file.write(bytes);
+
       showToast({
         title: t('settings.saveToDevice'),
         message: t('settings.exportSaved'),
@@ -238,10 +315,17 @@ export const useDBExport = function () {
 
   const importDatabase = async () => {
     try {
-      const sqlContent = await pickSqlFile();
-      if (sqlContent === null) return;
+      const bytes = await pickBackupFile();
+      if (bytes === null) return;
 
-      await restoreSql(sqlContent);
+      // Validate and extract before touching the database.
+      const backup = readBackupFile(bytes);
+
+      await restoreSql(backup.sql);
+      if (backup.kind === 'zip') {
+        await restoreCategoryIcons(backup.icons);
+      }
+
       showToast({
         title: t('settings.import'),
         message: t('settings.importSuccess'),

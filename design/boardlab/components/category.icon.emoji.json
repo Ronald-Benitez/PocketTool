@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "id": "category.icon.emoji",
+  "description": "Badge de icono de categoría con emoji centrado (32 px, radio 8, fondo tenue).",
+  "props": {
+    "emoji": {
+      "type": "string",
+      "default": "🛒"
+    },
+    "bg": {
+      "type": "token",
+      "default": "c-fff7e6"
+    },
+    "font": {
+      "type": "token",
+      "default": "f-roboto-14-400"
+    }
+  },
+  "root": {
+    "id": "root",
+    "name": "category.icon.emoji",
+    "type": "frame",
+    "x": 0,
+    "y": 0,
+    "w": 32,
+    "h": 32,
+    "style": {
+      "fill": "{{bg}}",
+      "radius": 8
+    },
+    "children": [
+      {
+        "id": "emoji",
+        "name": "emoji",
+        "type": "text",
+        "x": 0,
+        "y": 4,
+        "w": 32,
+        "h": 22,
+        "text": "{{emoji}}",
+        "style": {
+          "font": "{{font}}",
+          "align": "center"
+        }
+      }
+    ]
+  }
+}

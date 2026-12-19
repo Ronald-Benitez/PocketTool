@@ -12,7 +12,12 @@ import type {
   FinancingLinkMode,
   FinancingRecordOption,
 } from '@/src/db/repositories/financings';
+import {
+  CategoryOption,
+  indexCategories,
+} from '@/src/components/catalogs/categories';
 import type {
+  Category,
   FinancingPayment,
   FinancingWithRelations,
   RecordType,
@@ -100,9 +105,7 @@ export const FinancingPaymentForm = ({
   const [categoryId, setCategoryId] = useState<number | null>(null);
   const [paymentMethodId, setPaymentMethodId] = useState<number | null>(null);
   const [recordTypeId, setRecordTypeId] = useState<number | null>(null);
-  const [categories, setCategories] = useState<
-    { id?: number; category_name: string }[]
-  >([]);
+  const [categories, setCategories] = useState<Category[]>([]);
   const [paymentMethods, setPaymentMethods] = useState<
     { id?: number; method_name: string }[]
   >([]);
@@ -401,6 +404,7 @@ export const FinancingPaymentForm = ({
       ? []
       : [{ label: category.category_name, value: category.id }]
   );
+  const categoryIndex = indexCategories(categories);
   const paymentOptions = paymentMethods.flatMap((method) =>
     method.id === undefined
       ? []
@@ -666,6 +670,18 @@ export const FinancingPaymentForm = ({
                 options={categoryOptions}
                 onChange={setCategoryId}
                 searchable
+                renderValue={(option) => (
+                  <CategoryOption
+                    label={option?.label ?? t('financings.records.category')}
+                    category={option ? categoryIndex.get(option.value) : undefined}
+                  />
+                )}
+                renderOption={(option) => (
+                  <CategoryOption
+                    label={option.label}
+                    category={categoryIndex.get(option.value)}
+                  />
+                )}
               />
               <SelectField
                 label={t('financings.records.paymentMethod')}

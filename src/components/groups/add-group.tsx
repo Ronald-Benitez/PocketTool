@@ -38,6 +38,8 @@ interface AddGroupProps {
     openUpdate?: boolean
     open?: boolean
     mode?: GroupFormMode
+    /** Grupo a editar; si falta, se edita el grupo activo del store. */
+    editTarget?: Group | null
     onClose?: () => void
     onSaved?: (group: Group) => void
 }
@@ -50,6 +52,7 @@ const AddGroup = ({
     openUpdate,
     open,
     mode = 'create',
+    editTarget,
     onClose,
     onSaved,
 }: AddGroupProps) => {
@@ -61,6 +64,8 @@ const AddGroup = ({
     const [month, setMonth] = useState<number>(new Date().getMonth())
     const [year, setYear] = useState<number>(new Date().getFullYear())
     const { group, setGroup, setGroups, setSettlements } = useRecordsStore()
+    // En edición se usa el grupo deslizado si se indicó; si no, el activo.
+    const editFrom = mode === 'edit' ? editTarget ?? group : null
     const { showToast } = useToast()
     const { addGroup, editGroup, fetchGroups, fetchGroupsByYear } = useGroups()
     const peopleRepository = usePeopleRepository()
@@ -77,20 +82,20 @@ const AddGroup = ({
     const previewPeriod = useMemo<Period | null>(() => {
         const unchangedMonth =
             mode === 'edit' &&
-            group != null &&
-            group.month === month &&
-            group.year === year;
+            editFrom != null &&
+            editFrom.month === month &&
+            editFrom.year === year;
 
-        if (unchangedMonth && group) {
-            if (group.period_start != null && group.period_end != null) {
-                return { start: group.period_start, end: group.period_end }
+        if (unchangedMonth && editFrom) {
+            if (editFrom.period_start != null && editFrom.period_end != null) {
+                return { start: editFrom.period_start, end: editFrom.period_end }
             }
             // Legacy groups without explicit columns keep their calendar month
             // when the user only edits the name or goal.
             return resolveGroupPeriod({
                 mode: 'calendar_month',
-                year: group.year,
-                month: group.month,
+                year: editFrom.year,
+                month: editFrom.month,
             })
         }
 
@@ -103,7 +108,7 @@ const AddGroup = ({
     }, [
         configs.groupPeriodMode,
         configs.groupStartDay,
-        group,
+        editFrom,
         mode,
         month,
         year,
@@ -111,11 +116,11 @@ const AddGroup = ({
 
     const periodChanged =
         mode === 'edit' &&
-        group?.period_start != null &&
-        group.period_end != null &&
+        editFrom?.period_start != null &&
+        editFrom.period_end != null &&
         previewPeriod != null &&
-        (group.period_start !== previewPeriod.start ||
-            group.period_end !== previewPeriod.end)
+        (editFrom.period_start !== previewPeriod.start ||
+            editFrom.period_end !== previewPeriod.end)
 
     useEffect(() => {
         if (openUpdate) setVisible(true)
@@ -128,13 +133,13 @@ const AddGroup = ({
     useEffect(() => {
         if (!visible) return
         cleanData()
-        if (mode === 'edit' && group) {
-            setName(group.group_name)
-            setGoalCents(group.goal)
-            setMonth(group.month)
-            setYear(group.year)
+        if (mode === 'edit' && editFrom) {
+            setName(editFrom.group_name)
+            setGoalCents(editFrom.goal)
+            setMonth(editFrom.month)
+            setYear(editFrom.year)
         }
-    }, [visible, mode, group])
+    }, [visible, mode, editFrom])
 
     const getGroups = async () => {
         const groups = await fetchGroupsByYear(year)
@@ -274,13 +279,14 @@ const AddGroup = ({
             period_end: previewPeriod.end,
             period_mode:
                 mode === 'edit'
-                    ? group?.period_mode ?? configs.groupPeriodMode
+                    ? editFrom?.period_mode ?? configs.groupPeriodMode
                     : configs.groupPeriodMode,
         }
-        if (group?.id && mode === 'edit') {
-            const updateGroup = { ...group, ...newGroup }
-            await editGroup(group.id, updateGroup)
-            setGroup && setGroup(updateGroup)
+        if (editFrom?.id && mode === 'edit') {
+            const updateGroup = { ...editFrom, ...newGroup }
+            await editGroup(editFrom.id, updateGroup)
+            // Solo actualiza el grupo activo si fue el editado.
+            if (group?.id === editFrom.id) setGroup(updateGroup)
             showToast({ message: t('toast.edited'), type: 'success' })
             await getGroups()
             cleanData()

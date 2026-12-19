@@ -36,9 +36,15 @@ export const seedReferenceData = async (db: SQLiteDatabase) => {
 
   const categories = ['Groceries', 'Gas', 'Entertainment', 'Utilities', 'Rent', 'Salary'];
   for (const name of categories) {
+    // `category_name` is only unique among active rows (soft-deleted rows keep
+    // their name free), so check every row explicitly to avoid resurrecting a
+    // category the user deleted.
     await db.runAsync(
-      `INSERT OR IGNORE INTO ${quoteIdent(APP_SCHEMA.Categories.sqlName)} (category_name)
-       VALUES (?)`,
+      `INSERT INTO ${quoteIdent(APP_SCHEMA.Categories.sqlName)} (category_name)
+       SELECT ? WHERE NOT EXISTS (
+         SELECT 1 FROM ${quoteIdent(APP_SCHEMA.Categories.sqlName)} WHERE category_name = ?
+       )`,
+      name,
       name
     );
   }

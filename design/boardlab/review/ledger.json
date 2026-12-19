@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "project": "pockettool",
-  "updatedAt": "2026-12-15",
+  "updatedAt": "2026-12-17",
   "boards": {
     "01-color-tokens": {
       "title": "01 · Color tokens",
@@ -94,6 +94,18 @@
       },
       "divergences": [],
       "notes": "Referencia del sistema de diseño; auditoria 0 tras ajustar caja de texto al ancho del tablero."
+    },
+    "08b-iconos-categoria": {
+      "title": "08b · Icono de categoría",
+      "kind": "system",
+      "group": "sistema-diseno",
+      "status": "reference",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [],
+      "notes": "Espécimen del badge CategoryIcon: preset, emoji, imagen y fallback en sm 24, md 32 y lg 44; tokens en claro y oscuro."
     },
     "09-feedback": {
       "title": "09 · Feedback",
@@ -487,9 +499,18 @@
           "evidence": "/tmp/opencode/parity-13-es2/report.json",
           "resolution": "Estructura corregida (balance+chips, 2 tabs, filas grises); residual 9.91% por tipografia, barras de sistema y espaciado fino; chips recortados intencionalmente.",
           "fixedAt": "2026-12-14"
+        },
+        {
+          "id": "13-registros-f36",
+          "type": "LAYOUT",
+          "severity": "P2",
+          "status": "accepted",
+          "summary": "Fase 36: fila de registro sin bordes de color con dos variantes comparables, A (punto + etiqueta de tipo y pago) y B (riel bicolor tipo/pago), e icono de categoría; caso de nombres largos truncados.",
+          "evidence": "design/boardlab/pages/main/13-registros.board.json",
+          "resolution": "Diseño propuesto en Fase 36 (docs/plans/fase-36-iconos-categorias-plan.md); pendiente de implementación en la app."
         }
       ],
-      "notes": "Barra inferior de 2 pestañas (Registros y Catálogos) con interacciones; Catálogos agrupa los 4 catálogos internos. Hallazgos out-of-bounds del chip de créditos en scroll horizontal aceptados y documentados."
+      "notes": "Barra inferior de 2 pestañas (Registros y Catálogos) con interacciones; Catálogos agrupa los 4 catálogos internos. Hallazgos out-of-bounds del chip de créditos en scroll horizontal aceptados y documentados. Fase 36: variantes A/B de la fila con icono de categoría y sin bordes de color."
     },
     "13b-metodos": {
       "title": "13b · Métodos",
@@ -531,9 +552,18 @@
           "summary": "Periodo/fecha/copy de ejemplo desactualizado (Noviembre 29).",
           "resolution": "Fechas actualizadas y nota ajustada al ancho; audit 0.",
           "fixedAt": "2026-12-14"
+        },
+        {
+          "id": "13c-f36",
+          "type": "EXTRA",
+          "severity": "P2",
+          "status": "accepted",
+          "summary": "Fase 36: badge de icono (preset, emoji, imagen o inicial) delante del nombre en la lista de categorías.",
+          "evidence": "design/boardlab/pages/main/13c-categorias.board.json",
+          "resolution": "Diseño propuesto en Fase 36; pendiente de implementación en la app."
         }
       ],
-      "notes": "Header Catálogos, selector interno de 4 catálogos (Categorías activo), barra de 2 pestañas e interacciones en todas las opciones."
+      "notes": "Header Catálogos, selector interno de 4 catálogos (Categorías activo), barra de 2 pestañas e interacciones en todas las opciones. Fase 36: lista con badge de icono y variante de fallback de letra."
     },
     "13d-tipos-de-pago": {
       "title": "13d · Tipos de pago",
@@ -588,8 +618,18 @@
         "light": null,
         "dark": null
       },
-      "divergences": [],
-      "notes": "Copy y estructura revisados; audit 0."
+      "divergences": [
+        {
+          "id": "13f-f36",
+          "type": "LAYOUT",
+          "severity": "P2",
+          "status": "accepted",
+          "summary": "Fase 36: el selector de valor de categoría muestra el icono de la categoría junto al nombre; requiere extender FilterOption con un leading opcional.",
+          "evidence": "design/boardlab/pages/main/13f-filtros.board.json",
+          "resolution": "Diseño propuesto en Fase 36; pendiente de implementación en la app y del campo leading en FilterOption."
+        }
+      ],
+      "notes": "Copy y estructura revisados; audit 0. Fase 36: ejemplo del selector de valor de categoría con icono (preset, preset y emoji)."
     },
     "13g-editar-registro": {
       "title": "13g · Editar registro",
@@ -664,9 +704,18 @@
           "evidence": null,
           "resolution": "Tablero ampliado a 340x376; HEX y swatches dentro; footer separado; botones Cancelar/Aceptar movidos tras swatches; #000000 separado de Cancelar; audit 0.",
           "fixedAt": "2026-12-14"
+        },
+        {
+          "id": "13i-f36",
+          "type": "LAYOUT",
+          "severity": "P2",
+          "status": "accepted",
+          "summary": "Fase 36: formulario de categoría con vista previa, selector de origen del icono (Sin icono · Predefinido · Emoji · Imagen), grid de presets, campos de emoji e imagen, color del icono y estados documentados.",
+          "evidence": "design/boardlab/pages/main/13i-categoria.board.json",
+          "resolution": "Diseño propuesto en Fase 36; pendiente de implementación en la app."
         }
       ],
-      "notes": "Layout corregido (377px, HEX/swatches dentro, footer y botones separados); audit 0."
+      "notes": "Layout corregido (377px, HEX/swatches dentro, footer y botones separados); audit 0. Fase 36: modal con selector de icono en tres estados (Predefinido, Emoji, Imagen) y nota del estado Sin icono."
     },
     "13j-tipo-de-pago": {
       "title": "13j · Tipo de pago",
@@ -1019,9 +1068,18 @@
           "summary": "Revision de copy/fechas del lote 3.",
           "resolution": "Periodo/fechas y copy actualizados a Diciembre 2026; auditoria 0.",
           "fixedAt": "2026-12-14"
+        },
+        {
+          "id": "16-resumen-f36",
+          "type": "EXTRA",
+          "severity": "P2",
+          "status": "accepted",
+          "summary": "Fase 36: icono de categoría junto al nombre en las filas por categoría del Plan del periodo.",
+          "evidence": "design/boardlab/pages/main/16-resumen.board.json",
+          "resolution": "Diseño propuesto en Fase 36; pendiente de implementación en la app."
         }
       ],
-      "notes": "Resumen con barra de 3 pestañas (Resumen, Análisis, Evolución) e interacciones."
+      "notes": "Resumen con barra de 3 pestañas (Resumen, Análisis, Evolución) e interacciones. Fase 36: badge de categoría en las filas del Plan del periodo."
     },
     "16b-por-metodo": {
       "title": "16b · Por método",
@@ -3246,8 +3304,27 @@
         "light": 22.67,
         "dark": null
       },
-      "divergences": [],
-      "notes": "Chips de series del flujo (Ingresos, Gastos, Transferencias, Neto) y límite del top configurable; transferencias por categoría colapsables; auditoría 0. Paridad light 22.67% con datos limitados."
+      "divergences": [
+        {
+          "id": "16e-f36",
+          "type": "EXTRA",
+          "severity": "P2",
+          "status": "accepted",
+          "summary": "Fase 36: icono de categoría junto al nombre en las filas de transferencias por categoría.",
+          "evidence": "design/boardlab/pages/main/16e-evolucion.board.json",
+          "resolution": "Diseño propuesto en Fase 36; pendiente de implementación en la app."
+        },
+        {
+          "id": "16e-f36b",
+          "type": "LAYOUT",
+          "severity": "P2",
+          "status": "accepted",
+          "summary": "Fase 36: mapa de calor por categorías expandido con badge CategoryIcon sm en la columna izquierda y selector Eje X (Nombre/Icono) con los dos estados del gráfico top.",
+          "evidence": "design/boardlab/pages/main/16e-evolucion.board.json",
+          "resolution": "Diseño alineado al código actual (topLabelMode y renderHeatmapRowLabel); pendiente de paridad con el dispositivo."
+        }
+      ],
+      "notes": "Chips de series del flujo (Ingresos, Gastos, Transferencias, Neto) y límite del top configurable; transferencias por categoría colapsables; auditoría 0. Paridad light 22.67% con datos limitados. Fase 36: badge de categoría en transferencias, heatmap por categorías con badge sm y estados Eje X Nombre/Icono."
     }
   }
 }

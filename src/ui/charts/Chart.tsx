@@ -22,7 +22,11 @@ import { useChartPreferences } from './ChartPreferencesProvider';
 import { ChartLegend, legendSeriesForSpec } from './legend';
 import { getChartRenderer } from './registry';
 import { formatChartTooltipValue, formatChartValue, formatChartXValue } from './format';
-import type { ChartActivePoint, ChartTooltipEntry } from './types';
+import type {
+  ChartActivePoint,
+  ChartTooltipEntry,
+  ChartXLabelRenderer,
+} from './types';
 
 export type ChartProps = {
   spec: ChartSpec | null;
@@ -35,6 +39,8 @@ export type ChartProps = {
   showLegend?: boolean;
   /** Optional drill-down offered as an action inside the tooltip. */
   onPointPress?: (point: ChartActivePoint, entry?: ChartTooltipEntry) => void;
+  /** Optional custom X label renderer, forwarded to the chart renderer. */
+  renderXLabel?: ChartXLabelRenderer;
 };
 
 type ChartErrorBoundaryState = { hasError: boolean };
@@ -126,6 +132,7 @@ export const Chart = ({
   zoomable = true,
   showLegend = true,
   onPointPress,
+  renderXLabel,
 }: ChartProps) => {
   const { t, language } = useLanguage();
   const { colors } = useTheme();
@@ -264,6 +271,7 @@ export const Chart = ({
             height={height}
             language={language}
             activeKey={active?.key ?? null}
+            renderXLabel={renderXLabel}
             onPointPress={(point) =>
               setActive((current) =>
                 current?.key === point.key ? null : point

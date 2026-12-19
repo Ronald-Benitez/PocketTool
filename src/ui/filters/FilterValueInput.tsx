@@ -2,7 +2,7 @@ import React from 'react';
 import { View } from 'react-native';
 
 import type { SqlOperator } from '@/src/orm';
-import type { FilterField } from '@/src/domain/filters/types';
+import type { FilterField, FilterOption } from '@/src/domain/filters/types';
 import { splitFilterValues } from '@/src/domain/filters/types';
 import { useLanguage } from '@/src/lang/LanguageContext';
 import { DateField } from '../forms/DateField';
@@ -10,6 +10,7 @@ import { MoneyField } from '../forms/MoneyField';
 import { MultiSelectField } from '../forms/MultiSelectField';
 import { SelectField } from '../forms/SelectField';
 import { TextField } from '../forms/TextField';
+import { AppText } from '../primitives/AppText';
 import { Row } from '../primitives/Stack';
 
 export type FilterValueInputProps = {
@@ -17,6 +18,8 @@ export type FilterValueInputProps = {
   operator: SqlOperator;
   value: string;
   onChange: (value: string) => void;
+  /** Optional row renderer for options that carry an icon descriptor. */
+  renderFilterOption?: (option: FilterOption) => React.ReactNode;
 };
 
 const joinBetween = (from: string, to: string) => {
@@ -29,6 +32,7 @@ export const FilterValueInput = ({
   operator,
   value,
   onChange,
+  renderFilterOption,
 }: FilterValueInputProps) => {
   const { t } = useLanguage();
   const values = splitFilterValues(value);
@@ -36,6 +40,17 @@ export const FilterValueInput = ({
     label: option.label,
     value: String(option.value),
   }));
+  const optionByValue = new Map(
+    (field.options ?? []).map((option) => [String(option.value), option] as const)
+  );
+  const customOptionRenderer =
+    renderFilterOption && (field.options ?? []).some((option) => option.icon)
+      ? renderFilterOption
+      : undefined;
+  const renderCustomOption = (optionValue: string) => {
+    const original = optionByValue.get(optionValue);
+    return original ? customOptionRenderer?.(original) : null;
+  };
   const commonSelectProps = {
     title: t('recordsFilters.selectValue'),
     placeholder: t('recordsFilters.value'),
@@ -142,6 +157,11 @@ export const FilterValueInput = ({
         options={options}
         onChange={(next) => onChange(next.join(','))}
         doneLabel={t('confirm')}
+        renderOption={
+          customOptionRenderer
+            ? (option) => renderCustomOption(option.value)
+            : undefined
+        }
       />
     );
   }
@@ -160,6 +180,21 @@ export const FilterValueInput = ({
             : options
         }
         onChange={onChange}
+        renderValue={
+          customOptionRenderer
+            ? (option) =>
+                option ? (
+                  renderCustomOption(option.value)
+                ) : (
+                  <AppText color='muted'>{t('recordsFilters.value')}</AppText>
+                )
+            : undefined
+        }
+        renderOption={
+          customOptionRenderer
+            ? (option) => renderCustomOption(option.value)
+            : undefined
+        }
       />
     );
   }

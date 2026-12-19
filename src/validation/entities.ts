@@ -1,5 +1,7 @@
 import { z } from 'zod';
 
+import { CATEGORY_ICON_PRESETS } from '../domain/categories/icons';
+
 const id = z.number().int().nonnegative().nullable().optional();
 const cents = z.number().int().finite();
 const timestamp = z.number().int().finite();
@@ -59,6 +61,69 @@ export const groupUpdateSchema = groupBaseSchema
     message: 'GROUP_PERIOD_INVALID',
     path: ['period_end'],
   });
+
+export const categoryIconKind = z.enum(['none', 'preset', 'emoji', 'image']);
+
+const categoryIconColor = z
+  .string()
+  .regex(/^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$/, 'Invalid color');
+const categoryImageFile = /^[a-z0-9][a-z0-9-]*\.(jpg|jpeg|png|webp)$/;
+
+const categoryBaseSchema = z
+  .object({
+    category_name: z.string().trim().min(1).max(120),
+    icon_kind: categoryIconKind.default('none'),
+    icon_value: z.string().nullable().optional(),
+    icon_color: categoryIconColor.nullable().optional(),
+    ...auditTimestamps,
+  })
+  .strict();
+
+const refineCategoryIcon = (
+  value: {
+    icon_kind?: 'none' | 'preset' | 'emoji' | 'image';
+    icon_value?: string | null;
+  },
+  ctx: z.RefinementCtx
+) => {
+  const kind = value.icon_kind;
+  if (!kind) return;
+  const iconValue = value.icon_value ?? null;
+  const issue = (message: string) =>
+    ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['icon_value'], message });
+
+  if (kind === 'preset') {
+    if (!iconValue || !CATEGORY_ICON_PRESETS.includes(iconValue)) {
+      issue('Unknown icon preset');
+    }
+    return;
+  }
+  if (kind === 'emoji') {
+    if (!iconValue || iconValue.trim().length === 0 || Array.from(iconValue).length > 4) {
+      issue('Emoji must have between 1 and 4 code points');
+    }
+    return;
+  }
+  if (kind === 'image' && (!iconValue || !categoryImageFile.test(iconValue))) {
+    issue('Invalid image file name');
+  }
+};
+
+const normalizeCategoryIcon = <
+  T extends { icon_kind?: 'none' | 'preset' | 'emoji' | 'image'; icon_value?: string | null },
+>(
+  value: T
+): T => (value.icon_kind === 'none' ? ({ ...value, icon_value: null } as T) : value);
+
+export const categoryInputSchema = categoryBaseSchema
+  .superRefine(refineCategoryIcon)
+  .transform(normalizeCategoryIcon);
+
+export const categoryUpdateSchema = categoryBaseSchema
+  .partial()
+  .extend(updateMeta)
+  .superRefine(refineCategoryIcon)
+  .transform(normalizeCategoryIcon);
 
 export const chartPreferenceInputSchema = z
   .object({

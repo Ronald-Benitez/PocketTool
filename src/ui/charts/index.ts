@@ -8,4 +8,9 @@ export {
 } from './ChartPreferencesProvider';
 export type { ChartPreferenceDefaults } from './ChartPreferencesProvider';
 export { ChartLegend } from './legend';
-export type { ChartActivePoint, ChartRendererProps } from './types';
+export type {
+  ChartActivePoint,
+  ChartRendererProps,
+  ChartXLabelRenderArgs,
+  ChartXLabelRenderer,
+} from './types';

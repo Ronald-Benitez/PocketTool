@@ -132,4 +132,14 @@ export const RELEASE_NOTES: ReleaseNote[] = [
       whatsNewItem('summaryTransfers', 'improvement'),
     ],
   },
+  {
+    version: '4.4.0',
+    date: '2026-12-18',
+    items: [
+      whatsNewItem('categoryIcons', 'feature'),
+      whatsNewItem('recordRow', 'improvement'),
+      whatsNewItem('zipBackup', 'improvement'),
+      whatsNewItem('swipeFixes', 'fix'),
+    ],
+  },
 ];

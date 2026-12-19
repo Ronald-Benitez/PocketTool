@@ -1,6 +1,6 @@
 import type { TableDefinition, TableSchema } from '../types';
 
-export const SCHEMA_VERSION = 32;
+export const SCHEMA_VERSION = 34;
 
 export type TableName =
   | 'Groups'
@@ -121,9 +121,20 @@ export const APP_SCHEMA: Record<TableName, TableDefinition> = {
     entity: 'Category',
     columns: [
       { name: 'id', type: 'INTEGER', primaryKey: true, autoIncrement: true },
-      { name: 'category_name', type: 'TEXT', notNull: true, unique: true },
+      { name: 'category_name', type: 'TEXT', notNull: true },
+      { name: 'icon_kind', type: 'TEXT', notNull: true, defaultValue: 'none' },
+      { name: 'icon_value', type: 'TEXT' },
+      { name: 'icon_color', type: 'TEXT' },
       ...timestamps,
       softDelete,
+    ],
+    indexes: [
+      {
+        name: 'idx_categories_category_name_unique',
+        columns: ['category_name'],
+        unique: true,
+        where: 'deleted_at IS NULL',
+      },
     ],
   },
   RecordTypes: {

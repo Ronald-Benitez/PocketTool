@@ -19,6 +19,10 @@ import type {
 import type { ParticipantDraft } from "@/src/db/repositories/people";
 import { computeParticipantShares } from "@/src/domain/shared/split";
 import { SharedParticipantsField } from "@/src/components/shared/SharedParticipantsField";
+import {
+    CategoryOption,
+    indexCategories,
+} from "@/src/components/catalogs/categories";
 import { Button } from "@/src/ui/actions/Button";
 import { ColoredSelectOption } from "@/src/ui/forms/ColoredSelectOption";
 import { MoneyField } from "@/src/ui/forms/MoneyField";
@@ -223,6 +227,7 @@ const AddFixed = ({ item, children, open, onClose, onSaved }: AddItemProps) => {
     const categoryOptions = categories.flatMap(cat =>
         typeof cat.id === 'number' ? [{ label: cat.category_name, value: cat.id }] : []
     )
+    const categoryIndex = indexCategories(categories)
     const paymentOptions = paymentMethods.flatMap(pay =>
         typeof pay.id === 'number' ? [{ label: pay.method_name, value: pay.id }] : []
     )
@@ -299,6 +304,18 @@ const AddFixed = ({ item, children, open, onClose, onSaved }: AddItemProps) => {
                             setCategory(categories.find(cat => cat.id === id))
                             clearMissing('category')
                         }}
+                        renderValue={(option) => (
+                            <CategoryOption
+                                label={option?.label ?? t('item.selectCategory')}
+                                category={option ? categoryIndex.get(option.value) : undefined}
+                            />
+                        )}
+                        renderOption={(option) => (
+                            <CategoryOption
+                                label={option.label}
+                                category={categoryIndex.get(option.value)}
+                            />
+                        )}
                     />
                     <SelectField<number>
                         label={t('item.payment')}

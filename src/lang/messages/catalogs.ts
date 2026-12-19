@@ -66,6 +66,38 @@ export const catalogsEn = {
         "updateCategory": "Update Category",
         "delete": "Delete",
         "edit": "Edit",
+        "preview": "Preview",
+        "previewEmpty": "No name yet",
+        "iconKind": "Icon source",
+        "iconKinds": {
+            "none": "No icon",
+            "preset": "Preset",
+            "emoji": "Emoji",
+            "image": "Image"
+        },
+        "iconColor": "Icon color",
+        "iconGroups": {
+            "food": "Food",
+            "transport": "Transport",
+            "home": "Home",
+            "health": "Health",
+            "leisure": "Leisure",
+            "services": "Services",
+            "money": "Money",
+            "other": "Other"
+        },
+        "pickImage": "Gallery",
+        "takePhoto": "Camera",
+        "removeIcon": "Remove",
+        "imageHint": "JPG, PNG or WEBP · max 1 MB · 1:1 crop.",
+        "imagePermission": "Allow camera or gallery access to choose an image.",
+        "imageTooLarge": "The image is larger than 1 MB. Choose another one.",
+        "imageMissing": "The saved image is missing; the letter is shown instead.",
+        "imageRequired": "Choose an image for this icon.",
+        "imageSaveError": "The image could not be saved. Try again.",
+        "emojiHint": "Up to 4 characters; the badge shows it centered.",
+        "emojiInvalid": "Use an emoji of 1 to 4 characters.",
+        "presetRequired": "Choose a preset icon.",
         "error": {
             "emptyFields": "Please enter all fields."
         }
@@ -150,6 +182,38 @@ export const catalogsEs: MessageShape<typeof catalogsEn> = {
         "updateCategory": "Actualizar Categoría",
         "delete": "Eliminar",
         "edit": "Editar",
+        "preview": "Vista previa",
+        "previewEmpty": "Sin nombre todavía",
+        "iconKind": "Origen del icono",
+        "iconKinds": {
+            "none": "Sin icono",
+            "preset": "Predefinido",
+            "emoji": "Emoji",
+            "image": "Imagen"
+        },
+        "iconColor": "Color del icono",
+        "iconGroups": {
+            "food": "Comida",
+            "transport": "Transporte",
+            "home": "Hogar",
+            "health": "Salud",
+            "leisure": "Ocio",
+            "services": "Servicios",
+            "money": "Dinero",
+            "other": "Otros"
+        },
+        "pickImage": "Galería",
+        "takePhoto": "Cámara",
+        "removeIcon": "Quitar",
+        "imageHint": "JPG, PNG o WEBP · máximo 1 MB · recorte 1:1.",
+        "imagePermission": "Permite el acceso a la cámara o la galería para elegir una imagen.",
+        "imageTooLarge": "La imagen supera 1 MB. Elige otra.",
+        "imageMissing": "La imagen guardada no está; se muestra la letra.",
+        "imageRequired": "Elige una imagen para este icono.",
+        "imageSaveError": "No se pudo guardar la imagen. Inténtalo de nuevo.",
+        "emojiHint": "Máximo 4 caracteres; el badge lo muestra centrado.",
+        "emojiInvalid": "Usa un emoji de 1 a 4 caracteres.",
+        "presetRequired": "Elige un icono predefinido.",
         "error": {
             "emptyFields": "Por favor, completa todos los campos."
         }

@@ -7,6 +7,7 @@ import {
   type DataFilter,
   type DataOrder,
   type FilterField,
+  type FilterOption,
 } from '@/src/domain/filters/types';
 import { useLanguage } from '@/src/lang/LanguageContext';
 import { Button } from '../actions/Button';
@@ -29,6 +30,8 @@ export type FilterModalProps = {
   title?: string;
   storageKey?: string;
   allowOrder?: boolean;
+  /** Optional row renderer for filter options that carry an icon descriptor. */
+  renderFilterOption?: (option: FilterOption) => React.ReactNode;
 };
 
 const isFilterComplete = (filter: DataFilter) => {
@@ -49,6 +52,7 @@ export const FilterModal = ({
   title,
   storageKey,
   allowOrder = true,
+  renderFilterOption,
 }: FilterModalProps) => {
   const { t } = useLanguage();
   const { colors } = useTheme();
@@ -165,6 +169,7 @@ export const FilterModal = ({
                   current.filter((_, itemIndex) => itemIndex !== index)
                 )
               }
+              renderFilterOption={renderFilterOption}
             />
           ))
         )}

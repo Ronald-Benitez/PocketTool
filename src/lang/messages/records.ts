@@ -22,6 +22,8 @@ export const recordsEn = {
         "group": "Group",
         "groupHint": "You can move the record to another group. The date and amount are kept.",
         "groupRequired": "Select a group.",
+        "typeIndicator": "Record type",
+        "paymentIndicator": "Payment method",
         "error": {
             "emptyFields": "Please enter all fields and select the necessary options."
         }
@@ -134,6 +136,8 @@ export const recordsEs: MessageShape<typeof recordsEn> = {
         "group": "Grupo",
         "groupHint": "Puedes mover el registro a otro grupo. La fecha y el monto se conservan.",
         "groupRequired": "Selecciona un grupo.",
+        "typeIndicator": "Tipo de registro",
+        "paymentIndicator": "Método de pago",
         "error": {
             "emptyFields": "Por favor, ingresa todos los campos y selecciona las opciones necesarias."
         }

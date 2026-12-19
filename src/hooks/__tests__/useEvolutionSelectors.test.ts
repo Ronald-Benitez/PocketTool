@@ -21,6 +21,7 @@ describe('evolution selectors persistence', () => {
         heatmapDimension: 'category',
         calendarMode: 'month',
         topLimit: 10,
+        topLabelMode: 'icon',
       }),
       groupIds
     );
@@ -31,7 +32,26 @@ describe('evolution selectors persistence', () => {
       heatmapDimension: 'category',
       calendarMode: 'month',
       topLimit: 10,
+      topLabelMode: 'icon',
     });
+  });
+
+  it('defaults the top label mode to name', () => {
+    expect(normalizeEvolutionSelectors({}, groupIds).topLabelMode).toBe('name');
+  });
+
+  it('restores a valid top label mode', () => {
+    expect(
+      normalizeEvolutionSelectors({ topLabelMode: 'icon' }, groupIds)
+        .topLabelMode
+    ).toBe('icon');
+  });
+
+  it('ignores an invalid top label mode', () => {
+    expect(
+      normalizeEvolutionSelectors({ topLabelMode: 'bars' }, groupIds)
+        .topLabelMode
+    ).toBe('name');
   });
 
   it('falls back to the last range when the stored ids no longer exist', () => {
@@ -74,6 +94,7 @@ describe('evolution selectors persistence', () => {
           heatmapDimension: 'person',
           calendarMode: 'year',
           topLimit: 7,
+          topLabelMode: 'bars',
         },
         groupIds
       )

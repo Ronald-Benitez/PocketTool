@@ -9,9 +9,21 @@ export type FilterKind =
   | 'enum'
   | 'relation';
 
+/**
+ * Optional leading icon for an option. It is a plain descriptor so the domain
+ * stays UI-free; the UI decides how to draw it (for categories, a
+ * `CategoryIcon`).
+ */
+export type FilterOptionIcon = {
+  kind: string;
+  value?: string | null;
+  color?: string | null;
+};
+
 export type FilterOption = {
   label: string;
   value: string | number;
+  icon?: FilterOptionIcon;
 };
 
 export type FilterField = {

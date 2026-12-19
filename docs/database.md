@@ -86,10 +86,15 @@ y se documentan por tabla en [`schema.md`](schema.md).
 
 ## Migraciones
 
-El historial completo (0001–0031) vive en `src/db/migrations/` y en
+El historial completo (0001–0034) vive en `src/db/migrations/` y en
 [`legacy/fase-01-31-migraciones.md`](legacy/fase-01-31-migraciones.md). La migración
 `0030` normaliza unidades antiguas de Compras (`u` → `unit`); la `0031` crea
-`bags` y `bag_items` para las bolsas de valores copiados.
+`bags` y `bag_items` para las bolsas de valores copiados; la `0032` crea
+`reminders`; la `0033` agrega `icon_kind`/`icon_value`/`icon_color` a
+`Categories` y mueve el emoji inicial del nombre a `icon_value`; la `0034`
+reemplaza el UNIQUE inline de `categories.category_name` por un índice único
+parcial (`WHERE deleted_at IS NULL`) para que las filas con soft delete no
+reserven su nombre.
 
 Reglas: transacción en la misma conexión al arrancar (una exclusiva en otra
 conexión puede dar `database is locked` con WAL), registro tras el commit y

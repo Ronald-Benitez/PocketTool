@@ -16,6 +16,7 @@ export const GroupedBarRenderer = ({
   language,
   onPointPress,
   activeKey,
+  renderXLabel,
 }: ChartRendererProps) => {
   const { colors } = useTheme();
   const geometry = prepareCategoryChart(spec, width, height, true);
@@ -40,6 +41,7 @@ export const GroupedBarRenderer = ({
       xLabels={geometry.xLabels}
       xPositions={geometry.xPositions}
       language={language}
+      renderXLabel={renderXLabel}
     >
       {() => (
         <G>

@@ -68,7 +68,7 @@ export const helpEn = {
             "steps": {
                 "title": "Step by step",
                 "step1": "Create a group with its month, year, and goal.",
-                "step2": "Create the categories and payment methods you use.",
+                "step2": "Create the categories and payment methods you use; a category can take an optional icon (preset, emoji or image).",
                 "step3": "Open Records and add your first income or expense."
             },
             "example": {
@@ -183,7 +183,7 @@ export const helpEn = {
             },
             "how": {
                 "title": "How it works",
-                "body": "Income adds to the balance, expense subtracts, and transfer moves money between payment methods. Amounts are stored as integer cents. A shared record keeps your own amount in the record and the shared portion separately, so personal balances only use what you really pay. The active group in the header is used for new records, even when the date is outside its period; the app does not force another group. When you edit a record you can move it to another group without changing its amount or date. Pending card payments can use today's date, the card payment day inside the group month, or the next card payment day calculated from today; choose it in Settings. When you open an existing record, its source is shown with a preview (saving, fuel, maintenance, financing, shopping list or credit) and a shortcut to open that module. Money fields start empty with a 0.00 placeholder when the amount is zero; opening an existing amount selects it so you can replace it, and leaving the field formats it to two decimals."
+                "body": "Income adds to the balance, expense subtracts, and transfer moves money between payment methods. Categories can carry an icon (preset, emoji or image) shown in their selectors and in the record row; the two color indicators in that row are the record type and the payment type. Amounts are stored as integer cents. A shared record keeps your own amount in the record and the shared portion separately, so personal balances only use what you really pay. The active group in the header is used for new records, even when the date is outside its period; the app does not force another group. When you edit a record you can move it to another group without changing its amount or date. Pending card payments can use today's date, the card payment day inside the group month, or the next card payment day calculated from today; choose it in Settings. When you open an existing record, its source is shown with a preview (saving, fuel, maintenance, financing, shopping list or credit) and a shortcut to open that module. Money fields start empty with a 0.00 placeholder when the amount is zero; opening an existing amount selects it so you can replace it, and leaving the field formats it to two decimals. In Evolution, the heatmap and the top categories show each category's icon, and the top chart's X axis can switch between the category name and its icon."
             },
             "steps": {
                 "title": "Step by step",
@@ -873,12 +873,12 @@ export const helpEn = {
             },
             "how": {
                 "title": "How it works",
-                "body": "Export database opens the share menu. Save to device writes the .sql file in the folder you choose. Import database reads the selected file, keeps a copy of the current state and applies the data; Restore previous backup returns to that copy. After importing, use Restart app if the language or theme did not update."
+                "body": "Export database opens the share menu and produces a .zip with the SQL database and your category icon images; Save to device writes that .zip in the folder you choose. Import database reads a .zip or an older .sql file, keeps a copy of the current state and applies the data; Restore previous backup returns to that copy. The copy saved before importing is always .sql, so importing only SQL on another device leaves the images behind and categories show their letter fallback. After importing, use Restart app if the language or theme did not update."
             },
             "steps": {
                 "title": "Step by step",
                 "step1": "Open Settings → Backup and choose Export database or Save to device.",
-                "step2": "To restore, choose Import database and select a .sql file, or use Restore previous backup.",
+                "step2": "To restore, choose Import database and select a .zip (or an older .sql) file, or use Restore previous backup.",
                 "step3": "If the interface does not update, tap Restart app."
             },
             "example": {
@@ -1055,7 +1055,7 @@ export const helpEs: MessageShape<typeof helpEn> = {
             "steps": {
                 "title": "Paso a paso",
                 "step1": "Crea un grupo con su mes, año y meta.",
-                "step2": "Crea las categorías y métodos de pago que uses.",
+                "step2": "Crea las categorías y métodos de pago que uses; la categoría puede llevar un icono opcional (predefinido, emoji o imagen).",
                 "step3": "Abre Registros y agrega tu primer ingreso o gasto."
             },
             "example": {
@@ -1170,7 +1170,7 @@ export const helpEs: MessageShape<typeof helpEn> = {
             },
             "how": {
                 "title": "Cómo funciona",
-                "body": "El ingreso suma al balance, el gasto resta y la transferencia mueve dinero entre métodos de pago. Los montos se guardan en centavos enteros. Un registro compartido guarda tu monto propio y separa la parte compartida, para que los balances personales solo usen lo que realmente pagas. El grupo activo de la cabecera se usa para los registros nuevos aunque la fecha quede fuera de su periodo; la app no obliga a cambiar de grupo. Al editar un registro puedes moverlo a otro grupo sin cambiar su monto ni su fecha. Los pagos pendientes de tarjeta pueden usar la fecha de hoy, el día de pago dentro del mes del grupo o el próximo día de pago calculado desde hoy; se elige en Configuraciones. Al abrir un registro existente se muestra su origen con una previsualización (ahorro, combustible, mantenimiento, financiamiento, lista de compras o crédito) y un acceso para abrir ese módulo. Los campos de dinero empiezan vacíos con el marcador 0.00 cuando el monto es cero; al abrir un monto existente se selecciona para reemplazarlo y al salir se formatea con dos decimales."
+                "body": "El ingreso suma al balance, el gasto resta y la transferencia mueve dinero entre métodos de pago. La categoría puede tener un icono (predefinido, emoji o imagen) que se muestra en sus selectores y en la fila del registro; los dos indicadores de color de esa fila son el tipo de registro y el tipo de pago. Los montos se guardan en centavos enteros. Un registro compartido guarda tu monto propio y separa la parte compartida, para que los balances personales solo usen lo que realmente pagas. El grupo activo de la cabecera se usa para los registros nuevos aunque la fecha quede fuera de su periodo; la app no obliga a cambiar de grupo. Al editar un registro puedes moverlo a otro grupo sin cambiar su monto ni su fecha. Los pagos pendientes de tarjeta pueden usar la fecha de hoy, el día de pago dentro del mes del grupo o el próximo día de pago calculado desde hoy; se elige en Configuraciones. Al abrir un registro existente se muestra su origen con una previsualización (ahorro, combustible, mantenimiento, financiamiento, lista de compras o crédito) y un acceso para abrir ese módulo. Los campos de dinero empiezan vacíos con el marcador 0.00 cuando el monto es cero; al abrir un monto existente se selecciona para reemplazarlo y al salir se formatea con dos decimales. En Evolución, el mapa de calor y las principales categorías muestran el icono de cada categoría, y el eje X del top se puede cambiar entre el nombre y el icono."
             },
             "steps": {
                 "title": "Paso a paso",
@@ -1860,12 +1860,12 @@ export const helpEs: MessageShape<typeof helpEn> = {
             },
             "how": {
                 "title": "Cómo funciona",
-                "body": "Exportar base de datos abre el menú de compartir. Guardar en el dispositivo escribe el archivo .sql en la carpeta que elijas. Importar base de datos lee el archivo seleccionado, conserva una copia del estado actual y aplica los datos; Restaurar respaldo previo vuelve a esa copia. Después de importar, usa Reiniciar app si el idioma o el tema no cambiaron."
+                "body": "Exportar base de datos abre el menú de compartir y genera un .zip con la base SQL y las imágenes de tus iconos de categoría; Guardar en el dispositivo escribe ese .zip en la carpeta que elijas. Importar base de datos lee un .zip o un .sql antiguo, conserva una copia del estado actual y aplica los datos; Restaurar respaldo previo vuelve a esa copia. La copia que se guarda antes de importar siempre es .sql, así que al importar solo SQL en otro dispositivo faltan las imágenes y las categorías muestran el respaldo de letra. Después de importar, usa Reiniciar app si el idioma o el tema no cambiaron."
             },
             "steps": {
                 "title": "Paso a paso",
                 "step1": "Abre Ajustes → Respaldo y elige Exportar base de datos o Guardar en el dispositivo.",
-                "step2": "Para restaurar, elige Importar base de datos y selecciona un archivo .sql, o usa Restaurar respaldo previo.",
+                "step2": "Para restaurar, elige Importar base de datos y selecciona un archivo .zip (o un .sql antiguo), o usa Restaurar respaldo previo.",
                 "step3": "Si la interfaz no se actualiza, toca Reiniciar app."
             },
             "example": {

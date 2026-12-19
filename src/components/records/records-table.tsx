@@ -67,7 +67,7 @@ const ItemsTable = () => {
   const { records, group, setRecords } = useRecordsStore();
   const { colors } = useTheme();
   const { credits } = useCreditStore();
-  const { RecordTypes, setFixeds } = useDataStore();
+  const { RecordTypes, Categories, setFixeds } = useDataStore();
   const [creditRecords, setCreditRecords] = useState<RecordFormEntry[]>();
   const {
     configs: { paymentCreditType, pendingPaymentDateMode },
@@ -287,8 +287,12 @@ const ItemsTable = () => {
         payment_method_id: fixed.payment_method_id,
         RecordTypes: fixed.RecordTypes,
         PaymentMethods: fixed.PaymentMethods,
+        Categories:
+          Categories.find((category) => category.id === fixed.category_id) ??
+          fixed.Categories ??
+          null,
       })),
-    [pendingFixeds, group?.id]
+    [pendingFixeds, group?.id, Categories]
   );
 
   useEffect(() => {

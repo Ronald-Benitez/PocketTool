@@ -20,6 +20,7 @@ export const LineRenderer = ({
   language,
   onPointPress,
   activeKey,
+  renderXLabel,
 }: ChartRendererProps) => {
   const { colors } = useTheme();
   const isTime = spec.xAxis?.type === 'time';
@@ -55,6 +56,7 @@ export const LineRenderer = ({
       xLabels={xLabels}
       xPositions={xPositions}
       language={language}
+      renderXLabel={renderXLabel}
     >
       {(framePlot) => (
         <G>

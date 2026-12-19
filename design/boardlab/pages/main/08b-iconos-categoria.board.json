@@ -1,0 +1,737 @@
+{
+  "schema": 2,
+  "id": "08b-iconos-categoria",
+  "title": "08b · Icono de categoría",
+  "page": "main",
+  "size": {
+    "w": 390,
+    "h": 520
+  },
+  "root": {
+    "id": "root",
+    "name": "08b · Icono de categoría",
+    "type": "frame",
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 520,
+    "style": {
+      "fill": "c-ffffff"
+    },
+    "children": [
+      {
+        "id": "title",
+        "name": "08b · Icono de categoría",
+        "x": 24,
+        "y": 24,
+        "w": 300,
+        "h": 33,
+        "type": "text",
+        "text": "08b · Icono de categoría",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-22-700",
+          "align": "left"
+        }
+      },
+      {
+        "id": "subtitle",
+        "name": "Badge de categoría · variantes y tamaños",
+        "x": 24,
+        "y": 60,
+        "w": 342,
+        "h": 20,
+        "type": "text",
+        "text": "Badge de categoría · variantes y tamaños",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-10-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "section.variants",
+        "name": "Variantes · md 32",
+        "x": 24,
+        "y": 100,
+        "w": 200,
+        "h": 21,
+        "type": "text",
+        "text": "Variantes · md 32",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-13-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "var.preset",
+        "name": "category.icon.preset.md",
+        "x": 24,
+        "y": 128,
+        "w": 32,
+        "h": 32,
+        "type": "frame",
+        "style": {
+          "fill": "c-fff7e6",
+          "radius": 8
+        },
+        "children": [
+          {
+            "id": "var.preset.glyph",
+            "name": "restaurant",
+            "x": 7,
+            "y": 7,
+            "w": 18,
+            "h": 18,
+            "type": "icon",
+            "style": {
+              "color": "c-f59e0b"
+            }
+          }
+        ]
+      },
+      {
+        "id": "var.preset.label",
+        "name": "preset",
+        "x": 24,
+        "y": 168,
+        "w": 60,
+        "h": 16,
+        "type": "text",
+        "text": "preset",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-11-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "var.emoji",
+        "name": "category.icon.emoji.md",
+        "x": 100,
+        "y": 128,
+        "w": 32,
+        "h": 32,
+        "type": "frame",
+        "style": {
+          "fill": "c-f3f4f6",
+          "radius": 8
+        },
+        "children": [
+          {
+            "id": "var.emoji.emoji",
+            "name": "emoji",
+            "x": 0,
+            "y": 4,
+            "w": 32,
+            "h": 26,
+            "type": "text",
+            "text": "🛒",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-14-400",
+              "align": "center"
+            }
+          }
+        ]
+      },
+      {
+        "id": "var.emoji.label",
+        "name": "emoji",
+        "x": 100,
+        "y": 168,
+        "w": 60,
+        "h": 16,
+        "type": "text",
+        "text": "emoji",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-11-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "var.image",
+        "name": "category.icon.image.md",
+        "x": 176,
+        "y": 128,
+        "w": 32,
+        "h": 32,
+        "type": "frame",
+        "style": {
+          "fill": "c-e6f4f8",
+          "radius": 8
+        },
+        "children": [
+          {
+            "id": "var.image.glyph",
+            "name": "image",
+            "x": 7,
+            "y": 7,
+            "w": 18,
+            "h": 18,
+            "type": "icon",
+            "style": {
+              "color": "c-0b5c73"
+            }
+          }
+        ]
+      },
+      {
+        "id": "var.image.label",
+        "name": "image",
+        "x": 176,
+        "y": 168,
+        "w": 60,
+        "h": 16,
+        "type": "text",
+        "text": "image",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-11-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "var.fallback",
+        "name": "category.icon.fallback.md",
+        "x": 252,
+        "y": 128,
+        "w": 32,
+        "h": 32,
+        "type": "frame",
+        "style": {
+          "fill": "c-f3f4f6",
+          "radius": 8
+        },
+        "children": [
+          {
+            "id": "var.fallback.letter",
+            "name": "letter",
+            "x": 0,
+            "y": 5,
+            "w": 32,
+            "h": 24,
+            "type": "text",
+            "text": "C",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-14-600",
+              "align": "center"
+            }
+          }
+        ]
+      },
+      {
+        "id": "var.fallback.label",
+        "name": "fallback",
+        "x": 252,
+        "y": 168,
+        "w": 60,
+        "h": 16,
+        "type": "text",
+        "text": "fallback",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-11-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "section.sizes",
+        "name": "Tamaños · sm 24 · md 32 · lg 44",
+        "x": 24,
+        "y": 208,
+        "w": 300,
+        "h": 21,
+        "type": "text",
+        "text": "Tamaños · sm 24 · md 32 · lg 44",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-13-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "size.head.preset",
+        "name": "preset",
+        "x": 100,
+        "y": 236,
+        "w": 64,
+        "h": 16,
+        "type": "text",
+        "text": "preset",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-10-600",
+          "align": "center"
+        }
+      },
+      {
+        "id": "size.head.emoji",
+        "name": "emoji",
+        "x": 170,
+        "y": 236,
+        "w": 64,
+        "h": 16,
+        "type": "text",
+        "text": "emoji",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-10-600",
+          "align": "center"
+        }
+      },
+      {
+        "id": "size.head.image",
+        "name": "image",
+        "x": 240,
+        "y": 236,
+        "w": 64,
+        "h": 16,
+        "type": "text",
+        "text": "image",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-10-600",
+          "align": "center"
+        }
+      },
+      {
+        "id": "size.head.fallback",
+        "name": "fallback",
+        "x": 310,
+        "y": 236,
+        "w": 64,
+        "h": 16,
+        "type": "text",
+        "text": "fallback",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-10-600",
+          "align": "center"
+        }
+      },
+      {
+        "id": "size.row.sm",
+        "name": "sm",
+        "x": 24,
+        "y": 263,
+        "w": 60,
+        "h": 18,
+        "type": "text",
+        "text": "sm 24",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-11-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "size.preset.sm",
+        "name": "category.icon.preset.sm",
+        "x": 110,
+        "y": 260,
+        "w": 24,
+        "h": 24,
+        "type": "frame",
+        "style": {
+          "fill": "c-fff7e6",
+          "radius": 6
+        },
+        "children": [
+          {
+            "id": "size.preset.sm.glyph",
+            "name": "restaurant",
+            "x": 5,
+            "y": 5,
+            "w": 14,
+            "h": 14,
+            "type": "icon",
+            "style": {
+              "color": "c-f59e0b"
+            }
+          }
+        ]
+      },
+      {
+        "id": "size.emoji.sm",
+        "name": "category.icon.emoji.sm",
+        "x": 180,
+        "y": 260,
+        "w": 24,
+        "h": 24,
+        "type": "frame",
+        "style": {
+          "fill": "c-f3f4f6",
+          "radius": 6
+        },
+        "children": [
+          {
+            "id": "size.emoji.sm.emoji",
+            "name": "emoji",
+            "x": 0,
+            "y": 2,
+            "w": 24,
+            "h": 22,
+            "type": "text",
+            "text": "🛒",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-11-400",
+              "align": "center"
+            }
+          }
+        ]
+      },
+      {
+        "id": "size.image.sm",
+        "name": "category.icon.image.sm",
+        "x": 250,
+        "y": 260,
+        "w": 24,
+        "h": 24,
+        "type": "frame",
+        "style": {
+          "fill": "c-e6f4f8",
+          "radius": 6
+        },
+        "children": [
+          {
+            "id": "size.image.sm.glyph",
+            "name": "image",
+            "x": 5,
+            "y": 5,
+            "w": 14,
+            "h": 14,
+            "type": "icon",
+            "style": {
+              "color": "c-0b5c73"
+            }
+          }
+        ]
+      },
+      {
+        "id": "size.fallback.sm",
+        "name": "category.icon.fallback.sm",
+        "x": 320,
+        "y": 260,
+        "w": 24,
+        "h": 24,
+        "type": "frame",
+        "style": {
+          "fill": "c-f3f4f6",
+          "radius": 6
+        },
+        "children": [
+          {
+            "id": "size.fallback.sm.letter",
+            "name": "letter",
+            "x": 0,
+            "y": 3,
+            "w": 24,
+            "h": 20,
+            "type": "text",
+            "text": "C",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-11-600",
+              "align": "center"
+            }
+          }
+        ]
+      },
+      {
+        "id": "size.row.md",
+        "name": "md",
+        "x": 24,
+        "y": 307,
+        "w": 60,
+        "h": 18,
+        "type": "text",
+        "text": "md 32",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-11-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "size.preset.md",
+        "name": "category.icon.preset.md",
+        "x": 110,
+        "y": 300,
+        "w": 32,
+        "h": 32,
+        "type": "frame",
+        "style": {
+          "fill": "c-fff7e6",
+          "radius": 8
+        },
+        "children": [
+          {
+            "id": "size.preset.md.glyph",
+            "name": "restaurant",
+            "x": 7,
+            "y": 7,
+            "w": 18,
+            "h": 18,
+            "type": "icon",
+            "style": {
+              "color": "c-f59e0b"
+            }
+          }
+        ]
+      },
+      {
+        "id": "size.emoji.md",
+        "name": "category.icon.emoji.md",
+        "x": 180,
+        "y": 300,
+        "w": 32,
+        "h": 32,
+        "type": "frame",
+        "style": {
+          "fill": "c-f3f4f6",
+          "radius": 8
+        },
+        "children": [
+          {
+            "id": "size.emoji.md.emoji",
+            "name": "emoji",
+            "x": 0,
+            "y": 4,
+            "w": 32,
+            "h": 26,
+            "type": "text",
+            "text": "🛒",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-14-400",
+              "align": "center"
+            }
+          }
+        ]
+      },
+      {
+        "id": "size.image.md",
+        "name": "category.icon.image.md",
+        "x": 250,
+        "y": 300,
+        "w": 32,
+        "h": 32,
+        "type": "frame",
+        "style": {
+          "fill": "c-e6f4f8",
+          "radius": 8
+        },
+        "children": [
+          {
+            "id": "size.image.md.glyph",
+            "name": "image",
+            "x": 7,
+            "y": 7,
+            "w": 18,
+            "h": 18,
+            "type": "icon",
+            "style": {
+              "color": "c-0b5c73"
+            }
+          }
+        ]
+      },
+      {
+        "id": "size.fallback.md",
+        "name": "category.icon.fallback.md",
+        "x": 320,
+        "y": 300,
+        "w": 32,
+        "h": 32,
+        "type": "frame",
+        "style": {
+          "fill": "c-f3f4f6",
+          "radius": 8
+        },
+        "children": [
+          {
+            "id": "size.fallback.md.letter",
+            "name": "letter",
+            "x": 0,
+            "y": 5,
+            "w": 32,
+            "h": 24,
+            "type": "text",
+            "text": "C",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-14-600",
+              "align": "center"
+            }
+          }
+        ]
+      },
+      {
+        "id": "size.row.lg",
+        "name": "lg",
+        "x": 24,
+        "y": 361,
+        "w": 60,
+        "h": 18,
+        "type": "text",
+        "text": "lg 44",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-11-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "size.preset.lg",
+        "name": "category.icon.preset.lg",
+        "x": 110,
+        "y": 348,
+        "w": 44,
+        "h": 44,
+        "type": "frame",
+        "style": {
+          "fill": "c-fff7e6",
+          "radius": 12
+        },
+        "children": [
+          {
+            "id": "size.preset.lg.glyph",
+            "name": "restaurant",
+            "x": 10,
+            "y": 10,
+            "w": 24,
+            "h": 24,
+            "type": "icon",
+            "style": {
+              "color": "c-f59e0b"
+            }
+          }
+        ]
+      },
+      {
+        "id": "size.emoji.lg",
+        "name": "category.icon.emoji.lg",
+        "x": 180,
+        "y": 348,
+        "w": 44,
+        "h": 44,
+        "type": "frame",
+        "style": {
+          "fill": "c-f3f4f6",
+          "radius": 12
+        },
+        "children": [
+          {
+            "id": "size.emoji.lg.emoji",
+            "name": "emoji",
+            "x": 0,
+            "y": 7,
+            "w": 44,
+            "h": 32,
+            "type": "text",
+            "text": "🛒",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-20-400",
+              "align": "center"
+            }
+          }
+        ]
+      },
+      {
+        "id": "size.image.lg",
+        "name": "category.icon.image.lg",
+        "x": 250,
+        "y": 348,
+        "w": 44,
+        "h": 44,
+        "type": "frame",
+        "style": {
+          "fill": "c-e6f4f8",
+          "radius": 12
+        },
+        "children": [
+          {
+            "id": "size.image.lg.glyph",
+            "name": "image",
+            "x": 10,
+            "y": 10,
+            "w": 24,
+            "h": 24,
+            "type": "icon",
+            "style": {
+              "color": "c-0b5c73"
+            }
+          }
+        ]
+      },
+      {
+        "id": "size.fallback.lg",
+        "name": "category.icon.fallback.lg",
+        "x": 320,
+        "y": 348,
+        "w": 44,
+        "h": 44,
+        "type": "frame",
+        "style": {
+          "fill": "c-f3f4f6",
+          "radius": 12
+        },
+        "children": [
+          {
+            "id": "size.fallback.lg.letter",
+            "name": "letter",
+            "x": 0,
+            "y": 8,
+            "w": 44,
+            "h": 30,
+            "type": "text",
+            "text": "C",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-18-600",
+              "align": "center"
+            }
+          }
+        ]
+      },
+      {
+        "id": "note.alpha",
+        "name": "Fondo withAlpha(color, 0.15) · glifo a color pleno · la imagen no se tiñe.",
+        "x": 24,
+        "y": 400,
+        "w": 342,
+        "h": 18,
+        "type": "text",
+        "text": "Fondo withAlpha(color, 0.15) · glifo a color pleno · la imagen no se tiñe.",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-11-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "note.fallback",
+        "name": "El fallback usa la primera letra del nombre y aparece si falta el preset, el emoji o el archivo.",
+        "x": 24,
+        "y": 420,
+        "w": 342,
+        "h": 18,
+        "type": "text",
+        "text": "El fallback usa la primera letra del nombre y aparece si falta el preset, el emoji o el archivo.",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-11-400",
+          "align": "left"
+        }
+      }
+    ]
+  },
+  "interactions": [],
+  "rev": 1
+}

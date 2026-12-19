@@ -26,6 +26,8 @@ import {
   syncSavingTotals,
 } from '@/src/db/repositories/savings';
 import {
+  categoryInputSchema,
+  categoryUpdateSchema,
   groupInputSchema,
   groupUpdateSchema,
   paidCreditInputSchema,
@@ -869,13 +871,16 @@ export const useCategoriesRepository = () => {
   const fetchCategoriesByID = async (_id: number): Promise<Category[]> => categoriesOrm.getAll();
 
   const addCategory = async (category: Insertable<Category>) => {
-    return categoriesOrm.insert(category);
+    return categoriesOrm.insert(categoryInputSchema.parse(category));
   };
 
   const deleteCategory = async (id: number) => categoriesOrm.delete(id);
 
   const updateCategory = async (id: number, category: Partial<Category>) => {
-    await categoriesOrm.update(id, category);
+    const current = await categoriesOrm.getById(id);
+    if (!current) return;
+    const parsed = categoryUpdateSchema.parse({ ...current, ...category });
+    await categoriesOrm.update(id, parsed);
   };
 
   return {

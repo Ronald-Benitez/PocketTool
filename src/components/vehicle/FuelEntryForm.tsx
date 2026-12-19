@@ -11,7 +11,12 @@ import {
 } from '@/src/db';
 import type { VehicleFuelEntryView } from '@/src/db/repositories/vehicle';
 import type { VehicleExpenseOption } from '@/src/db/repositories/vehicle';
+import {
+  CategoryOption,
+  indexCategories,
+} from '@/src/components/catalogs/categories';
 import type {
+  Category,
   RecordType,
   Vehicle,
   VehicleSetting,
@@ -97,7 +102,7 @@ export const FuelEntryForm = ({
   const [isBaseline, setIsBaseline] = useState(false);
   const [station, setStation] = useState('');
   const [notes, setNotes] = useState('');
-  const [categories, setCategories] = useState<{ id?: number; category_name: string }[]>([]);
+  const [categories, setCategories] = useState<Category[]>([]);
   const [paymentMethods, setPaymentMethods] = useState<{ id?: number; method_name: string }[]>([]);
   const [recordTypes, setRecordTypes] = useState<RecordType[]>([]);
   const [settings, setSettings] = useState<VehicleSetting[]>([]);
@@ -266,6 +271,7 @@ export const FuelEntryForm = ({
       ),
     [categories]
   );
+  const categoryIndex = useMemo(() => indexCategories(categories), [categories]);
   const paymentOptions = useMemo(
     () =>
       paymentMethods.flatMap((method) =>
@@ -802,6 +808,18 @@ export const FuelEntryForm = ({
                     options={categoryOptions}
                     onChange={setCategoryId}
                     searchable
+                    renderValue={(option) => (
+                      <CategoryOption
+                        label={option?.label ?? t('vehicle.records.category')}
+                        category={option ? categoryIndex.get(option.value) : undefined}
+                      />
+                    )}
+                    renderOption={(option) => (
+                      <CategoryOption
+                        label={option.label}
+                        category={categoryIndex.get(option.value)}
+                      />
+                    )}
                   />
                   <SelectField
                     label={t('vehicle.records.paymentMethod')}

@@ -2,8 +2,8 @@
 
 - Schema: 2
 - Temas: light, dark (por defecto light)
-- Tableros: 152
-- Nodos: 6501
+- Tableros: 153
+- Nodos: 6821
 - Interacciones: 1387
 
 ## Principal (main)
@@ -18,6 +18,7 @@
 | 06 · Formularios | `06-formularios` | 390×700 | 25 | 0 | 2 |
 | 07 · Campos especializados | `07-campos-especializados` | 390×780 | 30 | 0 | 1 |
 | 08 · Datos | `08-datos` | 390×1000 | 60 | 0 | 2 |
+| 08b · Icono de categoría | `08b-iconos-categoria` | 390×520 | 49 | 0 | 1 |
 | 09 · Feedback | `09-feedback` | 390×870 | 34 | 2 | 2 |
 | 09b · Diálogo | `09b-dialogo` | 340×256 | 9 | 2 | 2 |
 | 10 · Listas y swipe | `10-listas-y-swipe` | 390×800 | 30 | 3 | 3 |
@@ -35,15 +36,15 @@
 | 12h · Info Presupuesto | `12h-info-presupuesto` | 320×170 | 3 | 1 | 2 |
 | 12i · Info Ahorros | `12i-info-ahorros` | 320×170 | 3 | 1 | 2 |
 | 12j · Info Movimientos | `12j-info-movimientos` | 320×170 | 3 | 1 | 2 |
-| 13 · Registros | `13-registros` | 411×914 | 67 | 41 | 5 |
+| 13 · Registros | `13-registros` | 411×914 | 96 | 29 | 6 |
 | 13b · Métodos | `13b-metodos` | 411×800 | 58 | 12 | 4 |
-| 13c · Categorías | `13c-categorias` | 411×700 | 40 | 12 | 4 |
+| 13c · Categorías | `13c-categorias` | 411×700 | 52 | 24 | 5 |
 | 13d · Tipos de pago | `13d-tipos-de-pago` | 411×508 | 34 | 12 | 4 |
 | 13e · Tipos de registro | `13e-tipos-de-registro` | 411×764 | 43 | 12 | 4 |
-| 13f · Filtros | `13f-filtros` | 360×600 | 25 | 5 | 2 |
+| 13f · Filtros | `13f-filtros` | 360×800 | 43 | 5 | 3 |
 | 13g · Editar registro | `13g-editar-registro` | 360×720 | 42 | 5 | 4 |
 | 13h · Método | `13h-metodo` | 360×700 | 38 | 5 | 3 |
-| 13i · Categoría | `13i-categoria` | 340×376 | 24 | 5 | 4 |
+| 13i · Categoría | `13i-categoria` | 340×1466 | 124 | 5 | 5 |
 | 13j · Tipo de pago | `13j-tipo-de-pago` | 340×360 | 24 | 5 | 2 |
 | 13k · Tipo de registro | `13k-tipo-de-registro` | 340×440 | 29 | 5 | 2 |
 | 13l · Swipe registro | `13l-swipe-registro` | 411×400 | 30 | 4 | 3 |
@@ -60,11 +61,11 @@
 | 15c · Eliminar persona | `15c-eliminar-persona` | 340×256 | 9 | 5 | 2 |
 | 15d · Estado de cuenta | `15d-estado-de-cuenta` | 360×720 | 33 | 5 | 2 |
 | 15e · Persona · Pago | `15e-persona-pago` | 360×620 | 26 | 5 | 2 |
-| 16 · Resumen | `16-resumen` | 411×1680 | 100 | 9 | 4 |
+| 16 · Resumen | `16-resumen` | 411×1680 | 103 | 9 | 5 |
 | 16b · Por método | `16b-por-metodo` | 411×878 | 62 | 11 | 4 |
 | 16c · Por categoría | `16c-por-categoria` | 411×1100 | 76 | 11 | 4 |
 | 16d · Por tipo de pago | `16d-por-tipo-de-pago` | 411×716 | 52 | 11 | 4 |
-| 16e · Evolución | `16e-evolucion` | 411×1420 | 108 | 9 | 6 |
+| 16e · Evolución | `16e-evolucion` | 411×2120 | 217 | 9 | 8 |
 | 17 · Créditos | `17-creditos` | 411×1430 | 80 | 5 | 3 |
 | 18 · Ahorros | `18-ahorros` | 411×1800 | 114 | 9 | 3 |
 | 18b · Movimiento | `18b-movimiento` | 340×520 | 24 | 5 | 3 |

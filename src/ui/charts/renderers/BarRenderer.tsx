@@ -16,6 +16,7 @@ export const BarRenderer = ({
   language,
   onPointPress,
   activeKey,
+  renderXLabel,
 }: ChartRendererProps) => {
   const { colors } = useTheme();
   const geometry = prepareCategoryChart(spec, width, height, true);
@@ -43,6 +44,7 @@ export const BarRenderer = ({
       xLabels={geometry.xLabels}
       xPositions={geometry.xPositions}
       language={language}
+      renderXLabel={renderXLabel}
     >
       {() => (
         <G>

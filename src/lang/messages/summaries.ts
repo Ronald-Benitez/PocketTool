@@ -85,6 +85,9 @@ export const summariesEn = {
             "transferCount": "{count} records",
             "uncategorized": "Uncategorized",
             "topLimit": "Show",
+            "topLabel": "X axis",
+            "topLabelName": "Name",
+            "topLabelIcon": "Icon",
             "empty": "No data in this range",
             "emptyBody": "Register income and expenses to see how your money moved.",
             "note": "Accumulated flow is not your account balance."
@@ -370,6 +373,9 @@ export const summariesEs: MessageShape<typeof summariesEn> = {
             "transferCount": "{count} registros",
             "uncategorized": "Sin categoría",
             "topLimit": "Mostrar",
+            "topLabel": "Eje X",
+            "topLabelName": "Nombre",
+            "topLabelIcon": "Icono",
             "empty": "Aún no hay datos en este rango",
             "emptyBody": "Registra ingresos y gastos para ver cómo se movió tu dinero.",
             "note": "El flujo acumulado no es el saldo de tus cuentas."
