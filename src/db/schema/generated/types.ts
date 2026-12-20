@@ -107,6 +107,13 @@ export interface RecordEntry extends Entity, SoftDeletable {
   updated_at?: TimestampMs | null;
 }
 
+export interface RecordImage extends Entity, SoftDeletable {
+  record_id: number;
+  file_name: string;
+  created_at?: TimestampMs | null;
+  updated_at?: TimestampMs | null;
+}
+
 export interface PaidCredit extends Entity, SoftDeletable {
   amount: Cents;
   date: TimestampMs;

@@ -1,6 +1,6 @@
 import type { TableDefinition, TableSchema } from '../types';
 
-export const SCHEMA_VERSION = 34;
+export const SCHEMA_VERSION = 35;
 
 export type TableName =
   | 'Groups'
@@ -10,6 +10,7 @@ export type TableName =
   | 'RecordTypes'
   | 'Fixed'
   | 'Records'
+  | 'RecordImages'
   | 'PaidCredits'
   | 'Financings'
   | 'FinancingPayments'
@@ -273,6 +274,36 @@ export const APP_SCHEMA: Record<TableName, TableDefinition> = {
       { name: 'idx_records_record_type', columns: ['record_type_id'], where: 'deleted_at IS NULL' },
       { name: 'idx_records_fixed', columns: ['fixed_id'], where: 'deleted_at IS NULL' },
       { name: 'idx_records_paid_credit', columns: ['paid_credit_id'], where: 'deleted_at IS NULL' },
+    ],
+  },
+  RecordImages: {
+    name: 'RecordImages',
+    sqlName: 'record_images',
+    entity: 'RecordImage',
+    columns: [
+      { name: 'id', type: 'INTEGER', primaryKey: true, autoIncrement: true },
+      {
+        name: 'record_id',
+        type: 'INTEGER',
+        notNull: true,
+        references: { table: 'Records', column: 'id', onDelete: 'CASCADE' },
+      },
+      { name: 'file_name', type: 'TEXT', notNull: true },
+      ...timestamps,
+      softDelete,
+    ],
+    indexes: [
+      {
+        name: 'idx_record_images_record',
+        columns: ['record_id'],
+        where: 'deleted_at IS NULL',
+      },
+      {
+        name: 'idx_record_images_file_unique',
+        columns: ['file_name'],
+        unique: true,
+        where: 'deleted_at IS NULL',
+      },
     ],
   },
   PaidCredits: {

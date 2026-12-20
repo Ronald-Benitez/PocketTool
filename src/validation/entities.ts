@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 import { CATEGORY_ICON_PRESETS } from '../domain/categories/icons';
+import { RECORD_IMAGE_FILE_PATTERN } from '../domain/records/images';
 
 const id = z.number().int().nonnegative().nullable().optional();
 const cents = z.number().int().finite();
@@ -230,6 +231,18 @@ export const recordInputSchema = z
   .strict();
 
 export const recordUpdateSchema = recordInputSchema.partial().extend(updateMeta);
+
+export const recordImageInputSchema = z
+  .object({
+    record_id: z.number().int().positive(),
+    file_name: z.string().max(120).regex(RECORD_IMAGE_FILE_PATTERN),
+    ...auditTimestamps,
+  })
+  .strict();
+
+export const recordImageUpdateSchema = recordImageInputSchema
+  .partial()
+  .extend(updateMeta);
 
 export const paidCreditInputSchema = z
   .object({

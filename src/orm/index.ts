@@ -20,6 +20,7 @@ import type {
   FixedRecord,
   FixedRecordWithRelations,
   RecordEntry,
+  RecordImage,
   RecordWithRelations,
   PaidCredit,
   PaidCreditWithRelations,
@@ -78,6 +79,7 @@ export type BaseSchemaMap = {
   RecordTypes: RecordType;
   Fixed: FixedRecord;
   Records: RecordEntry;
+  RecordImages: RecordImage;
   PaidCredits: PaidCredit;
   Financings: Financing;
   FinancingPayments: FinancingPayment;
@@ -121,6 +123,7 @@ export type RelationsSchemaMap = {
   RecordTypes: RecordType;
   Fixed: FixedRecordWithRelations;
   Records: RecordWithRelations;
+  RecordImages: RecordImage;
   PaidCredits: PaidCreditWithRelations;
   Financings: FinancingWithRelations;
   FinancingPayments: FinancingPaymentWithRelations;

@@ -67,6 +67,8 @@ export type {
   ChartPreferenceSave,
   ChartPreferenceView,
 } from './chartPreferences';
+export { useRecordImagesRepository } from './recordImages';
+export type { RecordImageAttachment } from './recordImages';
 export {
   useVehiclesRepository,
   useVehicleFuelRepository,
@@ -441,6 +443,7 @@ export const useRecordsRepository = () => {
       }
       await clearOwnerParticipants(txn, 'record', recordId);
       await clearRecordAllocations(txn, recordId);
+      await new ORM(txn, 'RecordImages').deleteWhere('record_id', recordId);
       await records.delete(recordId);
       if (paidCreditId) {
         await credits.delete(paidCreditId);

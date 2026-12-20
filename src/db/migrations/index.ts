@@ -34,6 +34,7 @@ import bags from './0031_bags';
 import reminders from './0032_reminders';
 import categoryIcons from './0033_category_icons';
 import categoriesPartialUnique from './0034_categories_partial_unique';
+import recordImages from './0035_record_images';
 
 export interface Migration {
   version: number;
@@ -80,4 +81,5 @@ export const migrations: Migration[] = [
   reminders,
   categoryIcons,
   categoriesPartialUnique,
+  recordImages,
 ];

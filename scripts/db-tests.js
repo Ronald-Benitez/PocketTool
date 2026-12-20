@@ -70,6 +70,7 @@ const {
   shoppingPurchaseInputSchema,
   bagInputSchema,
   bagItemInputSchema,
+  recordImageInputSchema,
   vehicleInputSchema,
 } = require(path.join(ROOT, 'src/validation/entities.ts'));
 const { bagTotalCents } = require(path.join(ROOT, 'src/domain/bags/totals.ts'));
@@ -2550,8 +2551,8 @@ async function testCategoriesPartialUniqueMigration() {
 
   assert.strictEqual(
     q(raw, 'PRAGMA user_version')[0].user_version,
-    34,
-    'the partial unique migration should leave user_version at 34'
+    SCHEMA_VERSION,
+    'pending migrations should leave user_version at the current schema version'
   );
 
   const selectColumns =
@@ -2630,7 +2631,7 @@ async function testCategoriesPartialUniqueMigration() {
     snapshot,
     'running the migration again should not rebuild or duplicate rows'
   );
-  assert.strictEqual(q(raw, 'PRAGMA user_version')[0].user_version, 34);
+  assert.strictEqual(q(raw, 'PRAGMA user_version')[0].user_version, SCHEMA_VERSION);
   assert.strictEqual(
     q(raw, "PRAGMA index_list('categories')").find(
       (index) => index.name === 'idx_categories_category_name_unique'
@@ -2816,6 +2817,69 @@ async function testRecordSources() {
   console.log('record sources: OK');
 }
 
+async function testRecordImages() {
+  const raw = new DatabaseSync(':memory:');
+  raw.exec('PRAGMA foreign_keys = ON');
+  const db = shim(raw);
+  await migrateDb(db);
+
+  const records = new ORM(db, 'Records');
+  const images = new ORM(db, 'RecordImages');
+
+  const recordId = await records.insert({
+    amount: 2500,
+    record_name: 'Compra de prueba',
+    date: Date.now(),
+  });
+
+  const imageId = await images.insert(
+    recordImageInputSchema.parse({
+      record_id: recordId,
+      file_name: 'rec-1000-abc123.jpg',
+    })
+  );
+  const imageRow = q(raw, 'SELECT * FROM record_images WHERE id = ?', [imageId])[0];
+  assert.strictEqual(imageRow.record_id, recordId);
+  assert.strictEqual(imageRow.file_name, 'rec-1000-abc123.jpg');
+  assert.ok(imageRow.created_at != null, 'record image audit timestamp');
+
+  // Whitelist de nombres y FK explícita.
+  assert.throws(() =>
+    recordImageInputSchema.parse({ record_id: recordId, file_name: '../evil.jpg' })
+  );
+  assert.throws(() =>
+    recordImageInputSchema.parse({ record_id: recordId, file_name: 'rec.heic' })
+  );
+  await assert.rejects(() =>
+    images.insert({ record_id: 999999, file_name: 'rec-1001-def456.jpg' })
+  );
+
+  // Único parcial entre filas activas: tras el soft delete se puede reutilizar.
+  await assert.rejects(() =>
+    images.insert({ record_id: recordId, file_name: 'rec-1000-abc123.jpg' })
+  );
+  await images.delete(imageId);
+  const reusedId = await images.insert({
+    record_id: recordId,
+    file_name: 'rec-1000-abc123.jpg',
+  });
+  const active = await images.where('record_id', recordId).getAll();
+  assert.strictEqual(active.length, 1);
+  assert.strictEqual(active[0].id, reusedId);
+
+  // La FK en cascada limpia las imágenes si el registro se borra de verdad.
+  raw.exec('PRAGMA foreign_keys = ON');
+  raw.prepare('DELETE FROM records WHERE id = ?').run(recordId);
+  assert.strictEqual(
+    q(raw, 'SELECT COUNT(*) AS total FROM record_images WHERE record_id = ?', [recordId])[0]
+      .total,
+    0
+  );
+
+  raw.close();
+  console.log('record images: OK');
+}
+
 (async () => {
   await testLegacyMigration();
   await testTextFallbacks();
@@ -2851,6 +2915,7 @@ async function testRecordSources() {
   await testShoppingUnitNormalizationMigration();
   await testCategoryIconsMigration();
   await testCategoriesPartialUniqueMigration();
+  await testRecordImages();
   await testImportWithLegacyForeignKeys();
   await testRecordSources();
   await testVehicleSettingsRecordTypeMigration();
