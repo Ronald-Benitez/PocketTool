@@ -370,7 +370,7 @@ export const useFinancingsRepository = () => {
         });
       }
 
-      return paymentId;
+      return { paymentId, recordId };
     });
   };
 
@@ -386,6 +386,7 @@ export const useFinancingsRepository = () => {
       }
       if (deleteRecord && payment.record_id != null) {
         await removeSavingMovementsForRecord(txn, payment.record_id);
+        await new ORM(txn, 'RecordImages').deleteWhere('record_id', payment.record_id);
         await records.delete(payment.record_id);
       }
       await payments.delete(id);

@@ -44,6 +44,8 @@ import { Modal } from '@/src/ui/overlays/Modal';
 import { AppText } from '@/src/ui/primitives/AppText';
 import { Row, Stack } from '@/src/ui/primitives/Stack';
 import { Surface } from '@/src/ui/primitives/Surface';
+import { useRecordImageAttachments } from '@/src/hooks/useRecordImageAttachments';
+import { RecordImagesField } from '@/src/components/records/RecordImagesField';
 import {
   SavingSourceField,
   useSavingOptions,
@@ -91,6 +93,7 @@ export const FinancingPaymentForm = ({
   const recordTypesRepository = useTableRepository('RecordTypes');
   const savingOptions = useSavingOptions(visible);
   const [savingId, setSavingId] = useState<number | null>(null);
+  const recordImages = useRecordImageAttachments(payment?.record_id ?? null);
   const [date, setDate] = useState(() => Date.now());
   const [amount, setAmount] = useState(0);
   const [extraAmount, setExtraAmount] = useState(0);
@@ -339,7 +342,7 @@ export const FinancingPaymentForm = ({
     setSaving(true);
     setError(null);
     try {
-      await repository.savePayment({
+      const { recordId } = await repository.savePayment({
         id: payment?.id,
         financing_id: financing.id,
         date,
@@ -365,6 +368,8 @@ export const FinancingPaymentForm = ({
           savingId,
         },
       });
+      if (recordId != null) await recordImages.commit(recordId);
+      recordImages.reset();
       showToast({ message: t('financings.paymentSaved'), type: 'success' });
       onSaved();
       onClose();
@@ -415,7 +420,10 @@ export const FinancingPaymentForm = ({
     <>
       <Modal
         visible={visible}
-        onClose={onClose}
+        onClose={() => {
+          recordImages.reset();
+          onClose();
+        }}
         title={
           payment ? t('financings.editPayment') : t('financings.addPayment')
         }
@@ -718,6 +726,13 @@ export const FinancingPaymentForm = ({
             onChangeText={setNotes}
             multiline
             numberOfLines={2}
+          />
+          <RecordImagesField
+            items={recordImages.items}
+            maxReached={recordImages.maxReached}
+            error={recordImages.error}
+            onAdd={recordImages.add}
+            onRemove={recordImages.remove}
           />
           {error ? <InlineMessage variant='error' message={error} /> : null}
         </Stack>

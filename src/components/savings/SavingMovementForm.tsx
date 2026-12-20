@@ -21,6 +21,7 @@ import {
 } from '@/src/components/catalogs/categories';
 import type { Category, RecordType } from '@/src/interfaces/schema';
 import { useLanguage } from '@/src/lang/LanguageContext';
+import { useRecordImageAttachments } from '@/src/hooks/useRecordImageAttachments';
 import useRecordsStore from '@/src/stores/RecordsStore';
 import { formatMoneyWithSymbol } from '@/src/utils';
 import { Button } from '@/src/ui/actions/Button';
@@ -35,6 +36,7 @@ import { AppText } from '@/src/ui/primitives/AppText';
 import { Row, Stack } from '@/src/ui/primitives/Stack';
 import { Surface } from '@/src/ui/primitives/Surface';
 import { SavingRecordPicker } from './SavingRecordPicker';
+import { RecordImagesField } from '@/src/components/records/RecordImagesField';
 
 type Kind = 'deposit' | 'withdrawal' | 'interest' | 'adjustment';
 
@@ -61,6 +63,7 @@ export const SavingMovementForm = ({
   const recordTypesRepository = useTableRepository('RecordTypes');
 
   const [kind, setKind] = useState<Kind>('deposit');
+  const recordImages = useRecordImageAttachments(null);
   const [amount, setAmount] = useState(0);
   const [date, setDate] = useState(() => Date.now());
   const [personId, setPersonId] = useState<number | null>(null);
@@ -181,7 +184,9 @@ export const SavingMovementForm = ({
           recordTypeId,
         },
       };
-      await repository.addMovement(payload);
+      const { recordId } = await repository.addMovement(payload);
+      if (recordId != null) await recordImages.commit(recordId);
+      recordImages.reset();
       showToast({ message: t('savings.movement.saved'), type: 'success' });
       onSaved();
       onClose();
@@ -370,6 +375,13 @@ export const SavingMovementForm = ({
               ) : null}
             </>
           ) : null}
+          <RecordImagesField
+            items={recordImages.items}
+            maxReached={recordImages.maxReached}
+            error={recordImages.error}
+            onAdd={recordImages.add}
+            onRemove={recordImages.remove}
+          />
           {error ? <InlineMessage variant='error' message={error} /> : null}
         </Stack>
       </Modal>

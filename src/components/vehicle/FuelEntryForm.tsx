@@ -25,6 +25,7 @@ import { resolveOdometerMode } from '@/src/domain/vehicle/fuel';
 import useRecordsStore from '@/src/stores/RecordsStore';
 import { useLanguage } from '@/src/lang/LanguageContext';
 import { useFormatDate } from '@/src/hooks/useFormatDate';
+import { useRecordImageAttachments } from '@/src/hooks/useRecordImageAttachments';
 import { formatMoneyWithSymbol } from '@/src/utils';
 import { Button } from '@/src/ui/actions/Button';
 import { InlineMessage } from '@/src/ui/feedback/InlineMessage';
@@ -39,6 +40,7 @@ import { Modal } from '@/src/ui/overlays/Modal';
 import { AppText } from '@/src/ui/primitives/AppText';
 import { Surface } from '@/src/ui/primitives/Surface';
 import { VehicleExpensePicker } from './VehicleExpensePicker';
+import { RecordImagesField } from '@/src/components/records/RecordImagesField';
 
 type FuelEntryFormProps = {
   visible: boolean;
@@ -102,6 +104,7 @@ export const FuelEntryForm = ({
   const [isBaseline, setIsBaseline] = useState(false);
   const [station, setStation] = useState('');
   const [notes, setNotes] = useState('');
+  const recordImages = useRecordImageAttachments(entry?.record_id ?? null);
   const [categories, setCategories] = useState<Category[]>([]);
   const [paymentMethods, setPaymentMethods] = useState<{ id?: number; method_name: string }[]>([]);
   const [recordTypes, setRecordTypes] = useState<RecordType[]>([]);
@@ -394,7 +397,7 @@ export const FuelEntryForm = ({
       setSaving(true);
       setError(null);
       try {
-        await repository.saveFuelEntry({
+        const { recordId } = await repository.saveFuelEntry({
           id: entry?.id,
           vehicle_id: vehicle.id,
           date,
@@ -413,6 +416,8 @@ export const FuelEntryForm = ({
           notes: notes.trim() || null,
           finance: { linkMode: 'none' },
         });
+        if (recordId != null) await recordImages.commit(recordId);
+        recordImages.reset();
         await persistUnits();
         showToast({ message: t('vehicle.toast.saved'), type: 'success' });
         onSaved();
@@ -503,7 +508,7 @@ export const FuelEntryForm = ({
     setSaving(true);
     setError(null);
     try {
-      await repository.saveFuelEntry({
+      const { recordId } = await repository.saveFuelEntry({
         id: entry?.id,
         vehicle_id: vehicle.id,
         date,
@@ -530,6 +535,8 @@ export const FuelEntryForm = ({
           recordTypeId,
         },
       });
+      if (recordId != null) await recordImages.commit(recordId);
+      recordImages.reset();
       await persistUnits();
       showToast({ message: t('vehicle.toast.saved'), type: 'success' });
       onSaved();
@@ -577,7 +584,10 @@ export const FuelEntryForm = ({
     <>
       <Modal
         visible={visible}
-        onClose={onClose}
+        onClose={() => {
+          recordImages.reset();
+          onClose();
+        }}
         title={
           entry?.is_baseline
             ? t('vehicle.fuel.editBaselineTitle')
@@ -847,6 +857,13 @@ export const FuelEntryForm = ({
             onChangeText={setNotes}
             multiline
             numberOfLines={3}
+          />
+          <RecordImagesField
+            items={recordImages.items}
+            maxReached={recordImages.maxReached}
+            error={recordImages.error}
+            onAdd={recordImages.add}
+            onRemove={recordImages.remove}
           />
           {error ? <InlineMessage variant='error' message={error} /> : null}
         </View>

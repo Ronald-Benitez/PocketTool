@@ -19,9 +19,11 @@ import {
 } from '@/src/components/catalogs/categories';
 import type { Category, RecordType } from '@/src/interfaces/schema';
 import { useLanguage } from '@/src/lang/LanguageContext';
+import { useRecordImageAttachments } from '@/src/hooks/useRecordImageAttachments';
 import useRecordsStore from '@/src/stores/RecordsStore';
 import type { RecordPickerOption } from '@/src/components/records/RecordPicker';
 import { RecordPicker } from '@/src/components/records/RecordPicker';
+import { RecordImagesField } from '@/src/components/records/RecordImagesField';
 import {
   SavingSourceField,
   useSavingOptions,
@@ -73,6 +75,7 @@ export const ShoppingPurchaseForm = ({
   const savingOptions = useSavingOptions(visible);
 
   const [mode, setMode] = useState<ShoppingPurchaseMode>('create');
+  const recordImages = useRecordImageAttachments(list?.record_id ?? null);
   const [savingId, setSavingId] = useState<number | null>(null);
   const [amount, setAmount] = useState(0);
   const [date, setDate] = useState(() => Date.now());
@@ -193,7 +196,7 @@ export const ShoppingPurchaseForm = ({
     setBusy(true);
     setError(null);
     try {
-      await repository.registerPurchase(list.id, {
+      const recordId = await repository.registerPurchase(list.id, {
         mode,
         amountCents: amount,
         date,
@@ -205,6 +208,8 @@ export const ShoppingPurchaseForm = ({
         recordName: list.list_name,
         savingId,
       });
+      if (recordId != null) await recordImages.commit(recordId);
+      recordImages.reset();
       showToast({
         message: t('shopping.toast.purchaseRegistered'),
         type: 'success',
@@ -234,7 +239,10 @@ export const ShoppingPurchaseForm = ({
     <>
       <Modal
         visible={visible}
-        onClose={onClose}
+        onClose={() => {
+          recordImages.reset();
+          onClose();
+        }}
         title={t('shopping.record.title')}
         closeLabel={t('cancel')}
         scrollable
@@ -383,6 +391,13 @@ export const ShoppingPurchaseForm = ({
             </>
           ) : null}
 
+          <RecordImagesField
+            items={recordImages.items}
+            maxReached={recordImages.maxReached}
+            error={recordImages.error}
+            onAdd={recordImages.add}
+            onRemove={recordImages.remove}
+          />
           {error ? <InlineMessage variant='error' message={error} /> : null}
         </Stack>
       </Modal>

@@ -623,7 +623,9 @@ export const useSavingsRepository = () => {
     }
   };
 
-  const addMovement = async (input: SavingMovementInput): Promise<number> => {
+  const addMovement = async (
+    input: SavingMovementInput
+  ): Promise<{ movementId: number; recordId: number | null }> => {
     try {
       const { id: _id, record, ...values } = input;
       const savingsId = values.savings_id;
@@ -681,7 +683,7 @@ export const useSavingsRepository = () => {
           recordId
         );
         await syncSavingTotals(txn, savingsId);
-        return movementId;
+        return { movementId, recordId };
       });
     } catch (error) {
       throw mapDatabaseError(error, 'Could not save saving movement');

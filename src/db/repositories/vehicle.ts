@@ -439,7 +439,7 @@ export const useVehicleFuelRepository = () => {
             ? (await fuel.update(id, payload), id)
             : await fuel.insert(payload as Insertable<VehicleFuelEntry>);
         await unlinkEntry(txn, 'fuel_entry_id', entryId);
-        return entryId;
+        return { entryId, recordId: null };
       }
 
       const hasOdometer =
@@ -484,7 +484,7 @@ export const useVehicleFuelRepository = () => {
 
       if (finance.linkMode === 'none') {
         await unlinkEntry(txn, 'fuel_entry_id', entryId);
-        return entryId;
+        return { entryId, recordId: null };
       }
 
       if (finance.linkMode === 'link') {
@@ -494,7 +494,7 @@ export const useVehicleFuelRepository = () => {
           recordId: finance.recordId,
           fuelEntryId: entryId,
         });
-        return entryId;
+        return { entryId, recordId: finance.recordId };
       }
 
       const existingLink = (await new ORM(txn, 'VehicleExpenseLinks')
@@ -524,7 +524,7 @@ export const useVehicleFuelRepository = () => {
         recordId,
         fuelEntryId: entryId,
       });
-      return entryId;
+      return { entryId, recordId };
     });
   };
 
@@ -535,6 +535,7 @@ export const useVehicleFuelRepository = () => {
       await links.deleteWhere('fuel_entry_id', id);
       await new ORM(txn, 'VehicleFuelEntries').delete(id);
       if (deleteRecord && link?.record_id) {
+        await new ORM(txn, 'RecordImages').deleteWhere('record_id', link.record_id);
         await new ORM(txn, 'Records').delete(link.record_id);
       }
     });
@@ -625,6 +626,7 @@ export const useVehicleMaintenanceRepository = () => {
           ? (await maintenance.update(id, payload), id)
           : await maintenance.insert(payload as Insertable<VehicleMaintenanceEntry>);
       const saved = (await maintenance.getById(entryId)) as VehicleMaintenanceEntry;
+      let savedRecordId: number | null = null;
 
       if (itemsInput) {
         const items = new ORM(txn, 'VehicleMaintenanceItems');
@@ -643,6 +645,7 @@ export const useVehicleMaintenanceRepository = () => {
         await unlinkEntry(txn, 'maintenance_id', entryId);
       } else if (finance.linkMode === 'link') {
         if (!finance.recordId) throw new Error('RECORD_REQUIRED');
+        savedRecordId = finance.recordId;
         await replaceLink({
           db: txn,
           recordId: finance.recordId,
@@ -682,6 +685,7 @@ export const useVehicleMaintenanceRepository = () => {
           recordId,
           maintenanceId: entryId,
         });
+        savedRecordId = recordId;
         if (finance.savingId) {
           await new ORM(txn, 'Records').update(recordId, {
             saving_id: finance.savingId,
@@ -721,7 +725,7 @@ export const useVehicleMaintenanceRepository = () => {
         }
       }
 
-      return entryId;
+      return { entryId, recordId: savedRecordId };
     });
   };
 
@@ -734,6 +738,7 @@ export const useVehicleMaintenanceRepository = () => {
       await new ORM(txn, 'VehicleMaintenance').delete(id);
       if (deleteRecord && link?.record_id) {
         await removeSavingMovementsForRecord(txn, link.record_id);
+        await new ORM(txn, 'RecordImages').deleteWhere('record_id', link.record_id);
         await new ORM(txn, 'Records').delete(link.record_id);
       }
     });
