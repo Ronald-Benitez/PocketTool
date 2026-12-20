@@ -151,6 +151,29 @@ export const AI_BLOCK_SHAPES: Record<AiBlockId, Record<string, unknown>> = {
         isFullTank: true,
       },
     ],
+    vehicleMaintenance: [
+      {
+        ref: 'VehicleMaintenance:<id>',
+        vehicleRef: 'Vehicles:<id>',
+        date: '<YYYY-MM-DD>',
+        serviceType: '<oil_change|tires|brakes|battery|filter|inspection|repair|other>',
+        title: '<description>',
+        cost: '<amount>',
+        vendor: '<vendor>',
+        notes: '<notes>',
+      },
+    ],
+    vehicleMaintenanceItems: [
+      {
+        ref: 'VehicleMaintenanceItems:<id>',
+        maintenanceRef: 'VehicleMaintenance:<id>',
+        name: '<part>',
+        notes: '<size, brand, details>',
+        quantity: 1,
+        unit: '<unit>',
+        cost: '<amount>',
+      },
+    ],
   },
   bags: {
     bags: [

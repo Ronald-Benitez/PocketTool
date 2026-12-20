@@ -275,8 +275,10 @@ const TEMPLATE_ROWS: Record<string, AiDataRow> = {
   vehicleMaintenanceItems: {
     ref: 'VehicleMaintenanceItems:1',
     maintenanceRef: 'VehicleMaintenance:1',
-    description: 'Oil',
-    amountCents: '45.00',
+    name: 'Oil',
+    quantity: 4,
+    unit: 'quarts',
+    cost: '45.00',
   },
   vehicleReminders: {
     ref: 'VehicleReminders:1',
