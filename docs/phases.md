@@ -1,12 +1,10 @@
 # Plan de fases
 
-**Cuándo leer:** al consultar el estado vigente, la fase activa o el resumen
-histórico de PocketTool.
-**Resumen:** estado de las fases, fase activa y enlaces al detalle histórico y a
-la arquitectura. Las reglas no viven aquí.
+**Cuándo leer:** al consultar el estado vigente o la fase activa de PocketTool.
+**Resumen:** estado de las fases, fase activa y enlaces al detalle histórico.
 **Secciones:** Estado · Fase activa · Histórico · Decisiones.
 
-**Última actualización:** 2026-12-18
+**Última actualización:** 2026-12-20
 
 ## Estado
 
@@ -52,20 +50,25 @@ la arquitectura. Las reglas no viven aquí.
 | Fase 34 — Estabilidad de arranque | ✅ Finalizada | 2026-12-09 |
 | Fase 35 — Revisión de notificaciones, evolución y vehículo | ✅ Finalizada | 2026-12-15 |
 | Fase 36 — Iconos de categoría y rediseño de registros | ✅ Finalizada | 2026-12-18 |
+| Fase 37 — Imágenes adjuntas a registros | ✅ Finalizada | 2026-12-20 |
 
 ## Fase activa
 
 No hay fase activa.
 
-## Resultado Fase 36
+## Resultado Fase 37
 
-- Categorías con icono preset, emoji o imagen y color; se muestran en catálogo,
-  selectores, filas, resumen, evolución, mapa de calor y eje X del top.
-- Fila de registros A (punto + etiqueta) sin bordes de color; backup ZIP con
-  imágenes; unique parcial de `category_name`; esquema v34.
-- Verificación: typecheck, `test:db`, 687 tests, lint, `docs:audit`, BoardLab
-  validate/audit y APK vc107 probado en el teléfono.
-- Detalle: [`legacy/fase-36-iconos-categorias.md`](legacy/fase-36-iconos-categorias.md).
+- Imágenes por registro en `record_images`/`record-images/`, con
+  recorte al agregar, confirmación al quitar guardadas y visor con zoom, doble
+  toque y paneo.
+- Adjuntos en `AddItem` y en combustible, mantenimiento, compra, ahorro y
+  financiamiento, con las imágenes del registro al editar.
+- Ajuste **Calidad de imágenes**, backup ZIP con imágenes y esquema v35
+  (`0035`); detalle de mantenimiento de solo lectura y partes del
+  mantenimiento en el prompt de IA.
+- Verificación: typecheck, `test:db`, 696 tests, lint, `docs:audit` y BoardLab;
+  QA manual validado; paridad omitida (dispositivo ocupado).
+- Detalle: [`legacy/fase-37-imagenes-registros.md`](legacy/fase-37-imagenes-registros.md).
 
 Commits de la fase: ffbb8f7 · abcc00a · 9ded272 · a62c799 · efb4bab · 30ad6f6 · 4795e33 · 4dfa04d.
 

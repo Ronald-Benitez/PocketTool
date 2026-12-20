@@ -62,6 +62,7 @@ El inventario completo de tablas, columnas, índices y relaciones está en
 | --- | --- |
 | `Groups` | `year`/`month` son el mes ancla (`month` 0-based); `period_start`/`period_end` guardan el periodo local inclusivo y `period_mode` su regla. |
 | `Records` | `amount` es el monto propio; `shared_amount_cents` es el snapshot compartido y `saving_id` indica pago con ahorro. `paid_by_person_id`/`paid_scope` distinguen pagador y alcance. |
+| `RecordImages` | Imágenes adjuntas a un registro (0–10): solo `file_name`; el archivo vive en `record-images/` y el nombre es único entre filas activas. FK `record_id` con borrado en cascada. |
 | `PaidCredits` | Pagos de créditos imputados a un grupo y método. |
 | `Financings` | Compras a plazo y préstamos con tasa, plazo y estado inicial. |
 | `SharedExpenseParticipants` | Participantes de fijos, financiamientos, ahorros y compras (`owner_type = 'record'`); `share_mode` distingue `percent`/`amount`. |
@@ -86,7 +87,7 @@ y se documentan por tabla en [`schema.md`](schema.md).
 
 ## Migraciones
 
-El historial completo (0001–0034) vive en `src/db/migrations/` y en
+El historial completo (0001–0035) vive en `src/db/migrations/` y en
 [`legacy/fase-01-31-migraciones.md`](legacy/fase-01-31-migraciones.md). La migración
 `0030` normaliza unidades antiguas de Compras (`u` → `unit`); la `0031` crea
 `bags` y `bag_items` para las bolsas de valores copiados; la `0032` crea
@@ -94,7 +95,8 @@ El historial completo (0001–0034) vive en `src/db/migrations/` y en
 `Categories` y mueve el emoji inicial del nombre a `icon_value`; la `0034`
 reemplaza el UNIQUE inline de `categories.category_name` por un índice único
 parcial (`WHERE deleted_at IS NULL`) para que las filas con soft delete no
-reserven su nombre.
+reserven su nombre; la `0035` crea `record_images` para las imágenes adjuntas a
+los registros.
 
 Reglas: transacción en la misma conexión al arrancar (una exclusiva en otra
 conexión puede dar `database is locked` con WAL), registro tras el commit y
@@ -122,6 +124,9 @@ El export es un dump SQL con cabecera opcional:
   actuales, usa transacción exclusiva y restaura FKs.
 - El backup previo se guarda en el almacenamiento de documentos de la app (no en
   caché) y queda disponible con “Restaurar respaldo previo”.
+- El `.zip` incluye `backup.sql`, `category-icons/` y `record-images/` (las
+  imágenes de registros activos). Límites de importación: 2000 entradas y 64 MB
+  sin comprimir; al exportar se eliminan los archivos de imagen sin fila activa.
 - Tras importar se ejecuta la reparación de `SavingsHistory` aunque el dump ya
   declare una versión de esquema reciente.
 - Al importar, la versión se reconcilia con la tabla `migrations` del dump y se

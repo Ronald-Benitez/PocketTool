@@ -56,6 +56,7 @@ por parte.
 | 34 | [`fase-34-arranque.md`](fase-34-arranque.md) | Estabilidad de arranque: `SafeAreaProvider`, splash, SQLite y parche de Expo Router. |
 | 35 | [`fase-35-revision-notificaciones-evolucion-vehiculo.md`](fase-35-revision-notificaciones-evolucion-vehiculo.md) | Recordatorios con scroll y filtros, evolución con transferencias/neto/memoria y constructor de vehículo. |
 | 36 | [`fase-36-iconos-categorias.md`](fase-36-iconos-categorias.md) | Iconos de categoría (preset/emoji/imagen) con color, fila de registros A, backup ZIP y unique parcial. |
+| 37 | [`fase-37-imagenes-registros.md`](fase-37-imagenes-registros.md) | Imágenes adjuntas a registros (0–10) en todos los flujos, recorte, visor con zoom/paneo, calidad configurable, backup y detalle de mantenimiento. |
 
 Fase 24 (escaneo de facturas) está en espera y su plan vive en
 [`../plans/fase-24-escaneo-facturas-plan.md`](../plans/fase-24-escaneo-facturas-plan.md).
