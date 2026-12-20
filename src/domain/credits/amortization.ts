@@ -171,6 +171,28 @@ export const cardUtilization = ({
   };
 };
 
+/**
+ * Credit consumed by a card: the whole outstanding balance (previous
+ * statement plus the current billing period, minus every payment already
+ * registered) and the pending 0% installment plans. Payments are applied to
+ * the oldest charges first, so an overpayment also reduces the current period.
+ */
+export const cardOutstandingCents = ({
+  previousCents,
+  currentCents,
+  paymentsCents,
+  installmentsCents = 0,
+}: {
+  previousCents: number;
+  currentCents: number;
+  paymentsCents: number;
+  installmentsCents?: number;
+}): number => {
+  const charges = Math.max(0, previousCents) + Math.max(0, currentCents);
+  const paid = Math.max(0, paymentsCents);
+  return Math.max(0, charges - paid) + Math.max(0, installmentsCents);
+};
+
 export const paymentDifferenceToFees = ({
   expectedCents,
   paidCents,

@@ -1,6 +1,7 @@
 import {
   buildSchedule,
   calculatePaymentCents,
+  cardOutstandingCents,
   cardUtilization,
   monthsToAmortize,
   paymentDifferenceToFees,
@@ -94,5 +95,45 @@ describe('credit amortization', () => {
     });
     expect(sharedAmount({ amountCents: 10000, sharedPercent: 50 })).toBe(5000);
     expect(paymentDifferenceToFees({ expectedCents: 10000, paidCents: 11500 })).toBe(1500);
+  });
+
+  it('counts the current billing period in the outstanding balance', () => {
+    // Previous statement 100, current period 40, payments 30, installments 10.
+    expect(
+      cardOutstandingCents({
+        previousCents: 100000,
+        currentCents: 40000,
+        paymentsCents: 30000,
+        installmentsCents: 10000,
+      })
+    ).toBe(120000);
+  });
+
+  it('applies an overpayment to the current period', () => {
+    expect(
+      cardOutstandingCents({
+        previousCents: 100000,
+        currentCents: 40000,
+        paymentsCents: 120000,
+      })
+    ).toBe(20000);
+    expect(
+      cardOutstandingCents({
+        previousCents: 100000,
+        currentCents: 40000,
+        paymentsCents: 500000,
+      })
+    ).toBe(0);
+  });
+
+  it('never returns a negative balance and ignores negative inputs', () => {
+    expect(
+      cardOutstandingCents({
+        previousCents: 5000,
+        currentCents: -1000,
+        paymentsCents: -5000,
+        installmentsCents: -200,
+      })
+    ).toBe(5000);
   });
 });

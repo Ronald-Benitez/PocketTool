@@ -4,18 +4,25 @@ import { View } from 'react-native';
 import { useLanguage } from '@/src/lang/LanguageContext';
 import { useCreditStore, type Credit } from '@/src/stores/CreditsStore';
 import { useDataStore } from '@/src/stores';
+import useRecordsStore from '@/src/stores/RecordsStore';
 import {
   useFinancingsRepository,
   usePaymentMethods,
+  useRecords,
 } from '@/src/db';
 import { mapDatabaseError } from '@/src/db/errors';
 import { PaymentMethodVisual } from '@/src/components/payments/PaymentMethodVisual';
 import { SummaryModeToggle } from '@/src/components/summaries/SummaryModeToggle';
-import { cardUtilization } from '@/src/domain/credits/amortization';
+import {
+  cardOutstandingCents,
+  cardUtilization,
+} from '@/src/domain/credits/amortization';
+import { isMonthlyCashRecord } from '@/src/domain/summaries/monthly';
 import { resolveNextMonthlyDay } from '@/src/domain/shared/recurrence';
 import { useSummaryMode } from '@/src/hooks/useSummaryMode';
 import useDate from '@/src/hooks/useDate';
 import { formatMoneyWithSymbol } from '@/src/utils';
+import type { RecordWithRelations } from '@/src/interfaces/schema';
 import { SectionCard } from '@/src/ui/data-display/SectionCard';
 import { StatTile } from '@/src/ui/data-display/StatTile';
 import { MoneySourceProvider } from '@/src/ui/money';
@@ -32,16 +39,76 @@ const Index = () => {
     const { t } = useLanguage();
     const { showToast } = useToast();
     const { credits } = useCreditStore();
+    const { group } = useRecordsStore();
+    const { fetchRecords } = useRecords();
     const { setFinancings, setPaymentMethods } = useDataStore();
     const financingsRepository = useFinancingsRepository();
     const paymentMethodsRepository = usePaymentMethods();
     const { getStringDate } = useDate();
     const { mode } = useSummaryMode();
     const [now, setNow] = useState(0);
+    const [groupRecords, setGroupRecords] = useState<RecordWithRelations[]>([]);
 
     useEffect(() => {
         setNow(Date.now());
     }, []);
+
+    useEffect(() => {
+        let active = true;
+        if (!group?.id) {
+            setGroupRecords([]);
+            return;
+        }
+        fetchRecords(group.id)
+            .then((rows) => {
+                if (active) setGroupRecords(rows ?? []);
+            })
+            .catch((cause) => {
+                if (__DEV__) console.warn('[credits] group records load failed', cause);
+                if (active) setGroupRecords([]);
+            });
+        return () => {
+            active = false;
+        };
+        // The repository object is recreated every render; the group is the input.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [group?.id]);
+
+    /**
+     * Amount of the active group charged to each payment method, with the same
+     * rules used for the billing period totals (monthly cash records, no third
+     * party payer) split by own/shared so it follows the summary mode.
+     */
+    const groupAmountByMethod = useMemo(() => {
+        const map = new Map<number, { own: number; shared: number; combined: number }>();
+        for (const record of groupRecords) {
+            if (!isMonthlyCashRecord(record)) continue;
+            if (record.paid_by_person_id != null) continue;
+            const methodId = record.payment_method_id;
+            if (methodId == null) continue;
+            const own = record.own_amount_cents ?? record.amount ?? 0;
+            const shared =
+                record.paid_scope === 'own' ? 0 : (record.shared_amount_cents ?? 0);
+            const entry = map.get(methodId) ?? { own: 0, shared: 0, combined: 0 };
+            entry.own += own;
+            entry.shared += shared;
+            entry.combined += own + shared;
+            map.set(methodId, entry);
+        }
+        return map;
+    }, [groupRecords]);
+
+    const amountForMode = (
+        entry?: { own: number; shared: number; combined: number }
+    ) => {
+        if (!entry) return 0;
+        if (mode === 'total' || mode === 'paid') return entry.combined;
+        if (mode === 'shared') return entry.shared;
+        return entry.own;
+    };
+
+    const groupCurrentAmount = (credit: Credit) =>
+        amountForMode(credit.id != null ? groupAmountByMethod.get(credit.id) : undefined);
 
     const currentAmount = (credit: Credit) =>
         mode === 'total' || mode === 'paid'
@@ -68,13 +135,20 @@ const Index = () => {
             (credits ?? []).map((credit) => {
                 const amountPaid = credit.totalCurrentPayments ?? 0;
                 const previousBalance = previousAmount(credit);
+                const currentBalance = currentAmount(credit);
                 const pendingCents = previousBalance - amountPaid;
                 const cardPendingCents = Math.max(0, pendingCents);
                 const installmentsPendingCents = Math.max(
                     0,
                     credit.installmentsPendingCents || 0
                 );
-                const usedCents = cardPendingCents + installmentsPendingCents;
+                const usedCents = cardOutstandingCents({
+                    previousCents: previousBalance,
+                    currentCents: currentBalance,
+                    paymentsCents: amountPaid,
+                    installmentsCents: installmentsPendingCents,
+                });
+                const groupCurrentCents = groupCurrentAmount(credit);
                 const utilization = cardUtilization({
                     limitCents: credit.credit_limit ?? 0,
                     usedCents,
@@ -83,13 +157,15 @@ const Index = () => {
                     credit,
                     amountPaid,
                     previousBalance,
+                    currentBalance,
                     cardPendingCents,
                     installmentsPendingCents,
+                    groupCurrentCents,
                     usedCents,
                     utilization,
                 };
             }),
-        [credits, mode]
+        [credits, mode, groupAmountByMethod]
     );
 
     const limitedMetrics = cardMetrics.filter(
@@ -111,6 +187,10 @@ const Index = () => {
         hasTotalLimit && totalLimit > 0
             ? Math.min(100, (totalUsed / totalLimit) * 100)
             : 0;
+    const totalGroupCurrent = cardMetrics.reduce(
+        (total, item) => total + item.groupCurrentCents,
+        0
+    );
 
     useEffect(() => {
         let active = true;
@@ -239,6 +319,15 @@ const Index = () => {
                                 style={{ flex: 1 }}
                             />
                         </Row>
+                        <Row gap='md'>
+                            <StatTile
+                                label={t('credits.currentGroup')}
+                                cents={totalGroupCurrent}
+                                size='sm'
+                                valueColor={colors.text}
+                                style={{ flex: 1 }}
+                            />
+                        </Row>
                     </Stack>
                 </SectionCard>
                 </MoneySourceProvider>
@@ -253,6 +342,7 @@ const Index = () => {
                             previousBalance,
                             cardPendingCents,
                             installmentsPendingCents,
+                            groupCurrentCents,
                             usedCents,
                             utilization,
                         }) => {
@@ -261,6 +351,7 @@ const Index = () => {
                                 `${t('credits.previous')}: ${formatMoneyWithSymbol(previousBalance)}`,
                                 `${t('credits.paid')}: ${formatMoneyWithSymbol(amountPaid)}`,
                                 `${t('credits.installmentsPending')}: ${formatMoneyWithSymbol(installmentsPendingCents)}`,
+                                `${t('credits.currentGroup')}: ${formatMoneyWithSymbol(groupCurrentCents)}`,
                                 `${t('credits.totalUsed')}: ${formatMoneyWithSymbol(usedCents)}`,
                                 `${t('credits.limit')}: ${
                                     hasLimit
@@ -336,6 +427,8 @@ const Index = () => {
                                             valueColor={colors.text}
                                             style={{ flex: 1 }}
                                         />
+                                    </Row>
+                                    <Row gap='md' style={{ marginTop: 8 }}>
                                         <StatTile
                                             label={t('credits.available')}
                                             cents={
@@ -348,6 +441,13 @@ const Index = () => {
                                                     ? undefined
                                                     : t('credits.noLimit')
                                             }
+                                            size='sm'
+                                            valueColor={colors.text}
+                                            style={{ flex: 1 }}
+                                        />
+                                        <StatTile
+                                            label={t('credits.currentGroup')}
+                                            cents={groupCurrentCents}
                                             size='sm'
                                             valueColor={colors.text}
                                             style={{ flex: 1 }}

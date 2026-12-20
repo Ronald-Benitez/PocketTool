@@ -110,6 +110,7 @@ export const summariesEn = {
         "totalUsed": "Credit in use",
         "totalLimit": "Total credit limit",
         "totalAvailable": "Total available credit",
+        "currentGroup": "Current group",
         "noLimit": "No limit",
         "notAvailable": "N/A"
     },
@@ -398,6 +399,7 @@ export const summariesEs: MessageShape<typeof summariesEn> = {
         "totalUsed": "Crédito en uso",
         "totalLimit": "Límite total",
         "totalAvailable": "Crédito disponible total",
+        "currentGroup": "Grupo actual",
         "noLimit": "Sin límite",
         "notAvailable": "N/A"
     },
