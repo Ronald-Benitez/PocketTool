@@ -5,7 +5,7 @@
   "page": "main",
   "size": {
     "w": 411,
-    "h": 1430
+    "h": 1502
   },
   "root": {
     "id": "root",
@@ -14,7 +14,7 @@
     "x": 0,
     "y": 0,
     "w": 411,
-    "h": 1430,
+    "h": 1502,
     "style": {
       "fill": "c-ffffff"
     },
@@ -321,7 +321,7 @@
         "x": 16,
         "y": 156,
         "w": 379,
-        "h": 300,
+        "h": 364,
         "type": "frame",
         "style": {
           "fill": "c-ffffff",
@@ -626,6 +626,51 @@
                 }
               }
             ]
+          },
+          {
+            "id": "cred.tile.Grupo actual",
+            "name": "Grupo actual",
+            "type": "frame",
+            "x": 16,
+            "y": 292,
+            "w": 346,
+            "h": 64,
+            "style": {
+              "fill": "c-f3f4f6",
+              "radius": 8
+            },
+            "children": [
+              {
+                "id": "cred.group.label",
+                "name": "Grupo actual",
+                "x": 12,
+                "y": 10,
+                "w": 160,
+                "h": 19,
+                "type": "text",
+                "text": "Grupo actual",
+                "style": {
+                  "color": "c-6b7280",
+                  "font": "f-roboto-13-600",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "cred.group.value",
+                "name": "$0.00",
+                "x": 12,
+                "y": 30,
+                "w": 120,
+                "h": 28,
+                "type": "text",
+                "text": "$0.00",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-22-700",
+                  "align": "left"
+                }
+              }
+            ]
           }
         ]
       },
@@ -633,7 +678,7 @@
         "id": "n38",
         "name": "cc.card.Visa",
         "x": 16,
-        "y": 472,
+        "y": 544,
         "w": 379,
         "h": 450,
         "type": "frame",
@@ -887,6 +932,36 @@
               "font": "f-roboto-14-400",
               "align": "left"
             }
+          },
+          {
+            "id": "cc.group.label.visa",
+            "name": "Grupo actual",
+            "x": 256,
+            "y": 392,
+            "w": 110,
+            "h": 18,
+            "type": "text",
+            "text": "Grupo actual",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-13-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "cc.group.value.visa",
+            "name": "$0.00",
+            "x": 256,
+            "y": 410,
+            "w": 110,
+            "h": 28,
+            "type": "text",
+            "text": "$0.00",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-22-700",
+              "align": "left"
+            }
           }
         ]
       },
@@ -894,7 +969,7 @@
         "id": "n54",
         "name": "Crédito disponible",
         "x": 272,
-        "y": 804,
+        "y": 876,
         "w": 132,
         "h": 19,
         "type": "text",
@@ -909,7 +984,7 @@
         "id": "n57",
         "name": "cc.card.MasterCard",
         "x": 16,
-        "y": 938,
+        "y": 1010,
         "w": 379,
         "h": 450,
         "type": "frame",
@@ -1163,6 +1238,36 @@
               "font": "f-roboto-14-400",
               "align": "left"
             }
+          },
+          {
+            "id": "cc.group.label.mc",
+            "name": "Grupo actual",
+            "x": 256,
+            "y": 392,
+            "w": 110,
+            "h": 18,
+            "type": "text",
+            "text": "Grupo actual",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-13-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "cc.group.value.mc",
+            "name": "$0.00",
+            "x": 256,
+            "y": 410,
+            "w": 110,
+            "h": 28,
+            "type": "text",
+            "text": "$0.00",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-22-700",
+              "align": "left"
+            }
           }
         ]
       },
@@ -1170,7 +1275,7 @@
         "id": "n73",
         "name": "Crédito disponible",
         "x": 272,
-        "y": 1270,
+        "y": 1342,
         "w": 132,
         "h": 19,
         "type": "text",
@@ -1215,5 +1320,5 @@
       "to": "12c-grupo"
     }
   ],
-  "rev": 3
+  "rev": 4
 }

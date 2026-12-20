@@ -3,7 +3,7 @@
 - Schema: 2
 - Temas: light, dark (por defecto light)
 - Tableros: 157
-- Nodos: 6982
+- Nodos: 6989
 - Interacciones: 1402
 
 ## Principal (main)
@@ -68,7 +68,7 @@
 | 16c · Por categoría | `16c-por-categoria` | 411×1100 | 76 | 11 | 4 |
 | 16d · Por tipo de pago | `16d-por-tipo-de-pago` | 411×716 | 52 | 11 | 4 |
 | 16e · Evolución | `16e-evolucion` | 411×2120 | 217 | 9 | 8 |
-| 17 · Créditos | `17-creditos` | 411×1430 | 80 | 5 | 3 |
+| 17 · Créditos | `17-creditos` | 411×1502 | 87 | 5 | 4 |
 | 18 · Ahorros | `18-ahorros` | 411×1800 | 114 | 9 | 3 |
 | 18b · Movimiento | `18b-movimiento` | 340×608 | 29 | 6 | 4 |
 | 18c · Ahorro | `18c-ahorro` | 360×740 | 37 | 5 | 3 |

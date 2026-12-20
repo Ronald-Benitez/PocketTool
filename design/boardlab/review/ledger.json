@@ -1187,7 +1187,7 @@
           "fixedAt": "2026-12-14"
         }
       ],
-      "notes": "Periodo/fechas actualizados a Diciembre 2026; auditoria 0."
+      "notes": "Periodo/fechas actualizados a Diciembre 2026; auditoria 0. El disponible resta el saldo pendiente completo (corte anterior + periodo actual - pagos); tile Grupo actual en resumen y por tarjeta, sin tocar fechas de corte/pago."
     },
     "18-ahorros": {
       "title": "18 · Ahorros",
