@@ -24,6 +24,22 @@ export const recordsEn = {
         "groupRequired": "Select a group.",
         "typeIndicator": "Record type",
         "paymentIndicator": "Payment method",
+        "images": {
+            "title": "Images",
+            "add": "Add image",
+            "addTitle": "Add image",
+            "takePhoto": "Take photo",
+            "chooseGallery": "Choose from gallery",
+            "preview": "Preview image",
+            "remove": "Remove image",
+            "close": "Close viewer",
+            "permission": "Allow camera and photo access to attach images.",
+            "loadFailed": "The saved images could not be loaded.",
+            "saveFailed": "The record was saved, but some images could not. Try again.",
+            "gestureHint": "Pinch to zoom · drag to move · double tap to toggle",
+            "removeTitle": "Remove image?",
+            "removeMessage": "The image is removed from this record when you save. The backup will no longer include it."
+        },
         "error": {
             "emptyFields": "Please enter all fields and select the necessary options."
         }
@@ -138,6 +154,22 @@ export const recordsEs: MessageShape<typeof recordsEn> = {
         "groupRequired": "Selecciona un grupo.",
         "typeIndicator": "Tipo de registro",
         "paymentIndicator": "Método de pago",
+        "images": {
+            "title": "Imágenes",
+            "add": "Agregar imagen",
+            "addTitle": "Agregar imagen",
+            "takePhoto": "Tomar foto",
+            "chooseGallery": "Elegir de la galería",
+            "preview": "Ver imagen",
+            "remove": "Quitar imagen",
+            "close": "Cerrar visor",
+            "permission": "Permite el acceso a la cámara y a las fotos para adjuntar imágenes.",
+            "loadFailed": "No se pudieron cargar las imágenes guardadas.",
+            "saveFailed": "El registro se guardó, pero algunas imágenes no. Intenta de nuevo.",
+            "gestureHint": "Pellizca para acercar · arrastra para mover · doble toque para alternar",
+            "removeTitle": "¿Quitar la imagen?",
+            "removeMessage": "La imagen se quita de este registro al guardar. El backup ya no la incluirá."
+        },
         "error": {
             "emptyFields": "Por favor, ingresa todos los campos y selecciona las opciones necesarias."
         }

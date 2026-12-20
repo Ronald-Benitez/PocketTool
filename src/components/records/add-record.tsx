@@ -38,6 +38,7 @@ import { computeRecordShares } from "@/src/domain/shared/split";
 import { hasCreditCardSavingConflict } from "@/src/domain/credits/cards";
 import { groupPeriodFromRow } from "@/src/domain/groups/period";
 import { useConfigs } from "@/src/hooks/useConfigs";
+import { useRecordImageAttachments } from "@/src/hooks/useRecordImageAttachments";
 import {
     useRecordDefaults,
     type RecordDefaultValues,
@@ -49,6 +50,7 @@ import {
     indexCategories,
 } from "@/src/components/catalogs/categories";
 import { RecordSourceCard } from "./RecordSourceCard";
+import { RecordImagesField } from "./RecordImagesField";
 import { Button } from "@/src/ui/actions/Button";
 import { LinkButton } from "@/src/ui/actions/LinkButton";
 import { ColoredSelectOption } from "@/src/ui/forms/ColoredSelectOption";
@@ -113,6 +115,7 @@ const AddItem = ({ item, children, open, onClose, onSaved, initialValues }: AddI
     const [categories, setCategories] = useState<Category[]>([])
     const [savings, setSavings] = useState<Saving[]>([])
     const [savingId, setSavingId] = useState<number | null>(null)
+    const recordImages = useRecordImageAttachments(item?.id ?? null)
     const savingsRepository = useSavings()
     const groupsRepository = useGroups()
     const peopleRepository = usePeopleRepository()
@@ -388,6 +391,7 @@ const AddItem = ({ item, children, open, onClose, onSaved, initialValues }: AddI
     const closeModal = () => {
         setVisible(false)
         setMissingFields([])
+        recordImages.reset()
         onClose?.()
     }
 
@@ -610,7 +614,7 @@ const AddItem = ({ item, children, open, onClose, onSaved, initialValues }: AddI
                 saving_id: savingId ?? item?.saving_id ?? null,
             }
 
-            await saveRecord({
+            const savedRecordId = await saveRecord({
                 record: newItem,
                 recordId: item?.id,
                 paidCredit,
@@ -621,6 +625,7 @@ const AddItem = ({ item, children, open, onClose, onSaved, initialValues }: AddI
                         ? undefined
                         : participants,
             })
+            await recordImages.commit(savedRecordId)
 
             if (smartDefaults) {
                 const values: Partial<RecordDefaultValues> = {}
@@ -1002,6 +1007,15 @@ const AddItem = ({ item, children, open, onClose, onSaved, initialValues }: AddI
                         <InlineMessage
                             variant='info'
                             message={t('item.fixedPendingDateHint')}
+                        />
+                    ) : null}
+                    {!compact ? (
+                        <RecordImagesField
+                            items={recordImages.items}
+                            maxReached={recordImages.maxReached}
+                            error={recordImages.error}
+                            onAdd={recordImages.add}
+                            onRemove={recordImages.remove}
                         />
                     ) : null}
                 </View>
