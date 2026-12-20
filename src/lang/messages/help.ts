@@ -513,7 +513,7 @@ export const helpEn = {
             },
             "how": {
                 "title": "How it works",
-                "body": "Payment methods can have a closing date, a payment date and a credit limit. Credit movements are organized by month and method, while active 0% installment purchases reduce available credit by their pending balance. If a card has no limit, available credit and utilization show No limit or N/A instead of 0."
+                "body": "Payment methods can have a closing date, a payment date and a credit limit. Credit movements are organized by month and method, while active 0% installment purchases reduce available credit by their pending balance. Available credit subtracts the whole outstanding balance: the previous statement plus the current billing period, minus every payment already registered, so current-period charges also reduce the limit; payments apply to the oldest charges first. The Current group tile adds, per card and overall, what the active group has charged to each card, without changing closing or payment dates. If a card has no limit, available credit and utilization show No limit or N/A instead of 0."
             },
             "steps": {
                 "title": "Step by step",
@@ -1500,7 +1500,7 @@ export const helpEs: MessageShape<typeof helpEn> = {
             },
             "how": {
                 "title": "Cómo funciona",
-                "body": "Los métodos de pago pueden tener fecha de corte, fecha de pago y límite de crédito. Los movimientos de crédito se organizan por mes y método, y las compras a plazo al 0% activas reducen el crédito disponible por su saldo pendiente. Si una tarjeta no tiene límite, el crédito disponible y la utilización muestran Sin límite o N/A en lugar de 0."
+                "body": "Los métodos de pago pueden tener fecha de corte, fecha de pago y límite de crédito. Los movimientos de crédito se organizan por mes y método, y las compras a plazo al 0% activas reducen el crédito disponible por su saldo pendiente. El crédito disponible resta el saldo pendiente completo: el corte anterior más el periodo de facturación actual, menos todos los pagos ya registrados, así que los cargos del periodo actual también reducen el límite; los pagos se aplican a los cargos más antiguos primero. El dato Grupo actual suma, por tarjeta y en general, lo que el grupo activo ha cargado a cada tarjeta, sin cambiar las fechas de corte ni de pago. Si una tarjeta no tiene límite, el crédito disponible y la utilización muestran Sin límite o N/A en lugar de 0."
             },
             "steps": {
                 "title": "Paso a paso",

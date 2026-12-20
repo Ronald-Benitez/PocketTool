@@ -4,7 +4,10 @@
 **Resumen:** reglas de negocio del dominio; la UI no calcula dinero.
 
 - `app/(credits)/index.tsx`: resumen de tarjetas, crédito en uso, disponible y
-  utilización; incluye compras a plazo al 0%.
+  utilización; incluye compras a plazo al 0%. El disponible resta el saldo
+  pendiente completo (`cardOutstandingCents`: corte anterior + periodo actual −
+  pagos, con piso en cero) y el tile “Grupo actual” suma por tarjeta y en
+  general lo cargado por el grupo activo, sin afectar corte ni pago.
 - `app/(fixeds)/FinancingsScreen.tsx`: deuda, cuota mensual, tasa media,
   financiamientos, pagos, refinanciamientos y simulaciones.
 - `src/domain/credits/amortization.ts`: cuota francesa, tasa cero, calendario,
