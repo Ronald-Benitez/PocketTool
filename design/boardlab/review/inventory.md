@@ -2,9 +2,9 @@
 
 - Schema: 2
 - Temas: light, dark (por defecto light)
-- Tableros: 153
-- Nodos: 6821
-- Interacciones: 1387
+- Tableros: 157
+- Nodos: 6982
+- Interacciones: 1402
 
 ## Principal (main)
 
@@ -29,20 +29,22 @@
 | 12 · Inicio | `12-inicio` | 411×1640 | 104 | 19 | 3 |
 | 12b · Inicio · Editar | `12b-inicio-editar` | 411×1200 | 81 | 8 | 3 |
 | 12c · Grupo | `12c-grupo` | 411×270 | 16 | 2 | 4 |
-| 12d · Nuevo registro | `12d-nuevo-registro` | 360×632 | 37 | 5 | 4 |
+| 12d · Nuevo registro | `12d-nuevo-registro` | 360×720 | 42 | 6 | 5 |
 | 12e · Reiniciar panel | `12e-reiniciar-panel` | 340×256 | 9 | 5 | 3 |
 | 12f · Info Saldo | `12f-info-saldo` | 320×170 | 3 | 1 | 2 |
 | 12g · Info Pendientes | `12g-info-pendientes` | 320×170 | 3 | 1 | 2 |
 | 12h · Info Presupuesto | `12h-info-presupuesto` | 320×170 | 3 | 1 | 2 |
 | 12i · Info Ahorros | `12i-info-ahorros` | 320×170 | 3 | 1 | 2 |
 | 12j · Info Movimientos | `12j-info-movimientos` | 320×170 | 3 | 1 | 2 |
+| 12m · Agregar imagen | `12m-agregar-imagen` | 360×260 | 13 | 3 | 1 |
+| 12n · Visor de imagen | `12n-visor-imagen` | 360×640 | 9 | 2 | 1 |
 | 13 · Registros | `13-registros` | 411×914 | 96 | 29 | 6 |
 | 13b · Métodos | `13b-metodos` | 411×800 | 58 | 12 | 4 |
 | 13c · Categorías | `13c-categorias` | 411×700 | 52 | 24 | 5 |
 | 13d · Tipos de pago | `13d-tipos-de-pago` | 411×508 | 34 | 12 | 4 |
 | 13e · Tipos de registro | `13e-tipos-de-registro` | 411×764 | 43 | 12 | 4 |
 | 13f · Filtros | `13f-filtros` | 360×800 | 43 | 5 | 3 |
-| 13g · Editar registro | `13g-editar-registro` | 360×720 | 42 | 5 | 4 |
+| 13g · Editar registro | `13g-editar-registro` | 360×820 | 54 | 8 | 5 |
 | 13h · Método | `13h-metodo` | 360×700 | 38 | 5 | 3 |
 | 13i · Categoría | `13i-categoria` | 340×1466 | 124 | 5 | 5 |
 | 13j · Tipo de pago | `13j-tipo-de-pago` | 340×360 | 24 | 5 | 2 |
@@ -68,12 +70,12 @@
 | 16e · Evolución | `16e-evolucion` | 411×2120 | 217 | 9 | 8 |
 | 17 · Créditos | `17-creditos` | 411×1430 | 80 | 5 | 3 |
 | 18 · Ahorros | `18-ahorros` | 411×1800 | 114 | 9 | 3 |
-| 18b · Movimiento | `18b-movimiento` | 340×520 | 24 | 5 | 3 |
+| 18b · Movimiento | `18b-movimiento` | 340×608 | 29 | 6 | 4 |
 | 18c · Ahorro | `18c-ahorro` | 360×740 | 37 | 5 | 3 |
 | 19 · Compras | `19-compras` | 411×800 | 64 | 22 | 3 |
 | 19b · Nueva lista | `19b-nueva-lista` | 340×256 | 12 | 5 | 2 |
 | 19c · Artículo | `19c-articulo` | 340×472 | 25 | 5 | 3 |
-| 19d · Compra | `19d-compra` | 360×880 | 41 | 5 | 3 |
+| 19d · Compra | `19d-compra` | 360×968 | 46 | 6 | 4 |
 | 19e · Escanear | `19e-escanear` | 340×300 | 11 | 5 | 2 |
 | 19f · Revisión | `19f-revision` | 360×880 | 44 | 7 | 3 |
 | 19g · Cerrar lista | `19g-cerrar-lista` | 340×256 | 9 | 5 | 2 |
@@ -90,11 +92,12 @@
 | 21b · Combustible | `21b-combustible` | 411×1100 | 70 | 16 | 4 |
 | 21c · Mantenimiento | `21c-mantenimiento` | 411×1000 | 49 | 17 | 3 |
 | 21d · Recordatorios | `21d-recordatorios` | 411×900 | 50 | 17 | 3 |
-| 21e · Carga de combustible | `21e-carga-de-combustible` | 340×860 | 37 | 1 | 2 |
-| 21f · Mantenimiento | `21f-mantenimiento` | 340×780 | 32 | 5 | 3 |
+| 21e · Carga de combustible | `21e-carga-de-combustible` | 340×860 | 42 | 2 | 3 |
+| 21f · Mantenimiento | `21f-mantenimiento` | 340×780 | 37 | 6 | 4 |
 | 21g · Recordatorio | `21g-recordatorio` | 340×640 | 25 | 5 | 3 |
 | 21h · Vehículo | `21h-vehiculo` | 340×820 | 33 | 5 | 2 |
 | 21i · Combustible · Comparación | `21i-comparacion-combustible` | 411×940 | 67 | 2 | 3 |
+| 21m · Detalle de mantenimiento | `21m-detalle-mantenimiento` | 360×860 | 38 | 2 | 1 |
 | 22 · Cierre | `22-cierre` | 411×1000 | 46 | 20 | 3 |
 | 22b · Cierre · Editor | `22b-cierre-editor` | 411×1900 | 79 | 11 | 3 |
 | 22c · Cierre · Línea | `22c-cierre-linea` | 340×760 | 29 | 5 | 2 |
@@ -113,6 +116,7 @@
 | 24b · Ajustes · Grupos | `24b-ajustes-grupos` | 411×720 | 43 | 11 | 3 |
 | 24c · Ajustes · Respaldo | `24c-ajustes-respaldo` | 411×600 | 35 | 11 | 3 |
 | 24d · Ajustes · Restaurar | `24d-ajustes-restaurar` | 380×320 | 9 | 5 | 2 |
+| 24e · Ajustes · Registros | `24e-ajustes-registros` | 411×1064 | 64 | 0 | 1 |
 | 25 · Bolsas | `25-bolsas` | 411×760 | 41 | 24 | 2 |
 | 25b · Bolsas · Vacía | `25b-bolsas-vacia` | 411×620 | 20 | 7 | 3 |
 | 25c · Bolsa | `25c-bolsa` | 411×740 | 42 | 14 | 2 |

@@ -1,0 +1,921 @@
+{
+  "schema": 2,
+  "id": "24e-ajustes-registros",
+  "title": "24e · Ajustes · Registros",
+  "page": "main",
+  "size": {
+    "w": 411,
+    "h": 1064
+  },
+  "root": {
+    "id": "root",
+    "name": "24e · Ajustes · Registros",
+    "type": "frame",
+    "x": 0,
+    "y": 0,
+    "w": 411,
+    "h": 1064,
+    "style": {
+      "fill": "c-ffffff"
+    },
+    "children": [
+      {
+        "id": "n1",
+        "name": "status.time",
+        "x": 18,
+        "y": 6,
+        "w": 34,
+        "h": 16,
+        "type": "text",
+        "text": "7:40",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-11-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n2",
+        "name": "signal_cellular_alt",
+        "type": "icon",
+        "x": 307,
+        "y": 5,
+        "w": 16,
+        "h": 16,
+        "style": {
+          "color": "c-1f2933"
+        }
+      },
+      {
+        "id": "n3",
+        "name": "wifi",
+        "type": "icon",
+        "x": 327,
+        "y": 5,
+        "w": 16,
+        "h": 16,
+        "style": {
+          "color": "c-1f2933"
+        }
+      },
+      {
+        "id": "n4",
+        "name": "battery_full",
+        "type": "icon",
+        "x": 347,
+        "y": 5,
+        "w": 16,
+        "h": 16,
+        "style": {
+          "color": "c-1f2933"
+        }
+      },
+      {
+        "id": "n5",
+        "name": "header.bg",
+        "x": 0,
+        "y": 24,
+        "w": 411,
+        "h": 56,
+        "type": "frame",
+        "style": {
+          "fill": "c-ffffff"
+        },
+        "children": [
+          {
+            "id": "n6",
+            "name": "menu",
+            "type": "icon",
+            "x": 16,
+            "y": 16,
+            "w": 24,
+            "h": 24,
+            "style": {
+              "color": "c-1f2933"
+            }
+          },
+          {
+            "id": "n7",
+            "name": "header.title",
+            "x": 60,
+            "y": 15,
+            "w": 150,
+            "h": 30,
+            "type": "text",
+            "text": "Configuraciones",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-20-700",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n9",
+            "name": "group.pill",
+            "x": 222,
+            "y": 16,
+            "w": 173,
+            "h": 40,
+            "type": "frame",
+            "style": {
+              "fill": "c-f9f9f9",
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 20
+            },
+            "children": [
+              {
+                "id": "n10",
+                "name": "folder",
+                "type": "icon",
+                "x": 10,
+                "y": 11,
+                "w": 18,
+                "h": 18,
+                "style": {
+                  "color": "c-45adbf"
+                }
+              },
+              {
+                "id": "n11",
+                "name": "group.name",
+                "x": 34,
+                "y": 5,
+                "w": 115,
+                "h": 16,
+                "type": "text",
+                "text": "Default Group",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-11-600",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "n12",
+                "name": "group.period",
+                "x": 34,
+                "y": 21,
+                "w": 115,
+                "h": 14,
+                "type": "text",
+                "text": "Diciembre 2026",
+                "style": {
+                  "color": "c-6b7280",
+                  "font": "f-roboto-9-400",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "n13",
+                "name": "expand_more",
+                "type": "icon",
+                "x": 151,
+                "y": 11,
+                "w": 16,
+                "h": 16,
+                "style": {
+                  "color": "c-6b7280"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "n8",
+        "name": "header.divider",
+        "x": 0,
+        "y": 80,
+        "w": 411,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "records.title",
+        "name": "Resúmenes y registros",
+        "x": 16,
+        "y": 96,
+        "w": 379,
+        "h": 28,
+        "type": "text",
+        "text": "Resúmenes y registros",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-20-700",
+          "align": "left"
+        }
+      },
+      {
+        "id": "records.card",
+        "name": "Resúmenes y registros",
+        "x": 16,
+        "y": 136,
+        "w": 379,
+        "h": 672,
+        "type": "frame",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 20
+        },
+        "children": [
+          {
+            "id": "records.sec.title",
+            "name": "Resúmenes y registros",
+            "x": 16,
+            "y": 20,
+            "w": 291,
+            "h": 24,
+            "type": "text",
+            "text": "Resúmenes y registros",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-17-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "records.sec.expand",
+            "name": "expand_less",
+            "type": "icon",
+            "x": 307,
+            "y": 22,
+            "w": 22,
+            "h": 22,
+            "style": {
+              "color": "c-6b7280"
+            }
+          },
+          {
+            "id": "records.sec.info",
+            "name": "info",
+            "type": "icon",
+            "x": 333,
+            "y": 22,
+            "w": 20,
+            "h": 20,
+            "style": {
+              "color": "c-6b7280"
+            }
+          },
+          {
+            "id": "records.div",
+            "name": "groups.div",
+            "x": 0,
+            "y": 64,
+            "w": 379,
+            "h": 1,
+            "type": "rect",
+            "style": {
+              "fill": "c-e5e7eb"
+            }
+          },
+          {
+            "id": "summaryTypes.label",
+            "name": "Tipos de registro del resumen",
+            "x": 16,
+            "y": 84,
+            "w": 240,
+            "h": 20,
+            "type": "text",
+            "text": "Tipos de registro del resumen",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-12-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "summaryTypes.field",
+            "name": "Income, Expense",
+            "x": 16,
+            "y": 108,
+            "w": 347,
+            "h": 44,
+            "type": "frame",
+            "style": {
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 10
+            },
+            "children": [
+              {
+                "id": "summaryTypes.value",
+                "name": "Income, Expense",
+                "x": 16,
+                "y": 11,
+                "w": 280,
+                "h": 20,
+                "type": "text",
+                "text": "Income, Expense",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-13-400",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "summaryTypes.chevron",
+                "name": "expand_more",
+                "type": "icon",
+                "x": 320,
+                "y": 11,
+                "w": 18,
+                "h": 18,
+                "style": {
+                  "color": "c-6b7280"
+                }
+              }
+            ]
+          },
+          {
+            "id": "creditExpenseType.label",
+            "name": "Tipo de gastos a crédito",
+            "x": 16,
+            "y": 164,
+            "w": 240,
+            "h": 20,
+            "type": "text",
+            "text": "Tipo de gastos a crédito",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-12-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "creditExpenseType.field",
+            "name": "Credit expenses",
+            "x": 16,
+            "y": 188,
+            "w": 347,
+            "h": 44,
+            "type": "frame",
+            "style": {
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 10
+            },
+            "children": [
+              {
+                "id": "creditExpenseType.value",
+                "name": "Credit expenses",
+                "x": 16,
+                "y": 11,
+                "w": 280,
+                "h": 20,
+                "type": "text",
+                "text": "Credit expenses",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-13-400",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "creditExpenseType.chevron",
+                "name": "expand_more",
+                "type": "icon",
+                "x": 320,
+                "y": 11,
+                "w": 18,
+                "h": 18,
+                "style": {
+                  "color": "c-6b7280"
+                }
+              }
+            ]
+          },
+          {
+            "id": "creditPaymentType.label",
+            "name": "Tipo de pagos a crédito",
+            "x": 16,
+            "y": 244,
+            "w": 240,
+            "h": 20,
+            "type": "text",
+            "text": "Tipo de pagos a crédito",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-12-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "creditPaymentType.field",
+            "name": "Payments",
+            "x": 16,
+            "y": 268,
+            "w": 347,
+            "h": 44,
+            "type": "frame",
+            "style": {
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 10
+            },
+            "children": [
+              {
+                "id": "creditPaymentType.value",
+                "name": "Payments",
+                "x": 16,
+                "y": 11,
+                "w": 280,
+                "h": 20,
+                "type": "text",
+                "text": "Payments",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-13-400",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "creditPaymentType.chevron",
+                "name": "expand_more",
+                "type": "icon",
+                "x": 320,
+                "y": 11,
+                "w": 18,
+                "h": 18,
+                "style": {
+                  "color": "c-6b7280"
+                }
+              }
+            ]
+          },
+          {
+            "id": "pendingCardDate.label",
+            "name": "Fecha de pagos pendientes de tarjeta",
+            "x": 16,
+            "y": 324,
+            "w": 240,
+            "h": 20,
+            "type": "text",
+            "text": "Fecha de pagos pendientes de tarjeta",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-12-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "pendingCardDate.info",
+            "name": "info",
+            "type": "icon",
+            "x": 264,
+            "y": 325,
+            "w": 16,
+            "h": 16,
+            "style": {
+              "color": "c-6b7280"
+            }
+          },
+          {
+            "id": "pendingCardDate.field",
+            "name": "Hoy",
+            "x": 16,
+            "y": 348,
+            "w": 347,
+            "h": 44,
+            "type": "frame",
+            "style": {
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 10
+            },
+            "children": [
+              {
+                "id": "pendingCardDate.value",
+                "name": "Hoy",
+                "x": 16,
+                "y": 11,
+                "w": 280,
+                "h": 20,
+                "type": "text",
+                "text": "Hoy",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-13-400",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "pendingCardDate.chevron",
+                "name": "expand_more",
+                "type": "icon",
+                "x": 320,
+                "y": 11,
+                "w": 18,
+                "h": 18,
+                "style": {
+                  "color": "c-6b7280"
+                }
+              }
+            ]
+          },
+          {
+            "id": "pendingFixedDate.label",
+            "name": "Fecha de gastos fijos pendientes",
+            "x": 16,
+            "y": 404,
+            "w": 240,
+            "h": 20,
+            "type": "text",
+            "text": "Fecha de gastos fijos pendientes",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-12-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "pendingFixedDate.info",
+            "name": "info",
+            "type": "icon",
+            "x": 264,
+            "y": 405,
+            "w": 16,
+            "h": 16,
+            "style": {
+              "color": "c-6b7280"
+            }
+          },
+          {
+            "id": "pendingFixedDate.field",
+            "name": "Próxima ocurrencia desde hoy",
+            "x": 16,
+            "y": 428,
+            "w": 347,
+            "h": 44,
+            "type": "frame",
+            "style": {
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 10
+            },
+            "children": [
+              {
+                "id": "pendingFixedDate.value",
+                "name": "Próxima ocurrencia desde hoy",
+                "x": 16,
+                "y": 11,
+                "w": 280,
+                "h": 20,
+                "type": "text",
+                "text": "Próxima ocurrencia desde hoy",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-13-400",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "pendingFixedDate.chevron",
+                "name": "expand_more",
+                "type": "icon",
+                "x": 320,
+                "y": 11,
+                "w": 18,
+                "h": 18,
+                "style": {
+                  "color": "c-6b7280"
+                }
+              }
+            ]
+          },
+          {
+            "id": "pendingFixedDedupe.label",
+            "name": "Detección de gastos fijos pagados",
+            "x": 16,
+            "y": 484,
+            "w": 240,
+            "h": 20,
+            "type": "text",
+            "text": "Detección de gastos fijos pagados",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-12-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "pendingFixedDedupe.info",
+            "name": "info",
+            "type": "icon",
+            "x": 264,
+            "y": 485,
+            "w": 16,
+            "h": 16,
+            "style": {
+              "color": "c-6b7280"
+            }
+          },
+          {
+            "id": "pendingFixedDedupe.field",
+            "name": "Por periodo (periodo del grupo)",
+            "x": 16,
+            "y": 508,
+            "w": 347,
+            "h": 44,
+            "type": "frame",
+            "style": {
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 10
+            },
+            "children": [
+              {
+                "id": "pendingFixedDedupe.value",
+                "name": "Por periodo (periodo del grupo)",
+                "x": 16,
+                "y": 11,
+                "w": 280,
+                "h": 20,
+                "type": "text",
+                "text": "Por periodo (periodo del grupo)",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-13-400",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "pendingFixedDedupe.chevron",
+                "name": "expand_more",
+                "type": "icon",
+                "x": 320,
+                "y": 11,
+                "w": 18,
+                "h": 18,
+                "style": {
+                  "color": "c-6b7280"
+                }
+              }
+            ]
+          },
+          {
+            "id": "imageQuality.label",
+            "name": "Calidad de imágenes",
+            "x": 16,
+            "y": 564,
+            "w": 240,
+            "h": 20,
+            "type": "text",
+            "text": "Calidad de imágenes",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-12-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "imageQuality.info",
+            "name": "info",
+            "type": "icon",
+            "x": 264,
+            "y": 565,
+            "w": 16,
+            "h": 16,
+            "style": {
+              "color": "c-6b7280"
+            }
+          },
+          {
+            "id": "imageQuality.field",
+            "name": "Equilibrada",
+            "x": 16,
+            "y": 588,
+            "w": 347,
+            "h": 44,
+            "type": "frame",
+            "style": {
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 10
+            },
+            "children": [
+              {
+                "id": "imageQuality.value",
+                "name": "Equilibrada",
+                "x": 16,
+                "y": 11,
+                "w": 280,
+                "h": 20,
+                "type": "text",
+                "text": "Equilibrada",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-13-400",
+                  "align": "left"
+                }
+              },
+              {
+                "id": "imageQuality.chevron",
+                "name": "expand_more",
+                "type": "icon",
+                "x": 320,
+                "y": 11,
+                "w": 18,
+                "h": 18,
+                "style": {
+                  "color": "c-6b7280"
+                }
+              }
+            ]
+          },
+          {
+            "id": "imageQuality.hint",
+            "name": "Optimiza las fotos para que el backup no crezca demasiado.",
+            "x": 16,
+            "y": 638,
+            "w": 347,
+            "h": 20,
+            "type": "text",
+            "text": "Optimiza las fotos para que el backup no crezca demasiado.",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-12-600",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n15.card",
+        "name": "sec.above.card",
+        "x": 16,
+        "y": 824,
+        "w": 379,
+        "h": 64,
+        "type": "frame",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 20
+        },
+        "children": [
+          {
+            "id": "n16",
+            "name": "Grupos y periodos",
+            "x": 16,
+            "y": 20,
+            "w": 291,
+            "h": 24,
+            "type": "text",
+            "text": "Grupos y periodos",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-17-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n17",
+            "name": "expand_more",
+            "type": "icon",
+            "x": 307,
+            "y": 22,
+            "w": 22,
+            "h": 22,
+            "style": {
+              "color": "c-6b7280"
+            }
+          },
+          {
+            "id": "n18",
+            "name": "info",
+            "type": "icon",
+            "x": 333,
+            "y": 22,
+            "w": 20,
+            "h": 20,
+            "style": {
+              "color": "c-6b7280"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n36.card",
+        "name": "sec.closing.card",
+        "x": 16,
+        "y": 904,
+        "w": 379,
+        "h": 64,
+        "type": "frame",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 20
+        },
+        "children": [
+          {
+            "id": "n37",
+            "name": "Reglas de cierre",
+            "x": 16,
+            "y": 20,
+            "w": 291,
+            "h": 24,
+            "type": "text",
+            "text": "Reglas de cierre",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-17-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n38",
+            "name": "expand_more",
+            "type": "icon",
+            "x": 307,
+            "y": 22,
+            "w": 22,
+            "h": 22,
+            "style": {
+              "color": "c-6b7280"
+            }
+          },
+          {
+            "id": "n39",
+            "name": "info",
+            "type": "icon",
+            "x": 333,
+            "y": 22,
+            "w": 20,
+            "h": 20,
+            "style": {
+              "color": "c-6b7280"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n40.card",
+        "name": "sec.backup.card",
+        "x": 16,
+        "y": 984,
+        "w": 379,
+        "h": 64,
+        "type": "frame",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 20
+        },
+        "children": [
+          {
+            "id": "n41",
+            "name": "Respaldo",
+            "x": 16,
+            "y": 20,
+            "w": 291,
+            "h": 24,
+            "type": "text",
+            "text": "Respaldo",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-17-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n42",
+            "name": "expand_more",
+            "type": "icon",
+            "x": 307,
+            "y": 22,
+            "w": 22,
+            "h": 22,
+            "style": {
+              "color": "c-6b7280"
+            }
+          },
+          {
+            "id": "n43",
+            "name": "info",
+            "type": "icon",
+            "x": 333,
+            "y": 22,
+            "w": 20,
+            "h": 20,
+            "style": {
+              "color": "c-6b7280"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "interactions": [],
+  "rev": 1
+}

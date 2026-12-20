@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "project": "pockettool",
-  "updatedAt": "2026-12-17",
+  "updatedAt": "2026-12-20",
   "boards": {
     "01-color-tokens": {
       "title": "01 · Color tokens",
@@ -312,7 +312,7 @@
       "group": "navegacion",
       "status": "approved",
       "parity": {
-        "light": 25.06,
+        "light": 34.98,
         "dark": null
       },
       "divergences": [
@@ -355,6 +355,16 @@
           "evidence": "/tmp/opencode/parity-12d/report.json",
           "resolution": "Copy y fecha corregidos; diferencias residuales de espaciado/medidas del modal aceptadas; audit 0.",
           "fixedAt": "2026-12-14"
+        },
+        {
+          "id": "12d-images",
+          "type": "NEW",
+          "severity": "P2",
+          "status": "accepted",
+          "summary": "Fase 37: sección Imágenes vacía con 'Opcional · máx. 10' y fila Agregar imagen (abre 12m). La app aún no la tiene.",
+          "evidence": "docs/plans/fase-37-imagenes-registros.md",
+          "resolution": "Propuesta aprobada en el plan de Fase 37. Paridad 34.98 %: el tablero es el recorte del modal y suma una sección nueva; comparación visual del resto del formulario coincide.",
+          "fixedAt": "2026-12-20"
         }
       ],
       "notes": "Modal Crear registro revisado; auditoria 0 tras ajustar el ancho de la etiqueta Método de pago."
@@ -659,6 +669,16 @@
           "summary": "Periodo/fecha/copy de ejemplo desactualizado (Noviembre 29).",
           "resolution": "Fechas actualizadas y nota ajustada al ancho; audit 0.",
           "fixedAt": "2026-12-14"
+        },
+        {
+          "id": "13g-images",
+          "type": "NEW",
+          "severity": "P2",
+          "status": "accepted",
+          "summary": "Fase 37: dos miniaturas con quitar y tile Agregar imagen; miniaturas abren 12n y el tile abre 12m.",
+          "evidence": "docs/plans/fase-37-imagenes-registros.md",
+          "resolution": "Propuesta aprobada en el plan de Fase 37; sin paridad por ser estado con imágenes (la app aún no las tiene).",
+          "fixedAt": "2026-12-20"
         }
       ],
       "notes": "Titulo Editar registro, fecha/periodo actualizados, asterisco movido; audit 0."
@@ -806,7 +826,7 @@
           "fixedAt": "2026-12-14"
         }
       ],
-      "notes": "Financiamientos con barra de 3 pestañas (Transacciones fijas, Financiamientos, Análisis) e interacciones."
+      "notes": "Financiamientos con barra de 3 pestañas (Transacciones fijas, Financiamientos, Análisis) e interacciones. Fase 37: la vista de pago de financiamiento no tiene tablero propio; el campo compartido de imágenes se implementa en la app y queda como deuda de diseño."
     },
     "14c-por-tipo-de-registro": {
       "title": "14c · Por tipo de registro",
@@ -1209,6 +1229,16 @@
           "summary": "Revision de copy/fechas del lote 4.",
           "resolution": "Periodo/fechas actualizados a Diciembre 2026; auditoria 0.",
           "fixedAt": "2026-12-14"
+        },
+        {
+          "id": "18b-movimiento-images",
+          "type": "NEW",
+          "severity": "P2",
+          "status": "accepted",
+          "summary": "Fase 37: sección Imágenes vacía compartida (máx. 10) con acceso a la hoja de agregar.",
+          "evidence": "docs/plans/fase-37-imagenes-registros.md",
+          "resolution": "Propuesta aprobada en el plan de Fase 37; el componente es el mismo del formulario principal.",
+          "fixedAt": "2026-12-20"
         }
       ],
       "notes": "Periodo/fechas actualizados a Diciembre 2026; auditoria 0."
@@ -1319,6 +1349,16 @@
           "summary": "Revision de copy/fechas del lote 4.",
           "resolution": "Fechas de ejemplo actualizadas a Diciembre 2026; audit 0.",
           "fixedAt": "2026-12-14"
+        },
+        {
+          "id": "19d-compra-images",
+          "type": "NEW",
+          "severity": "P2",
+          "status": "accepted",
+          "summary": "Fase 37: sección Imágenes vacía compartida (máx. 10) con acceso a la hoja de agregar.",
+          "evidence": "docs/plans/fase-37-imagenes-registros.md",
+          "resolution": "Propuesta aprobada en el plan de Fase 37; el componente es el mismo del formulario principal.",
+          "fixedAt": "2026-12-20"
         }
       ],
       "notes": "Fechas de ejemplo actualizadas a Diciembre 2026; audit 0."
@@ -1693,6 +1733,16 @@
           "summary": "Revision de copy/fechas del lote 5.",
           "resolution": "Copy/periodo revisados; auditoria 0.",
           "fixedAt": "2026-12-14"
+        },
+        {
+          "id": "21e-carga-de-combustible-images",
+          "type": "NEW",
+          "severity": "P2",
+          "status": "accepted",
+          "summary": "Fase 37: sección Imágenes vacía compartida (máx. 10) con acceso a la hoja de agregar.",
+          "evidence": "docs/plans/fase-37-imagenes-registros.md",
+          "resolution": "Propuesta aprobada en el plan de Fase 37; el componente es el mismo del formulario principal.",
+          "fixedAt": "2026-12-20"
         }
       ],
       "notes": "Copy/periodo revisados; auditoria 0."
@@ -1715,9 +1765,19 @@
           "summary": "Revision de copy/fechas del lote 5.",
           "resolution": "Botones Cancelar/Guardar movidos 20px arriba para quedar dentro del tablero; audit 0.",
           "fixedAt": "2026-12-14"
+        },
+        {
+          "id": "21f-mantenimiento-images",
+          "type": "NEW",
+          "severity": "P2",
+          "status": "accepted",
+          "summary": "Fase 37: sección Imágenes vacía compartida (máx. 10) con acceso a la hoja de agregar.",
+          "evidence": "docs/plans/fase-37-imagenes-registros.md",
+          "resolution": "Propuesta aprobada en el plan de Fase 37; el componente es el mismo del formulario principal.",
+          "fixedAt": "2026-12-20"
         }
       ],
-      "notes": "Botones Cancelar/Guardar movidos 20px arriba para quedar dentro del tablero; audit 0."
+      "notes": "Botones Cancelar/Guardar movidos 20px arriba para quedar dentro del tablero; audit 0. Fase 37: las piezas muestran cantidad/unidad/costo y total; el detalle de solo lectura vive en 21m."
     },
     "21g-recordatorio": {
       "title": "21g · Recordatorio",
@@ -3325,6 +3385,54 @@
         }
       ],
       "notes": "Chips de series del flujo (Ingresos, Gastos, Transferencias, Neto) y límite del top configurable; transferencias por categoría colapsables; auditoría 0. Paridad light 22.67% con datos limitados. Fase 36: badge de categoría en transferencias, heatmap por categorías con badge sm y estados Eje X Nombre/Icono."
+    },
+    "12m-agregar-imagen": {
+      "title": "12m · Agregar imagen",
+      "kind": "sheet",
+      "group": "registros",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [],
+      "notes": "Hoja con Tomar foto / Elegir de la galería / Cancelar; acciones cierran la hoja. Fase 37."
+    },
+    "12n-visor-imagen": {
+      "title": "12n · Visor de imagen",
+      "kind": "overlay",
+      "group": "registros",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [],
+      "notes": "Visor a pantalla completa con contador, cerrar y eliminar (abre 10b). Zoom con pellizco 1x-4x, doble toque y paneo vertical/horizontal; los gestos se indican en el tablero y se implementan con gesture-handler/reanimated ya presentes. Fase 37."
+    },
+    "24e-ajustes-registros": {
+      "title": "24e · Ajustes · Registros",
+      "kind": "view",
+      "group": "ajustes",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [],
+      "notes": "Sección Resúmenes y registros expandida con Calidad de imágenes (original/equilibrada/compacta) e hint del backup. Fase 37."
+    },
+    "21m-detalle-mantenimiento": {
+      "title": "21m · Detalle de mantenimiento",
+      "kind": "modal",
+      "group": "vehiculo",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [],
+      "notes": "Vista de solo lectura: costo, servicio, odómetro, proveedor, notas, piezas con total, registro vinculado e imágenes con visor. Editar abre 21f. Fase 37."
     }
   }
 }

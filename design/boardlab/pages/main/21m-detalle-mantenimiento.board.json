@@ -1,0 +1,596 @@
+{
+  "schema": 2,
+  "id": "21m-detalle-mantenimiento",
+  "title": "21m · Detalle de mantenimiento",
+  "page": "main",
+  "size": {
+    "w": 360,
+    "h": 860
+  },
+  "root": {
+    "id": "root",
+    "name": "21m · Detalle de mantenimiento",
+    "type": "frame",
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 860,
+    "style": {
+      "fill": "c-ffffff"
+    },
+    "children": [
+      {
+        "id": "n1",
+        "name": "Título",
+        "x": 20,
+        "y": 16,
+        "w": 260,
+        "h": 30,
+        "type": "text",
+        "text": "Cambio de aceite",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-20-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n2",
+        "name": "close",
+        "type": "icon",
+        "x": 320,
+        "y": 18,
+        "w": 22,
+        "h": 22,
+        "style": {
+          "color": "c-6b7280"
+        }
+      },
+      {
+        "id": "n3",
+        "name": "det.divider",
+        "type": "rect",
+        "x": 0,
+        "y": 56,
+        "w": 360,
+        "h": 1,
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "n4",
+        "name": "Costo",
+        "x": 20,
+        "y": 72,
+        "w": 220,
+        "h": 38,
+        "type": "text",
+        "text": "$120.00",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-24-700",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n5",
+        "name": "Tipo de servicio",
+        "type": "frame",
+        "x": 20,
+        "y": 116,
+        "w": 116,
+        "h": 24,
+        "style": {
+          "fill": "c-e6f4f8",
+          "radius": 12
+        },
+        "children": [
+          {
+            "id": "n6",
+            "name": "service",
+            "x": 8,
+            "y": 4,
+            "w": 100,
+            "h": 16,
+            "type": "text",
+            "text": "Cambio de aceite",
+            "style": {
+              "color": "c-0b5c73",
+              "font": "f-roboto-12-600",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n7",
+        "name": "Fecha",
+        "x": 146,
+        "y": 118,
+        "w": 120,
+        "h": 20,
+        "type": "text",
+        "text": "18 dic 2026",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-13-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n8",
+        "name": "Odómetro",
+        "x": 20,
+        "y": 158,
+        "w": 120,
+        "h": 18,
+        "type": "text",
+        "text": "Odómetro",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-13-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n9",
+        "name": "Odómetro valor",
+        "x": 220,
+        "y": 158,
+        "w": 120,
+        "h": 18,
+        "type": "text",
+        "text": "45,120 mi",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-13-400",
+          "align": "right"
+        }
+      },
+      {
+        "id": "n10",
+        "name": "Proveedor",
+        "x": 20,
+        "y": 186,
+        "w": 120,
+        "h": 18,
+        "type": "text",
+        "text": "Proveedor",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-13-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n11",
+        "name": "Proveedor valor",
+        "x": 200,
+        "y": 186,
+        "w": 140,
+        "h": 18,
+        "type": "text",
+        "text": "Taller Central",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-13-400",
+          "align": "right"
+        }
+      },
+      {
+        "id": "n12",
+        "name": "Notas",
+        "x": 20,
+        "y": 216,
+        "w": 320,
+        "h": 34,
+        "type": "text",
+        "text": "Aceite sintético 5W-30 y filtro nuevo.",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-13-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n13",
+        "name": "Piezas",
+        "x": 20,
+        "y": 264,
+        "w": 160,
+        "h": 18,
+        "type": "text",
+        "text": "Piezas / ítems",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-13-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n14",
+        "name": "Conteo",
+        "x": 300,
+        "y": 264,
+        "w": 40,
+        "h": 18,
+        "type": "text",
+        "text": "2",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-13-400",
+          "align": "right"
+        }
+      },
+      {
+        "id": "part1",
+        "name": "Pieza 1",
+        "type": "frame",
+        "x": 20,
+        "y": 290,
+        "w": 320,
+        "h": 60,
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 8
+        },
+        "children": [
+          {
+            "id": "part1.name",
+            "name": "Filtro de aceite",
+            "x": 10,
+            "y": 8,
+            "w": 220,
+            "h": 18,
+            "type": "text",
+            "text": "Filtro de aceite",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-13-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "part1.cost",
+            "name": "Costo",
+            "x": 250,
+            "y": 8,
+            "w": 60,
+            "h": 18,
+            "type": "text",
+            "text": "$15.00",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-13-400",
+              "align": "right"
+            }
+          },
+          {
+            "id": "part1.qty",
+            "name": "Cantidad",
+            "x": 10,
+            "y": 28,
+            "w": 160,
+            "h": 16,
+            "type": "text",
+            "text": "× 1 · unidad",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-11-400",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "part2",
+        "name": "Pieza 2",
+        "type": "frame",
+        "x": 20,
+        "y": 358,
+        "w": 320,
+        "h": 60,
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 8
+        },
+        "children": [
+          {
+            "id": "part2.name",
+            "name": "Aceite 5W-30",
+            "x": 10,
+            "y": 8,
+            "w": 220,
+            "h": 18,
+            "type": "text",
+            "text": "Aceite 5W-30",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-13-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "part2.cost",
+            "name": "Costo",
+            "x": 250,
+            "y": 8,
+            "w": 60,
+            "h": 18,
+            "type": "text",
+            "text": "$45.00",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-13-400",
+              "align": "right"
+            }
+          },
+          {
+            "id": "part2.qty",
+            "name": "Cantidad",
+            "x": 10,
+            "y": 28,
+            "w": 160,
+            "h": 16,
+            "type": "text",
+            "text": "× 4 · cuartos",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-11-400",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n15",
+        "name": "Total partes",
+        "x": 20,
+        "y": 432,
+        "w": 160,
+        "h": 18,
+        "type": "text",
+        "text": "Total de partes",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-13-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n16",
+        "name": "Total partes valor",
+        "x": 280,
+        "y": 432,
+        "w": 60,
+        "h": 18,
+        "type": "text",
+        "text": "$60.00",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-13-600",
+          "align": "right"
+        }
+      },
+      {
+        "id": "n17",
+        "name": "Registro",
+        "x": 20,
+        "y": 466,
+        "w": 160,
+        "h": 18,
+        "type": "text",
+        "text": "Registro vinculado",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-13-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "record",
+        "name": "Registro vinculado",
+        "type": "frame",
+        "x": 20,
+        "y": 490,
+        "w": 320,
+        "h": 56,
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 8
+        },
+        "children": [
+          {
+            "id": "record.icon",
+            "name": "receipt_long",
+            "type": "icon",
+            "x": 10,
+            "y": 17,
+            "w": 20,
+            "h": 20,
+            "style": {
+              "color": "c-45adbf"
+            }
+          },
+          {
+            "id": "record.name",
+            "name": "Nombre",
+            "x": 40,
+            "y": 9,
+            "w": 260,
+            "h": 18,
+            "type": "text",
+            "text": "Mantenimiento · Kia",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-13-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "record.sub",
+            "name": "Detalle",
+            "x": 40,
+            "y": 29,
+            "w": 260,
+            "h": 16,
+            "type": "text",
+            "text": "$120.00 · 18 dic 2026",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-11-400",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "n18",
+        "name": "Imágenes",
+        "x": 20,
+        "y": 562,
+        "w": 120,
+        "h": 18,
+        "type": "text",
+        "text": "Imágenes",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-13-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "n19",
+        "name": "Conteo imágenes",
+        "x": 280,
+        "y": 562,
+        "w": 60,
+        "h": 18,
+        "type": "text",
+        "text": "2 / 10",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-12-400",
+          "align": "right"
+        }
+      },
+      {
+        "id": "img1",
+        "name": "Imagen 1",
+        "type": "frame",
+        "x": 20,
+        "y": 586,
+        "w": 64,
+        "h": 64,
+        "style": {
+          "fill": "c-e5e7eb",
+          "radius": 8
+        },
+        "children": [
+          {
+            "id": "img1.glyph",
+            "name": "image",
+            "type": "icon",
+            "x": 20,
+            "y": 20,
+            "w": 24,
+            "h": 24,
+            "style": {
+              "color": "c-6b7280"
+            }
+          }
+        ]
+      },
+      {
+        "id": "img2",
+        "name": "Imagen 2",
+        "type": "frame",
+        "x": 92,
+        "y": 586,
+        "w": 64,
+        "h": 64,
+        "style": {
+          "fill": "c-e5e7eb",
+          "radius": 8
+        },
+        "children": [
+          {
+            "id": "img2.glyph",
+            "name": "image",
+            "type": "icon",
+            "x": 20,
+            "y": 20,
+            "w": 24,
+            "h": 24,
+            "style": {
+              "color": "c-6b7280"
+            }
+          }
+        ]
+      },
+      {
+        "id": "footer.div",
+        "name": "footer divider",
+        "type": "rect",
+        "x": 0,
+        "y": 780,
+        "w": 360,
+        "h": 1,
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "edit",
+        "name": "Editar",
+        "type": "frame",
+        "x": 20,
+        "y": 796,
+        "w": 320,
+        "h": 44,
+        "style": {
+          "fill": "c-45adbf",
+          "radius": 8
+        },
+        "children": [
+          {
+            "id": "edit.label",
+            "name": "Editar",
+            "x": 0,
+            "y": 11,
+            "w": 320,
+            "h": 22,
+            "type": "text",
+            "text": "Editar",
+            "style": {
+              "color": "c-0f172a",
+              "font": "f-roboto-16-600",
+              "align": "center"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "interactions": [
+    {
+      "from": "n2",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "edit",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "21f-mantenimiento"
+    }
+  ],
+  "rev": 1
+}

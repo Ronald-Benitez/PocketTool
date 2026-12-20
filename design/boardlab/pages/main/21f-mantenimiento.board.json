@@ -488,6 +488,80 @@
             }
           }
         ]
+      },
+      {
+        "id": "images.label",
+        "name": "Imágenes",
+        "x": 20,
+        "y": 620,
+        "w": 80,
+        "h": 22,
+        "type": "text",
+        "text": "Imágenes",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-14-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "images.hint",
+        "name": "Opcional · máx. 10",
+        "x": 130,
+        "y": 620,
+        "w": 190,
+        "h": 22,
+        "type": "text",
+        "text": "Opcional · máx. 10",
+        "style": {
+          "color": "c-9ca3af",
+          "font": "f-roboto-12-400",
+          "align": "right"
+        }
+      },
+      {
+        "id": "images.add",
+        "name": "Agregar imagen",
+        "type": "frame",
+        "x": 20,
+        "y": 644,
+        "w": 300,
+        "h": 52,
+        "style": {
+          "fill": "c-f3f4f6",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 8
+        },
+        "children": [
+          {
+            "id": "images.add.icon",
+            "name": "add_photo_alternate",
+            "type": "icon",
+            "x": 12,
+            "y": 16,
+            "w": 20,
+            "h": 20,
+            "style": {
+              "color": "c-45adbf"
+            }
+          },
+          {
+            "id": "images.add.label",
+            "name": "Agregar imagen",
+            "x": 40,
+            "y": 15,
+            "w": 160,
+            "h": 22,
+            "type": "text",
+            "text": "Agregar imagen",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-14-600",
+              "align": "left"
+            }
+          }
+        ]
       }
     ]
   },
@@ -516,7 +590,13 @@
       "from": "n32",
       "trigger": "click",
       "action": "close-overlay"
+    },
+    {
+      "from": "images.add",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12m-agregar-imagen"
     }
   ],
-  "rev": 3
+  "rev": 4
 }

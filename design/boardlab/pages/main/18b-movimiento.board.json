@@ -5,7 +5,7 @@
   "page": "main",
   "size": {
     "w": 340,
-    "h": 520
+    "h": 608
   },
   "root": {
     "id": "root",
@@ -14,7 +14,7 @@
     "x": 0,
     "y": 0,
     "w": 340,
-    "h": 520,
+    "h": 608,
     "style": {
       "fill": "c-ffffff"
     },
@@ -304,7 +304,7 @@
         "id": "n20",
         "name": "mov.footer.div",
         "x": 0,
-        "y": 436,
+        "y": 524,
         "w": 340,
         "h": 1,
         "type": "rect",
@@ -316,7 +316,7 @@
         "id": "n21",
         "name": "mov.cancel",
         "x": 20,
-        "y": 452,
+        "y": 540,
         "w": 144,
         "h": 40,
         "type": "frame",
@@ -347,7 +347,7 @@
         "id": "n23",
         "name": "mov.accept",
         "x": 176,
-        "y": 452,
+        "y": 540,
         "w": 144,
         "h": 40,
         "type": "frame",
@@ -368,6 +368,80 @@
             "style": {
               "color": "c-0f172a",
               "font": "f-roboto-15-600",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "images.label",
+        "name": "Imágenes",
+        "x": 20,
+        "y": 428,
+        "w": 80,
+        "h": 22,
+        "type": "text",
+        "text": "Imágenes",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-14-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "images.hint",
+        "name": "Opcional · máx. 10",
+        "x": 150,
+        "y": 428,
+        "w": 190,
+        "h": 22,
+        "type": "text",
+        "text": "Opcional · máx. 10",
+        "style": {
+          "color": "c-9ca3af",
+          "font": "f-roboto-12-400",
+          "align": "right"
+        }
+      },
+      {
+        "id": "images.add",
+        "name": "Agregar imagen",
+        "type": "frame",
+        "x": 20,
+        "y": 452,
+        "w": 320,
+        "h": 52,
+        "style": {
+          "fill": "c-f3f4f6",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 8
+        },
+        "children": [
+          {
+            "id": "images.add.icon",
+            "name": "add_photo_alternate",
+            "type": "icon",
+            "x": 12,
+            "y": 16,
+            "w": 20,
+            "h": 20,
+            "style": {
+              "color": "c-45adbf"
+            }
+          },
+          {
+            "id": "images.add.label",
+            "name": "Agregar imagen",
+            "x": 40,
+            "y": 15,
+            "w": 160,
+            "h": 22,
+            "type": "text",
+            "text": "Agregar imagen",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-14-600",
               "align": "left"
             }
           }
@@ -400,7 +474,13 @@
       "from": "n24",
       "trigger": "click",
       "action": "close-overlay"
+    },
+    {
+      "from": "images.add",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12m-agregar-imagen"
     }
   ],
-  "rev": 3
+  "rev": 4
 }

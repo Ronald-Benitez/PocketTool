@@ -1,0 +1,228 @@
+{
+  "schema": 2,
+  "id": "12m-agregar-imagen",
+  "title": "12m · Agregar imagen",
+  "page": "main",
+  "size": {
+    "w": 360,
+    "h": 260
+  },
+  "root": {
+    "id": "root",
+    "name": "12m · Agregar imagen",
+    "type": "frame",
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 260,
+    "style": {
+      "fill": "c-ffffff"
+    },
+    "children": [
+      {
+        "id": "sheet.handle",
+        "name": "handle",
+        "type": "rect",
+        "x": 160,
+        "y": 10,
+        "w": 40,
+        "h": 4,
+        "style": {
+          "fill": "c-e5e7eb",
+          "radius": 2
+        }
+      },
+      {
+        "id": "sheet.title",
+        "name": "Agregar imagen",
+        "x": 20,
+        "y": 28,
+        "w": 240,
+        "h": 28,
+        "type": "text",
+        "text": "Agregar imagen",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-18-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "sheet.hint",
+        "name": "Adjunta una o varias imágenes al registro",
+        "x": 20,
+        "y": 54,
+        "w": 320,
+        "h": 18,
+        "type": "text",
+        "text": "Adjunta una o varias imágenes al registro",
+        "style": {
+          "color": "c-9ca3af",
+          "font": "f-roboto-12-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "sheet.camera",
+        "name": "Tomar foto",
+        "type": "frame",
+        "x": 20,
+        "y": 84,
+        "w": 320,
+        "h": 52,
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 8
+        },
+        "children": [
+          {
+            "id": "sheet.camera.icon",
+            "name": "photo_camera",
+            "type": "icon",
+            "x": 14,
+            "y": 14,
+            "w": 24,
+            "h": 24,
+            "style": {
+              "color": "c-45adbf"
+            }
+          },
+          {
+            "id": "sheet.camera.label",
+            "name": "Tomar foto",
+            "x": 50,
+            "y": 14,
+            "w": 220,
+            "h": 24,
+            "type": "text",
+            "text": "Tomar foto",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-16-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "sheet.camera.chevron",
+            "name": "chevron_right",
+            "type": "icon",
+            "x": 290,
+            "y": 14,
+            "w": 24,
+            "h": 24,
+            "style": {
+              "color": "c-6b7280"
+            }
+          }
+        ]
+      },
+      {
+        "id": "sheet.gallery",
+        "name": "Elegir de la galería",
+        "type": "frame",
+        "x": 20,
+        "y": 148,
+        "w": 320,
+        "h": 52,
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-e5e7eb",
+          "strokeWidth": 1,
+          "radius": 8
+        },
+        "children": [
+          {
+            "id": "sheet.gallery.icon",
+            "name": "photo_library",
+            "type": "icon",
+            "x": 14,
+            "y": 14,
+            "w": 24,
+            "h": 24,
+            "style": {
+              "color": "c-45adbf"
+            }
+          },
+          {
+            "id": "sheet.gallery.label",
+            "name": "Elegir de la galería",
+            "x": 50,
+            "y": 14,
+            "w": 220,
+            "h": 24,
+            "type": "text",
+            "text": "Elegir de la galería",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-16-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "sheet.gallery.chevron",
+            "name": "chevron_right",
+            "type": "icon",
+            "x": 290,
+            "y": 14,
+            "w": 24,
+            "h": 24,
+            "style": {
+              "color": "c-6b7280"
+            }
+          }
+        ]
+      },
+      {
+        "id": "sheet.cancel",
+        "name": "Cancelar",
+        "type": "frame",
+        "x": 20,
+        "y": 212,
+        "w": 320,
+        "h": 36,
+        "style": {
+          "stroke": "c-45adbf",
+          "strokeWidth": 1,
+          "radius": 8
+        },
+        "children": [
+          {
+            "id": "sheet.cancel.label",
+            "name": "Cancelar",
+            "x": 0,
+            "y": 8,
+            "w": 320,
+            "h": 20,
+            "type": "text",
+            "text": "Cancelar",
+            "style": {
+              "color": "c-45adbf",
+              "font": "f-roboto-14-600",
+              "align": "center"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "interactions": [
+    {
+      "from": "sheet.camera",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "sheet.gallery",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "sheet.cancel",
+      "trigger": "click",
+      "action": "close-overlay"
+    }
+  ],
+  "rev": 1
+}

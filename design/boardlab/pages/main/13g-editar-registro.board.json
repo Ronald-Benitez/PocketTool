@@ -5,7 +5,7 @@
   "page": "main",
   "size": {
     "w": 360,
-    "h": 720
+    "h": 820
   },
   "root": {
     "id": "root",
@@ -14,7 +14,7 @@
     "x": 0,
     "y": 0,
     "w": 360,
-    "h": 720,
+    "h": 820,
     "style": {
       "fill": "c-ffffff"
     },
@@ -493,7 +493,7 @@
         "id": "n33",
         "name": "record.footer.divider",
         "x": 0,
-        "y": 646,
+        "y": 746,
         "w": 360,
         "h": 1,
         "type": "rect",
@@ -505,7 +505,7 @@
         "id": "n34",
         "name": "record.cancel",
         "x": 20,
-        "y": 662,
+        "y": 762,
         "w": 152,
         "h": 44,
         "type": "frame",
@@ -536,7 +536,7 @@
         "id": "n36",
         "name": "record.save",
         "x": 188,
-        "y": 662,
+        "y": 762,
         "w": 152,
         "h": 44,
         "type": "frame",
@@ -635,6 +635,172 @@
           "font": "f-roboto-12-400",
           "align": "left"
         }
+      },
+      {
+        "id": "images.label",
+        "name": "Imágenes",
+        "x": 20,
+        "y": 648,
+        "w": 80,
+        "h": 22,
+        "type": "text",
+        "text": "Imágenes",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-14-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "images.hint",
+        "name": "2 de 10",
+        "x": 190,
+        "y": 648,
+        "w": 150,
+        "h": 22,
+        "type": "text",
+        "text": "2 de 10",
+        "style": {
+          "color": "c-9ca3af",
+          "font": "f-roboto-12-400",
+          "align": "right"
+        }
+      },
+      {
+        "id": "images.thumb1",
+        "name": "Imagen adjunta 1",
+        "type": "frame",
+        "x": 20,
+        "y": 672,
+        "w": 64,
+        "h": 64,
+        "style": {
+          "fill": "c-e5e7eb",
+          "radius": 8
+        },
+        "children": [
+          {
+            "id": "images.thumb1.glyph",
+            "name": "image",
+            "type": "icon",
+            "x": 20,
+            "y": 20,
+            "w": 24,
+            "h": 24,
+            "style": {
+              "color": "c-6b7280"
+            }
+          },
+          {
+            "id": "images.thumb1.badge",
+            "name": "Quitar",
+            "type": "frame",
+            "x": 44,
+            "y": 2,
+            "w": 20,
+            "h": 20,
+            "style": {
+              "fill": "c-d22626",
+              "radius": 10
+            },
+            "children": [
+              {
+                "id": "images.thumb1.remove",
+                "name": "close",
+                "type": "icon",
+                "x": 4,
+                "y": 4,
+                "w": 12,
+                "h": 12,
+                "style": {
+                  "color": "c-ffffff"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "images.thumb2",
+        "name": "Imagen adjunta 2",
+        "type": "frame",
+        "x": 92,
+        "y": 672,
+        "w": 64,
+        "h": 64,
+        "style": {
+          "fill": "c-e5e7eb",
+          "radius": 8
+        },
+        "children": [
+          {
+            "id": "images.thumb2.glyph",
+            "name": "image",
+            "type": "icon",
+            "x": 20,
+            "y": 20,
+            "w": 24,
+            "h": 24,
+            "style": {
+              "color": "c-6b7280"
+            }
+          },
+          {
+            "id": "images.thumb2.badge",
+            "name": "Quitar",
+            "type": "frame",
+            "x": 44,
+            "y": 2,
+            "w": 20,
+            "h": 20,
+            "style": {
+              "fill": "c-d22626",
+              "radius": 10
+            },
+            "children": [
+              {
+                "id": "images.thumb2.remove",
+                "name": "close",
+                "type": "icon",
+                "x": 4,
+                "y": 4,
+                "w": 12,
+                "h": 12,
+                "style": {
+                  "color": "c-ffffff"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "images.addTile",
+        "name": "Agregar imagen",
+        "type": "frame",
+        "x": 164,
+        "y": 672,
+        "w": 64,
+        "h": 64,
+        "style": {
+          "stroke": "c-45adbf",
+          "strokeWidth": 1,
+          "radius": 8
+        },
+        "children": [
+          {
+            "id": "images.addTile.icon",
+            "name": "add_a_photo",
+            "type": "icon",
+            "x": 20,
+            "y": 20,
+            "w": 24,
+            "h": 24,
+            "style": {
+              "color": "c-45adbf"
+            }
+          }
+        ]
       }
     ]
   },
@@ -663,7 +829,25 @@
       "from": "n37",
       "trigger": "click",
       "action": "close-overlay"
+    },
+    {
+      "from": "images.thumb1",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12n-visor-imagen"
+    },
+    {
+      "from": "images.thumb2",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12n-visor-imagen"
+    },
+    {
+      "from": "images.addTile",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "12m-agregar-imagen"
     }
   ],
-  "rev": 4
+  "rev": 5
 }
