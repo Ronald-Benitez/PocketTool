@@ -1,5 +1,6 @@
 /**
- * Pure ZIP packaging for backups: `backup.sql` plus the category icon images.
+ * Pure ZIP packaging for backups: `backup.sql` plus the category icon images
+ * and the images attached to records.
  *
  * Uses `fflate` (plain JS) so no native zip module is needed. It is kept free of
  * `expo-file-system`/SQLite imports so it can be tested in Jest; callers read
@@ -8,6 +9,7 @@
 import { strFromU8, strToU8, unzipSync, zipSync } from 'fflate';
 
 import { isCategoryIconImageName } from '../categoryIconFiles';
+import { isRecordImageFileName } from '@/src/domain/records/images';
 
 /** Name of the SQL dump entry inside a PocketTool backup archive. */
 export const BACKUP_ARCHIVE_SQL_ENTRY = 'backup.sql';
@@ -15,11 +17,14 @@ export const BACKUP_ARCHIVE_SQL_ENTRY = 'backup.sql';
 /** Prefix of the category icon image entries inside a backup archive. */
 export const BACKUP_ARCHIVE_ICONS_PREFIX = 'category-icons/';
 
-/** Maximum number of entries accepted in an imported archive. */
-export const BACKUP_ARCHIVE_MAX_ENTRIES = 200;
+/** Prefix of the record image entries inside a backup archive. */
+export const BACKUP_ARCHIVE_RECORD_IMAGES_PREFIX = 'record-images/';
 
-/** Maximum total (uncompressed) size accepted in an imported archive: 25 MB. */
-export const BACKUP_ARCHIVE_MAX_BYTES = 25 * 1024 * 1024;
+/** Maximum number of entries accepted in an imported archive. */
+export const BACKUP_ARCHIVE_MAX_ENTRIES = 2000;
+
+/** Maximum total (uncompressed) size accepted in an imported archive: 64 MB. */
+export const BACKUP_ARCHIVE_MAX_BYTES = 64 * 1024 * 1024;
 
 export type BackupArchiveIcon = {
   /** File name only, as stored in `Categories.icon_value`. */
@@ -27,19 +32,32 @@ export type BackupArchiveIcon = {
   bytes: Uint8Array;
 };
 
+export type BackupArchiveRecordImage = {
+  /** File name only, as stored in `RecordImages.file_name`. */
+  name: string;
+  bytes: Uint8Array;
+};
+
 export type BackupArchiveInput = {
   sql: string;
   icons?: readonly BackupArchiveIcon[];
+  recordImages?: readonly BackupArchiveRecordImage[];
 };
 
 export type BackupArchiveContents = {
   sql: string;
   icons: BackupArchiveIcon[];
+  recordImages: BackupArchiveRecordImage[];
 };
 
 export type BackupFileContents =
   | { kind: 'sql'; sql: string }
-  | { kind: 'zip'; sql: string; icons: BackupArchiveIcon[] };
+  | {
+      kind: 'zip';
+      sql: string;
+      icons: BackupArchiveIcon[];
+      recordImages: BackupArchiveRecordImage[];
+    };
 
 export class BackupArchiveError extends Error {
   constructor(message: string) {
@@ -75,21 +93,31 @@ export const isBackupArchive = (bytes: Uint8Array): boolean => {
 };
 
 /**
- * Only `backup.sql` and `category-icons/<valid image name>` are allowed.
- * Rejects zip-slip entries (`..`, `/`, `\`) and absolute paths.
+ * Only `backup.sql`, `category-icons/<valid image name>` and
+ * `record-images/<valid image name>` are allowed. Rejects zip-slip entries
+ * (`..`, `/`, `\`) and absolute paths.
  */
 const assertArchiveEntryName = (name: string): void => {
   if (name === BACKUP_ARCHIVE_SQL_ENTRY) return;
-  if (!name.startsWith(BACKUP_ARCHIVE_ICONS_PREFIX)) {
+  const prefix = name.startsWith(BACKUP_ARCHIVE_ICONS_PREFIX)
+    ? BACKUP_ARCHIVE_ICONS_PREFIX
+    : name.startsWith(BACKUP_ARCHIVE_RECORD_IMAGES_PREFIX)
+      ? BACKUP_ARCHIVE_RECORD_IMAGES_PREFIX
+      : null;
+  if (!prefix) {
     throw new BackupArchiveError(`Entrada no permitida en el backup: ${name}`);
   }
-  const file = name.slice(BACKUP_ARCHIVE_ICONS_PREFIX.length);
+  const file = name.slice(prefix.length);
+  const validName =
+    prefix === BACKUP_ARCHIVE_ICONS_PREFIX
+      ? isCategoryIconImageName(file)
+      : isRecordImageFileName(file);
   if (
     !file ||
     file.includes('/') ||
     file.includes('\\') ||
     file.includes('..') ||
-    !isCategoryIconImageName(file)
+    !validName
   ) {
     throw new BackupArchiveError(
       `Archivo de imagen no permitido en el backup: ${name}`
@@ -104,6 +132,7 @@ const assertArchiveEntryName = (name: string): void => {
 export const buildBackupArchive = ({
   sql,
   icons = [],
+  recordImages = [],
 }: BackupArchiveInput): Uint8Array => {
   const entries: Record<string, Uint8Array> = {
     [BACKUP_ARCHIVE_SQL_ENTRY]: strToU8(sql),
@@ -116,6 +145,15 @@ export const buildBackupArchive = ({
       );
     }
     entries[`${BACKUP_ARCHIVE_ICONS_PREFIX}${icon.name}`] = icon.bytes;
+  }
+
+  for (const image of recordImages) {
+    if (!isRecordImageFileName(image.name)) {
+      throw new BackupArchiveError(
+        `Nombre de imagen inválido para el backup: ${String(image.name)}`
+      );
+    }
+    entries[`${BACKUP_ARCHIVE_RECORD_IMAGES_PREFIX}${image.name}`] = image.bytes;
   }
 
   if (Object.keys(entries).length > BACKUP_ARCHIVE_MAX_ENTRIES) {
@@ -177,20 +215,29 @@ export const readBackupArchive = (
   }
 
   const icons: BackupArchiveIcon[] = [];
+  const recordImages: BackupArchiveRecordImage[] = [];
   let actualTotal = sqlBytes.length;
   for (const [name, data] of Object.entries(extracted)) {
     if (name === BACKUP_ARCHIVE_SQL_ENTRY) continue;
     actualTotal += data.length;
-    icons.push({
-      name: name.slice(BACKUP_ARCHIVE_ICONS_PREFIX.length),
-      bytes: data,
-    });
+    if (name.startsWith(BACKUP_ARCHIVE_RECORD_IMAGES_PREFIX)) {
+      recordImages.push({
+        name: name.slice(BACKUP_ARCHIVE_RECORD_IMAGES_PREFIX.length),
+        bytes: data,
+      });
+    } else {
+      icons.push({
+        name: name.slice(BACKUP_ARCHIVE_ICONS_PREFIX.length),
+        bytes: data,
+      });
+    }
   }
   // Defense in depth against forged size headers.
   if (actualTotal > BACKUP_ARCHIVE_MAX_BYTES) throw tooLarge();
 
   icons.sort((a, b) => a.name.localeCompare(b.name));
-  return { sql, icons };
+  recordImages.sort((a, b) => a.name.localeCompare(b.name));
+  return { sql, icons, recordImages };
 };
 
 /**
@@ -199,8 +246,8 @@ export const readBackupArchive = (
  */
 export const readBackupFile = (bytes: Uint8Array): BackupFileContents => {
   if (isBackupArchive(bytes)) {
-    const { sql, icons } = readBackupArchive(bytes);
-    return { kind: 'zip', sql, icons };
+    const { sql, icons, recordImages } = readBackupArchive(bytes);
+    return { kind: 'zip', sql, icons, recordImages };
   }
   const sql = strFromU8(bytes);
   if (!sql.trim()) {

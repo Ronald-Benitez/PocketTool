@@ -19,11 +19,17 @@ import { useSummaryMode } from '@/src/hooks/useSummaryMode';
 import { useLanguage } from '@/src/lang/LanguageContext';
 import { useToast } from '@/src/ui/feedback/ToastProvider';
 import { importCategoryImage, readCategoryImage } from '../categoryIcons';
+import {
+  importRecordImage,
+  readRecordImage,
+  sweepRecordImages,
+} from '../recordImages';
 import { APP_SCHEMA } from '../schema';
 import {
   buildBackupArchive,
   readBackupFile,
   type BackupArchiveIcon,
+  type BackupArchiveRecordImage,
 } from './backup-archive';
 import {
   createBackupSql,
@@ -154,13 +160,69 @@ const collectCategoryIcons = async (
   return icons;
 };
 
+/** Collects the image files referenced by active records. */
+const collectRecordImages = async (
+  db: SQLite.SQLiteDatabase
+): Promise<BackupArchiveRecordImage[]> => {
+  const table = APP_SCHEMA.RecordImages.sqlName;
+  const recordsTable = APP_SCHEMA.Records.sqlName;
+  const rows = await db.getAllAsync<{ file: string | null }>(
+    `SELECT i.file_name AS file FROM "${table}" i
+     JOIN "${recordsTable}" r ON r.id = i.record_id
+     WHERE i.deleted_at IS NULL AND r.deleted_at IS NULL AND i.file_name IS NOT NULL;`
+  );
+
+  const images: BackupArchiveRecordImage[] = [];
+  const seen = new Set<string>();
+  for (const row of rows) {
+    const file = row.file;
+    if (!file || seen.has(file)) continue;
+    seen.add(file);
+    try {
+      const bytes = await readRecordImage(file);
+      if (!bytes) {
+        console.warn(`[backup] Imagen de registro ausente: ${file}`);
+        continue;
+      }
+      images.push({ name: file, bytes });
+    } catch (error) {
+      console.warn(`[backup] No se pudo leer la imagen ${file}:`, error);
+    }
+  }
+  return images;
+};
+
+/** Deletes image files no active row references, keeping the folder bounded. */
+const sweepOrphanRecordImages = async (db: SQLite.SQLiteDatabase) => {
+  try {
+    const table = APP_SCHEMA.RecordImages.sqlName;
+    const recordsTable = APP_SCHEMA.Records.sqlName;
+    const rows = await db.getAllAsync<{ file: string | null }>(
+      `SELECT i.file_name AS file FROM "${table}" i
+       JOIN "${recordsTable}" r ON r.id = i.record_id
+       WHERE i.deleted_at IS NULL AND r.deleted_at IS NULL AND i.file_name IS NOT NULL;`
+    );
+    const active = rows
+      .map((row) => row.file)
+      .filter((file): file is string => Boolean(file));
+    const removed = sweepRecordImages(active);
+    if (removed.length > 0) {
+      console.warn(`[backup] Imágenes huérfanas eliminadas: ${removed.length}`);
+    }
+  } catch (error) {
+    console.warn('[backup] No se pudieron limpiar las imágenes de registros:', error);
+  }
+};
+
 const createBackupArchiveBytes = async (
   db: SQLite.SQLiteDatabase
 ): Promise<Uint8Array> => {
   const settings = await collectSettings();
   const sql = await createBackupSql(db, appVersion(), settings);
   const icons = await collectCategoryIcons(db);
-  return buildBackupArchive({ sql, icons });
+  const recordImages = await collectRecordImages(db);
+  await sweepOrphanRecordImages(db);
+  return buildBackupArchive({ sql, icons, recordImages });
 };
 
 /** Writes a complete SQL dump to app storage and returns its URI. */
@@ -250,6 +312,22 @@ export const useDBExport = function () {
     }
   };
 
+  /**
+   * Same tolerant restore for record images: a failure only leaves that
+   * attachment missing and never aborts the import.
+   */
+  const restoreRecordImages = async (
+    images: BackupArchiveRecordImage[]
+  ) => {
+    for (const image of images) {
+      try {
+        await importRecordImage(image.name, image.bytes);
+      } catch (error) {
+        console.warn(`No se pudo restaurar la imagen ${image.name}:`, error);
+      }
+    }
+  };
+
   const exportDatabase = async () => {
     try {
       const bytes = await createBackupArchiveBytes(db);
@@ -324,7 +402,9 @@ export const useDBExport = function () {
       await restoreSql(backup.sql);
       if (backup.kind === 'zip') {
         await restoreCategoryIcons(backup.icons);
+        await restoreRecordImages(backup.recordImages);
       }
+      await sweepOrphanRecordImages(db);
 
       showToast({
         title: t('settings.import'),

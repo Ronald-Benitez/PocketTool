@@ -22,6 +22,40 @@ describe('buildBackupArchive + readBackupArchive', () => {
     const read = readBackupArchive(archive);
     expect(read.sql).toBe(SQL);
     expect(read.icons).toEqual([]);
+    expect(read.recordImages).toEqual([]);
+  });
+
+  it('round-trips record images next to category icons', () => {
+    const archive = buildBackupArchive({
+      sql: SQL,
+      icons: [{ name: 'cat-1-abc.png', bytes: bytesOf(1) }],
+      recordImages: [
+        { name: 'rec-2-def.jpg', bytes: bytesOf(2, 3) },
+        { name: 'rec-1-abc.jpg', bytes: bytesOf(4) },
+      ],
+    });
+
+    const read = readBackupArchive(archive);
+    expect(read.icons.map((icon) => icon.name)).toEqual(['cat-1-abc.png']);
+    expect(read.recordImages.map((image) => image.name)).toEqual([
+      'rec-1-abc.jpg',
+      'rec-2-def.jpg',
+    ]);
+    expect(Array.from(read.recordImages[1].bytes)).toEqual([2, 3]);
+  });
+
+  it('rejects an invalid record image name', () => {
+    expect(() =>
+      buildBackupArchive({
+        sql: SQL,
+        recordImages: [{ name: 'cat 1.heic', bytes: bytesOf(1) }],
+      })
+    ).toThrow(BackupArchiveError);
+    const archive = zipSync({
+      'backup.sql': strToU8(SQL),
+      'record-images/../evil.jpg': bytesOf(1),
+    });
+    expect(() => readBackupArchive(archive)).toThrow(BackupArchiveError);
   });
 
   it('round-trips a backup with images', () => {
@@ -92,7 +126,7 @@ describe('buildBackupArchive + readBackupArchive', () => {
     }
 
     expect(() => readBackupArchive(zipSync(entries))).toThrow(
-      /más de 200 entradas/i
+      new RegExp(`más de ${BACKUP_ARCHIVE_MAX_ENTRIES} entradas`, 'i')
     );
   });
 
@@ -110,14 +144,14 @@ describe('buildBackupArchive + readBackupArchive', () => {
   });
 
   it('rejects an archive larger than the size limit', () => {
-    // 25 MB + 1 of zeros: compresses to a small zip but declares a huge
+    // Limit + 1 of zeros: compresses to a small zip but declares a huge
     // uncompressed size, so the guard rejects it before inflating.
     const archive = zipSync({
       'backup.sql': strToU8(SQL),
       'category-icons/cat-1-big.png': new Uint8Array(BACKUP_ARCHIVE_MAX_BYTES + 1),
     });
     expect(archive.length).toBeLessThan(BACKUP_ARCHIVE_MAX_BYTES);
-    expect(() => readBackupArchive(archive)).toThrow(/límite de 25 MB/i);
+    expect(() => readBackupArchive(archive)).toThrow(/límite de 64 MB/i);
   });
 
   it('rejects a corrupt zip with a clear error', () => {
@@ -179,6 +213,7 @@ describe('readBackupFile', () => {
     expect(read.sql).toBe(SQL);
     if (read.kind === 'zip') {
       expect(read.icons).toHaveLength(1);
+      expect(read.recordImages).toEqual([]);
     }
   });
 
