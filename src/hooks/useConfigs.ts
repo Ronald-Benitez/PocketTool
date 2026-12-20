@@ -8,6 +8,11 @@ import type {
 } from '@/src/domain/records/fixedPending';
 import type { ClosingPeriodMode } from '@/src/domain/closing/types';
 import type { GroupPeriodMode } from '@/src/domain/groups/types';
+import {
+    DEFAULT_RECORD_IMAGE_QUALITY,
+    isRecordImageQuality,
+    type RecordImageQuality,
+} from '@/src/domain/records/images';
 
 export interface Configs {
     recordTypes: number[];
@@ -27,6 +32,7 @@ export interface Configs {
     closingStartDay: number;
     closingGraceDays: number;
     closingAllowPeriodOverride: boolean;
+    recordImageQuality: RecordImageQuality;
 }
 
 const DEFAULT_RECORD_TYPES = ['Income', 'Expense'];
@@ -161,6 +167,7 @@ export const resolveDefaultConfigs = (recordTypes: RecordType[]): Configs => {
         closingStartDay: DEFAULT_CLOSING_START_DAY,
         closingGraceDays: DEFAULT_CLOSING_GRACE_DAYS,
         closingAllowPeriodOverride: DEFAULT_CLOSING_ALLOW_PERIOD_OVERRIDE,
+        recordImageQuality: DEFAULT_RECORD_IMAGE_QUALITY,
     };
 };
 
@@ -186,6 +193,7 @@ export const useConfigs = create<ConfigsStore>((set) => ({
         closingStartDay: DEFAULT_CLOSING_START_DAY,
         closingGraceDays: DEFAULT_CLOSING_GRACE_DAYS,
         closingAllowPeriodOverride: DEFAULT_CLOSING_ALLOW_PERIOD_OVERRIDE,
+        recordImageQuality: DEFAULT_RECORD_IMAGE_QUALITY,
     },
 
     loadConfigs: async (recordTypes) => {
@@ -207,6 +215,7 @@ export const useConfigs = create<ConfigsStore>((set) => ({
                     closingStartDay: DEFAULT_CLOSING_START_DAY,
                     closingGraceDays: DEFAULT_CLOSING_GRACE_DAYS,
                     closingAllowPeriodOverride: DEFAULT_CLOSING_ALLOW_PERIOD_OVERRIDE,
+                    recordImageQuality: DEFAULT_RECORD_IMAGE_QUALITY,
                 };
 
             const storedConfigs = await AsyncStorage.getItem('configs');
@@ -265,6 +274,9 @@ export const useConfigs = create<ConfigsStore>((set) => ({
                 )
                     ? parsed.closingAllowPeriodOverride
                     : defaults.closingAllowPeriodOverride,
+                recordImageQuality: isRecordImageQuality(parsed.recordImageQuality)
+                    ? parsed.recordImageQuality
+                    : defaults.recordImageQuality,
             };
 
             set({ configs: merged });
@@ -280,7 +292,8 @@ export const useConfigs = create<ConfigsStore>((set) => ({
                 !isGroupPeriodMode(parsed.groupPeriodMode) ||
                 !isGroupStartDay(parsed.groupStartDay) ||
                 !isClosingGraceDays(parsed.closingGraceDays) ||
-                !isBoolean(parsed.closingAllowPeriodOverride);
+                !isBoolean(parsed.closingAllowPeriodOverride) ||
+                !isRecordImageQuality(parsed.recordImageQuality);
             if (wasIncomplete && recordTypes?.length) {
                 await AsyncStorage.setItem('configs', JSON.stringify(merged));
             }

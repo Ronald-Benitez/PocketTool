@@ -45,8 +45,8 @@
       [
         "expo-image-picker",
         {
-          "cameraPermission": "Cámara para escanear facturas / Camera to scan receipts",
-          "photosPermission": "Fotos para escanear facturas / Photos to scan receipts",
+          "cameraPermission": "Cámara para escanear facturas y adjuntar imágenes a registros / Camera to scan receipts and attach images to records",
+          "photosPermission": "Fotos para escanear facturas y adjuntar imágenes a registros / Photos to scan receipts and attach images to records",
           "microphonePermission": false
         }
       ],

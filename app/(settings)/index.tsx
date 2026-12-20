@@ -19,6 +19,7 @@ import type {
     FixedPendingDedupeMode,
 } from '@/src/domain/records/fixedPending';
 import type { GroupPeriodMode } from '@/src/domain/groups/types';
+import type { RecordImageQuality } from '@/src/domain/records/images';
 import { useDataStore } from '@/src/stores';
 import { Button } from '@/src/ui/actions/Button';
 import { ColoredSelectOption } from '@/src/ui/forms/ColoredSelectOption';
@@ -281,6 +282,34 @@ const SettingsScreen = () => {
                                         },
                                     ]}
                                     onChange={onPendingFixedDedupeChange}
+                                    closeLabel={t('cancel')}
+                                />
+
+                                <SelectField<RecordImageQuality>
+                                    label={t('settings.recordImageQuality')}
+                                    tooltip={{
+                                        title: t('settings.recordImageQuality'),
+                                        body: t('settings.recordImageQualityHint'),
+                                    }}
+                                    title={t('settings.recordImageQuality')}
+                                    value={configs?.recordImageQuality ?? 'balanced'}
+                                    options={[
+                                        {
+                                            label: t('settings.recordImageQualityOriginal'),
+                                            value: 'original',
+                                        },
+                                        {
+                                            label: t('settings.recordImageQualityBalanced'),
+                                            value: 'balanced',
+                                        },
+                                        {
+                                            label: t('settings.recordImageQualityCompact'),
+                                            value: 'compact',
+                                        },
+                                    ]}
+                                    onChange={(recordImageQuality) =>
+                                        saveConfigs({ ...configs, recordImageQuality })
+                                    }
                                     closeLabel={t('cancel')}
                                 />
                             </>

@@ -51,6 +51,12 @@ export const settingsEn = {
         "pendingFixedDedupePeriod": "By period (group period)",
         "pendingFixedDedupeHint":
             "Choose whether a fixed is considered paid when it has a record in the group or in the same period.",
+        "recordImageQuality": "Image quality",
+        "recordImageQualityOriginal": "Original",
+        "recordImageQualityBalanced": "Balanced",
+        "recordImageQualityCompact": "Compact",
+        "recordImageQualityHint":
+            "Resizes and compresses the photos attached to records so the backup stays light. Original keeps them untouched.",
         "groupAutoCreate": "Create groups automatically",
         "groupAutoCreateHint":
             "Creates the group for the current period when the app opens, only if no group already covers today.",
@@ -216,6 +222,12 @@ export const settingsEs: MessageShape<typeof settingsEn> = {
         "pendingFixedDedupePeriod": "Por periodo (periodo del grupo)",
         "pendingFixedDedupeHint":
             "Elige si un fijo se considera pagado cuando tiene un registro en el grupo o en el mismo periodo.",
+        "recordImageQuality": "Calidad de imágenes",
+        "recordImageQualityOriginal": "Original",
+        "recordImageQualityBalanced": "Equilibrada",
+        "recordImageQualityCompact": "Compacta",
+        "recordImageQualityHint":
+            "Redimensiona y comprime las fotos adjuntas a los registros para que el backup no crezca demasiado. Original las deja intactas.",
         "groupAutoCreate": "Crear grupos automáticamente",
         "groupAutoCreateHint":
             "Crea el grupo del periodo actual al abrir la app, solo si ningún grupo cubre hoy.",
