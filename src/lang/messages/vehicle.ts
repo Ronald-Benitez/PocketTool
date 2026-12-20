@@ -220,6 +220,10 @@ export const vehicleEn = {
     createReminder: 'Create a reminder for the next service',
     createReminderHint:
       'After saving, complete the interval in the reminder form.',
+    noItems: 'No parts registered.',
+    partsTotal: 'Parts total',
+    recordSection: 'Linked record',
+    noRecord: 'No linked record',
   },
   vehicleTypes: {
     sedan: 'Sedan',
@@ -629,6 +633,10 @@ export const vehicleEs: MessageShape<typeof vehicleEn> = {
     createReminder: 'Crear recordatorio para el próximo servicio',
     createReminderHint:
       'Al guardar, completa el intervalo en el formulario del recordatorio.',
+    noItems: 'Sin partes registradas.',
+    partsTotal: 'Total de partes',
+    recordSection: 'Registro vinculado',
+    noRecord: 'Sin registro vinculado',
   },
   vehicleTypes: {
     sedan: 'Sedán',

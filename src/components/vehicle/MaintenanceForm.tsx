@@ -25,6 +25,7 @@ import type {
 } from '@/src/interfaces/schema';
 import useRecordsStore from '@/src/stores/RecordsStore';
 import { useLanguage } from '@/src/lang/LanguageContext';
+import { useRecordImageAttachments } from '@/src/hooks/useRecordImageAttachments';
 import { Button } from '@/src/ui/actions/Button';
 import { ListItem } from '@/src/ui/data-display/ListItem';
 import { InlineMessage } from '@/src/ui/feedback/InlineMessage';
@@ -37,12 +38,14 @@ import { TextField } from '@/src/ui/forms/TextField';
 import { ConfirmDialog } from '@/src/ui/overlays/Dialog';
 import { Modal } from '@/src/ui/overlays/Modal';
 import { AppText } from '@/src/ui/primitives/AppText';
-import { Stack } from '@/src/ui/primitives/Stack';
+import { formatMoneyWithSymbol } from '@/src/utils';
+import { Row, Stack } from '@/src/ui/primitives/Stack';
 import {
   SavingSourceField,
   useSavingOptions,
 } from '@/src/components/savings/SavingSourceField';
 import { MaintenanceItemForm, type MaintenanceItemDraft } from './MaintenanceItemForm';
+import { RecordImagesField } from '@/src/components/records/RecordImagesField';
 import type { ReminderInitialData } from './ReminderForm';
 import { VehicleExpensePicker } from './VehicleExpensePicker';
 
@@ -100,6 +103,7 @@ export const MaintenanceForm = ({
   const recordTypesRepository = useTableRepository('RecordTypes');
   const savingOptions = useSavingOptions(visible);
   const [savingId, setSavingId] = useState<number | null>(null);
+  const recordImages = useRecordImageAttachments(entry?.record_id ?? null);
   const [date, setDate] = useState(() => Date.now());
   const [odometer, setOdometer] = useState('');
   const [distanceUnit, setDistanceUnit] = useState<'mi' | 'km'>('mi');
@@ -299,7 +303,7 @@ export const MaintenanceForm = ({
     setSaving(true);
     setError(null);
     try {
-      await repository.saveMaintenance({
+      const { recordId } = await repository.saveMaintenance({
         id: entry?.id,
         vehicle_id: vehicle.id,
         date,
@@ -321,6 +325,8 @@ export const MaintenanceForm = ({
           savingId,
         },
       });
+      if (recordId != null) await recordImages.commit(recordId);
+      recordImages.reset();
     } catch (cause) {
       if (__DEV__) console.warn('[vehicle] maintenance save failed', cause);
       const message = cause instanceof Error ? cause.message : '';
@@ -402,7 +408,10 @@ export const MaintenanceForm = ({
     <>
       <Modal
         visible={visible}
-        onClose={onClose}
+        onClose={() => {
+          recordImages.reset();
+          onClose();
+        }}
         title={entry ? t('vehicle.maintenance.editTitle') : t('vehicle.maintenance.addTitle')}
         closeLabel={t('vehicle.actions.cancel')}
         scrollable
@@ -527,21 +536,54 @@ export const MaintenanceForm = ({
               <ListItem
                 key={`${item.name}-${index}`}
                 title={item.name}
-                subtitle={item.notes || undefined}
+                subtitle={
+                  [
+                    item.notes,
+                    item.quantity != null || item.unit
+                      ? [
+                          item.quantity != null ? `× ${item.quantity}` : null,
+                          item.unit,
+                        ]
+                          .filter(Boolean)
+                          .join(' · ')
+                      : null,
+                  ]
+                    .filter(Boolean)
+                    .join(' · ') || undefined
+                }
                 trailing={
-                  <Button
-                    label={t('vehicle.actions.edit')}
-                    variant='ghost'
-                    size='sm'
-                    onPress={() => {
-                      setEditingItem(item);
-                      setItemFormVisible(true);
-                    }}
-                  />
+                  <Stack gap='xxs' align='flex-end'>
+                    {item.cost != null ? (
+                      <AppText variant='caption'>
+                        {formatMoneyWithSymbol(item.cost)}
+                      </AppText>
+                    ) : null}
+                    <Button
+                      label={t('vehicle.actions.edit')}
+                      variant='ghost'
+                      size='sm'
+                      onPress={() => {
+                        setEditingItem(item);
+                        setItemFormVisible(true);
+                      }}
+                    />
+                  </Stack>
                 }
                 showDivider={index < items.length - 1}
               />
             ))}
+            {items.length > 0 ? (
+              <Row justify='space-between'>
+                <AppText variant='caption' weight='600'>
+                  {t('vehicle.maintenance.partsTotal')}
+                </AppText>
+                <AppText variant='caption' weight='600'>
+                  {formatMoneyWithSymbol(
+                    items.reduce((sum, item) => sum + (item.cost ?? 0), 0)
+                  )}
+                </AppText>
+              </Row>
+            ) : null}
           </Stack>
           {linkMode === 'create' ? (
             <>
@@ -595,6 +637,13 @@ export const MaintenanceForm = ({
               )}
             </>
           ) : null}
+          <RecordImagesField
+            items={recordImages.items}
+            maxReached={recordImages.maxReached}
+            error={recordImages.error}
+            onAdd={recordImages.add}
+            onRemove={recordImages.remove}
+          />
           {error ? <InlineMessage variant='error' message={error} /> : null}
         </View>
       </Modal>

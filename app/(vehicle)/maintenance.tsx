@@ -6,6 +6,7 @@ import {
   MaintenanceForm,
   type MaintenanceReminderRequest,
 } from '@/src/components/vehicle/MaintenanceForm';
+import { MaintenanceDetail } from '@/src/components/vehicle/MaintenanceDetail';
 import {
   ReminderForm,
   type ReminderInitialData,
@@ -39,6 +40,7 @@ const MaintenanceScreen = () => {
   const repository = useVehicleMaintenanceRepository();
   const [entries, setEntries] = useState<VehicleMaintenanceView[]>([]);
   const [formVisible, setFormVisible] = useState(false);
+  const [detailVisible, setDetailVisible] = useState(false);
   const [selected, setSelected] = useState<VehicleMaintenanceView | null>(null);
   const [reminderVisible, setReminderVisible] = useState(false);
   const [reminderInitialData, setReminderInitialData] =
@@ -138,7 +140,7 @@ const MaintenanceScreen = () => {
                 }
                 onPress={() => {
                   setSelected(entry);
-                  setFormVisible(true);
+                  setDetailVisible(true);
                 }}
                 showDivider={index < entries.length - 1}
               />
@@ -149,6 +151,15 @@ const MaintenanceScreen = () => {
         </SectionCard>
       </Stack>
 
+      <MaintenanceDetail
+        visible={detailVisible}
+        entry={selected}
+        onClose={() => setDetailVisible(false)}
+        onEdit={() => {
+          setDetailVisible(false);
+          setFormVisible(true);
+        }}
+      />
       <MaintenanceForm
         visible={formVisible}
         vehicle={vehicle}
