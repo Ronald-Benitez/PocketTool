@@ -237,6 +237,26 @@ export const whatsNewEn = {
       title: 'Swiping and groups',
       body: 'Swipe actions now work inside modals, and swiping a group edits that group instead of the active one.',
     },
+    recordImages: {
+      title: 'Images in your records',
+      body: 'Attach up to ten images (invoice, receipt, proof) to any record, from the main form or from fuel, maintenance, purchase, savings and financing. Crop each one while adding it, open them full screen with pinch zoom, drag and double tap, and remove them: saved images ask for confirmation and drafts go directly.',
+    },
+    recordImageQuality: {
+      title: 'Image quality',
+      body: 'Settings → Summaries and records chooses the quality of record images: original, balanced or compact, so backups stay light without losing what you need to read.',
+    },
+    backupImages: {
+      title: 'Backups with your images',
+      body: 'Exporting the database now includes the images attached to records in the ZIP, and importing restores them. Older .sql backups still import, but they do not carry images.',
+    },
+    maintenanceDetail: {
+      title: 'Maintenance detail',
+      body: 'Tapping a maintenance entry opens a read-only detail with its parts, the linked record and the images attached to that record; tap an image to zoom. Use Edit from there to change it. Parts no longer require a quantity.',
+    },
+    creditsAvailable: {
+      title: 'Available credit',
+      body: 'Available credit now subtracts the current billing period and pending installments, and the summary shows the current group, so the figure matches what you can really use.',
+    },
   },
 } as const;
 
@@ -480,6 +500,26 @@ export const whatsNewEs = {
     swipeFixes: {
       title: 'Deslizar y grupos',
       body: 'Las acciones de deslizar ahora funcionan dentro de modales, y deslizar un grupo edita ese grupo en vez del activo.',
+    },
+    recordImages: {
+      title: 'Imágenes en tus registros',
+      body: 'Adjunta hasta diez imágenes (factura, recibo, comprobante) a cualquier registro, desde la forma principal o desde combustible, mantenimiento, compra, ahorros y financiamiento. Recorta cada una al agregarla, ábrelas a pantalla completa con zoom, arrastre y doble toque, y quítalas: las guardadas piden confirmación y los borradores se quitan directo.',
+    },
+    recordImageQuality: {
+      title: 'Calidad de imágenes',
+      body: 'En Configuraciones → Resúmenes y registros eliges la calidad de las imágenes de registros: original, equilibrada o compacta, para que los respaldos sigan ligeros sin perder lo que necesitas leer.',
+    },
+    backupImages: {
+      title: 'Respaldos con tus imágenes',
+      body: 'Exportar la base de datos ahora incluye en el ZIP las imágenes adjuntas a los registros, e importar las restaura. Los respaldos .sql antiguos siguen importándose, pero no llevan imágenes.',
+    },
+    maintenanceDetail: {
+      title: 'Detalle de mantenimiento',
+      body: 'Tocar un mantenimiento abre un detalle de solo lectura con sus partes, el registro vinculado y las imágenes adjuntas a ese registro; toca una imagen para ampliarla. Usa Editar desde ahí para cambiarlo. Las partes ya no exigen cantidad.',
+    },
+    creditsAvailable: {
+      title: 'Crédito disponible',
+      body: 'El crédito disponible ahora resta el periodo de facturación actual y las cuotas pendientes, y el resumen muestra el grupo actual, para que la cifra coincida con lo que realmente puedes usar.',
     },
   },
 } as const;

@@ -142,4 +142,15 @@ export const RELEASE_NOTES: ReleaseNote[] = [
       whatsNewItem('swipeFixes', 'fix'),
     ],
   },
+  {
+    version: '4.5.0',
+    date: '2026-12-20',
+    items: [
+      whatsNewItem('recordImages', 'feature'),
+      whatsNewItem('recordImageQuality', 'improvement'),
+      whatsNewItem('backupImages', 'improvement'),
+      whatsNewItem('maintenanceDetail', 'feature'),
+      whatsNewItem('creditsAvailable', 'fix'),
+    ],
+  },
 ];
