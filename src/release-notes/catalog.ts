@@ -144,13 +144,17 @@ export const RELEASE_NOTES: ReleaseNote[] = [
   },
   {
     version: '4.5.0',
-    date: '2026-12-20',
+    date: '2026-12-22',
     items: [
       whatsNewItem('recordImages', 'feature'),
       whatsNewItem('recordImageQuality', 'improvement'),
       whatsNewItem('backupImages', 'improvement'),
       whatsNewItem('maintenanceDetail', 'feature'),
       whatsNewItem('creditsAvailable', 'fix'),
+      whatsNewItem('closingConfiguredPeriod', 'fix'),
+      whatsNewItem('closingCardGroupTotal', 'improvement'),
+      whatsNewItem('budgetCollapsible', 'improvement'),
+      whatsNewItem('vehicleLinkedRecordRefresh', 'fix'),
     ],
   },
 ];

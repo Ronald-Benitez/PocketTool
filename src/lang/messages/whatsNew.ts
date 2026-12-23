@@ -257,6 +257,22 @@ export const whatsNewEn = {
       title: 'Available credit',
       body: 'Available credit now subtracts the current billing period and pending installments, and the summary shows the current group, so the figure matches what you can really use.',
     },
+    closingConfiguredPeriod: {
+      title: 'Closing period from Settings',
+      body: 'New closings calculate their period with the group and closing setting for the group month, including the start day. Saved closings keep their own range, and Reset applies the current setting.',
+    },
+    closingCardGroupTotal: {
+      title: 'Card amount source in closing',
+      body: 'When autofilling or linking cards in a closing, choose between the statement (previous cutoff minus payments) and the group total charged to each card.',
+    },
+    budgetCollapsible: {
+      title: 'Collapsible budget sections',
+      body: 'Collapse the plan, expected balances, obligations, signals, categories, unplanned spending, fixed commitments, savings commitments and templates from their headers to focus on what matters.',
+    },
+    vehicleLinkedRecordRefresh: {
+      title: 'Linked records stay in sync',
+      body: 'After editing a record amount or date, updating a linked maintenance or fuel entry uses the current record values, so it no longer reports a false mismatch.',
+    },
   },
 } as const;
 
@@ -520,6 +536,22 @@ export const whatsNewEs = {
     creditsAvailable: {
       title: 'Crédito disponible',
       body: 'El crédito disponible ahora resta el periodo de facturación actual y las cuotas pendientes, y el resumen muestra el grupo actual, para que la cifra coincida con lo que realmente puedes usar.',
+    },
+    closingConfiguredPeriod: {
+      title: 'Periodo del cierre según Ajustes',
+      body: 'Los cierres nuevos calculan su periodo con la configuración de grupos y cierres para el mes del grupo, incluido el día de inicio. Los cierres guardados conservan su rango y Restablecer aplica la configuración actual.',
+    },
+    closingCardGroupTotal: {
+      title: 'Origen del monto de tarjetas en el cierre',
+      body: 'Al autocompletar o vincular tarjetas en un cierre, elige entre el corte (corte anterior menos pagos) y el total del grupo cargado a cada tarjeta.',
+    },
+    budgetCollapsible: {
+      title: 'Subsecciones de Presupuestos colapsables',
+      body: 'Colapsa el plan, los saldos esperados, las obligaciones, las señales, las categorías, los gastos sin plan, los compromisos fijos, los compromisos de ahorro y las plantillas desde su encabezado para enfocarte en lo que importa.',
+    },
+    vehicleLinkedRecordRefresh: {
+      title: 'Registros vinculados al día',
+      body: 'Después de editar el monto o la fecha de un registro, actualizar un mantenimiento o una carga de combustible vinculados usa los valores actuales del registro y ya no muestra un aviso falso de diferencia.',
     },
   },
 } as const;
