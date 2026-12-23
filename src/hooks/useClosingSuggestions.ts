@@ -1,10 +1,19 @@
 import { useCallback, useMemo } from 'react';
 
-import { isCreditCardPaymentMethod } from '@/src/domain/credits/cards';
+import {
+  groupCardChargesByMethod,
+  isCreditCardPaymentMethod,
+} from '@/src/domain/credits/cards';
 import { useFeature } from '@/src/features';
 import { summarizeFinancing } from '@/src/domain/credits/summary';
-import { suggestClosingLines } from '@/src/domain/closing/suggestions';
-import type { ClosingSuggestionResult } from '@/src/domain/closing/types';
+import {
+  closingCardExpectedCents,
+  suggestClosingLines,
+} from '@/src/domain/closing/suggestions';
+import type {
+  ClosingCardAmountMode,
+  ClosingSuggestionResult,
+} from '@/src/domain/closing/types';
 import { useFinancingsRepository } from '@/src/db';
 import { mapDatabaseError } from '@/src/db/errors';
 import { useLanguage } from '@/src/lang/LanguageContext';
@@ -44,22 +53,31 @@ export const useClosingSuggestions = () => {
       ),
     [records]
   );
+  const groupChargesByMethod = useMemo(
+    () => groupCardChargesByMethod(records),
+    [records]
+  );
 
   const buildSuggestions = useCallback(async (options?: {
     includeReceivables?: boolean;
     balanceMode?: 'consumption' | 'total' | 'cash' | 'paid' | 'methods';
+    cardAmountMode?: ClosingCardAmountMode;
   }): Promise<ClosingSuggestionResult | null> => {
     try {
       const financings = await financingsRepository.fetchFinancings();
 
+      const cardAmountMode = options?.cardAmountMode ?? 'statement';
       const cards = showCredits
         ? (credits ?? []).flatMap((credit) => {
             if (typeof credit.id !== 'number') return [];
-            const expected = Math.max(
-              0,
-              (credit.totalPreviousCombined ?? credit.totalPrevious ?? 0) -
-                (credit.totalCurrentPayments ?? 0)
-            );
+            const expected = closingCardExpectedCents({
+              mode: cardAmountMode,
+              statementCents:
+                (credit.totalPreviousCombined ?? credit.totalPrevious ?? 0) -
+                (credit.totalCurrentPayments ?? 0),
+              groupChargeCents:
+                groupChargesByMethod.get(credit.id)?.combined ?? 0,
+            });
             return [
               {
                 id: credit.id,
@@ -159,6 +177,7 @@ export const useClosingSuggestions = () => {
     balanceByPaymentMethod,
     conflictRecordIds,
     credits,
+    groupChargesByMethod,
     paidBalanceCents,
     pendingFixeds,
     receivableCents,

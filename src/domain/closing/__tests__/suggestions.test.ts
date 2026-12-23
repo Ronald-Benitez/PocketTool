@@ -1,10 +1,50 @@
 import {
+  closingCardExpectedCents,
   mergeClosingSuggestions,
   suggestClosingLines,
 } from '../suggestions';
 import type { ClosingLineDraft } from '../types';
 
 const labels = { cash: 'Mes', receivable: 'Por cobrar' };
+
+describe('closingCardExpectedCents', () => {
+  it('keeps the statement pending by default', () => {
+    expect(
+      closingCardExpectedCents({
+        mode: 'statement',
+        statementCents: 4000,
+        groupChargeCents: 2500,
+      })
+    ).toBe(4000);
+  });
+
+  it('uses the group total when selected', () => {
+    expect(
+      closingCardExpectedCents({
+        mode: 'group_total',
+        statementCents: 4000,
+        groupChargeCents: 2500,
+      })
+    ).toBe(2500);
+  });
+
+  it('never returns a negative amount', () => {
+    expect(
+      closingCardExpectedCents({
+        mode: 'statement',
+        statementCents: -500,
+        groupChargeCents: -200,
+      })
+    ).toBe(0);
+    expect(
+      closingCardExpectedCents({
+        mode: 'group_total',
+        statementCents: 500,
+        groupChargeCents: -200,
+      })
+    ).toBe(0);
+  });
+});
 
 describe('suggestClosingLines', () => {
   it('suggests available, reserves and obligations', () => {

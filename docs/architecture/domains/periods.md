@@ -18,4 +18,6 @@
 - `ensureCurrentGroup` crea solo el periodo que contiene hoy, no duplica y
   respeta grupos borrados. No crea periodos futuros.
 - Los grupos existentes conservan su periodo; cambiar la configuración solo
-  afecta a los grupos nuevos.
+  afecta a los grupos nuevos. Los cierres nuevos resuelven su periodo con la
+  configuración vigente para el mes ancla del grupo y los cierres guardados
+  conservan su rango.

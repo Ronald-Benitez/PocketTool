@@ -80,6 +80,7 @@ export const closingEn = {
       include: 'Include',
       limit: 'Available limit',
       balanceMode: 'Balance to use',
+      cardAmountMode: 'Card amount source',
     },
     operations: {
       add: 'Add',
@@ -114,6 +115,12 @@ export const closingEn = {
       differenceFavor: 'In your favor',
       differenceAgainst: 'Against you',
     },
+    cardModes: {
+      statement: 'Statement',
+      groupTotal: 'Group total',
+    },
+    cardModesHint:
+      'Statement uses the previous cutoff minus payments already made. Group total uses what the active group charged to each card.',
     summary: {
       available: 'Available',
       reserve: 'Reserves',
@@ -278,6 +285,7 @@ export const closingEs: MessageShape<typeof closingEn> = {
       include: 'Incluir',
       limit: 'Límite disponible',
       balanceMode: 'Balance a usar',
+      cardAmountMode: 'Origen del monto de tarjetas',
     },
     operations: {
       add: 'Sumar',
@@ -312,6 +320,12 @@ export const closingEs: MessageShape<typeof closingEn> = {
       differenceFavor: 'A favor',
       differenceAgainst: 'En contra',
     },
+    cardModes: {
+      statement: 'Corte',
+      groupTotal: 'Total del grupo',
+    },
+    cardModesHint:
+      'Corte usa el corte anterior menos los pagos ya hechos. Total del grupo usa lo que el grupo activo cargó a cada tarjeta.',
     summary: {
       available: 'Disponible',
       reserve: 'Reservas',

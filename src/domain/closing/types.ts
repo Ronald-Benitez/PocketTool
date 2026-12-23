@@ -20,6 +20,9 @@ export type ClosingKind =
 
 export type ClosingOperation = 'add' | 'subtract';
 
+/** Source used to prefill card obligations in a closing. */
+export type ClosingCardAmountMode = 'statement' | 'group_total';
+
 export type ClosingDirection = 'from' | 'to';
 
 export type ClosingPeriodMode =

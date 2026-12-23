@@ -10,9 +10,14 @@
 - Secciones: `available`, `obligation` y `resolution`. Los ahorros no se
   incluyen automáticamente; se pueden agregar como líneas manuales si el
   usuario decide usarlos.
-- El periodo del cierre sale del periodo del grupo. `closingGraceDays` y
+- El periodo de un cierre nuevo se calcula con la configuración vigente de
+  grupos y cierres (`groupPeriodMode` y `groupStartDay`) para el mes ancla del
+  grupo; un cierre guardado conserva su snapshot. `closingGraceDays` y
   `closingAllowPeriodOverride` siguen siendo propios del cierre; cada cierre
   guarda `period_start`, `period_end` y `editable_until`.
+- Al autocompletar o vincular tarjetas, el monto esperado puede usar el corte
+  anterior menos los pagos (`statement`, por defecto) o el total cargado por el
+  grupo activo a cada tarjeta (`group_total`).
 - Lo normal es crear el cierre cuando el periodo termina, pero la app no bloquea
   crearlo antes; solo muestra una sugerencia.
 - Un cierre vencido es inmutable. Los cambios globales no reactivan cierres

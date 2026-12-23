@@ -71,6 +71,26 @@ describe('resolveClosingPeriod', () => {
     );
   });
 
+  it('uses the configured start day for the group month', () => {
+    const period = resolveClosingPeriod({
+      mode: 'start_day',
+      groupYear: 2026,
+      groupMonth: 10, // November
+      startDay: 22,
+      graceDays: 5,
+    });
+
+    expect(period.start).toBe(
+      new Date(2026, 10, 22, 0, 0, 0, 0).getTime()
+    );
+    expect(period.end).toBe(
+      new Date(2026, 11, 21, 23, 59, 59, 999).getTime()
+    );
+    expect(period.editableUntil).toBe(
+      new Date(2026, 11, 26, 23, 59, 59, 999).getTime()
+    );
+  });
+
   it('clamps the start day in shorter months', () => {
     const period = resolveClosingPeriod({
       mode: 'start_day',

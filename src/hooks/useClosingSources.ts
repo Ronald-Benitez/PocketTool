@@ -1,12 +1,21 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 
-import { isCreditCardPaymentMethod } from '@/src/domain/credits/cards';
+import {
+  groupCardChargesByMethod,
+  isCreditCardPaymentMethod,
+} from '@/src/domain/credits/cards';
 import { useFeature } from '@/src/features';
 import { summarizeFinancing } from '@/src/domain/credits/summary';
-import type { ClosingKind, ClosingSection } from '@/src/domain/closing/types';
+import { closingCardExpectedCents } from '@/src/domain/closing/suggestions';
+import type {
+  ClosingCardAmountMode,
+  ClosingKind,
+  ClosingSection,
+} from '@/src/domain/closing/types';
 import { useFinancingsRepository } from '@/src/db';
 import { useCreditStore } from '@/src/stores/CreditsStore';
 import { useDataStore } from '@/src/stores';
+import useRecordsStore from '@/src/stores/RecordsStore';
 import type { FinancingWithRelations } from '@/src/interfaces/schema';
 
 export type ClosingSourceOption = {
@@ -26,12 +35,15 @@ export type ClosingSourceOption = {
  * Catalog of registered app data that can be attached to a closing line.
  * Sources already used by another line are filtered by the editor.
  */
-export const useClosingSources = () => {
+export const useClosingSources = (
+  cardAmountMode: ClosingCardAmountMode = 'statement'
+) => {
   const showCredits = useFeature('credits');
   const showFixeds = useFeature('fixeds');
   const showFinancings = useFeature('financings');
   const { PaymentMethods, Fixeds } = useDataStore();
   const { credits } = useCreditStore();
+  const { records } = useRecordsStore();
   const financingsRepository = useFinancingsRepository();
   const financingsRef = useRef(financingsRepository);
   financingsRef.current = financingsRepository;
@@ -62,6 +74,10 @@ export const useClosingSources = () => {
       ),
     [credits]
   );
+  const groupChargesByMethod = useMemo(
+    () => groupCardChargesByMethod(records),
+    [records]
+  );
 
   const sources = useMemo<ClosingSourceOption[]>(() => {
     const options: ClosingSourceOption[] = [];
@@ -71,12 +87,13 @@ export const useClosingSources = () => {
       if (isCreditCardPaymentMethod(method)) {
         if (!showCredits) return;
         const credit = creditsById.get(method.id);
-        const expected = Math.max(
-          0,
-          (credit?.totalPreviousCombined ??
-            credit?.totalPrevious ??
-            0) - (credit?.totalCurrentPayments ?? 0)
-        );
+        const expected = closingCardExpectedCents({
+          mode: cardAmountMode,
+          statementCents:
+            (credit?.totalPreviousCombined ?? credit?.totalPrevious ?? 0) -
+            (credit?.totalCurrentPayments ?? 0),
+          groupChargeCents: groupChargesByMethod.get(method.id)?.combined ?? 0,
+        });
         options.push({
           key: `card:${method.id}`,
           kind: 'card',
@@ -141,8 +158,10 @@ export const useClosingSources = () => {
   }, [
     Fixeds,
     PaymentMethods,
+    cardAmountMode,
     creditsById,
     financings,
+    groupChargesByMethod,
     showCredits,
     showFinancings,
     showFixeds,

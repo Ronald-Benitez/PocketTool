@@ -3,10 +3,9 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { useFocusEffect } from 'expo-router';
 
 import {
-  deadlineFromPeriodEnd,
   isClosingEditable,
+  resolveClosingPeriod,
 } from '@/src/domain/closing/period';
-import { groupPeriodFromRow } from '@/src/domain/groups/period';
 import type { ClosingStatus } from '@/src/domain/closing/types';
 import { ClosingEditor } from '@/src/components/closing/ClosingEditor';
 import { useClosings } from '@/src/hooks/useClosings';
@@ -70,22 +69,20 @@ export const ClosingScreen = () => {
     }, [groupId, refreshGroupData])
   );
 
-  const groupPeriod = group ? groupPeriodFromRow(group) : null;
-  const defaultPeriod = groupPeriod
-    ? {
-        start: groupPeriod.start,
-        end: groupPeriod.end,
-        editableUntil: deadlineFromPeriodEnd(
-          groupPeriod.end,
-          configs.closingGraceDays
-        ),
-      }
+  const defaultPeriod = group
+    ? resolveClosingPeriod({
+        mode: configs.groupPeriodMode,
+        groupYear: Number(group.year),
+        groupMonth: Number(group.month),
+        startDay: configs.groupStartDay,
+        graceDays: configs.closingGraceDays,
+      })
     : null;
   const defaultExpired = defaultPeriod
     ? !isClosingEditable(defaultPeriod.editableUntil)
     : false;
   const periodNotFinished =
-    groupPeriod != null && now > 0 && now < groupPeriod.end;
+    defaultPeriod != null && now > 0 && now < defaultPeriod.end;
   const canCreate =
     Boolean(group) &&
     (configs.closingAllowPeriodOverride || !defaultExpired);

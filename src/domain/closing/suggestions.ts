@@ -1,9 +1,20 @@
 import type {
+  ClosingCardAmountMode,
   ClosingLineDraft,
   ClosingSuggestionInput,
   ClosingSuggestionResult,
   ClosingWarning,
 } from './types';
+
+export const closingCardExpectedCents = ({
+  mode,
+  statementCents,
+  groupChargeCents,
+}: {
+  mode: ClosingCardAmountMode;
+  statementCents: number;
+  groupChargeCents: number;
+}) => Math.max(0, mode === 'group_total' ? groupChargeCents : statementCents);
 
 const sourceKey = (line: ClosingLineDraft) => {
   if (line.kind === 'saving' && line.savingId != null) {

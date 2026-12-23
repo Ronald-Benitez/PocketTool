@@ -6,10 +6,11 @@ import {
   deadlineFromPeriodEnd,
   endOfLocalDay,
   isClosingEditable,
+  resolveClosingPeriod,
   startOfLocalDay,
 } from '@/src/domain/closing/period';
-import { groupPeriodFromRow } from '@/src/domain/groups/period';
 import type {
+  ClosingCardAmountMode,
   ClosingLineDraft,
   ClosingSection as ClosingSectionType,
   ClosingStatus,
@@ -81,13 +82,16 @@ export const ClosingEditor = ({
   const { colors } = useTheme();
   const { showToast } = useToast();
   const { configs } = useConfigs();
+  const showCredits = useFeature('credits');
   const showSavings = useFeature('savings');
   const { mode: defaultBalanceMode } = useBalanceMode();
   const effectiveDefaultBalanceMode = showSavings
     ? defaultBalanceMode
     : 'consumption';
+  const [cardAmountMode, setCardAmountMode] =
+    useState<ClosingCardAmountMode>('statement');
   const { buildSuggestions, conflictRecordIds } = useClosingSuggestions();
-  const { sources } = useClosingSources();
+  const { sources } = useClosingSources(cardAmountMode);
   const initialized = useRef(false);
 
   const [name, setName] = useState(
@@ -120,16 +124,24 @@ export const ClosingEditor = ({
   const [saving, setSaving] = useState(false);
 
   const defaultPeriod = useMemo(() => {
-    const period = groupPeriodFromRow(group);
+    const period = resolveClosingPeriod({
+      mode: configs.groupPeriodMode,
+      groupYear: Number(group.year),
+      groupMonth: Number(group.month),
+      startDay: configs.groupStartDay,
+      graceDays: configs.closingGraceDays,
+    });
     return {
       start: period.start,
       end: period.end,
-      editableUntil: deadlineFromPeriodEnd(
-        period.end,
-        configs.closingGraceDays
-      ),
+      editableUntil: period.editableUntil,
     };
-  }, [configs.closingGraceDays, group]);
+  }, [
+    configs.closingGraceDays,
+    configs.groupPeriodMode,
+    configs.groupStartDay,
+    group,
+  ]);
 
   useEffect(() => {
     if (closing || initialized.current) return;
@@ -264,6 +276,7 @@ export const ClosingEditor = ({
     const result = await buildSuggestions({
       includeReceivables,
       balanceMode,
+      cardAmountMode,
     });
     if (!result) return;
     const existingKeys = new Set(
@@ -493,6 +506,28 @@ export const ClosingEditor = ({
             onChange={setBalanceMode}
             closeLabel={t('closing.actions.close')}
           />
+          {showCredits ? (
+            <SelectField<ClosingCardAmountMode>
+              label={t('closing.fields.cardAmountMode')}
+              tooltip={{
+                title: t('closing.fields.cardAmountMode'),
+                body: t('closing.cardModesHint'),
+              }}
+              value={cardAmountMode}
+              options={[
+                {
+                  label: t('closing.cardModes.statement'),
+                  value: 'statement',
+                },
+                {
+                  label: t('closing.cardModes.groupTotal'),
+                  value: 'group_total',
+                },
+              ]}
+              onChange={setCardAmountMode}
+              closeLabel={t('closing.actions.close')}
+            />
+          ) : null}
           <SwitchField
             label={t('closing.suggestions.includeReceivables')}
             value={includeReceivables}

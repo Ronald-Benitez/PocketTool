@@ -1,5 +1,6 @@
 import {
   cardInstallmentUsage,
+  groupCardChargesByMethod,
   hasCreditCardSavingConflict,
   isCreditCardPaymentMethod,
 } from '../cards';
@@ -58,6 +59,60 @@ describe('hasCreditCardSavingConflict', () => {
         paymentMethod: { is_credit_card: 1 },
       })
     ).toBe(false);
+  });
+});
+
+describe('groupCardChargesByMethod', () => {
+  it('groups own and shared charges per payment method', () => {
+    const charges = groupCardChargesByMethod([
+      {
+        payment_method_id: 7,
+        amount: 1000,
+        own_amount_cents: 600,
+        shared_amount_cents: 400,
+        paid_scope: 'full',
+      },
+      {
+        payment_method_id: 7,
+        amount: 500,
+        own_amount_cents: 500,
+        shared_amount_cents: 0,
+        paid_scope: 'own',
+      },
+      {
+        payment_method_id: 8,
+        amount: 900,
+        own_amount_cents: 900,
+        shared_amount_cents: 0,
+      },
+    ]);
+
+    expect(charges.get(7)).toEqual({
+      own: 1100,
+      shared: 400,
+      combined: 1500,
+    });
+    expect(charges.get(8)?.combined).toBe(900);
+  });
+
+  it('ignores saving withdrawals, third-party payers and missing methods', () => {
+    const charges = groupCardChargesByMethod([
+      {
+        payment_method_id: 7,
+        saving_id: 3,
+        amount: 1000,
+      },
+      {
+        payment_method_id: 7,
+        paid_by_person_id: 4,
+        amount: 1000,
+      },
+      {
+        amount: 1000,
+      },
+    ]);
+
+    expect(charges.size).toBe(0);
   });
 });
 

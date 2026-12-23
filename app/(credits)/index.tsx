@@ -17,7 +17,7 @@ import {
   cardOutstandingCents,
   cardUtilization,
 } from '@/src/domain/credits/amortization';
-import { isMonthlyCashRecord } from '@/src/domain/summaries/monthly';
+import { groupCardChargesByMethod } from '@/src/domain/credits/cards';
 import { resolveNextMonthlyDay } from '@/src/domain/shared/recurrence';
 import { useSummaryMode } from '@/src/hooks/useSummaryMode';
 import useDate from '@/src/hooks/useDate';
@@ -79,24 +79,10 @@ const Index = () => {
      * rules used for the billing period totals (monthly cash records, no third
      * party payer) split by own/shared so it follows the summary mode.
      */
-    const groupAmountByMethod = useMemo(() => {
-        const map = new Map<number, { own: number; shared: number; combined: number }>();
-        for (const record of groupRecords) {
-            if (!isMonthlyCashRecord(record)) continue;
-            if (record.paid_by_person_id != null) continue;
-            const methodId = record.payment_method_id;
-            if (methodId == null) continue;
-            const own = record.own_amount_cents ?? record.amount ?? 0;
-            const shared =
-                record.paid_scope === 'own' ? 0 : (record.shared_amount_cents ?? 0);
-            const entry = map.get(methodId) ?? { own: 0, shared: 0, combined: 0 };
-            entry.own += own;
-            entry.shared += shared;
-            entry.combined += own + shared;
-            map.set(methodId, entry);
-        }
-        return map;
-    }, [groupRecords]);
+    const groupAmountByMethod = useMemo(
+        () => groupCardChargesByMethod(groupRecords),
+        [groupRecords]
+    );
 
     const amountForMode = (
         entry?: { own: number; shared: number; combined: number }
