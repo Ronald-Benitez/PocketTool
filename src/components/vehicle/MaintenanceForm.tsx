@@ -161,7 +161,7 @@ export const MaintenanceForm = ({
             id: entry.record_id,
             name: entry.record_name ?? '',
             amount: entry.record_amount ?? 0,
-            date: entry.date,
+            date: entry.record_date ?? entry.date,
             categoryId: null,
             categoryName: '',
             paymentMethodId: null,

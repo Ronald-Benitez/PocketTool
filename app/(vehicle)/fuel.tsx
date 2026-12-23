@@ -1,8 +1,8 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { MaterialIcons } from '@expo/vector-icons';
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useGroups, useVehicleFuelRepository } from '@/src/db';
@@ -272,6 +272,12 @@ const FuelScreen = () => {
   ]);
   const [refreshKey, setRefreshKey] = useState(0);
 
+  useFocusEffect(
+    useCallback(() => {
+      setRefreshKey((value) => value + 1);
+    }, [])
+  );
+
   useEffect(() => {
     if (!vehicle?.id) {
       setEntries([]);
@@ -279,11 +285,19 @@ const FuelScreen = () => {
     }
     let active = true;
     repository.fetchFuelEntries(vehicle.id).then((rows) => {
-      if (active) setEntries(rows);
+      if (!active) return;
+      setEntries(rows);
+      setSelected((current) =>
+        current?.id != null
+          ? rows.find((row) => row.id === current.id) ?? current
+          : current
+      );
     });
     return () => {
       active = false;
     };
+    // The repository object is recreated every render; vehicle and refresh are the inputs.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [vehicle?.id, refreshKey]);
 
   const stats = useMemo(

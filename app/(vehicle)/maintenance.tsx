@@ -1,5 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
+import { useFocusEffect } from 'expo-router';
 
 import { useVehicleMaintenanceRepository } from '@/src/db';
 import {
@@ -54,6 +55,12 @@ const MaintenanceScreen = () => {
     setReminderVisible(true);
   };
 
+  useFocusEffect(
+    useCallback(() => {
+      setRefreshKey((value) => value + 1);
+    }, [])
+  );
+
   useEffect(() => {
     if (!vehicle?.id) {
       setEntries([]);
@@ -61,11 +68,19 @@ const MaintenanceScreen = () => {
     }
     let active = true;
     repository.fetchMaintenance(vehicle.id).then((rows) => {
-      if (active) setEntries(rows);
+      if (!active) return;
+      setEntries(rows);
+      setSelected((current) =>
+        current?.id != null
+          ? rows.find((row) => row.id === current.id) ?? current
+          : current
+      );
     });
     return () => {
       active = false;
     };
+    // The repository object is recreated every render; vehicle and refresh are the inputs.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [vehicle?.id, refreshKey]);
 
   if (!vehicle) {
