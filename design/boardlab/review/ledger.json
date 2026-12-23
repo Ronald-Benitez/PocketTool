@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "project": "pockettool",
-  "updatedAt": "2026-12-20",
+  "updatedAt": "2026-12-22",
   "boards": {
     "01-color-tokens": {
       "title": "01 · Color tokens",
@@ -1537,7 +1537,7 @@
           "fixedAt": "2026-12-14"
         }
       ],
-      "notes": "Presupuestos con barra de 2 pestañas (Presupuestos y Plantillas) e interacciones."
+      "notes": "Presupuestos con barra de 2 pestañas (Presupuestos y Plantillas) e interacciones. Cada subseccion del plan (resumen, saldos, obligaciones, senales, categorias, gastos sin plan, fijos y ahorros) se colapsa desde su encabezado."
     },
     "20b-plantillas": {
       "title": "20b · Plantillas",
@@ -1559,7 +1559,7 @@
           "fixedAt": "2026-12-14"
         }
       ],
-      "notes": "Plantillas de presupuesto con barra de 2 pestañas (Presupuestos y Plantillas) e interacciones."
+      "notes": "Plantillas de presupuesto con barra de 2 pestañas (Presupuestos y Plantillas) e interacciones. La lista de plantillas se colapsa desde su encabezado."
     },
     "20c-agregar-categoria": {
       "title": "20c · Agregar categoría",
@@ -1877,7 +1877,7 @@
           "fixedAt": "2026-12-14"
         }
       ],
-      "notes": "Copy/periodo revisados; auditoria 0."
+      "notes": "Copy/periodo revisados; auditoria 0. El periodo del cierre nuevo usa la configuracion de grupos y cierres y se agrega el origen del monto de tarjetas (Corte o Total del grupo)."
     },
     "22c-cierre-linea": {
       "title": "22c · Cierre · Línea",

@@ -5,7 +5,7 @@
   "page": "main",
   "size": {
     "w": 411,
-    "h": 1900
+    "h": 1984
   },
   "root": {
     "id": "root",
@@ -14,7 +14,7 @@
     "x": 0,
     "y": 0,
     "w": 411,
-    "h": 1900,
+    "h": 1984,
     "style": {
       "fill": "c-ffffff"
     },
@@ -140,7 +140,7 @@
         "x": 16,
         "y": 164,
         "w": 379,
-        "h": 600,
+        "h": 684,
         "type": "frame",
         "style": {
           "fill": "c-ffffff",
@@ -563,10 +563,68 @@
             ]
           },
           {
+            "id": "n80",
+            "name": "editor.cardAmountMode.label",
+            "x": 16,
+            "y": 530,
+            "w": 300,
+            "h": 18,
+            "type": "text",
+            "text": "Origen del monto de tarjetas",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-12-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "n81",
+            "name": "editor.cardAmountMode.field",
+            "x": 16,
+            "y": 550,
+            "w": 347,
+            "h": 42,
+            "type": "frame",
+            "style": {
+              "stroke": "c-e5e7eb",
+              "strokeWidth": 1,
+              "radius": 10
+            },
+            "children": [
+              {
+                "id": "n82",
+                "name": "expand_more",
+                "type": "icon",
+                "x": 328,
+                "y": 10,
+                "w": 18,
+                "h": 18,
+                "style": {
+                  "color": "c-6b7280"
+                }
+              },
+              {
+                "id": "n83",
+                "name": "editor.cardAmountMode.value",
+                "x": 14,
+                "y": 10,
+                "w": 300,
+                "h": 20,
+                "type": "text",
+                "text": "Corte",
+                "style": {
+                  "color": "c-1f2933",
+                  "font": "f-roboto-13-400",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
             "id": "n38",
             "name": "editor.receivables.label",
             "x": 16,
-            "y": 530,
+            "y": 614,
             "w": 240,
             "h": 20,
             "type": "text",
@@ -581,7 +639,7 @@
             "id": "n39",
             "name": "editor.receivables.switch",
             "x": 304,
-            "y": 528,
+            "y": 612,
             "w": 36,
             "h": 20,
             "type": "frame",
@@ -611,7 +669,7 @@
         "id": "n41",
         "name": "editor.suggest",
         "x": 32,
-        "y": 730,
+        "y": 814,
         "w": 160,
         "h": 36,
         "type": "frame",
@@ -641,7 +699,7 @@
         "id": "n43",
         "name": "editor.addline",
         "x": 210,
-        "y": 730,
+        "y": 814,
         "w": 170,
         "h": 36,
         "type": "frame",
@@ -672,7 +730,7 @@
         "id": "n45",
         "name": "editor.available.card",
         "x": 16,
-        "y": 794,
+        "y": 878,
         "w": 379,
         "h": 190,
         "type": "frame",
@@ -774,7 +832,7 @@
         "id": "n52",
         "name": "editor.obl.card",
         "x": 16,
-        "y": 1000,
+        "y": 1084,
         "w": 379,
         "h": 190,
         "type": "frame",
@@ -876,7 +934,7 @@
         "id": "n59",
         "name": "editor.res.card",
         "x": 16,
-        "y": 1206,
+        "y": 1290,
         "w": 379,
         "h": 150,
         "type": "frame",
@@ -936,7 +994,7 @@
         "id": "n63",
         "name": "editor.result.card",
         "x": 16,
-        "y": 1372,
+        "y": 1456,
         "w": 379,
         "h": 170,
         "type": "frame",
@@ -1058,7 +1116,7 @@
         "id": "n71",
         "name": "editor.Notas.label",
         "x": 32,
-        "y": 1560,
+        "y": 1644,
         "w": 200,
         "h": 18,
         "type": "text",
@@ -1073,7 +1131,7 @@
         "id": "n72",
         "name": "editor.Notas.field",
         "x": 32,
-        "y": 1580,
+        "y": 1664,
         "w": 347,
         "h": 50,
         "type": "frame",
@@ -1104,7 +1162,7 @@
         "id": "n74",
         "name": "editor.cancel",
         "x": 16,
-        "y": 1660,
+        "y": 1744,
         "w": 120,
         "h": 40,
         "type": "frame",
@@ -1135,7 +1193,7 @@
         "id": "n76",
         "name": "editor.draft",
         "x": 144,
-        "y": 1660,
+        "y": 1744,
         "w": 120,
         "h": 40,
         "type": "frame",
@@ -1166,7 +1224,7 @@
         "id": "n78",
         "name": "editor.finalize",
         "x": 272,
-        "y": 1660,
+        "y": 1744,
         "w": 120,
         "h": 40,
         "type": "frame",

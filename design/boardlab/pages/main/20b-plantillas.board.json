@@ -214,7 +214,7 @@
             "name": "tpl.title",
             "x": 16,
             "y": 12,
-            "w": 280,
+            "w": 225,
             "h": 26,
             "type": "text",
             "text": "Plantillas de presupuesto",
@@ -229,7 +229,7 @@
             "name": "tpl.subtitle",
             "x": 16,
             "y": 40,
-            "w": 260,
+            "w": 220,
             "h": 30,
             "type": "text",
             "text": "Planes reutilizables para categorías y fijos.",
@@ -606,6 +606,18 @@
               "color": "c-6b7280",
               "font": "f-roboto-11-400",
               "align": "left"
+            }
+          },
+          {
+            "id": "n44",
+            "name": "tpl.collapse",
+            "type": "icon",
+            "x": 250,
+            "y": 17,
+            "w": 18,
+            "h": 18,
+            "style": {
+              "color": "c-6b7280"
             }
           }
         ]

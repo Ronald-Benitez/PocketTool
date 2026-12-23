@@ -3,7 +3,7 @@
 - Schema: 2
 - Temas: light, dark (por defecto light)
 - Tableros: 157
-- Nodos: 6989
+- Nodos: 6998
 - Interacciones: 1402
 
 ## Principal (main)
@@ -83,8 +83,8 @@
 | 19i · Eliminar artículo | `19i-eliminar-articulo` | 340×256 | 9 | 5 | 2 |
 | 19j · Compras · Cerrada | `19j-compras-cerrada` | 411×820 | 57 | 11 | 3 |
 | 19k · Compras · Cerrada sin registro | `19k-compras-cerrada-sin-registro` | 411×800 | 55 | 13 | 3 |
-| 20 · Presupuestos | `20-presupuestos` | 411×1478 | 106 | 14 | 4 |
-| 20b · Plantillas | `20b-plantillas` | 411×780 | 47 | 13 | 4 |
+| 20 · Presupuestos | `20-presupuestos` | 411×1478 | 110 | 14 | 4 |
+| 20b · Plantillas | `20b-plantillas` | 411×780 | 48 | 13 | 4 |
 | 20c · Agregar categoría | `20c-agregar-categoria` | 340×730 | 31 | 5 | 2 |
 | 20d · Plantilla | `20d-plantilla` | 411×960 | 52 | 8 | 3 |
 | 20e · Aplicar plantilla | `20e-aplicar-plantilla` | 340×400 | 20 | 5 | 2 |
@@ -99,7 +99,7 @@
 | 21i · Combustible · Comparación | `21i-comparacion-combustible` | 411×940 | 67 | 2 | 3 |
 | 21m · Detalle de mantenimiento | `21m-detalle-mantenimiento` | 360×860 | 38 | 2 | 1 |
 | 22 · Cierre | `22-cierre` | 411×1000 | 46 | 20 | 3 |
-| 22b · Cierre · Editor | `22b-cierre-editor` | 411×1900 | 79 | 11 | 3 |
+| 22b · Cierre · Editor | `22b-cierre-editor` | 411×1984 | 83 | 11 | 3 |
 | 22c · Cierre · Línea | `22c-cierre-linea` | 340×760 | 29 | 5 | 2 |
 | 22d · Cierre · Finalizar | `22d-cierre-finalizar` | 340×300 | 9 | 5 | 2 |
 | 22e · Cierre · Vacío | `22e-cierre-vacio` | 411×600 | 29 | 10 | 3 |

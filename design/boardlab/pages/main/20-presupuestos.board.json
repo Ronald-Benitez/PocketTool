@@ -214,7 +214,7 @@
             "name": "plan.title",
             "x": 16,
             "y": 12,
-            "w": 210,
+            "w": 180,
             "h": 28,
             "type": "text",
             "text": "Default Group",
@@ -229,7 +229,7 @@
             "name": "plan.subtitle",
             "x": 16,
             "y": 40,
-            "w": 220,
+            "w": 185,
             "h": 18,
             "type": "text",
             "text": "Un plan por periodo del grupo.",
@@ -722,6 +722,18 @@
               "font": "f-roboto-12-600",
               "align": "left"
             }
+          },
+          {
+            "id": "n103",
+            "name": "plan.collapse",
+            "type": "icon",
+            "x": 208,
+            "y": 16,
+            "w": 18,
+            "h": 18,
+            "style": {
+              "color": "c-6b7280"
+            }
           }
         ]
       },
@@ -745,7 +757,7 @@
             "name": "expected.title",
             "x": 16,
             "y": 14,
-            "w": 260,
+            "w": 320,
             "h": 24,
             "type": "text",
             "text": "Saldo esperado al cierre",
@@ -783,6 +795,18 @@
               "color": "c-6b7280",
               "font": "f-roboto-11-400",
               "align": "left"
+            }
+          },
+          {
+            "id": "n104",
+            "name": "expected.collapse",
+            "type": "icon",
+            "x": 345,
+            "y": 16,
+            "w": 18,
+            "h": 18,
+            "style": {
+              "color": "c-6b7280"
             }
           }
         ]
@@ -1006,6 +1030,18 @@
             "type": "rect",
             "style": {
               "fill": "c-e5e7eb"
+            }
+          },
+          {
+            "id": "n105",
+            "name": "chart.collapse",
+            "type": "icon",
+            "x": 345,
+            "y": 16,
+            "w": 18,
+            "h": 18,
+            "style": {
+              "color": "c-6b7280"
             }
           }
         ]
@@ -1502,6 +1538,18 @@
                 }
               }
             ]
+          },
+          {
+            "id": "n106",
+            "name": "lines.collapse",
+            "type": "icon",
+            "x": 264,
+            "y": 16,
+            "w": 18,
+            "h": 18,
+            "style": {
+              "color": "c-6b7280"
+            }
           }
         ]
       },
