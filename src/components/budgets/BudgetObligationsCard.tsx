@@ -20,7 +20,11 @@ export const BudgetObligationsCard = ({
   const { formatDate } = useFormatDate();
 
   return (
-    <SectionCard title={t('budget.obligationsTitle')} padded={false}>
+    <SectionCard
+      title={t('budget.obligationsTitle')}
+      collapsible
+      padded={false}
+    >
       {obligations.items.length === 0 ? (
         <InlineMessage variant='info' message={t('budget.obligationsEmpty')} />
       ) : (

@@ -33,6 +33,7 @@ export const BudgetCashCard = ({ cash, obligations }: BudgetCashCardProps) => {
     >
     <SectionCard
       title={t('budget.cashExpected')}
+      collapsible
       tooltip={{
         title: t('budget.cashExpected'),
         body: t('budget.cashHint'),

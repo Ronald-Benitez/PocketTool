@@ -540,6 +540,7 @@ const Index = () => {
             <SectionCard
               title={plan.planName}
               subtitle={t('budget.planSubtitle')}
+              collapsible
               action={
                 <LinkButton
                   label={t('budget.manageTemplates')}
@@ -681,7 +682,7 @@ const Index = () => {
             <BudgetObligationsCard obligations={obligations} />
 
             {visibleInsights.length > 0 ? (
-              <SectionCard title={t('budget.insights.title')}>
+              <SectionCard title={t('budget.insights.title')} collapsible>
                 {visibleInsights.slice(0, 4).map((insight, index) => (
                   <InlineMessage
                     key={`${insight.kind}-${index}`}
@@ -741,16 +742,16 @@ const Index = () => {
             </Stack>
             </FeatureGate>
 
-            <Stack gap='sm'>
-              <Row justify='space-between' align='center'>
-                <AppText variant='subtitle'>{t('budget.lines.title')}</AppText>
-                <Button
+            <SectionCard
+              title={t('budget.lines.title')}
+              collapsible
+              action={
+                <LinkButton
                   label={t('budget.lines.add')}
-                  size='sm'
-                  variant='ghost'
                   onPress={openNewLine}
                 />
-              </Row>
+              }
+            >
               {plan.lines.length === 0 ? (
                 <Surface variant='muted' padding='lg'>
                   <Stack gap='xs'>
@@ -822,11 +823,13 @@ const Index = () => {
                   }}
                 />
               )}
-            </Stack>
+            </SectionCard>
 
-            <Stack gap='sm'>
-              <AppText variant='subtitle'>{t('budget.unplanned.title')}</AppText>
-              <AppText color='muted'>{t('budget.unplanned.subtitle')}</AppText>
+            <SectionCard
+              title={t('budget.unplanned.title')}
+              subtitle={t('budget.unplanned.subtitle')}
+              collapsible
+            >
               {plan.unplanned.length === 0 ? (
                 <InlineMessage variant='success' message={t('budget.unplanned.empty')} />
               ) : (
@@ -854,12 +857,14 @@ const Index = () => {
                   ))}
                 </Surface>
               )}
-            </Stack>
+            </SectionCard>
 
             {showFixeds ? (
-            <Stack gap='sm'>
-              <AppText variant='subtitle'>{t('budget.fixed.title')}</AppText>
-              <AppText color='muted'>{t('budget.fixed.subtitle')}</AppText>
+            <SectionCard
+              title={t('budget.fixed.title')}
+              subtitle={t('budget.fixed.subtitle')}
+              collapsible
+            >
               {plan.fixedCommitments.length === 0 ? (
                 <InlineMessage variant='info' message={t('budget.fixed.empty')} />
               ) : (
@@ -932,7 +937,7 @@ const Index = () => {
                   })}
                 </Surface>
               )}
-            </Stack>
+            </SectionCard>
             ) : null}
 
             <BudgetSavingsSuggestionsCard

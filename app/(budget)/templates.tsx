@@ -92,6 +92,7 @@ const Index = () => {
         <SectionCard
           title={t('budget.templates.title')}
           subtitle={t('budget.templates.subtitle')}
+          collapsible
           action={
             <LinkButton
               label={t('budget.templates.add')}

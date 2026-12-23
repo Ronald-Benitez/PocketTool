@@ -38,6 +38,7 @@ export const BudgetBalanceCard = ({
     >
     <SectionCard
       title={t('budget.expectedBalance')}
+      collapsible
       tooltip={{
         title: t('budget.expectedBalance'),
         body: t('budget.expectedBalanceHint'),

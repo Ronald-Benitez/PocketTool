@@ -5,9 +5,8 @@ import { useLanguage } from '@/src/lang/LanguageContext';
 import { Button } from '@/src/ui/actions/Button';
 import { FinanceValue } from '@/src/ui/data-display/FinanceValue';
 import { ListItem } from '@/src/ui/data-display/ListItem';
-import { AppText } from '@/src/ui/primitives/AppText';
+import { SectionCard } from '@/src/ui/data-display/SectionCard';
 import { Stack } from '@/src/ui/primitives/Stack';
-import { Surface } from '@/src/ui/primitives/Surface';
 
 type BudgetSavingsSuggestionsCardProps = {
   suggestions: BudgetSavingsSuggestion[];
@@ -24,10 +23,13 @@ export const BudgetSavingsSuggestionsCard = ({
   if (suggestions.length === 0) return null;
 
   return (
-    <Stack gap='sm'>
-      <AppText variant='subtitle'>{t('budget.savingsSuggestionsTitle')}</AppText>
-      <AppText color='muted'>{t('budget.savingsSuggestionsHint')}</AppText>
-      <Surface variant='outlined' padding='none'>
+    <SectionCard
+      title={t('budget.savingsSuggestionsTitle')}
+      subtitle={t('budget.savingsSuggestionsHint')}
+      collapsible
+      padded={false}
+    >
+      <Stack>
         {suggestions.map((suggestion, index) => {
           const included =
             suggestion.includedLineId != null &&
@@ -59,7 +61,7 @@ export const BudgetSavingsSuggestionsCard = ({
             />
           );
         })}
-      </Surface>
-    </Stack>
+      </Stack>
+    </SectionCard>
   );
 };
