@@ -33,6 +33,7 @@ export type AiErrorCode =
   | 'AI_AMOUNT_INVALID'
   | 'AI_DATE_INVALID'
   | 'AI_LIMIT_EXCEEDED'
+  | 'AI_DUPLICATE_WARNING'
   | 'AI_IMPORT_FAILED';
 
 export type AiIssueSeverity = 'error' | 'warning';

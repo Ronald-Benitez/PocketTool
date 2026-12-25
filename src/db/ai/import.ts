@@ -321,6 +321,27 @@ const targetIdentity = (value: unknown): string => {
 const isRefTarget = (value: unknown): value is RefTarget =>
   isRecord(value) && (value.kind === 'existing' || value.kind === 'pending');
 
+/**
+ * Identity for "looks like the same record": group, local calendar day,
+ * amount in cents and normalized name. Used only to warn, never to skip.
+ */
+const recordDuplicateKey = (
+  groupId: number,
+  amountCents: number,
+  dateMs: number,
+  name: string
+): string => {
+  const day = new Date(dateMs);
+  return [
+    groupId,
+    day.getFullYear(),
+    day.getMonth(),
+    day.getDate(),
+    amountCents,
+    normalizeAiName(name),
+  ].join('|');
+};
+
 const sameTarget = (left: RefTarget, right: RefTarget): boolean =>
   left.kind === 'existing' && right.kind === 'existing'
     ? left.id === right.id && left.table === right.table
@@ -366,6 +387,7 @@ class ImportBuilder {
     { kind: string; ownerKey: string }
   >();
   private readonly refs = new Map<string, RefTarget>();
+  private readonly seenRecordKeys = new Set<string>();
   private readonly issues: AiIssue[] = [];
   private readonly entities = {
     create: [] as AiImportEntityPreview[],
@@ -1177,6 +1199,64 @@ class ImportBuilder {
     severity: AiIssue['severity'] = 'error'
   ): void {
     this.issues.push({ code, message, path, block, severity });
+  }
+
+  /**
+   * Non-blocking warning when a record being created matches (same group,
+   * local day, amount and name) another record in the file or in the database.
+   * The import still proceeds: the user decides in the preview.
+   */
+  private warnDuplicateRecord(
+    fields: Record<string, unknown>,
+    path: string
+  ): void {
+    const amount = asId(fields.amount);
+    const date = asId(fields.date);
+    const group = fields.group_id;
+    const name = asText(fields.record_name);
+    if (
+      amount === null ||
+      date === null ||
+      !name.trim() ||
+      !isRefTarget(group) ||
+      group.kind !== 'existing'
+    ) {
+      return;
+    }
+
+    const key = recordDuplicateKey(group.id, amount, date, name);
+    const duplicatedInFile = this.seenRecordKeys.has(key);
+    this.seenRecordKeys.add(key);
+
+    const duplicatedInDatabase =
+      !duplicatedInFile &&
+      (this.existing.get('Records') ?? []).some((row) => {
+        const rowGroup = asId(row.group_id);
+        const rowAmount = asId(row.amount);
+        const rowDate = asId(row.date);
+        if (rowGroup === null || rowAmount === null || rowDate === null) {
+          return false;
+        }
+        return (
+          recordDuplicateKey(
+            rowGroup,
+            rowAmount,
+            rowDate,
+            asText(row.record_name)
+          ) === key
+        );
+      });
+
+    if (!duplicatedInFile && !duplicatedInDatabase) return;
+    this.addIssue(
+      'AI_DUPLICATE_WARNING',
+      duplicatedInFile
+        ? 'Ya hay un registro igual en este archivo; revisa si es el mismo movimiento.'
+        : 'Ya existe un registro con el mismo grupo, fecha, monto y nombre; revisa si es el mismo movimiento.',
+      path,
+      'records',
+      'warning'
+    );
   }
 
   private resolveRelation(
@@ -2730,6 +2810,9 @@ class ImportBuilder {
       schema: recordInputSchema,
       label: (fields) => asText(fields.record_name) || 'Registro',
       onTarget: (fields, target, path) => {
+        if (target.kind === 'pending') {
+          this.warnDuplicateRecord(fields, path);
+        }
         if (
           target.kind === 'pending' &&
           isRefTarget(fields.saving_id)

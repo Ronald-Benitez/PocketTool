@@ -1642,4 +1642,98 @@ describe('ai import planning', () => {
     });
     expect(q(raw, 'SELECT COUNT(*) AS c FROM categories')[0].c).toBe(0);
   });
+
+  it('warns about a record that already exists without blocking the import', async () => {
+    const { db } = createDatabase();
+    const groupId = await insertGroup(db, 'Diciembre 2026', 11);
+    const env = envelope(
+      {
+        records: [
+          {
+            ref: 'r1',
+            amount: '20.00',
+            recordName: 'Super',
+            date: '2026-12-24',
+            groupRef: `Groups:${groupId}`,
+          },
+        ],
+      },
+      ['records']
+    );
+
+    const first = await previewAiImport(db as never, env);
+    expect(first.canApply).toBe(true);
+    expect(
+      first.issues.some((issue) => issue.code === 'AI_DUPLICATE_WARNING')
+    ).toBe(false);
+    await applyAiImport(db as never, env);
+
+    const second = await previewAiImport(db as never, env);
+    expect(second.canApply).toBe(true);
+    expect(second.issues).toContainEqual(
+      expect.objectContaining({
+        code: 'AI_DUPLICATE_WARNING',
+        severity: 'warning',
+        block: 'records',
+      })
+    );
+  });
+
+  it('warns when the same file repeats a record but keeps it applicable', async () => {
+    const { db } = createDatabase();
+    const groupId = await insertGroup(db, 'Diciembre 2026', 11);
+    const row = {
+      amount: '20.00',
+      recordName: 'Super',
+      date: '2026-12-24',
+      groupRef: `Groups:${groupId}`,
+    };
+    const env = envelope(
+      {
+        records: [
+          { ref: 'r1', ...row },
+          { ref: 'r2', ...row },
+        ],
+      },
+      ['records']
+    );
+
+    const preview = await previewAiImport(db as never, env);
+    expect(preview.canApply).toBe(true);
+    expect(
+      preview.issues.filter((issue) => issue.code === 'AI_DUPLICATE_WARNING')
+    ).toHaveLength(1);
+  });
+
+  it('does not warn when amount, date, name or group differ', async () => {
+    const { db } = createDatabase();
+    const groupId = await insertGroup(db, 'Diciembre 2026', 11);
+    const otherGroupId = await insertGroup(db, 'Enero 2027', 0, 2027);
+    const base = {
+      amount: '20.00',
+      recordName: 'Super',
+      date: '2026-12-24',
+      groupRef: `Groups:${groupId}`,
+    };
+    await applyAiImport(
+      db as never,
+      envelope({ records: [{ ref: 'r0', ...base }] }, ['records'])
+    );
+
+    const variants = envelope(
+      {
+        records: [
+          { ref: 'r1', ...base, amount: '25.00' },
+          { ref: 'r2', ...base, date: '2026-12-23' },
+          { ref: 'r3', ...base, recordName: 'Mercado' },
+          { ref: 'r4', ...base, groupRef: `Groups:${otherGroupId}` },
+        ],
+      },
+      ['records']
+    );
+    const preview = await previewAiImport(db as never, variants);
+    expect(
+      preview.issues.some((issue) => issue.code === 'AI_DUPLICATE_WARNING')
+    ).toBe(false);
+  });
 });

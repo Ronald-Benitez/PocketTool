@@ -917,7 +917,7 @@ export const helpEn = {
             },
             "tips": {
                 "title": "Tips",
-                "body": "Copy the agent prompt again whenever you add catalogs, groups or people, or when the app says the prompt changed, because the prompt describes your current names and structure. Use Export data for this task to preselect only the blocks a task needs. For a budget, narrow by group; for savings, choose the account; for shopping, choose the list. The exported context names every related entity, so the AI can follow group, account, record, list and vehicle links. A photo or text of an invoice can become a shopping list or a vehicle cost through the external AI, and you import the result afterward."
+                "body": "Copy the agent prompt again whenever you add catalogs, groups or people, or when the app says the prompt changed, because the prompt describes your current names and structure. Use Export data for this task to preselect only the blocks a task needs. For a budget, narrow by group; for savings, choose the account; for shopping, choose the list. The exported context names every related entity, so the AI can follow group, account, record, list and vehicle links. A photo or text of an invoice can become a shopping list or a vehicle cost through the external AI, and you import the result afterward. Before applying an import, a record that matches another one by group, date, amount and name is flagged as a warning; nothing is blocked, you decide whether to continue."
             },
             "warning": {
                 "title": "Before you share",
@@ -1904,7 +1904,7 @@ export const helpEs: MessageShape<typeof helpEn> = {
             },
             "tips": {
                 "title": "Consejos",
-                "body": "Vuelve a copiar el prompt del agente cada vez que agregues catálogos, grupos o personas, o cuando la app indique que el prompt cambió, porque el prompt describe tus nombres y estructura actuales. Usa Exportar datos para esta tarea para preseleccionar solo los bloques que necesita una tarea. Para un presupuesto, acota por grupo; para ahorros, elige la cuenta; para compras, la lista. El contexto exportado nombra cada entidad relacionada, así la IA sigue los vínculos de grupo, cuenta, registro, lista y vehículo. Una foto o un texto de factura puede convertirse en lista de compras o en un costo del vehículo mediante la IA externa, y después importas el resultado."
+                "body": "Vuelve a copiar el prompt del agente cada vez que agregues catálogos, grupos o personas, o cuando la app indique que el prompt cambió, porque el prompt describe tus nombres y estructura actuales. Usa Exportar datos para esta tarea para preseleccionar solo los bloques que necesita una tarea. Para un presupuesto, acota por grupo; para ahorros, elige la cuenta; para compras, la lista. El contexto exportado nombra cada entidad relacionada, así la IA sigue los vínculos de grupo, cuenta, registro, lista y vehículo. Una foto o un texto de factura puede convertirse en lista de compras o en un costo del vehículo mediante la IA externa, y después importas el resultado. Antes de aplicar una importación, un registro que coincide con otro por grupo, fecha, monto y nombre se marca con un aviso; no se bloquea, tú decides si continuar."
             },
             "warning": {
                 "title": "Antes de compartir",

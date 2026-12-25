@@ -116,6 +116,8 @@ export const aiEn = {
       AI_AMOUNT_INVALID: 'An amount is invalid or out of range.',
       AI_DATE_INVALID: 'A date is invalid or has the wrong format.',
       AI_LIMIT_EXCEEDED: 'The file exceeds the size or entity limit.',
+      AI_DUPLICATE_WARNING:
+        'A record looks like one that already exists. Review it before applying; it is not blocked.',
       AI_IMPORT_FAILED: 'The database rejected the change; nothing was written.',
     },
     responsibility: {
@@ -482,6 +484,8 @@ export const aiEs: MessageShape<typeof aiEn> = {
       AI_AMOUNT_INVALID: 'Un monto es inválido o está fuera de rango.',
       AI_DATE_INVALID: 'Una fecha es inválida o tiene el formato incorrecto.',
       AI_LIMIT_EXCEEDED: 'El archivo supera el tamaño o el límite de entidades.',
+      AI_DUPLICATE_WARNING:
+        'Un registro parece existir ya. Revísalo antes de aplicar; no se bloquea.',
       AI_IMPORT_FAILED:
         'La base de datos rechazó el cambio; no se escribió nada.',
     },
