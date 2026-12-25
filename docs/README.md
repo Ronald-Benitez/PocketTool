@@ -45,18 +45,13 @@ vive en una sola capa. El procedimiento y los límites están en la skill
   [componentes](architecture/dependencies/components.md), [hooks y stores](architecture/dependencies/hooks-stores.md),
   [dominio](architecture/dependencies/domain.md), [registros](architecture/dependencies/records.md)
   y [ayuda](architecture/dependencies/help.md).
-- [`design/AGENTS.md`](design/AGENTS.md): reglas para mantener el espejo de
-  Penpot y la paridad con la app.
-- [`design/overview.md`](design/overview.md): contrato, páginas, tokens,
-  convenciones, hotfixes y estado del diseño.
-- [`design/penpot-workflow.md`](design/penpot-workflow.md): procedimiento para
-  construir, conectar interacciones y comparar tableros.
-- [`design/board-inventory.md`](design/board-inventory.md): inventario de
-  tableros por bloque, propuestas y pendientes.
-- [`design/parity-checklist.md`](design/parity-checklist.md): criterios de
-  aceptación app ↔ Penpot.
-- [`design/penpot-backup.md`](design/penpot-backup.md): snapshot `.penpot`,
-  restauración, validación y comando `design:env`.
+- [`design/AGENTS.md`](design/AGENTS.md): reglas para mantener el diseño activo
+  en BoardLab y la paridad con la app (BoardLab, `pockettool-design` y
+  PocketDeploy).
+- Histórico de Penpot (retirado del flujo activo; no usarlo para cambios nuevos):
+  - [`design/overview.md`](design/overview.md), [`design/penpot-workflow.md`](design/penpot-workflow.md),
+    [`design/board-inventory.md`](design/board-inventory.md), [`design/parity-checklist.md`](design/parity-checklist.md)
+    y [`design/penpot-backup.md`](design/penpot-backup.md).
 - **Diseño activo:** workspace `design/boardlab/` (BoardLab). Editor:
   <https://github.com/Ronald-Benitez/BoardLab> · documentación:
   [`design/boardlab/components/README.md`](../design/boardlab/components/README.md)

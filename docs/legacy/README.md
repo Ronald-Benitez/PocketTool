@@ -57,6 +57,7 @@ por parte.
 | 35 | [`fase-35-revision-notificaciones-evolucion-vehiculo.md`](fase-35-revision-notificaciones-evolucion-vehiculo.md) | Recordatorios con scroll y filtros, evolución con transferencias/neto/memoria y constructor de vehículo. |
 | 36 | [`fase-36-iconos-categorias.md`](fase-36-iconos-categorias.md) | Iconos de categoría (preset/emoji/imagen) con color, fila de registros A, backup ZIP y unique parcial. |
 | 37 | [`fase-37-imagenes-registros.md`](fase-37-imagenes-registros.md) | Imágenes adjuntas a registros (0–10) en todos los flujos, recorte, visor con zoom/paneo, calidad configurable, backup y detalle de mantenimiento. |
+| 38 | [`fase-38-captura-inteligente.md`](fase-38-captura-inteligente.md) | Captura rápida de registros por texto y voz: parser local, hoja de revisión con chips, flag `voiceInput`, ayuda y QA. |
 
 Fase 24 (escaneo de facturas) está en espera y su plan vive en
 [`../plans/fase-24-escaneo-facturas-plan.md`](../plans/fase-24-escaneo-facturas-plan.md).

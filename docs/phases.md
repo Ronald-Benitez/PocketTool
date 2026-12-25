@@ -4,7 +4,7 @@
 **Resumen:** estado de las fases, fase activa y enlaces al detalle histórico.
 **Secciones:** Estado · Fase activa · Histórico · Decisiones.
 
-**Última actualización:** 2026-12-20
+**Última actualización:** 2026-12-24
 
 ## Estado
 
@@ -51,33 +51,28 @@
 | Fase 35 — Revisión de notificaciones, evolución y vehículo | ✅ Finalizada | 2026-12-15 |
 | Fase 36 — Iconos de categoría y rediseño de registros | ✅ Finalizada | 2026-12-18 |
 | Fase 37 — Imágenes adjuntas a registros | ✅ Finalizada | 2026-12-20 |
+| Fase 38 — Captura inteligente de registros (texto y voz) | ✅ Finalizada | 2026-12-24 |
 
 ## Fase activa
 
 No hay fase activa.
 
-## Resultado Fase 37
+## Resultado Fase 38
 
-- Imágenes por registro en `record_images`/`record-images/`, con
-  recorte al agregar, confirmación al quitar guardadas y visor con zoom, doble
-  toque y paneo.
-- Adjuntos en `AddItem` y en combustible, mantenimiento, compra, ahorro y
-  financiamiento, con las imágenes del registro al editar.
-- Ajuste **Calidad de imágenes**, backup ZIP con imágenes y esquema v35
-  (`0035`); detalle de mantenimiento de solo lectura y partes del
-  mantenimiento en el prompt de IA.
-- Verificación: typecheck, `test:db`, 696 tests, lint, `docs:audit` y BoardLab;
-  QA manual validado; paridad omitida (dispositivo ocupado).
-- Detalle: [`legacy/fase-37-imagenes-registros.md`](legacy/fase-37-imagenes-registros.md).
+- Captura rápida (texto y voz) con parser local: `20 super visa` → $20.00, Super, Expense, Groceries, Visa; chips editables y guardado directo. Pago de tarjeta, compartido o ahorro abren el formulario completo.
+- Micrófono con `expo-speech-recognition` (flag `voiceInput`; oculto en Expo Go), ayuda `quickCapture` bilingüe y entradas en Registros y el FAB (`capture`).
+- Verificación: typecheck, `test:db`, 752 tests, lint, doctor 20/20, `docs:audit`, BoardLab y APK vc126 en `e6194ac1`; paridad 9.9–22.9%.
+- Widgets: escalado, rejilla del Calendario y refresco completo. Datos e IA: aviso de duplicados al importar.
+- Detalle: [`legacy/fase-38-captura-inteligente.md`](legacy/fase-38-captura-inteligente.md).
 
-Commits de la fase: ffbb8f7 · abcc00a · 9ded272 · a62c799 · efb4bab · 30ad6f6 · 4795e33 · 4dfa04d.
+Commits de la fase: 3a2c622 · 3a36b48 · 7f704d5 · 1056c25 · a5ea78c.
 
 ## Resumen histórico
 
-Arquitectura vigente: [`architecture/ui.md`](architecture/ui.md),
+Arquitectura: [`architecture/ui.md`](architecture/ui.md),
 [`architecture/domains.md`](architecture/domains.md),
 [`architecture/features.md`](architecture/features.md) y
-[`database.md`](database.md). El detalle por fase vive en
+[`database.md`](database.md). Detalle por fase:
 [`legacy/README.md`](legacy/README.md).
 
 - **Fases 0–6:** base técnica, migraciones, ORM, repositorios, UI, traducciones y
@@ -95,12 +90,10 @@ Arquitectura vigente: [`architecture/ui.md`](architecture/ui.md),
   gasolina/comparativa con ahorros.
 - **Fases 32–32.2:** presupuestos y tarjetas, Evolución por grupos, mapa de
   valor, calendario y widgets Android.
-- **Fase 34:** estabilidad de arranque: `SafeAreaProvider`, splash, SQLite y
-  features; parche reproducible de Expo Router.
-- **Fase 33:** navegación y menú: drawer por secciones, configuración del menú y
-  hubs de catálogos/análisis.
-
-El detalle de cada fase vive en [`legacy/README.md`](legacy/README.md).
+- **Fases 33–34:** navegación/menú por secciones y estabilidad de arranque
+  (`SafeAreaProvider`, parche de Expo Router).
+- **Fases 35–37:** revisión de recordatorios/evolución/vehículo, iconos de
+  categoría e imágenes adjuntas a registros.
 
 ## Decisiones
 
