@@ -13,7 +13,6 @@ import androidx.glance.appwidget.cornerRadius
 import androidx.glance.appwidget.provideContent
 import androidx.glance.background
 import androidx.glance.layout.Alignment
-import androidx.glance.layout.Box
 import androidx.glance.layout.Column
 import androidx.glance.layout.Row
 import androidx.glance.layout.Spacer
@@ -21,10 +20,7 @@ import androidx.glance.layout.fillMaxSize
 import androidx.glance.layout.fillMaxWidth
 import androidx.glance.layout.height
 import androidx.glance.layout.padding
-import androidx.glance.layout.width
 import androidx.glance.text.FontWeight
-import androidx.glance.text.TextAlign
-import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
 import org.json.JSONArray
 import org.json.JSONObject
@@ -44,11 +40,11 @@ private fun JSONArray?.items(): List<JSONObject> {
   return (0 until length()).mapNotNull { index -> optJSONObject(index) }
 }
 
-private fun alphaColor(hex: String?, ratio: Float): Color {
+private fun heatColor(hex: String?, ratio: Float): Color {
   val base = runCatching {
     Color(android.graphics.Color.parseColor(hex))
   }.getOrDefault(Color(0xFF45ADBF))
-  return base.copy(alpha = 0.2f + ratio.coerceIn(0f, 1f) * 0.8f)
+  return base.copy(alpha = 0.16f + ratio.coerceIn(0f, 1f) * 0.34f)
 }
 
 @Composable
@@ -68,7 +64,7 @@ private fun HeatmapContent() {
       return@WidgetFrame
     }
 
-    val rows = data.optJSONArray("rows").items()
+    val rows = data.optJSONArray("rows").items().take(5)
     Column(modifier = GlanceModifier.fillMaxSize()) {
       Row(
         modifier = GlanceModifier.fillMaxWidth(),
@@ -77,39 +73,46 @@ private fun HeatmapContent() {
         WText(
           widgetText(snapshot, context, "titles.heatmap", R.string.widget_heatmap_title),
           palette.text,
-          10,
+          11,
           FontWeight.Bold,
           modifier = GlanceModifier.defaultWeight()
         )
         WidgetRefresh(snapshot, palette, data.link("refresh"), size = 28.dp)
       }
       WText(data.text("groupName"), palette.textMuted, 8, maxLines = 1)
-      Spacer(GlanceModifier.height(2.dp))
-      rows.take(4).forEach { row ->
-        val item = row as? JSONObject ?: return@forEach
-        val ratio = item.optDouble("ratio", 0.0).toFloat()
-        Row(
-          modifier = GlanceModifier.fillMaxWidth(),
-          verticalAlignment = Alignment.Vertical.CenterVertically
-        ) {
-          Box(
+      Spacer(GlanceModifier.height(4.dp))
+      Column(modifier = GlanceModifier.fillMaxWidth().defaultWeight()) {
+        rows.forEachIndexed { index, item ->
+          val ratio = item.optDouble("ratio", 0.0).toFloat()
+          Row(
             modifier = GlanceModifier
-              .width(16.dp)
-              .height(10.dp)
-              .background(ColorProvider(alphaColor(item.optString("color"), ratio)))
-              .cornerRadius(3.dp)
-          ) {}
-          Spacer(GlanceModifier.width(4.dp))
-          WText(
-            item.optString("label"),
-            palette.text,
-            8,
-            maxLines = 1,
-            modifier = GlanceModifier.defaultWeight()
-          )
-          WText(item.optString("value"), palette.textMuted, 8, maxLines = 1)
+              .fillMaxWidth()
+              .defaultWeight()
+              .background(ColorProvider(heatColor(item.optString("color"), ratio)))
+              .cornerRadius(10.dp)
+              .padding(horizontal = 8.dp, vertical = 4.dp),
+            verticalAlignment = Alignment.Vertical.CenterVertically
+          ) {
+            WText(
+              item.optString("label"),
+              palette.text,
+              10,
+              FontWeight.Medium,
+              maxLines = 1,
+              modifier = GlanceModifier.defaultWeight()
+            )
+            WText(
+              item.optString("value"),
+              palette.text,
+              10,
+              FontWeight.Bold,
+              maxLines = 1
+            )
+          }
+          if (index < rows.lastIndex) {
+            Spacer(GlanceModifier.height(4.dp))
+          }
         }
-        Spacer(GlanceModifier.height(2.dp))
       }
     }
   }

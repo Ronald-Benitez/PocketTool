@@ -1,7 +1,6 @@
 package expo.modules.pocketwidgets
 
 import android.content.Context
-import androidx.glance.appwidget.updateAll
 import expo.modules.kotlin.Promise
 import expo.modules.kotlin.modules.Module
 import expo.modules.kotlin.modules.ModuleDefinition
@@ -45,11 +44,7 @@ class PocketWidgetsModule : Module() {
   private fun updateAll(context: Context, promise: Promise) {
     CoroutineScope(Dispatchers.IO).launch {
       try {
-        SummaryWidget().updateAll(context)
-        ShoppingWidget().updateAll(context)
-        GasWidget().updateAll(context)
-        HeatmapWidget().updateAll(context)
-        CalendarWidget().updateAll(context)
+        updateAllWidgetsNow(context.applicationContext)
         promise.resolve(null)
       } catch (cause: Exception) {
         promise.reject("E_WIDGET_UPDATE", cause.message, cause)

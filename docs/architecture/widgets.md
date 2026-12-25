@@ -41,6 +41,8 @@ el tipo, resumen principal/secundario con sus ingresos y gastos, límites de
 presupuesto de consumo/caja, última compra (nombre, estado, total, artículos y
 fecha), consumo/distancia/volumen/precio, próximos recordatorios, filas del mapa
 de valor por tipo de registro o días del calendario con intensidad y color.
+El mapa de valor y el calendario escalan sus filas y celdas para llenar el
+tamaño disponible del widget, incluso si se amplía en el launcher.
 Estados: `ready`, `no_group`, `module_off`, `no_shopping`, `no_vehicle`,
 `empty`, `error`.
 
@@ -142,6 +144,10 @@ Kotlin y usa `expo-module-gradle-plugin`.
   `pockettool:///widgets?refresh=1`; la app republica el snapshot al recibirlo,
   incluso en arranque en frío. El chip tiene contenido accesible traducido y no
   comparte el toque del frame.
+- La actualización nativa (`updateAllWidgetsNow`) refresca los seis widgets
+  (`Summary`, `Shopping`, `Gas`, `Reminders`, `Heatmap` y `Calendar`), incluido
+  Recordatorios, y aísla errores por widget en `logcat`. Mapa de valor y
+  Calendario escalan sus filas/celdas con el tamaño del widget.
 
 ## Pruebas
 
@@ -156,6 +162,9 @@ Kotlin y usa `expo-module-gradle-plugin`.
 - Sin widgets iOS.
 - Sin entrada de monto ni guardado de un toque.
 - Sin refresco en segundo plano; no hay tiempo real.
-- Las previews del catálogo usan el icono de la app hasta exportar PNG desde
-  Penpot.
-- La paleta del widget sigue el tema de la app; no hay tema independiente.
+- Las previews del catálogo usan el icono de la app hasta exportar PNG propios.
+- La paleta del widget sigue el modo claro/oscuro del sistema (tokens de tema de
+  la app); no hay tema independiente. El snapshot guarda la paleta activa y el
+  widget se repinta al refrescarse (al abrir o volver a la app, al guardar datos,
+  al redimensionarlo o al tocar recarga); un cambio de `uiMode` del sistema sin
+  esos eventos se refleja en el siguiente refresco.

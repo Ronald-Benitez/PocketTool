@@ -17,14 +17,13 @@ import androidx.glance.layout.Box
 import androidx.glance.layout.Column
 import androidx.glance.layout.Row
 import androidx.glance.layout.Spacer
+import androidx.glance.layout.fillMaxHeight
 import androidx.glance.layout.fillMaxSize
 import androidx.glance.layout.fillMaxWidth
 import androidx.glance.layout.height
 import androidx.glance.layout.padding
-import androidx.glance.layout.width
 import androidx.glance.text.FontWeight
 import androidx.glance.text.TextAlign
-import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
 import org.json.JSONArray
 import org.json.JSONObject
@@ -53,7 +52,7 @@ private fun dayColor(hex: String?, ratio: Float, fallback: Color): Color {
 }
 
 @Composable
-private fun DayCell(day: JSONObject, palette: WidgetPalette) {
+private fun DayCell(day: JSONObject, palette: WidgetPalette, modifier: GlanceModifier) {
   val ratio = day.optDouble("ratio", 0.0).toFloat()
   val hasRecords = day.optBoolean("hasRecords", false)
   val color = if (hasRecords) {
@@ -62,20 +61,24 @@ private fun DayCell(day: JSONObject, palette: WidgetPalette) {
     palette.surfaceMuted
   }
   Box(
-    modifier = GlanceModifier
-      .width(14.dp)
-      .height(15.dp)
-      .background(ColorProvider(color))
-      .cornerRadius(3.dp),
+    modifier = modifier.padding(horizontal = 2.dp, vertical = 2.dp),
     contentAlignment = Alignment.Center
   ) {
-    WText(
-      day.optInt("day").toString(),
-      if (hasRecords) palette.text else palette.textMuted,
-      6,
-      maxLines = 1,
-      align = TextAlign.Center
-    )
+    Box(
+      modifier = GlanceModifier
+        .fillMaxSize()
+        .background(ColorProvider(color))
+        .cornerRadius(4.dp),
+      contentAlignment = Alignment.Center
+    ) {
+      WText(
+        day.optInt("day").toString(),
+        if (hasRecords) palette.text else palette.textMuted,
+        9,
+        maxLines = 1,
+        align = TextAlign.Center
+      )
+    }
   }
 }
 
@@ -116,7 +119,7 @@ private fun CalendarContent() {
         WText(
           widgetText(snapshot, context, "titles.calendar", R.string.widget_calendar_title),
           palette.text,
-          10,
+          11,
           FontWeight.Bold,
           modifier = GlanceModifier.defaultWeight()
         )
@@ -135,26 +138,30 @@ private fun CalendarContent() {
         )
         WText(data.text("groupName"), palette.textMuted, 7, maxLines = 1)
       }
-      Spacer(GlanceModifier.height(2.dp))
+      Spacer(GlanceModifier.height(4.dp))
       Row(modifier = GlanceModifier.fillMaxWidth()) {
         weekdays.take(7).forEach { label ->
           Box(
-            modifier = GlanceModifier.width(14.dp).height(9.dp),
+            modifier = GlanceModifier.defaultWeight().height(12.dp),
             contentAlignment = Alignment.Center
           ) {
-            WText(label, palette.textMuted, 6, maxLines = 1, align = TextAlign.Center)
+            WText(label, palette.textMuted, 8, maxLines = 1, align = TextAlign.Center)
           }
         }
       }
-      Column {
+      Column(modifier = GlanceModifier.fillMaxWidth().defaultWeight()) {
         for (row in 0 until rows) {
-          Row(modifier = GlanceModifier.fillMaxWidth()) {
+          Row(modifier = GlanceModifier.fillMaxWidth().defaultWeight()) {
             for (column in 0 until 7) {
               val index = row * 7 + column - startWeekday
               if (index in days.indices) {
-                DayCell(days[index], palette)
+                DayCell(
+                  days[index],
+                  palette,
+                  GlanceModifier.defaultWeight().fillMaxHeight()
+                )
               } else {
-                Spacer(GlanceModifier.width(14.dp).height(15.dp))
+                Spacer(GlanceModifier.defaultWeight().fillMaxHeight())
               }
             }
           }
