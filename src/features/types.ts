@@ -18,7 +18,8 @@ export type FeatureId =
   | 'reminders'
   | 'advancedCatalogs'
   | 'quickAdd'
-  | 'smartDefaults';
+  | 'smartDefaults'
+  | 'voiceInput';
 
 export type ExperiencePresetId = 'essential' | 'balanced' | 'complete';
 

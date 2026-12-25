@@ -27,6 +27,7 @@ export const FEATURE_IDS: FeatureId[] = [
   'advancedCatalogs',
   'quickAdd',
   'smartDefaults',
+  'voiceInput',
 ];
 
 export const FEATURE_GROUP_ORDER: FeatureGroup[] = [
@@ -169,6 +170,11 @@ export const FEATURE_DEFINITIONS: Record<FeatureId, FeatureDefinition> = {
     complete: false,
   }),
   smartDefaults: definition('smartDefaults', 'capture', {
+    essential: true,
+    balanced: true,
+    complete: false,
+  }),
+  voiceInput: definition('voiceInput', 'capture', {
     essential: true,
     balanced: true,
     complete: false,

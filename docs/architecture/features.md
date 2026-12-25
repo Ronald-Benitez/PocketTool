@@ -31,6 +31,7 @@ Pantallas · Escaneo de facturas · Captura · Agregar una feature · Pruebas.
 | `advancedCatalogs` | advanced | — | — | — | ✅ |
 | `quickAdd` | capture | — | ✅ | ✅ | — |
 | `smartDefaults` | capture | — | ✅ | ✅ | — |
+| `voiceInput` | capture | — | ✅ | ✅ | — |
 
 Siempre visibles: Inicio, Registros, Grupos, Bolsas, Ajustes y Ayuda. Los flags viven en
 `src/features/definitions.ts`; no dupliques esta tabla en componentes.
@@ -41,12 +42,12 @@ exporta. Apagarlo oculta la sección y conserva los datos y prompts guardados.
 
 ## Presets
 
-- **Esencial:** día a día. Registros, resumen, alta rápida, valores recordados y
-  recordatorios.
+- **Esencial:** día a día. Registros, resumen, alta rápida, valores recordados,
+  captura por voz y recordatorios.
 - **Equilibrado:** añade compromisos, financiamientos, créditos, presupuestos,
   compras, gráficos, filtros y catálogos avanzados.
-- **Completo:** todos los módulos. `quickAdd` y `smartDefaults` quedan apagados
-  para conservar el formulario histórico; se activan a mano.
+- **Completo:** todos los módulos. `quickAdd`, `smartDefaults` y `voiceInput`
+  quedan apagados para conservar el formulario histórico; se activan a mano.
 - **Personalizado:** el conjunto no coincide con ningún preset.
 
 `matchPreset` compara solo módulos y opciones avanzadas; las preferencias de
@@ -94,7 +95,8 @@ captura no cambian la etiqueta del preset.
   Evolución trabaja por grupos (últimos 3/6/12 o selección manual), reutiliza los
   selectores de Resumen y `configs.recordTypes`, muestra balance por grupo,
   flujo, top de categorías, mapa de calor y calendario.
-- Registros: filtros/orden, créditos, fijos y financiamientos según flags.
+- Registros: filtros/orden, créditos, fijos y financiamientos según flags; la
+  pill **Captura rápida** abre la captura por texto o voz.
 - Compras: listas globales; crear, vincular u omitir el registro de compra usa
   el grupo y los catálogos disponibles.
 - Alta de registro: compartidos y origen en ahorros según flags; al editar un
@@ -129,6 +131,18 @@ captura no cambian la etiqueta del preset.
   categoría, método de pago y método a pagar si siguen existiendo. Solo guarda
   valores después de un guardado correcto y nunca adivina con opciones ambiguas.
 - Ninguno de los dos cambia el payload ni las validaciones de `saveRecord`.
+- **Captura rápida (`QuickCaptureSheet`):** entrada de texto libre (y voz si
+  `voiceInput` está activo) desde la pill de Registros o la acción `capture` del
+  FAB de Inicio (configurable en tu panel). `parseQuickRecord` interpreta una
+  frase (`20 super visa`) en local y sin red; la hoja muestra monto, nombre y
+  chips editables de tipo, categoría, método de pago y fecha, y guarda un
+  registro por frase con `saveRecord` y la misma matriz de obligatorios que
+  `AddItem` (`getMissingRecordFields`). Si detecta pago de tarjeta, o el
+  usuario elige el formulario completo, se abre `AddItem` precargado.
+- **Voz (`voiceInput`):** usa `expo-speech-recognition` (módulo nativo
+  opcional). En Expo Go o sin el módulo el micrófono no aparece y el texto sigue
+  funcionando; si se deniega el permiso se explica y se ofrece Ajustes. No se
+  guarda audio ni transcripción.
 
 ## Widgets de Android
 

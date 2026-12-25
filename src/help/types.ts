@@ -11,6 +11,7 @@ export type HelpTopicId =
   | 'whatsNew'
   | 'groups'
   | 'records'
+  | 'quickCapture'
   | 'fixeds'
   | 'summaries'
   | 'charts'

@@ -35,6 +35,10 @@ import type {
 import type { ParticipantDraft } from "@/src/db";
 import { useFeature } from "@/src/features";
 import { computeRecordShares } from "@/src/domain/shared/split";
+import {
+    getMissingRecordFields,
+    type RecordBaseField,
+} from "@/src/domain/records/capture/validate";
 import { hasCreditCardSavingConflict } from "@/src/domain/credits/cards";
 import { groupPeriodFromRow } from "@/src/domain/groups/period";
 import { useConfigs } from "@/src/hooks/useConfigs";
@@ -539,34 +543,38 @@ const AddItem = ({ item, children, open, onClose, onSaved, initialValues }: AddI
         }
 
         const requiresPayment = paidByMeCents > 0;
-        const nextMissing: { field: string; label: string }[] = []
-        if (!type?.id) nextMissing.push({ field: 'type', label: t('item.type') })
-        if (!group_id) {
-            nextMissing.push({ field: 'group', label: t('records.group') })
-        }
-        if (!category?.id) {
-            nextMissing.push({ field: 'category', label: t('item.category') })
-        }
-        if (requiresPayment && !payment_method?.id) {
-            nextMissing.push({ field: 'payment', label: t('item.payment') })
-        }
-        if (
-            requiresPayment &&
-            type?.id === paymentCreditType &&
-            !to_pay_method?.id
-        ) {
-            nextMissing.push({ field: 'toPay', label: t('item.toPay') })
-        }
-        if (totalCents <= 0) {
-            nextMissing.push({
-                field: 'amount',
-                label:
-                    participants.length > 0
+        const labelForField = (field: RecordBaseField): string => {
+            switch (field) {
+                case 'type':
+                    return t('item.type')
+                case 'group':
+                    return t('records.group')
+                case 'category':
+                    return t('item.category')
+                case 'payment':
+                    return t('item.payment')
+                case 'toPay':
+                    return t('item.toPay')
+                case 'amount':
+                    return participants.length > 0
                         ? t('shared.totalPurchase')
-                        : t('item.value'),
-            })
+                        : t('item.value')
+                case 'date':
+                default:
+                    return t('item.date')
+            }
         }
-        if (!date) nextMissing.push({ field: 'date', label: t('item.date') })
+        const nextMissing = getMissingRecordFields({
+            hasType: Boolean(type?.id),
+            hasGroup: Boolean(group_id),
+            hasCategory: Boolean(category?.id),
+            requiresPayment,
+            hasPaymentMethod: Boolean(payment_method?.id),
+            isCreditPaymentType: type?.id === paymentCreditType,
+            hasToPayMethod: Boolean(to_pay_method?.id),
+            totalCents,
+            hasDate: Boolean(date),
+        }).map((field) => ({ field, label: labelForField(field) }))
         if (nextMissing.length > 0) {
             setMissingFields(nextMissing)
             return

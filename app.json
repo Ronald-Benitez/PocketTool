@@ -46,8 +46,18 @@
         "expo-image-picker",
         {
           "cameraPermission": "Cámara para escanear facturas y adjuntar imágenes a registros / Camera to scan receipts and attach images to records",
-          "photosPermission": "Fotos para escanear facturas y adjuntar imágenes a registros / Photos to scan receipts and attach images to records",
-          "microphonePermission": false
+          "photosPermission": "Fotos para escanear facturas y adjuntar imágenes a registros / Photos to scan receipts and attach images to records"
+        }
+      ],
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "Micrófono para dictar registros por voz / Microphone to dictate records by voice",
+          "speechRecognitionPermission": "Reconocimiento de voz para convertir tu dictado en texto / Speech recognition to turn your dictation into text",
+          "androidSpeechServicePackages": [
+            "com.google.android.googlequicksearchbox",
+            "com.google.android.tts"
+          ]
         }
       ],
       [

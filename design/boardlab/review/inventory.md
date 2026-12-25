@@ -2,9 +2,9 @@
 
 - Schema: 2
 - Temas: light, dark (por defecto light)
-- Tableros: 157
-- Nodos: 6998
-- Interacciones: 1402
+- Tableros: 164
+- Nodos: 7233
+- Interacciones: 1427
 
 ## Principal (main)
 
@@ -27,7 +27,7 @@
 | 11 · Drawer · Planificación | `11-drawer-planificacion` | 411×968 | 40 | 22 | 1 |
 | 11 · Drawer | `11-drawer` | 411×968 | 40 | 22 | 7 |
 | 12 · Inicio | `12-inicio` | 411×1640 | 104 | 19 | 3 |
-| 12b · Inicio · Editar | `12b-inicio-editar` | 411×1200 | 81 | 8 | 3 |
+| 12b · Inicio · Editar | `12b-inicio-editar` | 411×1264 | 85 | 8 | 4 |
 | 12c · Grupo | `12c-grupo` | 411×270 | 16 | 2 | 4 |
 | 12d · Nuevo registro | `12d-nuevo-registro` | 360×720 | 42 | 6 | 5 |
 | 12e · Reiniciar panel | `12e-reiniciar-panel` | 340×256 | 9 | 5 | 3 |
@@ -38,7 +38,7 @@
 | 12j · Info Movimientos | `12j-info-movimientos` | 320×170 | 3 | 1 | 2 |
 | 12m · Agregar imagen | `12m-agregar-imagen` | 360×260 | 13 | 3 | 1 |
 | 12n · Visor de imagen | `12n-visor-imagen` | 360×640 | 9 | 2 | 1 |
-| 13 · Registros | `13-registros` | 411×914 | 96 | 29 | 6 |
+| 13 · Registros | `13-registros` | 411×914 | 99 | 30 | 7 |
 | 13b · Métodos | `13b-metodos` | 411×800 | 58 | 12 | 4 |
 | 13c · Categorías | `13c-categorias` | 411×700 | 52 | 24 | 5 |
 | 13d · Tipos de pago | `13d-tipos-de-pago` | 411×508 | 34 | 12 | 4 |
@@ -50,6 +50,13 @@
 | 13j · Tipo de pago | `13j-tipo-de-pago` | 340×360 | 24 | 5 | 2 |
 | 13k · Tipo de registro | `13k-tipo-de-registro` | 340×440 | 29 | 5 | 2 |
 | 13l · Swipe registro | `13l-swipe-registro` | 411×400 | 30 | 4 | 3 |
+| 13m · Captura · Ambigua | `13m-captura-ambigua` | 360×892 | 55 | 6 | 3 |
+| 13m · Captura · Error de voz | `13m-captura-error` | 360×540 | 25 | 4 | 2 |
+| 13m · Captura · Escuchando | `13m-captura-escuchando` | 360×520 | 26 | 3 | 2 |
+| 13m · Captura · Guardado | `13m-captura-guardado` | 360×160 | 5 | 0 | 1 |
+| 13m · Captura · Formulario completo | `13m-captura-handoff` | 360×762 | 45 | 3 | 4 |
+| 13m · Captura rápida | `13m-captura-rapida` | 360×762 | 45 | 5 | 3 |
+| 13m · Captura · Vacía | `13m-captura-vacia` | 360×520 | 27 | 3 | 2 |
 | 14 · Compromisos | `14-compromisos` | 411×914 | 27 | 9 | 4 |
 | 14b · Financiamientos | `14b-financiamientos` | 411×914 | 65 | 9 | 4 |
 | 14c · Por tipo de registro | `14c-por-tipo-de-registro` | 411×1002 | 68 | 12 | 4 |

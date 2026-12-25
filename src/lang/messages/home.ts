@@ -85,6 +85,10 @@ export const homeEn = {
                 "label": "Add record",
                 "description": "Create an income or expense."
             },
+            "capture": {
+                "label": "Quick capture",
+                "description": "Type or dictate a phrase like 20 super visa."
+            },
             "fixed": {
                 "label": "Add fixed",
                 "description": "Create a recurring commitment."
@@ -185,6 +189,10 @@ export const homeEs: MessageShape<typeof homeEn> = {
             "record": {
                 "label": "Agregar registro",
                 "description": "Crea un ingreso o gasto."
+            },
+            "capture": {
+                "label": "Captura rápida",
+                "description": "Escribe o dicta una frase como 20 super visa."
             },
             "fixed": {
                 "label": "Agregar fijo",

@@ -10,6 +10,8 @@
 | `FinanceTableBlock` | `summaries` + `shared` | La tabla sigue; el toggle interno desaparece. |
 | `records-table` | `filters`, `credits`, `fixeds`, `financings` | Filtros, orden, pills y pendientes. |
 | `add-record` | `shared`, `savings`, `quickAdd`, `smartDefaults` | Participantes/pagador, origen en ahorros y precarga. |
+| `QuickCaptureSheet` | `voiceInput` | El botón de micrófono; el texto, la revisión y Guardar siguen disponibles. |
+| `CaptureChip` | — | Sin flag: chip editable de la hoja de revisión. |
 | `AddFixed` | `fixeds`, `shared` | Participantes compartidos al crear; al editar se conservan. |
 | `FinancingForm` | `financings`, `shared` | Participantes compartidos al crear; al editar se conservan. |
 | `AddSaving` | `savings`, `people` | Participantes al crear; al editar se conservan. |
@@ -22,4 +24,4 @@
 | `DashboardScreen` / `DashboardBlock` | Flags de cada bloque | Bloques ocultos o sin destino |
 | `DashboardObligationsBlock` | `fixeds`, `financings`, `credits`, `vehicle` | Filas de módulos apagados; bloque si ninguno está activo |
 | `Dashboard*Block` | Su feature | El bloque completo |
-| `QuickActionsFab` | `quickAdd`, `fixeds`, `savings` | Acciones no disponibles; “Agregar registro” siempre |
+| `QuickActionsFab` | `quickAdd`, `fixeds`, `savings`, `voiceInput` | Acciones no disponibles; “Agregar registro” y “Captura rápida” siempre; el micrófono depende de `voiceInput` |

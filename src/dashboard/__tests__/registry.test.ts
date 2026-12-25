@@ -45,13 +45,15 @@ describe('dashboard registry', () => {
     }
   });
 
-  it('keeps record as an always-available quick action', () => {
+  it('keeps record, capture and group as always-available quick actions', () => {
     expect(DASHBOARD_ACTIONS.record.feature).toBeNull();
+    expect(DASHBOARD_ACTIONS.capture.feature).toBeNull();
+    expect(DASHBOARD_ACTIONS.capture.icon).toBe('keyboard-voice');
     expect(
       DASHBOARD_ACTION_LIST.filter((action) => action.feature === null).map(
         (action) => action.id
       )
-    ).toEqual(['record', 'group']);
+    ).toEqual(['record', 'capture', 'group']);
   });
 
   it('only exposes the agreed default visible blocks', () => {

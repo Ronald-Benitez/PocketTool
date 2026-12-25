@@ -5,7 +5,7 @@
   "page": "main",
   "size": {
     "w": 411,
-    "h": 1200
+    "h": 1264
   },
   "root": {
     "id": "root",
@@ -14,7 +14,7 @@
     "x": 0,
     "y": 0,
     "w": 411,
-    "h": 1200,
+    "h": 1264,
     "style": {
       "fill": "c-ffffff"
     },
@@ -858,7 +858,7 @@
         "x": 16,
         "y": 842,
         "w": 379,
-        "h": 324,
+        "h": 388,
         "type": "frame",
         "style": {
           "fill": "c-ffffff",
@@ -1101,6 +1101,61 @@
                 }
               }
             ]
+          },
+          {
+            "id": "cap.div",
+            "name": "actions.div4",
+            "x": 16,
+            "y": 320,
+            "w": 347,
+            "h": 1,
+            "type": "rect",
+            "style": {
+              "fill": "c-e5e7eb"
+            }
+          },
+          {
+            "id": "cap.label",
+            "name": "Captura rápida",
+            "x": 16,
+            "y": 332,
+            "w": 155,
+            "h": 25,
+            "type": "text",
+            "text": "Captura rápida",
+            "style": {
+              "color": "c-6b7280",
+              "font": "f-roboto-16-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "cap.track",
+            "name": "switch.track4",
+            "x": 323,
+            "y": 332,
+            "w": 40,
+            "h": 22,
+            "type": "frame",
+            "style": {
+              "fill": "c-b6b6b6",
+              "radius": 11
+            },
+            "children": [
+              {
+                "id": "cap.knob",
+                "name": "switch.knob4",
+                "x": 2,
+                "y": 3,
+                "w": 16,
+                "h": 16,
+                "type": "rect",
+                "style": {
+                  "fill": "c-ffffff",
+                  "radius": 8
+                }
+              }
+            ]
           }
         ]
       }
@@ -1156,5 +1211,5 @@
       "to": "12c-grupo"
     }
   ],
-  "rev": 3
+  "rev": 4
 }

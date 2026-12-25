@@ -42,6 +42,88 @@ export const recordsEn = {
         },
         "error": {
             "emptyFields": "Please enter all fields and select the necessary options."
+        },
+        "capture": {
+            "title": "Quick capture",
+            "entry": "Quick capture",
+            "inputLabel": "Type or dictate",
+            "oneRecordHint": "One record per phrase",
+            "placeholder": "20 super visa",
+            "helper": "Amount and description, or dictate with the microphone.",
+            "micStart": "Dictate by voice",
+            "micStop": "Stop dictation",
+            "listeningTitle": "Listening…",
+            "listeningHelper": "Speak now. Tap the microphone to stop.",
+            "listeningPrivacy": "Uses the system speech service and may need internet.",
+            "pendingResult": "The result will appear here when you finish.",
+            "resultPending": "When you complete the text, the result will appear here.",
+            "detected": "Detected",
+            "confidence": {
+                "high": "High confidence",
+                "medium": "Medium confidence",
+                "low": "Low confidence"
+            },
+            "nameLabel": "Name",
+            "chips": {
+                "type": "Type",
+                "category": "Category",
+                "payment": "Payment method",
+                "date": "Date",
+                "choose": "Choose"
+            },
+            "groupHint": "Will be saved in {group}",
+            "groupsTitle": "Destination group",
+            "groupFallback": "Active group",
+            "noGroup": "Choose a group before saving.",
+            "handoffLink": "Open full form",
+            "openForm": "Open form",
+            "openSettings": "Open Settings",
+            "keepTyping": "Keep typing",
+            "today": "Today",
+            "cancel": "Cancel",
+            "save": "Save",
+            "saving": "Saving…",
+            "examplesTitle": "Try:",
+            "examples": {
+                "simple": "20 super visa",
+                "date": "yesterday 15 gas",
+                "income": "income 100 salary",
+                "money": "$20 super visa"
+            },
+            "privacy": "The text is interpreted on this device.",
+            "catalogsLoading": "Loading catalogs…",
+            "warnings": {
+                "missingAmount": "Enter an amount.",
+                "multipleAmounts": "{count} amounts were found; {amount} was used. Tap the amount to change it.",
+                "missingType": "Choose a record type.",
+                "creditPaymentTitle": "Looks like a card payment",
+                "creditPayment": "Continue in the full form to choose the payment method and record the payment.",
+                "missingCategory": "Choose a category.",
+                "ambiguousCategory": "Category: {count} matches. Choose one:",
+                "missingPaymentMethod": "Choose a payment method.",
+                "ambiguousPaymentMethod": "Payment method: {count} matches. Choose one:",
+                "missingName": "Enter a name."
+            },
+            "creditPaymentName": "Card payment",
+            "voiceErrorTitle": "Microphone unavailable",
+            "voiceError": {
+                "permission": "Allow microphone access in Settings to dictate, or keep typing.",
+                "unavailable": "Speech recognition is not available on this device.",
+                "noSpeech": "No speech was detected. Try again.",
+                "network": "Speech recognition needs a network connection.",
+                "busy": "Speech recognition is busy. Try again in a moment.",
+                "language": "The app language is not supported by the speech service.",
+                "unknown": "Speech recognition failed. Try again or keep typing."
+            },
+            "fields": {
+                "amount": "Amount",
+                "type": "Type",
+                "category": "Category",
+                "payment": "Payment method",
+                "date": "Date",
+                "name": "Name",
+                "group": "Group"
+            }
         }
     },
     "recordSources": {
@@ -172,6 +254,88 @@ export const recordsEs: MessageShape<typeof recordsEn> = {
         },
         "error": {
             "emptyFields": "Por favor, ingresa todos los campos y selecciona las opciones necesarias."
+        },
+        "capture": {
+            "title": "Captura rápida",
+            "entry": "Captura rápida",
+            "inputLabel": "Escribe o dicta",
+            "oneRecordHint": "Un registro por frase",
+            "placeholder": "20 super visa",
+            "helper": "Monto y descripción, o dicta con el micrófono.",
+            "micStart": "Dictar por voz",
+            "micStop": "Detener dictado",
+            "listeningTitle": "Escuchando…",
+            "listeningHelper": "Habla ahora. Toca el micrófono para detener.",
+            "listeningPrivacy": "Usa el servicio de voz del sistema y puede necesitar internet.",
+            "pendingResult": "El resultado aparecerá aquí al terminar.",
+            "resultPending": "Cuando completes el texto verás el resultado aquí.",
+            "detected": "Detectado",
+            "confidence": {
+                "high": "Confianza alta",
+                "medium": "Confianza media",
+                "low": "Confianza baja"
+            },
+            "nameLabel": "Nombre",
+            "chips": {
+                "type": "Tipo",
+                "category": "Categoría",
+                "payment": "Método de pago",
+                "date": "Fecha",
+                "choose": "Elegir"
+            },
+            "groupHint": "Se guardará en {group}",
+            "groupsTitle": "Grupo destino",
+            "groupFallback": "Grupo activo",
+            "noGroup": "Selecciona un grupo antes de guardar.",
+            "handoffLink": "Abrir formulario completo",
+            "openForm": "Abrir formulario",
+            "openSettings": "Abrir Ajustes",
+            "keepTyping": "Seguir escribiendo",
+            "today": "Hoy",
+            "cancel": "Cancelar",
+            "save": "Guardar",
+            "saving": "Guardando…",
+            "examplesTitle": "Prueba con:",
+            "examples": {
+                "simple": "20 super visa",
+                "date": "ayer 15 gasolina",
+                "income": "ingreso 100 salario",
+                "money": "$20 super visa"
+            },
+            "privacy": "El texto se interpreta en este dispositivo.",
+            "catalogsLoading": "Cargando catálogos…",
+            "warnings": {
+                "missingAmount": "Ingresa un monto.",
+                "multipleAmounts": "Se detectaron {count} montos; se usó {amount}. Toca el monto para cambiarlo.",
+                "missingType": "Elige un tipo de registro.",
+                "creditPaymentTitle": "Parece un pago de tarjeta",
+                "creditPayment": "Continúa en el formulario completo para elegir el método a pagar y registrar el pago.",
+                "missingCategory": "Elige una categoría.",
+                "ambiguousCategory": "Categoría: {count} coincidencias. Elige una:",
+                "missingPaymentMethod": "Elige un método de pago.",
+                "ambiguousPaymentMethod": "Método de pago: {count} coincidencias. Elige uno:",
+                "missingName": "Escribe un nombre."
+            },
+            "creditPaymentName": "Pago de tarjeta",
+            "voiceErrorTitle": "No se pudo usar el micrófono",
+            "voiceError": {
+                "permission": "Permite el acceso al micrófono en Ajustes para dictar, o sigue escribiendo.",
+                "unavailable": "El reconocimiento de voz no está disponible en este dispositivo.",
+                "noSpeech": "No se detectó voz. Intenta de nuevo.",
+                "network": "El reconocimiento de voz necesita conexión a internet.",
+                "busy": "El reconocimiento de voz está ocupado. Intenta en un momento.",
+                "language": "El servicio de voz no admite el idioma de la app.",
+                "unknown": "Falló el reconocimiento de voz. Intenta de nuevo o sigue escribiendo."
+            },
+            "fields": {
+                "amount": "Monto",
+                "type": "Tipo",
+                "category": "Categoría",
+                "payment": "Método de pago",
+                "date": "Fecha",
+                "name": "Nombre",
+                "group": "Grupo"
+            }
         }
     },
     "recordSources": {

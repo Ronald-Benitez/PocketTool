@@ -17,7 +17,7 @@ export type DashboardBlockId =
   | 'vehicle'
   | 'closing';
 
-export type DashboardActionId = 'record' | 'fixed' | 'saving' | 'group';
+export type DashboardActionId = 'record' | 'capture' | 'fixed' | 'saving' | 'group';
 
 export type DashboardBlockPlacement = 'hero' | 'full';
 

@@ -1,0 +1,100 @@
+{
+  "schema": 2,
+  "id": "13m-captura-guardado",
+  "title": "13m · Captura · Guardado",
+  "page": "main",
+  "size": {
+    "w": 360,
+    "h": 160
+  },
+  "root": {
+    "id": "root",
+    "name": "13m · Captura · Guardado",
+    "type": "frame",
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 160,
+    "style": {
+      "fill": "c-ffffff"
+    },
+    "children": [
+      {
+        "id": "saved.toast",
+        "name": "Toast de éxito",
+        "x": 20,
+        "y": 24,
+        "w": 320,
+        "h": 64,
+        "type": "frame",
+        "style": {
+          "fill": "c-e8f7ef",
+          "stroke": "c-146c43",
+          "strokeWidth": 1,
+          "radius": 12
+        },
+        "children": [
+          {
+            "id": "saved.toast.icon",
+            "name": "check-circle",
+            "type": "icon",
+            "x": 16,
+            "y": 20,
+            "w": 24,
+            "h": 24,
+            "style": {
+              "color": "c-146c43"
+            }
+          },
+          {
+            "id": "saved.toast.title",
+            "name": "¡Agregado con éxito!",
+            "x": 52,
+            "y": 12,
+            "w": 240,
+            "h": 22,
+            "type": "text",
+            "text": "¡Agregado con éxito!",
+            "style": {
+              "color": "c-146c43",
+              "font": "f-roboto-14-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "saved.toast.detail",
+            "name": "Detalle guardado",
+            "x": 52,
+            "y": 36,
+            "w": 250,
+            "h": 18,
+            "type": "text",
+            "text": "Super · $20.00 · Groceries · Visa",
+            "style": {
+              "color": "c-146c43",
+              "font": "f-roboto-11-400",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "saved.caption",
+        "name": "Después de guardar",
+        "x": 20,
+        "y": 104,
+        "w": 320,
+        "h": 32,
+        "type": "text",
+        "text": "La hoja se cierra y Registros y los widgets se actualizan.",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-11-400",
+          "align": "center"
+        }
+      }
+    ]
+  },
+  "interactions": [],
+  "rev": 1
+}

@@ -204,6 +204,36 @@ export const helpEn = {
                 "body": "Credit expenses are tracked in the credit summary and may not behave like an immediate cash expense."
             }
         },
+        "quickCapture": {
+            "title": "Quick capture",
+            "summary": "Create a record from a short phrase like “20 super visa”, typed or dictated.",
+            "what": {
+                "title": "What it is",
+                "body": "Quick capture turns a short phrase into a ready-to-review record. It understands an amount, a description, an optional date, and matches your real categories and payment methods."
+            },
+            "how": {
+                "title": "How it works",
+                "body": "The text stays on your device and is interpreted locally: it detects the amount (including spoken numbers like “veinte dólares”), a date (hoy, ayer or dd/mm), the record type (expense by default, income or transfer by keywords) and the name. It only picks a category or payment method when there is a single match; ties become selectable options. The review sheet shows editable chips for type, category, payment method and date, plus warnings when something is ambiguous. Save creates the record in the active group. Card payment phrases are not saved as a plain expense: they open the full form to choose the card payment and the payment method to pay. The microphone uses the system speech service, needs permission and may use the internet; it is available in development/APK builds, not in Expo Go. You can also turn off voice capture in Settings → Experience and keep typing or using the keyboard dictation."
+            },
+            "steps": {
+                "title": "Step by step",
+                "step1": "Open Quick capture from the pill in Registros or from the dashboard actions (edit your panel to add it to the capture button).",
+                "step2": "Type or dictate one phrase, for example “20 super visa”, then check or correct the detected chips.",
+                "step3": "Tap Save to create the record, or Open full form for shared, savings or card payment details."
+            },
+            "example": {
+                "title": "Example",
+                "body": "“20 super visa” becomes a $20.00 expense named “Super”, with the Groceries category if “super” matches it uniquely and the Visa payment method. If your categories include both Groceries and Supermercado, both appear as options so you choose."
+            },
+            "tips": {
+                "title": "Tips",
+                "body": "Include the amount and the payment method in the same phrase. Use “ayer” or a date like 20/12 to change the record date. One phrase creates one record; repeat the capture for more."
+            },
+            "warning": {
+                "title": "Before saving",
+                "body": "Review every chip: the app never invents a category, payment method or amount. A phrase that looks like a card payment goes to the full form because it needs the card and the payment method to pay. Speech recognition depends on your device's service and may need an internet connection; PocketTool does not store the audio or the transcription."
+            }
+        },
         "fixeds": {
             "title": "Fixed transactions",
             "summary": "Automate recurring monthly movements and avoid forgetting them.",
@@ -1189,6 +1219,36 @@ export const helpEs: MessageShape<typeof helpEn> = {
             "warning": {
                 "title": "Error común",
                 "body": "Los gastos a crédito se siguen en el resumen de créditos y pueden no comportarse como un gasto de efectivo inmediato."
+            }
+        },
+        "quickCapture": {
+            "title": "Captura rápida",
+            "summary": "Crea un registro desde una frase corta como «20 super visa», escrita o dictada.",
+            "what": {
+                "title": "Qué es",
+                "body": "La Captura rápida convierte una frase corta en un registro listo para revisar. Entiende un monto, una descripción, una fecha opcional y busca coincidencias con tus categorías y métodos de pago reales."
+            },
+            "how": {
+                "title": "Cómo funciona",
+                "body": "El texto queda en tu dispositivo y se interpreta localmente: detecta el monto (incluidos números hablados como «veinte dólares»), una fecha (hoy, ayer o dd/mm), el tipo de registro (gasto por defecto, ingreso o transferencia por palabras clave) y el nombre. Solo elige una categoría o método de pago cuando hay una única coincidencia; si hay empate, se muestran opciones para elegir. La hoja de revisión muestra chips editables de tipo, categoría, método de pago y fecha, además de avisos cuando algo es ambiguo. Guardar crea el registro en el grupo activo. Las frases que parecen pago de tarjeta no se guardan como gasto plano: abren el formulario completo para elegir el pago de tarjeta y el método a pagar. El micrófono usa el servicio de voz del sistema, pide permiso y puede usar internet; está disponible en builds de desarrollo/APK, no en Expo Go. También puedes apagar la captura por voz en Configuraciones → Experiencia y seguir escribiendo o usando el dictado del teclado."
+            },
+            "steps": {
+                "title": "Paso a paso",
+                "step1": "Abre Captura rápida desde el botón de Registros o desde las acciones del panel (edita tu panel para agregarla al botón de captura).",
+                "step2": "Escribe o dicta una frase, por ejemplo «20 super visa», y revisa o corrige los chips detectados.",
+                "step3": "Toca Guardar para crear el registro, o Abrir formulario completo para compartidos, ahorros o datos de pago de tarjeta."
+            },
+            "example": {
+                "title": "Ejemplo",
+                "body": "«20 super visa» se convierte en un gasto de $20.00 con nombre «Super», categoría Groceries si «super» coincide de forma única y método de pago Visa. Si tus categorías incluyen Groceries y Supermercado, ambas aparecen como opciones para que elijas."
+            },
+            "tips": {
+                "title": "Consejos",
+                "body": "Incluye el monto y el método de pago en la misma frase. Usa «ayer» o una fecha como 20/12 para cambiar la fecha del registro. Una frase crea un registro; repite la captura para agregar más."
+            },
+            "warning": {
+                "title": "Antes de guardar",
+                "body": "Revisa todos los chips: la app nunca inventa categoría, método de pago ni monto. Una frase que parece pago de tarjeta pasa al formulario completo porque necesita la tarjeta y el método a pagar. El reconocimiento de voz depende del servicio de tu dispositivo y puede necesitar conexión a internet; PocketTool no guarda el audio ni la transcripción."
             }
         },
         "fixeds": {

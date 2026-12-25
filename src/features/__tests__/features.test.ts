@@ -20,6 +20,7 @@ describe('feature presets', () => {
     expect(enabled.credits).toBe(false);
     expect(enabled.quickAdd).toBe(true);
     expect(enabled.smartDefaults).toBe(true);
+    expect(enabled.voiceInput).toBe(true);
   });
 
   it('builds the balanced preset', () => {
@@ -50,6 +51,7 @@ describe('feature presets', () => {
     expect(enabled.advancedCatalogs).toBe(true);
     expect(enabled.quickAdd).toBe(false);
     expect(enabled.smartDefaults).toBe(false);
+    expect(enabled.voiceInput).toBe(false);
   });
 });
 

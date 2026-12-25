@@ -118,6 +118,7 @@ export const DASHBOARD_BLOCK_LIST: DashboardBlockDefinition[] =
 
 export const DASHBOARD_ACTION_IDS: DashboardActionId[] = [
   'record',
+  'capture',
   'fixed',
   'saving',
   'group',
@@ -132,6 +133,13 @@ export const DASHBOARD_ACTIONS: Record<
     labelKey: actionKey('record', 'label'),
     descriptionKey: actionKey('record', 'description'),
     icon: 'add',
+    feature: null,
+  },
+  capture: {
+    id: 'capture',
+    labelKey: actionKey('capture', 'label'),
+    descriptionKey: actionKey('capture', 'description'),
+    icon: 'keyboard-voice',
     feature: null,
   },
   fixed: {

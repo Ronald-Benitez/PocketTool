@@ -1,0 +1,413 @@
+{
+  "schema": 2,
+  "id": "13m-captura-error",
+  "title": "13m · Captura · Error de voz",
+  "page": "main",
+  "size": {
+    "w": 360,
+    "h": 540
+  },
+  "root": {
+    "id": "root",
+    "name": "13m · Captura · Error de voz",
+    "type": "frame",
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 540,
+    "style": {
+      "fill": "c-ffffff"
+    },
+    "children": [
+      {
+        "id": "sheet.handle",
+        "name": "handle",
+        "x": 160,
+        "y": 10,
+        "w": 40,
+        "h": 4,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb",
+          "radius": 2
+        }
+      },
+      {
+        "id": "sheet.title",
+        "name": "Captura rápida",
+        "x": 20,
+        "y": 26,
+        "w": 240,
+        "h": 28,
+        "type": "text",
+        "text": "Captura rápida",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-20-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "sheet.close",
+        "name": "close",
+        "type": "icon",
+        "x": 316,
+        "y": 28,
+        "w": 24,
+        "h": 24,
+        "style": {
+          "color": "c-1f2933"
+        }
+      },
+      {
+        "id": "sheet.divider",
+        "name": "sheet.divider",
+        "x": 0,
+        "y": 64,
+        "w": 360,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "input.label",
+        "name": "Escribe o dicta",
+        "x": 20,
+        "y": 80,
+        "w": 160,
+        "h": 20,
+        "type": "text",
+        "text": "Escribe o dicta",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-14-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "input.hint.short",
+        "name": "Un registro por frase",
+        "x": 180,
+        "y": 82,
+        "w": 160,
+        "h": 18,
+        "type": "text",
+        "text": "Un registro por frase",
+        "style": {
+          "color": "c-9ca3af",
+          "font": "f-roboto-11-400",
+          "align": "right"
+        }
+      },
+      {
+        "id": "input.frame",
+        "name": "Campo de captura",
+        "x": 20,
+        "y": 106,
+        "w": 320,
+        "h": 112,
+        "type": "frame",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-45adbf",
+          "strokeWidth": 1,
+          "radius": 12
+        },
+        "children": [
+          {
+            "id": "input.text",
+            "name": "Texto escrito",
+            "x": 12,
+            "y": 14,
+            "w": 230,
+            "h": 24,
+            "type": "text",
+            "text": "20 super",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-16-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "input.mic",
+            "name": "Micrófono",
+            "x": 268,
+            "y": 12,
+            "w": 40,
+            "h": 40,
+            "type": "frame",
+            "style": {
+              "fill": "c-f3f4f6",
+              "radius": 20
+            },
+            "children": [
+              {
+                "id": "input.mic.icon",
+                "name": "mic-off",
+                "type": "icon",
+                "x": 8,
+                "y": 8,
+                "w": 24,
+                "h": 24,
+                "style": {
+                  "color": "c-6b7280"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "input.helper",
+        "name": "Ayuda de captura",
+        "x": 20,
+        "y": 224,
+        "w": 320,
+        "h": 18,
+        "type": "text",
+        "text": "Monto y descripción, o dicta con el micrófono.",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-11-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "voice.error",
+        "name": "Error de micrófono",
+        "x": 20,
+        "y": 254,
+        "w": 320,
+        "h": 86,
+        "type": "frame",
+        "style": {
+          "fill": "c-fdecec",
+          "stroke": "c-8a1c1c",
+          "strokeWidth": 1,
+          "radius": 10
+        },
+        "children": [
+          {
+            "id": "voice.error.icon",
+            "name": "error",
+            "type": "icon",
+            "x": 12,
+            "y": 12,
+            "w": 20,
+            "h": 20,
+            "style": {
+              "color": "c-8a1c1c"
+            }
+          },
+          {
+            "id": "voice.error.title",
+            "name": "Error de micrófono",
+            "x": 40,
+            "y": 10,
+            "w": 264,
+            "h": 20,
+            "type": "text",
+            "text": "No se pudo usar el micrófono",
+            "style": {
+              "color": "c-8a1c1c",
+              "font": "f-roboto-13-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "voice.error.body",
+            "name": "Permisos",
+            "x": 40,
+            "y": 32,
+            "w": 264,
+            "h": 34,
+            "type": "text",
+            "text": "Permite el acceso al micrófono en Ajustes para dictar, o sigue escribiendo.",
+            "style": {
+              "color": "c-8a1c1c",
+              "font": "f-roboto-11-400",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "error.settings",
+        "name": "Abrir Ajustes",
+        "x": 20,
+        "y": 354,
+        "w": 154,
+        "h": 40,
+        "type": "frame",
+        "style": {
+          "stroke": "c-45adbf",
+          "strokeWidth": 1,
+          "radius": 8
+        },
+        "children": [
+          {
+            "id": "error.settings.label",
+            "name": "Abrir Ajustes",
+            "x": 0,
+            "y": 10,
+            "w": 154,
+            "h": 20,
+            "type": "text",
+            "text": "Abrir Ajustes",
+            "style": {
+              "color": "c-45adbf",
+              "font": "f-roboto-13-600",
+              "align": "center"
+            }
+          }
+        ]
+      },
+      {
+        "id": "error.keepTyping",
+        "name": "Seguir escribiendo",
+        "x": 186,
+        "y": 354,
+        "w": 154,
+        "h": 40,
+        "type": "frame",
+        "style": {
+          "fill": "c-e6f4f8",
+          "radius": 8
+        },
+        "children": [
+          {
+            "id": "error.keepTyping.label",
+            "name": "Seguir escribiendo",
+            "x": 0,
+            "y": 10,
+            "w": 154,
+            "h": 20,
+            "type": "text",
+            "text": "Seguir escribiendo",
+            "style": {
+              "color": "c-0b5c73",
+              "font": "f-roboto-13-600",
+              "align": "center"
+            }
+          }
+        ]
+      },
+      {
+        "id": "error.hint",
+        "name": "Resultado pendiente",
+        "x": 20,
+        "y": 412,
+        "w": 320,
+        "h": 18,
+        "type": "text",
+        "text": "Cuando completes el texto verás el resultado aquí.",
+        "style": {
+          "color": "c-9ca3af",
+          "font": "f-roboto-11-400",
+          "align": "center"
+        }
+      },
+      {
+        "id": "footer.divider",
+        "name": "footer.divider",
+        "x": 0,
+        "y": 454,
+        "w": 360,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "footer.cancel",
+        "name": "Cancelar",
+        "x": 20,
+        "y": 472,
+        "w": 152,
+        "h": 44,
+        "type": "frame",
+        "style": {
+          "stroke": "c-45adbf",
+          "strokeWidth": 1,
+          "radius": 8
+        },
+        "children": [
+          {
+            "id": "footer.cancel.label",
+            "name": "Cancelar",
+            "x": 0,
+            "y": 11,
+            "w": 152,
+            "h": 22,
+            "type": "text",
+            "text": "Cancelar",
+            "style": {
+              "color": "c-45adbf",
+              "font": "f-roboto-16-600",
+              "align": "center"
+            }
+          }
+        ]
+      },
+      {
+        "id": "footer.save",
+        "name": "Guardar",
+        "x": 188,
+        "y": 472,
+        "w": 152,
+        "h": 44,
+        "type": "frame",
+        "style": {
+          "fill": "c-edeff2",
+          "radius": 8
+        },
+        "children": [
+          {
+            "id": "footer.save.label",
+            "name": "Guardar",
+            "x": 0,
+            "y": 11,
+            "w": 152,
+            "h": 22,
+            "type": "text",
+            "text": "Guardar",
+            "style": {
+              "color": "c-9ca3af",
+              "font": "f-roboto-16-600",
+              "align": "center"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "interactions": [
+    {
+      "from": "sheet.close",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "footer.cancel",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "error.keepTyping",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "13m-captura-vacia"
+    },
+    {
+      "from": "input.mic",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "13m-captura-escuchando"
+    }
+  ],
+  "rev": 2
+}

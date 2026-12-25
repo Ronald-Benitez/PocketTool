@@ -17,3 +17,4 @@
 | `src/domain/budgets/*` | Plan, real y proyección | No depende de flags. |
 | `src/domain/charts/*` | Specs y builders | No depende de flags. |
 | `src/domain/filters/*` | Campos y matcher | No depende de flags. |
+| `src/domain/records/capture/*` | Texto libre y catálogos reales (`RecordTypes`, `Categories`, `PaymentMethods`) | Parser determinista local; sin flags ni SQLite. |

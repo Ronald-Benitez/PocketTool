@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "project": "pockettool",
-  "updatedAt": "2026-12-22",
+  "updatedAt": "2026-12-24",
   "boards": {
     "01-color-tokens": {
       "title": "01 · Color tokens",
@@ -260,7 +260,7 @@
       "group": "navegacion",
       "status": "approved",
       "parity": {
-        "light": null,
+        "light": 9.36,
         "dark": null
       },
       "divergences": [
@@ -281,8 +281,19 @@
           "summary": "Hora de barra de estado y datos de grupo son dinamicos; estructura de bloques coincide con la app.",
           "resolution": "Aceptado como diferencia dinamica.",
           "fixedAt": "2026-12-14"
+        },
+        {
+          "id": "12b-f38",
+          "type": "NEW",
+          "severity": "P2",
+          "status": "accepted",
+          "summary": "Fase 38: nueva acción rápida Captura rápida en la lista de acciones del panel.",
+          "evidence": "design/boardlab/pages/main/12b-inicio-editar.board.json",
+          "resolution": "Implementado en DashboardEditor + QuickActionsFab y verificado abriendo la hoja desde el FAB de Inicio.",
+          "fixedAt": "2026-12-24"
         }
-      ]
+      ],
+      "notes": "Fase 38: fila Captura rápida en Acciones rápidas implementada (paridad light 9.36% con el switch apagado)."
     },
     "12c-grupo": {
       "title": "12c · Grupo",
@@ -361,9 +372,9 @@
           "type": "NEW",
           "severity": "P2",
           "status": "accepted",
-          "summary": "Fase 37: sección Imágenes vacía con 'Opcional · máx. 10' y fila Agregar imagen (abre 12m). La app aún no la tiene.",
+          "summary": "Fase 37: sección Imágenes vacía con \"Opcional · máx. 10\" y fila Agregar imagen (abre 12m).",
           "evidence": "docs/plans/fase-37-imagenes-registros.md",
-          "resolution": "Propuesta aprobada en el plan de Fase 37. Paridad 34.98 %: el tablero es el recorte del modal y suma una sección nueva; comparación visual del resto del formulario coincide.",
+          "resolution": "Implementado en AddItem (RecordImagesField, src/components/records/RecordImagesField.tsx) y verificado en teléfono físico. Paridad del tablero del modal sin imágenes ya guardadas: 34.98%.",
           "fixedAt": "2026-12-20"
         }
       ],
@@ -456,7 +467,7 @@
       "group": "registros",
       "status": "approved",
       "parity": {
-        "light": 9.91,
+        "light": 11.9,
         "dark": null
       },
       "divergences": [
@@ -517,10 +528,21 @@
           "status": "accepted",
           "summary": "Fase 36: fila de registro sin bordes de color con dos variantes comparables, A (punto + etiqueta de tipo y pago) y B (riel bicolor tipo/pago), e icono de categoría; caso de nombres largos truncados.",
           "evidence": "design/boardlab/pages/main/13-registros.board.json",
-          "resolution": "Diseño propuesto en Fase 36 (docs/plans/fase-36-iconos-categorias-plan.md); pendiente de implementación en la app."
+          "resolution": "La app implementó la variante A (punto + etiqueta de tipo y pago, src/components/records/RecordRow.tsx). El tablero conserva A y B como referencia comparativa; la divergencia es intencional.",
+          "fixedAt": "2026-12-18"
+        },
+        {
+          "id": "13-registros-f38",
+          "type": "NEW",
+          "severity": "P2",
+          "status": "accepted",
+          "summary": "Fase 38: pill Captura rápida en la tarjeta superior abre 13m-captura-rapida.",
+          "evidence": "design/boardlab/pages/main/13-registros.board.json",
+          "resolution": "Implementado en app/(financials)/RecordsScreen.tsx y verificado en teléfono e6194ac1.",
+          "fixedAt": "2026-12-24"
         }
       ],
-      "notes": "Barra inferior de 2 pestañas (Registros y Catálogos) con interacciones; Catálogos agrupa los 4 catálogos internos. Hallazgos out-of-bounds del chip de créditos en scroll horizontal aceptados y documentados. Fase 36: variantes A/B de la fila con icono de categoría y sin bordes de color."
+      "notes": "Fase 38: pill Captura rápida implementada y verificada en teléfono (paridad light 11.90%). Se conservan los 2 hallazgos previos de auditoría."
     },
     "13b-metodos": {
       "title": "13b · Métodos",
@@ -570,7 +592,8 @@
           "status": "accepted",
           "summary": "Fase 36: badge de icono (preset, emoji, imagen o inicial) delante del nombre en la lista de categorías.",
           "evidence": "design/boardlab/pages/main/13c-categorias.board.json",
-          "resolution": "Diseño propuesto en Fase 36; pendiente de implementación en la app."
+          "resolution": "Implementado en la app con CategoryIcon en CategoriesScreen, selectores y filas de registros.",
+          "fixedAt": "2026-12-18"
         }
       ],
       "notes": "Header Catálogos, selector interno de 4 catálogos (Categorías activo), barra de 2 pestañas e interacciones en todas las opciones. Fase 36: lista con badge de icono y variante de fallback de letra."
@@ -634,9 +657,10 @@
           "type": "LAYOUT",
           "severity": "P2",
           "status": "accepted",
-          "summary": "Fase 36: el selector de valor de categoría muestra el icono de la categoría junto al nombre; requiere extender FilterOption con un leading opcional.",
+          "summary": "Fase 36: el selector de valor de categoría muestra el icono de la categoría junto al nombre.",
           "evidence": "design/boardlab/pages/main/13f-filtros.board.json",
-          "resolution": "Diseño propuesto en Fase 36; pendiente de implementación en la app y del campo leading en FilterOption."
+          "resolution": "Implementado en la app mediante FilterOption.icon (src/domain/filters/types.ts) y renderFilterOption (src/components/records/RecordsFilterModal.tsx).",
+          "fixedAt": "2026-12-18"
         }
       ],
       "notes": "Copy y estructura revisados; audit 0. Fase 36: ejemplo del selector de valor de categoría con icono (preset, preset y emoji)."
@@ -677,7 +701,7 @@
           "status": "accepted",
           "summary": "Fase 37: dos miniaturas con quitar y tile Agregar imagen; miniaturas abren 12n y el tile abre 12m.",
           "evidence": "docs/plans/fase-37-imagenes-registros.md",
-          "resolution": "Propuesta aprobada en el plan de Fase 37; sin paridad por ser estado con imágenes (la app aún no las tiene).",
+          "resolution": "Implementado en AddItem y RecordImagesField; verificado en teléfono físico. Sin paridad automática para el estado con imágenes adjuntas.",
           "fixedAt": "2026-12-20"
         }
       ],
@@ -732,7 +756,8 @@
           "status": "accepted",
           "summary": "Fase 36: formulario de categoría con vista previa, selector de origen del icono (Sin icono · Predefinido · Emoji · Imagen), grid de presets, campos de emoji e imagen, color del icono y estados documentados.",
           "evidence": "design/boardlab/pages/main/13i-categoria.board.json",
-          "resolution": "Diseño propuesto en Fase 36; pendiente de implementación en la app."
+          "resolution": "Implementado en CategoryFormModal y CategoryIconPicker (src/components/catalogs/categories/).",
+          "fixedAt": "2026-12-18"
         }
       ],
       "notes": "Layout corregido (377px, HEX/swatches dentro, footer y botones separados); audit 0. Fase 36: modal con selector de icono en tres estados (Predefinido, Emoji, Imagen) y nota del estado Sin icono."
@@ -1096,7 +1121,8 @@
           "status": "accepted",
           "summary": "Fase 36: icono de categoría junto al nombre en las filas por categoría del Plan del periodo.",
           "evidence": "design/boardlab/pages/main/16-resumen.board.json",
-          "resolution": "Diseño propuesto en Fase 36; pendiente de implementación en la app."
+          "resolution": "Implementado en la app: CategoryIcon se usa en BudgetSummaryBlock y FinanceTableBlock.",
+          "fixedAt": "2026-12-18"
         }
       ],
       "notes": "Resumen con barra de 3 pestañas (Resumen, Análisis, Evolución) e interacciones. Fase 36: badge de categoría en las filas del Plan del periodo."
@@ -3372,7 +3398,8 @@
           "status": "accepted",
           "summary": "Fase 36: icono de categoría junto al nombre en las filas de transferencias por categoría.",
           "evidence": "design/boardlab/pages/main/16e-evolucion.board.json",
-          "resolution": "Diseño propuesto en Fase 36; pendiente de implementación en la app."
+          "resolution": "Implementado en la app: CategoryIcon y toggle Nombre/Icono (topLabelMode) en EvolutionScreen, verificado en QA de Fase 36.",
+          "fixedAt": "2026-12-18"
         },
         {
           "id": "16e-f36b",
@@ -3381,7 +3408,8 @@
           "status": "accepted",
           "summary": "Fase 36: mapa de calor por categorías expandido con badge CategoryIcon sm en la columna izquierda y selector Eje X (Nombre/Icono) con los dos estados del gráfico top.",
           "evidence": "design/boardlab/pages/main/16e-evolucion.board.json",
-          "resolution": "Diseño alineado al código actual (topLabelMode y renderHeatmapRowLabel); pendiente de paridad con el dispositivo."
+          "resolution": "Implementado en la app: CategoryIcon y toggle Nombre/Icono (topLabelMode) en EvolutionScreen, verificado en QA de Fase 36.",
+          "fixedAt": "2026-12-18"
         }
       ],
       "notes": "Chips de series del flujo (Ingresos, Gastos, Transferencias, Neto) y límite del top configurable; transferencias por categoría colapsables; auditoría 0. Paridad light 22.67% con datos limitados. Fase 36: badge de categoría en transferencias, heatmap por categorías con badge sm y estados Eje X Nombre/Icono."
@@ -3433,6 +3461,237 @@
       },
       "divergences": [],
       "notes": "Vista de solo lectura: costo, servicio, odómetro, proveedor, notas, piezas con total, registro vinculado e imágenes con visor. Editar abre 21f. Fase 37."
+    },
+    "13m-captura-vacia": {
+      "title": "13m · Captura · Vacía",
+      "kind": "modal",
+      "group": "registros",
+      "status": "approved",
+      "parity": {
+        "light": 12.14,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "13m-captura-vacia-001",
+          "type": "NEW",
+          "severity": "P2",
+          "status": "accepted",
+          "summary": "Fase 38: Estado vacío de la hoja de captura con ejemplos, micrófono y Guardar deshabilitado.",
+          "evidence": "docs/plans/fase-38-captura-inteligente.md",
+          "resolution": "Implementado en la app y verificado en teléfono físico e6194ac1 (Fase 38).",
+          "fixedAt": "2026-12-24"
+        },
+        {
+          "id": "13m-captura-vacia-qa",
+          "type": "PARITY",
+          "severity": "P2",
+          "status": "accepted",
+          "summary": "Diferencia residual de paridad por espaciado tipográfico de Texto (lineHeight nativo vs Roboto web) y fondo/fondo de cierre del Modal.",
+          "evidence": "Paridad BoardLab sobre teléfono físico e6194ac1 (vc119, release arm64-v8a)",
+          "resolution": "Aceptado tras revisar capturas claro/oscuro en teléfono físico; tableros alineados a las medidas reales de TextField multiline (112) y CaptureChip (56).",
+          "fixedAt": "2026-12-24"
+        }
+      ],
+      "notes": "Paridad light 12.14% sobre recorte de la hoja en teléfono físico e6194ac1 (vc119). Estado vacío verificado sin micrófono con flag voiceInput apagado."
+    },
+    "13m-captura-escuchando": {
+      "title": "13m · Captura · Escuchando",
+      "kind": "modal",
+      "group": "registros",
+      "status": "approved",
+      "parity": {
+        "light": 9.87,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "13m-captura-escuchando-001",
+          "type": "NEW",
+          "severity": "P2",
+          "status": "accepted",
+          "summary": "Fase 38: Estado escuchando con parcial en vivo, botón detener, onda y aviso de privacidad.",
+          "evidence": "docs/plans/fase-38-captura-inteligente.md",
+          "resolution": "Implementado en la app y verificado en teléfono físico e6194ac1 (Fase 38).",
+          "fixedAt": "2026-12-24"
+        },
+        {
+          "id": "13m-captura-escuchando-qa",
+          "type": "PARITY",
+          "severity": "P2",
+          "status": "accepted",
+          "summary": "Diferencia residual de paridad por espaciado tipográfico de Texto (lineHeight nativo vs Roboto web) y fondo/fondo de cierre del Modal.",
+          "evidence": "Paridad BoardLab sobre teléfono físico e6194ac1 (vc119, release arm64-v8a)",
+          "resolution": "Aceptado tras revisar capturas claro/oscuro en teléfono físico; tableros alineados a las medidas reales de TextField multiline (112) y CaptureChip (56).",
+          "fixedAt": "2026-12-24"
+        }
+      ],
+      "notes": "Paridad light 9.87% sobre estado Escuchando real en teléfono (permiso concedido, indicador de micrófono activo, R8 release)."
+    },
+    "13m-captura-rapida": {
+      "title": "13m · Captura rápida",
+      "kind": "modal",
+      "group": "registros",
+      "status": "approved",
+      "parity": {
+        "light": 11.75,
+        "dark": 11.96
+      },
+      "divergences": [
+        {
+          "id": "13m-captura-rapida-001",
+          "type": "NEW",
+          "severity": "P2",
+          "status": "accepted",
+          "summary": "Fase 38: Estado interpretado de \"20 super visa\": $20.00, Super, Gasto, Groceries, Visa, hoy.",
+          "evidence": "docs/plans/fase-38-captura-inteligente.md",
+          "resolution": "Implementado en la app y verificado en teléfono físico e6194ac1 (Fase 38).",
+          "fixedAt": "2026-12-24"
+        },
+        {
+          "id": "13m-captura-rapida-qa",
+          "type": "PARITY",
+          "severity": "P2",
+          "status": "accepted",
+          "summary": "Diferencia residual de paridad por espaciado tipográfico de Texto (lineHeight nativo vs Roboto web) y fondo/fondo de cierre del Modal.",
+          "evidence": "Paridad BoardLab sobre teléfono físico e6194ac1 (vc119, release arm64-v8a)",
+          "resolution": "Aceptado tras revisar capturas claro/oscuro en teléfono físico; tableros alineados a las medidas reales de TextField multiline (112) y CaptureChip (56).",
+          "fixedAt": "2026-12-24"
+        }
+      ],
+      "notes": "Paridad light 11.75% y dark 11.96% (app vc119) comparando el recorte de la hoja. Frase 20 super visa -> $20.00, Super, Expense, Groceries, Visa, Hoy."
+    },
+    "13m-captura-ambigua": {
+      "title": "13m · Captura · Ambigua",
+      "kind": "modal",
+      "group": "registros",
+      "status": "approved",
+      "parity": {
+        "light": null,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "13m-captura-ambigua-001",
+          "type": "NEW",
+          "severity": "P2",
+          "status": "accepted",
+          "summary": "Fase 38: Estado ambiguo con dos montos, categoría con candidatos y Guardar deshabilitado.",
+          "evidence": "docs/plans/fase-38-captura-inteligente.md",
+          "resolution": "Implementado en la app y verificado en teléfono físico e6194ac1 (Fase 38).",
+          "fixedAt": "2026-12-24"
+        },
+        {
+          "id": "13m-captura-ambigua-qa",
+          "type": "PARITY",
+          "severity": "P2",
+          "status": "accepted",
+          "summary": "Diferencia residual de paridad por espaciado tipográfico de Texto (lineHeight nativo vs Roboto web) y fondo/fondo de cierre del Modal.",
+          "evidence": "Paridad BoardLab sobre teléfono físico e6194ac1 (vc119, release arm64-v8a)",
+          "resolution": "Aceptado tras revisar capturas claro/oscuro en teléfono físico; tableros alineados a las medidas reales de TextField multiline (112) y CaptureChip (56).",
+          "fixedAt": "2026-12-24"
+        }
+      ],
+      "notes": "Sin paridad automática de empate de categoría: el catálogo del teléfono resuelve super y comida sin empate. El estado de múltiples montos (20 super visa 30) sí se verificó en teléfono con aviso y Confianza media; candidatos de empate cubiertos por pruebas unitarias."
+    },
+    "13m-captura-error": {
+      "title": "13m · Captura · Error de voz",
+      "kind": "modal",
+      "group": "registros",
+      "status": "approved",
+      "parity": {
+        "light": 12.88,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "13m-captura-error-001",
+          "type": "NEW",
+          "severity": "P2",
+          "status": "accepted",
+          "summary": "Fase 38: Permiso de micrófono denegado: aviso, Abrir Ajustes y Seguir escribiendo.",
+          "evidence": "docs/plans/fase-38-captura-inteligente.md",
+          "resolution": "Implementado en la app y verificado en teléfono físico e6194ac1 (Fase 38).",
+          "fixedAt": "2026-12-24"
+        },
+        {
+          "id": "13m-captura-error-qa",
+          "type": "PARITY",
+          "severity": "P2",
+          "status": "accepted",
+          "summary": "Diferencia residual de paridad por espaciado tipográfico de Texto (lineHeight nativo vs Roboto web) y fondo/fondo de cierre del Modal.",
+          "evidence": "Paridad BoardLab sobre teléfono físico e6194ac1 (vc119, release arm64-v8a)",
+          "resolution": "Aceptado tras revisar capturas claro/oscuro en teléfono físico; tableros alineados a las medidas reales de TextField multiline (112) y CaptureChip (56).",
+          "fixedAt": "2026-12-24"
+        }
+      ],
+      "notes": "Paridad light 12.88% sobre captura de error real de voz (no-speech tras permiso concedido): muestra Aviso, Abrir Ajustes y Seguir escribiendo."
+    },
+    "13m-captura-handoff": {
+      "title": "13m · Captura · Formulario completo",
+      "kind": "modal",
+      "group": "registros",
+      "status": "approved",
+      "parity": {
+        "light": 13.71,
+        "dark": 22.85
+      },
+      "divergences": [
+        {
+          "id": "13m-captura-handoff-001",
+          "type": "NEW",
+          "severity": "P2",
+          "status": "accepted",
+          "summary": "Fase 38: Pago de tarjeta detectado: aviso y handoff a 12d-nuevo-registro.",
+          "evidence": "docs/plans/fase-38-captura-inteligente.md",
+          "resolution": "Implementado en la app y verificado en teléfono físico e6194ac1 (Fase 38).",
+          "fixedAt": "2026-12-24"
+        },
+        {
+          "id": "13m-captura-handoff-qa",
+          "type": "PARITY",
+          "severity": "P2",
+          "status": "accepted",
+          "summary": "Diferencia residual de paridad por espaciado tipográfico de Texto (lineHeight nativo vs Roboto web) y fondo/fondo de cierre del Modal.",
+          "evidence": "Paridad BoardLab sobre teléfono físico e6194ac1 (vc119, release arm64-v8a)",
+          "resolution": "Aceptado tras revisar capturas claro/oscuro en teléfono físico; tableros alineados a las medidas reales de TextField multiline (112) y CaptureChip (56).",
+          "fixedAt": "2026-12-24"
+        }
+      ],
+      "notes": "Paridad light 13.71% y dark 22.85%. Flujo pagué la tarjeta visa 50 abre AddItem precargado ($50.00, Visa, Payments) y exige método a pagar."
+    },
+    "13m-captura-guardado": {
+      "title": "13m · Captura · Guardado",
+      "kind": "overlay",
+      "group": "registros",
+      "status": "approved",
+      "parity": {
+        "light": 12.9,
+        "dark": null
+      },
+      "divergences": [
+        {
+          "id": "13m-captura-guardado-001",
+          "type": "NEW",
+          "severity": "P2",
+          "status": "accepted",
+          "summary": "Fase 38: Feedback de éxito tras guardar: la hoja se cierra y Registros/widgets se actualizan.",
+          "evidence": "docs/plans/fase-38-captura-inteligente.md",
+          "resolution": "Implementado en la app y verificado en teléfono físico e6194ac1 (Fase 38).",
+          "fixedAt": "2026-12-24"
+        },
+        {
+          "id": "13m-captura-guardado-qa",
+          "type": "PARITY",
+          "severity": "P2",
+          "status": "accepted",
+          "summary": "Diferencia residual de paridad por espaciado tipográfico de Texto (lineHeight nativo vs Roboto web) y fondo/fondo de cierre del Modal.",
+          "evidence": "Paridad BoardLab sobre teléfono físico e6194ac1 (vc119, release arm64-v8a)",
+          "resolution": "Aceptado tras revisar capturas claro/oscuro en teléfono físico; tableros alineados a las medidas reales de TextField multiline (112) y CaptureChip (56).",
+          "fixedAt": "2026-12-24"
+        }
+      ],
+      "notes": "Paridad light 12.90% comparando el toast real capturado tras guardar (¡Agregado con éxito!). Registro de prueba eliminado después del QA."
     }
   }
 }

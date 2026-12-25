@@ -1,0 +1,411 @@
+{
+  "schema": 2,
+  "id": "13m-captura-escuchando",
+  "title": "13m · Captura · Escuchando",
+  "page": "main",
+  "size": {
+    "w": 360,
+    "h": 520
+  },
+  "root": {
+    "id": "root",
+    "name": "13m · Captura · Escuchando",
+    "type": "frame",
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 520,
+    "style": {
+      "fill": "c-ffffff"
+    },
+    "children": [
+      {
+        "id": "sheet.handle",
+        "name": "handle",
+        "x": 160,
+        "y": 10,
+        "w": 40,
+        "h": 4,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb",
+          "radius": 2
+        }
+      },
+      {
+        "id": "sheet.title",
+        "name": "Captura rápida",
+        "x": 20,
+        "y": 26,
+        "w": 240,
+        "h": 28,
+        "type": "text",
+        "text": "Captura rápida",
+        "style": {
+          "color": "c-1f2933",
+          "font": "f-roboto-20-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "sheet.close",
+        "name": "close",
+        "type": "icon",
+        "x": 316,
+        "y": 28,
+        "w": 24,
+        "h": 24,
+        "style": {
+          "color": "c-1f2933"
+        }
+      },
+      {
+        "id": "sheet.divider",
+        "name": "sheet.divider",
+        "x": 0,
+        "y": 64,
+        "w": 360,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "input.label",
+        "name": "Escribe o dicta",
+        "x": 20,
+        "y": 80,
+        "w": 160,
+        "h": 20,
+        "type": "text",
+        "text": "Escribe o dicta",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-14-600",
+          "align": "left"
+        }
+      },
+      {
+        "id": "input.hint.short",
+        "name": "Un registro por frase",
+        "x": 180,
+        "y": 82,
+        "w": 160,
+        "h": 18,
+        "type": "text",
+        "text": "Un registro por frase",
+        "style": {
+          "color": "c-9ca3af",
+          "font": "f-roboto-11-400",
+          "align": "right"
+        }
+      },
+      {
+        "id": "input.frame",
+        "name": "Campo de captura",
+        "x": 20,
+        "y": 106,
+        "w": 320,
+        "h": 112,
+        "type": "frame",
+        "style": {
+          "fill": "c-ffffff",
+          "stroke": "c-45adbf",
+          "strokeWidth": 1,
+          "radius": 12
+        },
+        "children": [
+          {
+            "id": "input.text",
+            "name": "Texto escrito",
+            "x": 12,
+            "y": 14,
+            "w": 230,
+            "h": 24,
+            "type": "text",
+            "text": "20 super",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-16-400",
+              "align": "left"
+            }
+          },
+          {
+            "id": "input.mic",
+            "name": "Micrófono",
+            "x": 268,
+            "y": 12,
+            "w": 40,
+            "h": 40,
+            "type": "frame",
+            "style": {
+              "fill": "c-45adbf",
+              "radius": 20
+            },
+            "children": [
+              {
+                "id": "input.mic.icon",
+                "name": "stop",
+                "type": "icon",
+                "x": 8,
+                "y": 8,
+                "w": 24,
+                "h": 24,
+                "style": {
+                  "color": "c-0f172a"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "input.helper",
+        "name": "Ayuda de captura",
+        "x": 20,
+        "y": 224,
+        "w": 320,
+        "h": 18,
+        "type": "text",
+        "text": "Habla ahora. Toca el micrófono para detener.",
+        "style": {
+          "color": "c-6b7280",
+          "font": "f-roboto-11-400",
+          "align": "left"
+        }
+      },
+      {
+        "id": "listening.card",
+        "name": "Escuchando",
+        "x": 20,
+        "y": 254,
+        "w": 320,
+        "h": 104,
+        "type": "frame",
+        "style": {
+          "fill": "c-e6f4f8",
+          "stroke": "c-0b5c73",
+          "strokeWidth": 1,
+          "radius": 12
+        },
+        "children": [
+          {
+            "id": "listening.icon",
+            "name": "mic",
+            "type": "icon",
+            "x": 16,
+            "y": 16,
+            "w": 22,
+            "h": 22,
+            "style": {
+              "color": "c-0b5c73"
+            }
+          },
+          {
+            "id": "listening.title",
+            "name": "Escuchando…",
+            "x": 48,
+            "y": 14,
+            "w": 220,
+            "h": 22,
+            "type": "text",
+            "text": "Escuchando…",
+            "style": {
+              "color": "c-0b5c73",
+              "font": "f-roboto-16-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "listening.bar1",
+            "name": "wave",
+            "x": 48,
+            "y": 54,
+            "w": 4,
+            "h": 12,
+            "type": "rect",
+            "style": {
+              "fill": "c-0b5c73",
+              "radius": 2
+            }
+          },
+          {
+            "id": "listening.bar2",
+            "name": "wave",
+            "x": 56,
+            "y": 48,
+            "w": 4,
+            "h": 24,
+            "type": "rect",
+            "style": {
+              "fill": "c-0b5c73",
+              "radius": 2
+            }
+          },
+          {
+            "id": "listening.bar3",
+            "name": "wave",
+            "x": 64,
+            "y": 42,
+            "w": 4,
+            "h": 36,
+            "type": "rect",
+            "style": {
+              "fill": "c-0b5c73",
+              "radius": 2
+            }
+          },
+          {
+            "id": "listening.bar4",
+            "name": "wave",
+            "x": 72,
+            "y": 50,
+            "w": 4,
+            "h": 20,
+            "type": "rect",
+            "style": {
+              "fill": "c-0b5c73",
+              "radius": 2
+            }
+          },
+          {
+            "id": "listening.bar5",
+            "name": "wave",
+            "x": 80,
+            "y": 56,
+            "w": 4,
+            "h": 8,
+            "type": "rect",
+            "style": {
+              "fill": "c-0b5c73",
+              "radius": 2
+            }
+          },
+          {
+            "id": "listening.privacy",
+            "name": "Privacidad de voz",
+            "x": 112,
+            "y": 42,
+            "w": 192,
+            "h": 44,
+            "type": "text",
+            "text": "Usa el servicio de voz del sistema y puede necesitar internet.",
+            "style": {
+              "color": "c-0b5c73",
+              "font": "f-roboto-10-400",
+              "align": "left"
+            }
+          }
+        ]
+      },
+      {
+        "id": "listening.hint",
+        "name": "Resultado pendiente",
+        "x": 20,
+        "y": 374,
+        "w": 320,
+        "h": 18,
+        "type": "text",
+        "text": "El resultado aparecerá aquí al terminar.",
+        "style": {
+          "color": "c-9ca3af",
+          "font": "f-roboto-11-400",
+          "align": "center"
+        }
+      },
+      {
+        "id": "footer.divider",
+        "name": "footer.divider",
+        "x": 0,
+        "y": 420,
+        "w": 360,
+        "h": 1,
+        "type": "rect",
+        "style": {
+          "fill": "c-e5e7eb"
+        }
+      },
+      {
+        "id": "footer.cancel",
+        "name": "Cancelar",
+        "x": 20,
+        "y": 438,
+        "w": 152,
+        "h": 44,
+        "type": "frame",
+        "style": {
+          "stroke": "c-45adbf",
+          "strokeWidth": 1,
+          "radius": 8
+        },
+        "children": [
+          {
+            "id": "footer.cancel.label",
+            "name": "Cancelar",
+            "x": 0,
+            "y": 11,
+            "w": 152,
+            "h": 22,
+            "type": "text",
+            "text": "Cancelar",
+            "style": {
+              "color": "c-45adbf",
+              "font": "f-roboto-16-600",
+              "align": "center"
+            }
+          }
+        ]
+      },
+      {
+        "id": "footer.save",
+        "name": "Guardar",
+        "x": 188,
+        "y": 438,
+        "w": 152,
+        "h": 44,
+        "type": "frame",
+        "style": {
+          "fill": "c-edeff2",
+          "radius": 8
+        },
+        "children": [
+          {
+            "id": "footer.save.label",
+            "name": "Guardar",
+            "x": 0,
+            "y": 11,
+            "w": 152,
+            "h": 22,
+            "type": "text",
+            "text": "Guardar",
+            "style": {
+              "color": "c-9ca3af",
+              "font": "f-roboto-16-600",
+              "align": "center"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "interactions": [
+    {
+      "from": "sheet.close",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "footer.cancel",
+      "trigger": "click",
+      "action": "close-overlay"
+    },
+    {
+      "from": "input.mic",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "13m-captura-rapida"
+    }
+  ],
+  "rev": 2
+}

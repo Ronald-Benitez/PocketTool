@@ -22,3 +22,4 @@
 | `quickAdd` | `AddItem`, `RecordTypes`, `Categories`, `PaymentMethods`. |
 | `reminders` | `Reminders`, `Fixed`, `Financings`, `PaymentMethods` (corte/pago), `VehicleReminders` y `remindersSettings` (AsyncStorage). |
 | `smartDefaults` | `recordDefaults` (AsyncStorage), `AddItem`, catálogos anteriores. |
+| `voiceInput` | `expo-speech-recognition` (módulo nativo perezoso en `src/voice/native.ts`), `useSpeechRecognition`, `QuickCaptureSheet`; no persiste audio ni transcripción. |

@@ -77,6 +77,12 @@ const seeds: HelpTopicSeed[] = [
     related: ['groups', 'fixeds', 'filters'],
   },
   {
+    id: 'quickCapture',
+    icon: 'keyboard-voice',
+    category: 'records',
+    related: ['records', 'experience'],
+  },
+  {
     id: 'fixeds',
     icon: 'event-repeat',
     category: 'records',

@@ -10,7 +10,7 @@
 | `(summaries)/AnalysisScreen` | Análisis por categoría, método y tipo de pago | `summaries`; el toggle interno depende de `shared` |
 | `(summaries)/EvolutionScreen` | Flujo de caja, acumulado y top de categorías 6/12 meses | `summaries`, `charts` |
 | `(summaries)/*Screen` | Rutas ocultas de cada análisis; se conservan para deep links | `summaries` |
-| `(financials)/RecordsScreen` | Registros, filtros, grupos, pendientes | `filters`, `credits`, `fixeds`, `financings`, `shared`, `savings` |
+| `(financials)/RecordsScreen` | Registros, filtros, grupos, pendientes y pill **Captura rápida** | `filters`, `credits`, `fixeds`, `financings`, `shared`, `savings`; la hoja de captura usa `voiceInput` solo para el micrófono |
 | `(financials)/CatalogsScreen` | Hub de catálogos: métodos, categorías, tipos de pago y de registro | Catálogo base; los tipos exigen `advancedCatalogs` |
 | `(financials)/CategoriesScreen` | Gestión de categorías | Catálogo base |
 | `(financials)/PaymentMethodsScreen` | Gestión de métodos | Catálogo base |

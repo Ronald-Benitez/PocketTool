@@ -11,6 +11,7 @@ import { useLanguage } from '@/src/lang/LanguageContext';
 import AddFixed from '@/src/components/fixed/AddFixed';
 import AddGroup from '@/src/components/groups/add-group';
 import AddItem from '@/src/components/records/add-record';
+import { QuickCaptureSheet } from '@/src/components/records/QuickCaptureSheet';
 import { AddSaving } from '@/src/components/savings/add-savings';
 import { FloatingActions } from '@/src/ui/actions/FloatingActions';
 import { useTheme } from '@/src/ui/theme/ThemeProvider';
@@ -72,6 +73,14 @@ export const QuickActionsFab = ({
 
       <AddItem
         open={opened === 'record'}
+        onClose={() => setOpened(null)}
+        onSaved={() => {
+          setOpened(null);
+          onRefresh();
+        }}
+      />
+      <QuickCaptureSheet
+        open={opened === 'capture'}
         onClose={() => setOpened(null)}
         onSaved={() => {
           setOpened(null);

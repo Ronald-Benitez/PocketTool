@@ -210,6 +210,48 @@
         },
         "children": [
           {
+            "id": "capture.pill",
+            "name": "Captura rápida",
+            "x": 16,
+            "y": 12,
+            "w": 196,
+            "h": 36,
+            "type": "frame",
+            "style": {
+              "fill": "c-e6f4f8",
+              "radius": 18
+            },
+            "children": [
+              {
+                "id": "capture.pill.icon",
+                "name": "keyboard-voice",
+                "type": "icon",
+                "x": 12,
+                "y": 8,
+                "w": 20,
+                "h": 20,
+                "style": {
+                  "color": "c-0b5c73"
+                }
+              },
+              {
+                "id": "capture.pill.label",
+                "name": "Captura rápida",
+                "x": 38,
+                "y": 8,
+                "w": 148,
+                "h": 20,
+                "type": "text",
+                "text": "Captura rápida",
+                "style": {
+                  "color": "c-0b5c73",
+                  "font": "f-roboto-13-600",
+                  "align": "left"
+                }
+              }
+            ]
+          },
+          {
             "id": "n10",
             "name": "create_new_folder",
             "type": "icon",
@@ -1394,6 +1436,12 @@
   },
   "interactions": [
     {
+      "from": "capture.pill",
+      "trigger": "click",
+      "action": "open-overlay",
+      "to": "13m-captura-rapida"
+    },
+    {
       "from": "n6",
       "trigger": "click",
       "action": "navigate",
@@ -1568,5 +1616,5 @@
       "to": "13g-editar-registro"
     }
   ],
-  "rev": 6
+  "rev": 7
 }

@@ -111,6 +111,11 @@ export const featuresEn = {
                 description:
                     'Prefill the last type, category and payment method.',
             },
+            voiceInput: {
+                label: 'Voice capture',
+                description:
+                    'Dictate records with the microphone in Quick capture.',
+            },
         },
         dataSafe: 'Hiding a module never deletes your data.',
         dependencies: {
@@ -252,6 +257,11 @@ export const featuresEs: MessageShape<typeof featuresEn> = {
                 label: 'Recordar últimos valores',
                 description:
                     'Rellena el último tipo, categoría y método de pago.',
+            },
+            voiceInput: {
+                label: 'Captura por voz',
+                description:
+                    'Dicta registros con el micrófono en Captura rápida.',
             },
         },
         dataSafe: 'Ocultar un módulo nunca borra tus datos.',
