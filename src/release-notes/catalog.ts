@@ -155,6 +155,9 @@ export const RELEASE_NOTES: ReleaseNote[] = [
       whatsNewItem('closingCardGroupTotal', 'improvement'),
       whatsNewItem('budgetCollapsible', 'improvement'),
       whatsNewItem('vehicleLinkedRecordRefresh', 'fix'),
+      whatsNewItem('quickRecordCapture', 'feature'),
+      whatsNewItem('widgetScaling', 'improvement'),
+      whatsNewItem('aiDuplicateWarning', 'improvement'),
     ],
   },
 ];

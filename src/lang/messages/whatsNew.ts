@@ -273,6 +273,18 @@ export const whatsNewEn = {
       title: 'Linked records stay in sync',
       body: 'After editing a record amount or date, updating a linked maintenance or fuel entry uses the current record values, so it no longer reports a false mismatch.',
     },
+    quickRecordCapture: {
+      title: 'Quick capture',
+      body: 'Create a record by typing or dictating a short phrase like “20 super visa”: the app detects the amount, name, type, category, payment method and date, and you review or fix them in editable chips before saving. Card payments open the full form.',
+    },
+    widgetScaling: {
+      title: 'Widgets that fit',
+      body: 'The Value heatmap and Calendar widgets fill the space when you resize them, the Calendar grid stays clean, and every widget (including Reminders) refreshes when your data changes.',
+    },
+    aiDuplicateWarning: {
+      title: 'Duplicate warnings when importing',
+      body: 'Before applying an import from Data & AI, records that match an existing one by group, date, amount and name are flagged as a warning. Nothing is blocked: you decide whether to continue.',
+    },
   },
 } as const;
 
@@ -552,6 +564,18 @@ export const whatsNewEs = {
     vehicleLinkedRecordRefresh: {
       title: 'Registros vinculados al día',
       body: 'Después de editar el monto o la fecha de un registro, actualizar un mantenimiento o una carga de combustible vinculados usa los valores actuales del registro y ya no muestra un aviso falso de diferencia.',
+    },
+    quickRecordCapture: {
+      title: 'Captura rápida',
+      body: 'Crea un registro escribiendo o dictando una frase corta como «20 super visa»: la app detecta monto, nombre, tipo, categoría, método de pago y fecha, y tú los revisas o corriges en chips editables antes de guardar. Los pagos de tarjeta abren el formulario completo.',
+    },
+    widgetScaling: {
+      title: 'Widgets que se adaptan',
+      body: 'Los widgets de Mapa de valor y Calendario llenan el espacio al redimensionarlos, la rejilla del Calendario se mantiene limpia y todos los widgets (incluido Recordatorios) se actualizan cuando cambian tus datos.',
+    },
+    aiDuplicateWarning: {
+      title: 'Aviso de duplicados al importar',
+      body: 'Antes de aplicar una importación de Datos e IA, los registros que coinciden con uno existente por grupo, fecha, monto y nombre se marcan con un aviso. Nada se bloquea: tú decides si continuar.',
     },
   },
 } as const;
