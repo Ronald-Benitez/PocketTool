@@ -1,5 +1,7 @@
 # Checklist de paridad app ↔ Penpot
 
+> **Archivo histórico (Penpot retirado).** No uses este documento para diseño o paridad vigente; consulta [`AGENTS.md`](AGENTS.md) y [`design/boardlab/review/inventory.md`](../../design/boardlab/review/inventory.md).
+
 **Cuándo leer:** al cerrar un bloque, revisar un cambio visual o autorizar al
 builder para implementar un diseño.
 **Resumen:** criterios mínimos para que el espejo de Penpot y la app representen

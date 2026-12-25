@@ -22,7 +22,7 @@ Reglas locales de navegación y pantallas.
   `MoneySourceProvider` con `kind`, `name`, `scope` y, si aplica, `groupName`.
   Así la captura a bolsas autocompleta nombre y descripción; el detalle vive en
   `docs/architecture/domains/bags.md`.
-- Si cambia una pantalla visible, actualiza el diseño en Penpot y verifica
-  paridad con `pockettool-design`; registra el tablero en
-  `docs/design/board-inventory.md`.
+- Si cambia una pantalla visible, actualiza el diseño en BoardLab
+  (`design/boardlab/`, ledger e inventario en `design/boardlab/review/`) y
+  valida con `boardlab validate` con `pockettool-design`.
 - La galería de desarrollo `app/gallery.tsx` está oculta del drawer.

@@ -1,5 +1,7 @@
 # Respaldo y restauración de Penpot
 
+> **Archivo histórico (Penpot retirado).** No uses este documento para diseño o paridad vigente; consulta [`AGENTS.md`](AGENTS.md) y [`design/boardlab/review/inventory.md`](../../design/boardlab/review/inventory.md).
+
 **Cuándo leer:** al cerrar una fase, mover Penpot de máquina o si hay que recrear
 el entorno local.
 **Resumen:** el diseño se preserva como un archivo `.penpot` versionado en el

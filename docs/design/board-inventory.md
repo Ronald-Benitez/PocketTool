@@ -1,5 +1,7 @@
 # Inventario de tableros
 
+> **Archivo histórico (Penpot retirado).** No uses este documento para diseño o paridad vigente; consulta [`AGENTS.md`](AGENTS.md) y [`design/boardlab/review/inventory.md`](../../design/boardlab/review/inventory.md).
+
 **Cuándo leer:** al buscar un tablero, añadir un bloque, actualizar interacciones
 o comprobar qué existe en `Bright`/`Dark`.
 **Resumen:** mapa de los 153 tableros por página, bloques terminados, propuestas

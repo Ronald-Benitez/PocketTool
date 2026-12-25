@@ -1,5 +1,7 @@
 # Diseño en Penpot — Contrato y estado
 
+> **Archivo histórico (Penpot retirado).** No uses este documento para diseño o paridad vigente; consulta [`AGENTS.md`](AGENTS.md) y [`design/boardlab/review/inventory.md`](../../design/boardlab/review/inventory.md).
+
 **Cuándo leer:** al mantener el espejo de Penpot, preparar un bloque nuevo,
 auditar paridad o explicar cómo se relacionan app, diseño y fases.
 **Resumen:** Penpot replica la app en dos páginas (`Bright` y `Dark`), bloque a

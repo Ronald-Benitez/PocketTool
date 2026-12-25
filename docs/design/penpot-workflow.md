@@ -1,5 +1,7 @@
 # Penpot — Procedimiento de mantenimiento
 
+> **Archivo histórico (Penpot retirado).** No uses este documento para diseño o paridad vigente; consulta [`AGENTS.md`](AGENTS.md) y [`design/boardlab/review/inventory.md`](../../design/boardlab/review/inventory.md).
+
 **Cuándo leer:** al crear o corregir tableros, conectar interacciones, comparar
 con la app o retomar un bloque de diseño.
 **Resumen:** flujo operativo para construir un bloque code-to-design, mantener
