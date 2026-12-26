@@ -43,10 +43,14 @@ import { radii, spacing } from '@/src/ui/theme/tokens';
 import { formatMoney, formatMoneyWithSymbol, trimTrailingZeros } from '@/src/utils';
 import { refreshWidgets } from '@/src/widgets/sync';
 import { buildQuickRecordPayload } from '@/src/domain/records/capture/buildRecord';
-import { parseQuickRecord } from '@/src/domain/records/capture/parseQuickRecord';
+import {
+  parseQuickRecord,
+  suggestTypeForPaymentMethod,
+} from '@/src/domain/records/capture/parseQuickRecord';
 import type {
   QuickRecordCatalogs,
   QuickRecordEffect,
+  QuickRecordHistoryEntry,
 } from '@/src/domain/records/capture/types';
 import { validateQuickRecord } from '@/src/domain/records/capture/validate';
 import {
@@ -64,7 +68,7 @@ export type QuickCaptureSheetProps = {
 type Edits = {
   amountCents?: number;
   name?: string;
-  recordTypeId?: number;
+  recordTypeId?: number | null;
   categoryId?: number;
   paymentMethodId?: number;
   date?: number;
@@ -97,6 +101,7 @@ export const QuickCaptureSheet = ({
   const { fetchPaymentMethods } = usePaymentMethods();
   const recordTypesRepository = useTableRepository('RecordTypes');
   const categoriesRepository = useTableRepository('Categories');
+  const recordsRepository = useTableRepository('Records');
   const {
     configs: { paymentCreditType },
   } = useConfigs();
@@ -114,6 +119,9 @@ export const QuickCaptureSheet = ({
   const [catalogTypes, setCatalogTypes] = useState<RecordType[]>([]);
   const [catalogCategories, setCatalogCategories] = useState<Category[]>([]);
   const [catalogMethods, setCatalogMethods] = useState<PaymentMethodView[]>([]);
+  const [historyEntries, setHistoryEntries] = useState<
+    QuickRecordHistoryEntry[]
+  >([]);
   const [handoffOpen, setHandoffOpen] = useState(false);
   const [handoffValues, setHandoffValues] = useState<
     RecordInitialValues | undefined
@@ -176,6 +184,7 @@ export const QuickCaptureSheet = ({
                   method.payment_type_name ??
                   method.PaymentTypes?.payment_type_name ??
                   null,
+                isCreditCard: Boolean(method.is_credit_card),
               },
             ]
           : []
@@ -205,6 +214,46 @@ export const QuickCaptureSheet = ({
   });
   const { clearError: clearVoiceError, abort: abortVoice } = voice;
 
+  // Reload habit history on every open so records saved moments ago (from this
+  // sheet or any other form) are part of the suggestions.
+  useEffect(() => {
+    if (!open) return;
+    let active = true;
+    recordsRepository
+      .fetchAll()
+      .then((pastRecords) => {
+        if (!active) return;
+        setHistoryEntries(
+          ((pastRecords ?? []) as RecordEntry[])
+            .filter(
+              (row) =>
+                row.amount > 0 &&
+                row.paid_credit_id == null &&
+                row.saving_id == null &&
+                typeof row.record_name === 'string' &&
+                row.record_name.trim().length > 0
+            )
+            .sort((left, right) => (right.date ?? 0) - (left.date ?? 0))
+            .slice(0, 1500)
+            .map((row) => ({
+              name: row.record_name,
+              amountCents: row.amount,
+              recordTypeId: row.record_type_id ?? null,
+              categoryId: row.category_id ?? null,
+              paymentMethodId: row.payment_method_id ?? null,
+              date: row.date,
+            }))
+        );
+      })
+      .catch(() => {
+        // Habits are optional: text parsing still works without history.
+      });
+    return () => {
+      active = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
+
   useEffect(() => {
     if (!open) {
       setVisible(false);
@@ -227,8 +276,9 @@ export const QuickCaptureSheet = ({
         now,
         catalogs,
         paymentCreditTypeId: paymentCreditType ?? null,
+        history: historyEntries,
       }),
-    [catalogs, now, paymentCreditType, text]
+    [catalogs, historyEntries, now, paymentCreditType, text]
   );
 
   const review = useMemo(
@@ -509,10 +559,34 @@ export const QuickCaptureSheet = ({
           ? review.paymentMethodId
           : null;
 
+  const activeSuggestions = parsed.suggestedFields.filter((field) => {
+    if (field === 'amount') return edits.amountCents === undefined;
+    if (field === 'category') return edits.categoryId === undefined;
+    return edits.paymentMethodId === undefined;
+  });
+
   const applyEditorChoice = (value: number) => {
-    if (editing === 'type') updateEdit('recordTypeId', value);
-    else if (editing === 'category') updateEdit('categoryId', value);
-    else if (editing === 'payment') updateEdit('paymentMethodId', value);
+    if (editing === 'type') {
+      updateEdit('recordTypeId', value);
+    } else if (editing === 'category') {
+      updateEdit('categoryId', value);
+    } else if (editing === 'payment') {
+      setEdits((previous) => ({
+        ...previous,
+        paymentMethodId: value,
+        recordTypeId:
+          previous.recordTypeId !== undefined
+            ? previous.recordTypeId
+            : suggestTypeForPaymentMethod({
+                paymentMethodId: value,
+                effect: parsed.effect,
+                creditPayment: isCreditPayment,
+                catalogs,
+                paymentCreditTypeId: paymentCreditType ?? null,
+                history: historyEntries,
+              }),
+      }));
+    }
     setEditing(null);
   };
 
@@ -617,7 +691,9 @@ export const QuickCaptureSheet = ({
           <AppText variant='helper' color='muted'>
             {listening
               ? t('records.capture.listeningHelper')
-              : t('records.capture.helper')}
+              : activeSuggestions.length > 0
+                ? t('records.capture.historyHint')
+                : t('records.capture.helper')}
           </AppText>
 
           {listening ? (

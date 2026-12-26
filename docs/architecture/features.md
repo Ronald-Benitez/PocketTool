@@ -137,8 +137,13 @@ captura no cambian la etiqueta del preset.
   frase (`20 super visa`) en local y sin red; la hoja muestra monto, nombre y
   chips editables de tipo, categoría, método de pago y fecha, y guarda un
   registro por frase con `saveRecord` y la misma matriz de obligatorios que
-  `AddItem` (`getMissingRecordFields`). Si detecta pago de tarjeta, o el
-  usuario elige el formulario completo, se abre `AddItem` precargado.
+  `AddItem` (`getMissingRecordFields`). El `recordTypeId` se resuelve por tipo
+  explícito, perfil historial del método, indicador crédito/débito del método
+  y uso histórico (nunca por el primer tipo con ese `effect`). También sugiere
+  monto, método y categoría habituales desde `history` (registros anteriores):
+  lo explícito gana y las sugerencias bajan la confianza a `medium` (detalle en
+  [`dependencies/records.md`](dependencies/records.md)). Pago de tarjeta abre
+  `AddItem` precargado.
 - **Voz (`voiceInput`):** usa `expo-speech-recognition` (módulo nativo
   opcional). En Expo Go o sin el módulo el micrófono no aparece y el texto sigue
   funcionando; si se deniega el permiso se explica y se ofrece Ajustes. No se

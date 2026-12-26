@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "project": "pockettool",
-  "updatedAt": "2026-12-24",
+  "updatedAt": "2026-12-25",
   "boards": {
     "01-color-tokens": {
       "title": "01 · Color tokens",
@@ -3559,7 +3559,7 @@
           "fixedAt": "2026-12-24"
         }
       ],
-      "notes": "Paridad light 11.75% y dark 11.96% (app vc119) comparando el recorte de la hoja. Frase 20 super visa -> $20.00, Super, Expense, Groceries, Visa, Hoy."
+      "notes": "Paridad light 11.75% y dark 11.96% (app vc119) comparando el recorte de la hoja. Frase 20 super visa -> $20.00, Super, Expense, Groceries, Visa, Hoy. Post-cierre Fase 38: Type chip se resuelve por método de pago (crédito/débito), historial y palabras explícitas, no por el primer effect -; cuando sugiere hábitos desde history, la línea de ayuda bajo el input muestra records.capture.historyHint y confianza medium (misma geometría)."
     },
     "13m-captura-ambigua": {
       "title": "13m · Captura · Ambigua",

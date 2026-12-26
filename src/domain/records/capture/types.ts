@@ -15,7 +15,22 @@ export type QuickRecordCatalogPaymentMethod = {
   id: number;
   name: string;
   paymentTypeName?: string | null;
+  isCreditCard?: boolean;
 };
+
+export type QuickRecordHistoryEntry = {
+  name: string;
+  amountCents: number;
+  recordTypeId: number | null;
+  categoryId: number | null;
+  paymentMethodId: number | null;
+  date?: number;
+};
+
+export type QuickRecordSuggestedField =
+  | 'amount'
+  | 'category'
+  | 'paymentMethod';
 
 export type QuickRecordCatalogs = {
   recordTypes: QuickRecordCatalogType[];
@@ -61,6 +76,8 @@ export type QuickRecordDraft = {
   confidence: QuickRecordConfidence;
   warnings: QuickRecordWarning[];
   matchedTokens: string[];
+  /** Fields filled from past-record habits rather than explicit text. */
+  suggestedFields: QuickRecordSuggestedField[];
 };
 
 export type QuickRecordMissingField =
@@ -77,4 +94,5 @@ export type ParseQuickRecordInput = {
   now: number;
   catalogs: QuickRecordCatalogs;
   paymentCreditTypeId?: number | null;
+  history?: QuickRecordHistoryEntry[];
 };
