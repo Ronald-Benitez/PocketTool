@@ -275,7 +275,7 @@ export const whatsNewEn = {
     },
     quickRecordCapture: {
       title: 'Quick capture',
-      body: 'Create a record by typing or dictating a short phrase like “20 super visa”: the app detects the amount, name, type, category, payment method and date, and you review or fix them in editable chips before saving. Card payments open the full form.',
+      body: 'Create a record by typing or dictating a short phrase like “20 super visa” or “parking”: it detects the payment type from your payment method and suggests your usual amount and payment method from past records. Review or edit the chips before saving.',
     },
     widgetScaling: {
       title: 'Widgets that fit',
@@ -567,7 +567,7 @@ export const whatsNewEs = {
     },
     quickRecordCapture: {
       title: 'Captura rápida',
-      body: 'Crea un registro escribiendo o dictando una frase corta como «20 super visa»: la app detecta monto, nombre, tipo, categoría, método de pago y fecha, y tú los revisas o corriges en chips editables antes de guardar. Los pagos de tarjeta abren el formulario completo.',
+      body: 'Crea un registro escribiendo o dictando una frase como «20 super visa» o «parking»: elige el tipo según tu método de pago y sugiere tu monto y método habituales según tus registros anteriores. Revisa o corrige los chips antes de guardar.',
     },
     widgetScaling: {
       title: 'Widgets que se adaptan',
