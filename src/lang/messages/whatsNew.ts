@@ -275,7 +275,11 @@ export const whatsNewEn = {
     },
     quickRecordCapture: {
       title: 'Quick capture',
-      body: 'Type or dictate phrases like “20 super visa” or “parking”: it picks the payment type and suggests usual amount and payment method from past records. You can set it as Home’s main capture button (Customize) or the Summary widget’s New action (Settings → Widgets).',
+      body: 'Create a record by typing or dictating a phrase like “20 super visa” or “parking”. It now picks the record type from your words and payment method (credit vs debit) instead of always using the first expense type, and suggests your usual amount, payment method and category when a concept matches at least 3 past records. Your text always wins, and you review editable chips before saving.',
+    },
+    quickAddChoice: {
+      title: 'Choose form or quick capture',
+      body: 'Pick what each shortcut opens: in Home → Customize → Quick actions, choose Base form or Quick capture for the main capture button (the other stays in the ••• menu). In Settings → Widgets, choose Base form or Quick capture for the Summary widget’s New button, and the widget updates automatically.',
     },
     widgetScaling: {
       title: 'Widgets that fit',
@@ -567,7 +571,11 @@ export const whatsNewEs = {
     },
     quickRecordCapture: {
       title: 'Captura rápida',
-      body: 'Escribe o dicta frases como «20 super visa» o «parking»: elige el tipo según tu método y sugiere monto y método habituales. Puedes ponerla como botón principal de Inicio (Personalizar) o en la acción Nuevo del widget Resumen (Ajustes → Widgets).',
+      body: 'Crea un registro escribiendo o dictando una frase como «20 super visa» o «parking». Ahora elige el tipo según tus palabras y el método de pago (crédito o débito) en vez de usar siempre el primer tipo de gasto, y sugiere tu monto, método de pago y categoría habituales cuando un concepto coincide con al menos 3 registros anteriores. Lo que escribas siempre manda, y revisas los chips editables antes de guardar.',
+    },
+    quickAddChoice: {
+      title: 'Elige formulario o captura rápida',
+      body: 'Escoge qué abre cada acceso: en Inicio → Personalizar → Acciones rápidas elige Formulario base o Captura rápida para el botón principal de captura (la otra queda en el menú •••). En Configuraciones → Widgets elige Formulario base o Captura rápida para el botón Nuevo del widget Resumen, y el widget se actualiza solo.',
     },
     widgetScaling: {
       title: 'Widgets que se adaptan',

@@ -156,6 +156,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
       whatsNewItem('budgetCollapsible', 'improvement'),
       whatsNewItem('vehicleLinkedRecordRefresh', 'fix'),
       whatsNewItem('quickRecordCapture', 'feature'),
+      whatsNewItem('quickAddChoice', 'feature'),
       whatsNewItem('widgetScaling', 'improvement'),
       whatsNewItem('aiDuplicateWarning', 'improvement'),
     ],
