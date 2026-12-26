@@ -79,6 +79,7 @@ export const WidgetSync = () => {
   const hideAmounts = useWidgetSettings((state) => state.hideAmounts);
   const primaryMetric = useWidgetSettings((state) => state.primaryMetric);
   const secondaryMetric = useWidgetSettings((state) => state.secondaryMetric);
+  const summaryQuickAdd = useWidgetSettings((state) => state.summaryQuickAdd);
   const shoppingFilter = useWidgetSettings((state) => state.shoppingFilter);
   const textScale = useWidgetSettings((state) => state.textScale);
   const reminderItems = useReminderPlan((state) => state.items);
@@ -551,6 +552,7 @@ export const WidgetSync = () => {
         summaryBreakdown,
         primaryMetric,
         secondaryMetric,
+        summaryQuickAdd,
         summariesEnabled: enabled.summaries,
         budgetLimits,
         shoppingEnabled: enabled.shopping,
@@ -597,6 +599,7 @@ export const WidgetSync = () => {
     palette,
     primaryMetric,
     secondaryMetric,
+    summaryQuickAdd,
     sharedBalance,
     enabled.reminders,
     shopping,

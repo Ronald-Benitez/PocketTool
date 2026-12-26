@@ -1,5 +1,6 @@
 import { buildWidgetSnapshot } from '../snapshot';
 import type { WidgetLabels, WidgetPalette, WidgetSnapshotInput } from '@/src/widgets/types';
+import { WIDGET_LINKS } from '@/src/widgets/types';
 
 const palette: WidgetPalette = {
   background: '#FFFFFF',
@@ -116,6 +117,7 @@ const base = (overrides: Partial<WidgetSnapshotInput> = {}): WidgetSnapshotInput
   ],
   primaryMetric: 'consumption',
   secondaryMetric: 'expenses',
+  summaryQuickAdd: 'form',
   summariesEnabled: true,
   budgetLimits: {
     consumptionCents: 34000,
@@ -172,6 +174,28 @@ describe('buildWidgetSnapshot', () => {
     expect(snapshot.widgets.gas.volume).toBe('10.2 L');
     expect(snapshot.widgets.gas.total).toBe('$86.00');
     expect(snapshot.widgets.gas.averagePrice).toBe('$8.43/L');
+    expect(snapshot.widgets.summary.links.newRecord).toBe(
+      WIDGET_LINKS.newRecord
+    );
+  });
+
+  it('points the summary New shortcut to quick capture or the base form', () => {
+    const formSnapshot = buildWidgetSnapshot(
+      base({ summaryQuickAdd: 'form' }),
+      labels
+    );
+    const captureSnapshot = buildWidgetSnapshot(
+      base({ summaryQuickAdd: 'capture' }),
+      labels
+    );
+
+    expect(formSnapshot.widgets.summary.links.newRecord).toBe(
+      'pockettool:///quick-record'
+    );
+    expect(captureSnapshot.widgets.summary.links.newRecord).toBe(
+      'pockettool:///quick-record?capture=1'
+    );
+    expect(captureSnapshot.widgets.summary.newRecordLabel).toBe('Nuevo');
   });
 
   it('uses the selected primary and secondary metrics', () => {

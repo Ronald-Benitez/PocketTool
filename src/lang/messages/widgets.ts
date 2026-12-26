@@ -33,6 +33,11 @@ export const widgetsEn = {
     summaryDescription: 'Choose the main and secondary figures shown by the widget.',
     summaryPrimary: 'Primary summary',
     summarySecondary: 'Secondary summary',
+    summaryQuickAdd: 'New button action',
+    summaryQuickAddHint:
+      'Choose what the widget’s New button opens. It updates automatically.',
+    summaryQuickAddForm: 'Base form',
+    summaryQuickAddCapture: 'Quick capture',
     labels: {
       newRecord: 'New',
       income: 'Income',
@@ -139,6 +144,11 @@ export const widgetsEs: MessageShape<typeof widgetsEn> = {
       'Elige la cifra principal y la secundaria que muestra el widget.',
     summaryPrimary: 'Resumen principal',
     summarySecondary: 'Resumen secundario',
+    summaryQuickAdd: 'Acción del botón Nuevo',
+    summaryQuickAddHint:
+      'Elige qué abre el botón Nuevo del widget. Se actualiza automáticamente.',
+    summaryQuickAddForm: 'Formulario base',
+    summaryQuickAddCapture: 'Captura rápida',
     labels: {
       newRecord: 'Nuevo',
       income: 'Ingresos',

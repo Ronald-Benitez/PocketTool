@@ -219,6 +219,8 @@ export type WidgetLabels = {
   metrics: Record<WidgetSummaryMetric, string>;
 };
 
+export type WidgetSummaryQuickAdd = 'form' | 'capture';
+
 export type WidgetSnapshotInput = {
   now: number;
   language: string;
@@ -234,6 +236,7 @@ export type WidgetSnapshotInput = {
   >;
   primaryMetric: WidgetSummaryMetric;
   secondaryMetric: WidgetSummaryMetric;
+  summaryQuickAdd: WidgetSummaryQuickAdd;
   summariesEnabled: boolean;  budgetLimits: {
     consumptionCents: number;
     cashCents: number | null;
@@ -279,6 +282,7 @@ export const WIDGET_LINKS = {
   home: 'pockettool:///',
   summary: 'pockettool:///',
   newRecord: 'pockettool:///quick-record',
+  newRecordCapture: 'pockettool:///quick-record?capture=1',
   shopping: 'pockettool:///shopping',
   shoppingNew: 'pockettool:///shopping?new=1',
   fuel: 'pockettool:///fuel',

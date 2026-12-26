@@ -1,7 +1,10 @@
 import React, { useState } from 'react';
 import { MaterialIcons } from '@expo/vector-icons';
 
-import type { DashboardActionId } from '@/src/dashboard/types';
+import type {
+  DashboardActionId,
+  DashboardMainQuickAction,
+} from '@/src/dashboard/types';
 import {
   DASHBOARD_ACTIONS,
 } from '@/src/dashboard/registry';
@@ -18,12 +21,14 @@ import { useTheme } from '@/src/ui/theme/ThemeProvider';
 
 export type QuickActionsFabProps = {
   actions: DashboardActionId[];
+  mainAction?: DashboardMainQuickAction;
   onRefresh: () => void;
   bottomOffset: number;
 };
 
 export const QuickActionsFab = ({
   actions,
+  mainAction = 'record',
   onRefresh,
   bottomOffset,
 }: QuickActionsFabProps) => {
@@ -37,9 +42,16 @@ export const QuickActionsFab = ({
   );
   if (available.length === 0) return null;
 
-  const [mainId, ...rest] = available;
+  const mainId: DashboardActionId = isDashboardActionAvailable(
+    mainAction,
+    enabled
+  )
+    ? mainAction
+    : available[0];
   const mainDefinition = DASHBOARD_ACTIONS[mainId];
-  const secondary = rest.map((id) => ({
+  const secondary = available
+    .filter((id) => id !== mainId)
+    .map((id) => ({
     id,
     label: t(DASHBOARD_ACTIONS[id].labelKey),
     icon: (

@@ -19,6 +19,9 @@ export type DashboardBlockId =
 
 export type DashboardActionId = 'record' | 'capture' | 'fixed' | 'saving' | 'group';
 
+/** Which capture flow opens from the main Home FAB: base form or quick capture. */
+export type DashboardMainQuickAction = 'record' | 'capture';
+
 export type DashboardBlockPlacement = 'hero' | 'full';
 
 export type DashboardBlockDefinition = {
@@ -51,4 +54,5 @@ export type DashboardLayout = {
   version: typeof DASHBOARD_LAYOUT_VERSION;
   blocks: DashboardBlockState[];
   quickActions: DashboardActionId[];
+  mainQuickAction: DashboardMainQuickAction;
 };

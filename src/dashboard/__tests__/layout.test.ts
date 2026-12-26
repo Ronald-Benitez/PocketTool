@@ -7,6 +7,7 @@ import {
   normalizeDashboardQuickActions,
   resetDashboardLayout,
   setDashboardBlockVisibility,
+  setDashboardMainQuickAction,
   setDashboardQuickActions,
 } from '../layout';
 
@@ -16,6 +17,7 @@ describe('dashboard layout defaults', () => {
 
     expect(layout.version).toBe(1);
     expect(layout.quickActions).toEqual(['record']);
+    expect(layout.mainQuickAction).toBe('record');
     expect(getVisibleDashboardBlocks(layout).map((block) => block.id)).toEqual([
       'summary',
       'obligations',
@@ -76,6 +78,16 @@ describe('normalizeDashboardLayout', () => {
     });
     expect(layout.blocks[0]).toEqual({ id: 'people', visible: false });
   });
+
+  it('normalizes the main quick action and defaults to the base form', () => {
+    expect(
+      normalizeDashboardLayout({ mainQuickAction: 'capture' }).mainQuickAction
+    ).toBe('capture');
+    expect(
+      normalizeDashboardLayout({ mainQuickAction: 'fixed' }).mainQuickAction
+    ).toBe('record');
+    expect(normalizeDashboardLayout({}).mainQuickAction).toBe('record');
+  });
 });
 
 describe('normalizeDashboardQuickActions', () => {
@@ -130,6 +142,17 @@ describe('visibility and quick actions', () => {
 
     expect(next.quickActions).toEqual(['record', 'saving']);
     expect(setDashboardQuickActions(next, ['record', 'saving'])).toBe(next);
+  });
+
+  it('sets the main quick action and returns the same layout on a no-op', () => {
+    const layout = createDefaultDashboardLayout();
+    const next = setDashboardMainQuickAction(layout, 'capture');
+
+    expect(next.mainQuickAction).toBe('capture');
+    expect(setDashboardMainQuickAction(next, 'capture')).toBe(next);
+    expect(
+      setDashboardMainQuickAction(next, 'record').mainQuickAction
+    ).toBe('record');
   });
 
   it('checks action availability against feature flags', () => {

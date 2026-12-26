@@ -91,8 +91,11 @@ Kotlin y usa `expo-module-gradle-plugin`.
   calendario.
 
 - Esquema `pockettool` (se conserva `myapp`).
-- `/quick-record`: alta nueva sin preselección; sigue aceptando `type` y
-  `repeat` si otra pantalla los usa.
+- `/quick-record`: alta nueva sin preselección en el formulario base (`AddItem`);
+  sigue aceptando `type` y `repeat`. Con `?capture=1` abre `QuickCaptureSheet`
+  (Captura rápida). El cierre (`close`) es idempotente (`useRef`) porque tanto
+  `AddItem` como `QuickCaptureSheet` llaman `onSaved` y luego `onClose` al
+  guardar, evitando retroceder dos pantallas.
 - `/shopping?new=1`: abre la lista de compras con el formulario de nueva lista.
 - `/fuel?new=1`: formulario de combustible.
 - `/widgets`: ajustes.
@@ -109,12 +112,19 @@ Kotlin y usa `expo-module-gradle-plugin`.
   Opciones: consumo, caja, total, compartido, pagado, gastos del mes e ingresos.
   Por defecto: consumo + gastos del mes. Cada una muestra sus ingresos y gastos,
   y el widget añade el presupuesto disponible de consumo y caja.
+- El botón `Nuevo` del widget Resumen es configurable (`summaryQuickAdd`,
+  clave AsyncStorage `widgetsSummaryQuickAdd`): `'form'` (por defecto) usa
+  `WIDGET_LINKS.newRecord` (`/quick-record`, formulario base) y `'capture'` usa
+  `WIDGET_LINKS.newRecordCapture` (`/quick-record?capture=1`, Captura rápida).
+  `buildWidgetSnapshot` escribe `links.newRecord` según esa preferencia sin
+  cambios en Kotlin, y `WidgetSync` republica el snapshot al cambiarla.
 - El widget Compras permite elegir la última compra general, la última sin
   cerrar o la última cerrada. Es 2×1 y muestra nombre, estado, total, artículos y
   fecha, y abre una nueva compra.
 - `widgetsHideAmounts` (AsyncStorage) enmascara montos como `••••` y republica el
   snapshot; `widgetsSummaryPrimary`, `widgetsSummarySecondary`,
-  `widgetsShoppingFilter` y `widgetsTextScale` guardan las preferencias.
+  `widgetsSummaryQuickAdd`, `widgetsShoppingFilter` y `widgetsTextScale`
+  guardan las preferencias.
 - Texto: **Automático** respeta el tamaño del sistema pero nunca baja del normal;
   **Normal** y **Grande** fijan la escala del widget. El ajuste solo afecta a los
   widgets, no a la app ni al resto del sistema.

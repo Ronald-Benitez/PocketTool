@@ -15,17 +15,22 @@ type DashboardBlockId =
   | 'summary' | 'obligations' | 'budget' | 'savings'
   | 'people' | 'recentRecords' | 'credits' | 'vehicle' | 'closing';
 
-type DashboardActionId = 'record' | 'fixed' | 'saving' | 'group';
+type DashboardActionId = 'record' | 'capture' | 'fixed' | 'saving' | 'group';
+type DashboardMainQuickAction = 'record' | 'capture';
 
 type DashboardLayout = {
   version: 1;
   blocks: { id: DashboardBlockId; visible: boolean }[];
   quickActions: DashboardActionId[];
+  mainQuickAction: DashboardMainQuickAction;
 };
 ```
 
 - `blocks` guarda todos los bloques, visibles y ocultos, en el orden elegido.
 - `quickActions` guarda entre 1 y 4 acciones; `record` siempre está disponible.
+- `mainQuickAction` define qué abre el FAB principal de Inicio: `record`
+  (`AddItem`, formulario base, por defecto) o `capture` (`QuickCaptureSheet`).
+  La otra opción queda disponible en el menú secundario `•••`.
 - `version` permite migrar el formato sin tocar SQLite.
 
 ## Registro
@@ -41,8 +46,9 @@ type DashboardLayout = {
 Visibles por defecto: `summary`, `obligations`, `budget`, `savings` y
 `recentRecords`. `budget` y `savings` solo se renderizan si su flag está activo.
 
-Acciones rápidas registradas: `record`, `fixed`, `saving` y `group`. Las dos
-últimas crean entidades que no mueven dinero por sí mismas.
+Acciones rápidas registradas: `record`, `capture`, `fixed`, `saving` y `group`.
+`capture` abre `QuickCaptureSheet`; `saving` y `group` crean entidades que no
+mueven dinero por sí mismas.
 
 ## Layout
 
@@ -62,7 +68,7 @@ Acciones rápidas registradas: `record`, `fixed`, `saving` y `group`. Las dos
 
 - Clave AsyncStorage: `dashboardLayout`.
 - Store Zustand: `src/dashboard/store.ts` con `load`, `reload`, `moveBlock`,
-  `setVisibility`, `setQuickActions` y `reset`.
+  `setVisibility`, `setQuickActions`, `setMainQuickAction` y `reset`.
 - Guardado optimista: actualiza memoria, persiste y revierte si AsyncStorage
   falla; el error se propaga para que la UI muestre el toast.
 - El backup ya incluye todas las claves de AsyncStorage; `applySettings` en
@@ -103,8 +109,10 @@ Rutas: `/(summaries)`, `/(budget)`, `/(savings)`, `/(people)`,
 - `DashboardBlock`: `SectionCard` con icono, tooltip y acción “Ver todo”.
 - `DashboardRefreshContext`: `refreshKey` compartido para que cada bloque
   recargue sus datos después de guardar.
-- `QuickActionsFab`: FAB principal + acciones secundarias; abre `AddItem`,
-  `AddFixed`, `AddSaving` o `AddGroup`.
+- `QuickActionsFab`: FAB principal (`mainQuickAction`: `record` → `AddItem` o
+  `capture` → `QuickCaptureSheet`) + acciones secundarias del resto de
+  `quickActions` distintas del principal (`AddItem`, `AddFixed`, `AddSaving`,
+  `AddGroup` o `QuickCaptureSheet`).
 - `useDashboardNavigation`: resuelve rutas y comprueba flags antes de navegar.
 - Bloques por dominio en `src/components/dashboard/blocks/`.
 
@@ -115,6 +123,8 @@ Rutas: `/(summaries)`, `/(budget)`, `/(savings)`, `/(people)`,
 - Bloques visibles en `SortableList` compacta: drag, ocultar con ojo y acciones
   de accesibilidad para subir/bajar.
 - Sección “Bloques ocultos” para volver a mostrarlos.
+- Selector `SelectField` “Botón principal de captura” (`mainQuickAction`):
+  `Formulario base` (`record`) o `Captura rápida` (`capture`).
 - Acciones rápidas con `SwitchField`; `record` siempre activo, máximo cuatro y
   módulos apagados deshabilitados con acceso a Ajustes → Experiencia.
 - El FAB se oculta durante la edición.

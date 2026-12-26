@@ -13,11 +13,13 @@ import type {
   DashboardActionId,
   DashboardBlockId,
   DashboardBlockState,
+  DashboardMainQuickAction,
 } from '@/src/dashboard/types';
 import { useLanguage } from '@/src/lang/LanguageContext';
 import { IconButton } from '@/src/ui/actions/IconButton';
 import { LinkButton } from '@/src/ui/actions/LinkButton';
 import { SectionCard } from '@/src/ui/data-display/SectionCard';
+import { SelectField } from '@/src/ui/forms/SelectField';
 import { SwitchField } from '@/src/ui/forms/SwitchField';
 import {
   SortableList,
@@ -30,10 +32,12 @@ import { useTheme } from '@/src/ui/theme/ThemeProvider';
 export type DashboardEditorProps = {
   blocks: DashboardBlockState[];
   quickActions: DashboardActionId[];
+  mainQuickAction: DashboardMainQuickAction;
   enabled: Record<FeatureId, boolean>;
   onMove: (from: number, to: number) => void;
   onToggleVisibility: (id: DashboardBlockId, visible: boolean) => void;
   onQuickActions: (actions: DashboardActionId[]) => void;
+  onMainQuickAction: (value: DashboardMainQuickAction) => void;
   onOpenSettings: () => void;
 };
 
@@ -47,10 +51,12 @@ const rowStyle = {
 export const DashboardEditor = ({
   blocks,
   quickActions,
+  mainQuickAction,
   enabled,
   onMove,
   onToggleVisibility,
   onQuickActions,
+  onMainQuickAction,
   onOpenSettings,
 }: DashboardEditorProps) => {
   const { t } = useLanguage();
@@ -205,6 +211,22 @@ export const DashboardEditor = ({
         variant='outlined'
       >
         <Stack gap='md'>
+          <SelectField
+            label={t('dashboard.mainQuickAction')}
+            hint={t('dashboard.mainQuickActionHint')}
+            value={mainQuickAction}
+            options={[
+              {
+                value: 'record',
+                label: t('dashboard.mainQuickActionForm'),
+              },
+              {
+                value: 'capture',
+                label: t('dashboard.mainQuickActionCapture'),
+              },
+            ]}
+            onChange={onMainQuickAction}
+          />
           {DASHBOARD_ACTION_LIST.map((action) => {
             const selected = quickActions.includes(action.id);
             const available = !action.feature || Boolean(enabled[action.feature]);

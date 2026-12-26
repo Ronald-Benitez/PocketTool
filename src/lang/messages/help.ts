@@ -93,13 +93,13 @@ export const helpEn = {
             },
             "how": {
                 "title": "How it works",
-                "body": "Only blocks whose module is enabled are shown. The capture button opens a new record and can also offer fixed expenses, savings or groups. Order and visibility are saved on this device."
+                "body": "Only blocks whose module is enabled are shown. In Customize → Quick actions you can choose what the main capture button opens: Base form (the classic record form) or Quick capture (type or dictate a phrase). The other option stays in the expandable ••• menu, and you can also enable fixed expenses, savings, groups or Quick capture as extra actions (up to four in total). Order, main button and visibility are saved on this device and included in backups."
             },
             "steps": {
                 "title": "Step by step",
                 "step1": "Select the group you want to review.",
                 "step2": "Read a block or tap See all to open its module.",
-                "step3": "Use the capture button to add a record or a configured action."
+                "step3": "Use the main capture button for your chosen option (base form or Quick capture), or tap the ••• menu for the other actions."
             },
             "example": {
                 "title": "Example",
@@ -963,13 +963,13 @@ export const helpEn = {
             },
             "how": {
                 "title": "How it works",
-                "body": "The app sends the snapshot to the Android module, which draws six widgets: Summary, Shopping, Fuel, Reminders, Value heatmap and Calendar. The Value heatmap lists income and expenses by record type for the active group; the Calendar shows the active group month with daily intensity. Both scale their rows and days to fill the widget size and open Evolution. Reminders lists the next notices ordered by date and opens the Reminders section; if notifications are off it shows that in the footer. Summary shows the primary and secondary balances, each with its own income and expenses, plus the available budget limit for consumption and cash. It also includes a New record shortcut that opens the record form. In Settings → Widgets you can choose the Summary widget's primary and secondary figures: consumption, cash, total, shared, paid, month expenses or income. Shopping is a compact 2×1 widget that shows the last purchase according to your filter —any purchase, the last open one or the last closed one— plus a New purchase shortcut. Fuel uses the active group period and shows average consumption, distance, volume, total and average price. Tapping an action opens PocketTool with the form prefilled; you confirm and save as usual. Amounts can be hidden and the widget text size can be set to Automatic, Normal or Large from the same screen. Widget labels follow the app language, not the phone language. Each widget has a refresh chip (36 dp, 28 dp on Shopping) that opens PocketTool with refresh=1 and republishes the snapshot. Widgets refresh when you open the app or save a change, including new or closed shopping lists; they do not run in the background."
+                "body": "The app sends the snapshot to the Android module, which draws six widgets: Summary, Shopping, Fuel, Reminders, Value heatmap and Calendar. The Value heatmap lists income and expenses by record type for the active group; the Calendar shows the active group month with daily intensity. Both scale their rows and days to fill the widget size and open Evolution. Reminders lists the next notices ordered by date and opens the Reminders section; if notifications are off it shows that in the footer. Summary shows the primary and secondary balances, each with its own income and expenses, plus the available budget limit for consumption and cash. It also includes a New record shortcut whose target you choose in Settings → Widgets under New button action: Base form (default) or Quick capture; the widget refreshes its link automatically. In Settings → Widgets you can choose the Summary widget's primary and secondary figures: consumption, cash, total, shared, paid, month expenses or income. Shopping is a compact 2×1 widget that shows the last purchase according to your filter —any purchase, the last open one or the last closed one— plus a New purchase shortcut. Fuel uses the active group period and shows average consumption, distance, volume, total and average price. Tapping an action opens PocketTool with the form prefilled; you confirm and save as usual. Amounts can be hidden and the widget text size can be set to Automatic, Normal or Large from the same screen. Widget labels follow the app language, not the phone language. Each widget has a refresh chip (36 dp, 28 dp on Shopping) that opens PocketTool with refresh=1 and republishes the snapshot. Widgets refresh when you open the app or save a change, including new or closed shopping lists; they do not run in the background."
             },
             "steps": {
                 "title": "Step by step",
                 "step1": "Touch and hold a space on the home screen, tap Widgets and find PocketTool.",
                 "step2": "Add Summary, Shopping or Fuel and resize it as you like.",
-                "step3": "Tap New record, New purchase or Register fuel, review the prefilled form, save and return; the widget updates with the new snapshot."
+                "step3": "Tap New record (opens the base form or Quick capture depending on your setting), New purchase or Register fuel, review, save and return; the widget updates with the new snapshot."
             },
             "example": {
                 "title": "Example: a new record",
@@ -1110,13 +1110,13 @@ export const helpEs: MessageShape<typeof helpEn> = {
             },
             "how": {
                 "title": "Cómo funciona",
-                "body": "Solo se muestran los bloques cuyo módulo está activo. El botón de captura abre un registro nuevo y también puede ofrecer fijos, ahorros o grupos. El orden y la visibilidad se guardan en este dispositivo."
+                "body": "Solo se muestran los bloques cuyo módulo está activo. En Personalizar → Acciones rápidas puedes elegir qué abre el botón principal de captura: Formulario base (el formulario clásico de registro) o Captura rápida (escribe o dicta una frase). La otra opción queda en el menú desplegable •••, y también puedes activar fijos, ahorros, grupos o Captura rápida como acciones extra (hasta cuatro en total). El orden, el botón principal y la visibilidad se guardan en este dispositivo y se incluyen en el respaldo."
             },
             "steps": {
                 "title": "Paso a paso",
                 "step1": "Selecciona el grupo que quieres revisar.",
                 "step2": "Lee un bloque o toca Ver todo para abrir su módulo.",
-                "step3": "Usa el botón de captura para agregar un registro o una acción configurada."
+                "step3": "Usa el botón principal de captura para tu opción elegida (formulario base o captura rápida) o toca el menú ••• para las demás acciones."
             },
             "example": {
                 "title": "Ejemplo",
@@ -1980,13 +1980,13 @@ export const helpEs: MessageShape<typeof helpEn> = {
             },
             "how": {
                 "title": "Cómo funciona",
-                "body": "La app envía el snapshot al módulo Android, que dibuja seis widgets: Resumen, Compras, Gasolina, Recordatorios, Mapa de valor y Calendario. El Mapa de valor lista ingresos y gastos por tipo de registro del grupo activo; el Calendario muestra el mes del grupo activo con intensidad por día. Ambos escalan sus filas y días para llenar el tamaño del widget y abren Evolución. Recordatorios lista los próximos avisos por fecha y abre la sección de Recordatorios; si las notificaciones están apagadas lo indica en el pie. Resumen muestra el balance principal y el secundario, cada uno con sus ingresos y gastos, además del presupuesto disponible de consumo y caja. También incluye un acceso Nuevo registro que abre el formulario de registro. En Ajustes → Widgets puedes elegir la cifra principal y la secundaria del widget Resumen: consumo, caja, total, compartido, pagado, gastos del mes o ingresos. Compras es un widget compacto 2×1 que muestra la última compra según tu filtro —cualquiera, la última sin cerrar o la última cerrada— y un acceso Nueva compra. Gasolina usa el periodo del grupo activo y muestra consumo medio, distancia, volumen, total y precio medio. Al tocar una acción se abre PocketTool con el formulario precargado; tú confirmas y guardas como siempre. Los montos se pueden ocultar y el tamaño de texto de los widgets se puede elegir entre Automático, Normal y Grande en la misma pantalla. Las etiquetas de los widgets siguen el idioma de la app, no el del teléfono. Cada widget tiene un chip de recarga (36 dp; 28 dp en Compras) que abre PocketTool con refresh=1 y republica el snapshot. Los widgets se actualizan al abrir la app o guardar un cambio, incluidas listas de compras nuevas o cerradas; no corren en segundo plano."
+                "body": "La app envía el snapshot al módulo Android, que dibuja seis widgets: Resumen, Compras, Gasolina, Recordatorios, Mapa de valor y Calendario. El Mapa de valor lista ingresos y gastos por tipo de registro del grupo activo; el Calendario muestra el mes del grupo activo con intensidad por día. Ambos escalan sus filas y días para llenar el tamaño del widget y abren Evolución. Recordatorios lista los próximos avisos por fecha y abre la sección de Recordatorios; si las notificaciones están apagadas lo indica en el pie. Resumen muestra el balance principal y el secundario, cada uno con sus ingresos y gastos, además del presupuesto disponible de consumo y caja. También incluye un acceso Nuevo registro cuyo destino eliges en Ajustes → Widgets en Acción del botón Nuevo: Formulario base (predeterminado) o Captura rápida; el widget actualiza su enlace automáticamente. En Ajustes → Widgets puedes elegir la cifra principal y la secundaria del widget Resumen: consumo, caja, total, compartido, pagado, gastos del mes o ingresos. Compras es un widget compacto 2×1 que muestra la última compra según tu filtro —cualquiera, la última sin cerrar o la última cerrada— y un acceso Nueva compra. Gasolina usa el periodo del grupo activo y muestra consumo medio, distancia, volumen, total y precio medio. Al tocar una acción se abre PocketTool con el formulario precargado; tú confirmas y guardas como siempre. Los montos se pueden ocultar y el tamaño de texto de los widgets se puede elegir entre Automático, Normal y Grande en la misma pantalla. Las etiquetas de los widgets siguen el idioma de la app, no el del teléfono. Cada widget tiene un chip de recarga (36 dp; 28 dp en Compras) que abre PocketTool con refresh=1 y republica el snapshot. Los widgets se actualizan al abrir la app o guardar un cambio, incluidas listas de compras nuevas o cerradas; no corren en segundo plano."
             },
             "steps": {
                 "title": "Paso a paso",
                 "step1": "Mantén pulsado un espacio en la pantalla de inicio, toca Widgets y busca PocketTool.",
                 "step2": "Agrega Resumen, Compras o Gasolina y redimensiónalo a tu gusto.",
-                "step3": "Toca Nuevo registro, Nueva compra o Registrar gasolina, revisa el formulario precargado, guarda y vuelve; el widget se actualiza con el nuevo snapshot."
+                "step3": "Toca Nuevo registro (abre el formulario base o la captura rápida según tu ajuste), Nueva compra o Registrar gasolina, revisa, guarda y vuelve; el widget se actualiza con el nuevo snapshot."
             },
             "example": {
                 "title": "Ejemplo: un registro nuevo",

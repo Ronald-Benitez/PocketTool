@@ -3,7 +3,7 @@
 - Schema: 2
 - Temas: light, dark (por defecto light)
 - Tableros: 164
-- Nodos: 7233
+- Nodos: 7239
 - Interacciones: 1427
 
 ## Principal (main)
@@ -27,7 +27,7 @@
 | 11 · Drawer · Planificación | `11-drawer-planificacion` | 411×968 | 40 | 22 | 1 |
 | 11 · Drawer | `11-drawer` | 411×968 | 40 | 22 | 7 |
 | 12 · Inicio | `12-inicio` | 411×1640 | 104 | 19 | 3 |
-| 12b · Inicio · Editar | `12b-inicio-editar` | 411×1264 | 85 | 8 | 4 |
+| 12b · Inicio · Editar | `12b-inicio-editar` | 411×1352 | 88 | 8 | 4 |
 | 12c · Grupo | `12c-grupo` | 411×270 | 16 | 2 | 4 |
 | 12d · Nuevo registro | `12d-nuevo-registro` | 360×720 | 42 | 6 | 5 |
 | 12e · Reiniciar panel | `12e-reiniciar-panel` | 340×256 | 9 | 5 | 3 |
@@ -155,7 +155,7 @@
 | 27c · Compras | `27c-compras` | 180×90 | 7 | 1 | 2 |
 | 27e · Gasolina | `27e-gasolina` | 180×180 | 16 | 1 | 2 |
 | 27f · Estados | `27f-estados` | 760×420 | 26 | 4 | 2 |
-| 27g · Ajustes · Widgets | `27g-ajustes-widgets` | 411×1054 | 56 | 6 | 3 |
+| 27g · Ajustes · Widgets | `27g-ajustes-widgets` | 411×1122 | 59 | 6 | 3 |
 | 27h · Widget · Recordatorios | `27h-widget-recordatorios` | 360×180 | 22 | 1 | 2 |
 | 27i · Widget · Recordatorios vacío | `27i-widget-recordatorios-vacio` | 360×180 | 7 | 1 | 2 |
 | 28 · Recordatorios | `28-recordatorios` | 411×940 | 74 | 16 | 5 |

@@ -80,6 +80,19 @@ describe('dashboard layout store', () => {
     expect(stored.quickActions).toEqual(['record', 'saving']);
   });
 
+  it('persists and resets the main quick action preference', async () => {
+    await useDashboardLayout.getState().load(true);
+    await useDashboardLayout.getState().setMainQuickAction('capture');
+
+    expect((await readStored()).mainQuickAction).toBe('capture');
+
+    await useDashboardLayout.getState().load(true);
+    expect(useDashboardLayout.getState().mainQuickAction).toBe('capture');
+
+    await useDashboardLayout.getState().reset();
+    expect((await readStored()).mainQuickAction).toBe('record');
+  });
+
   it('resets to the default layout', async () => {
     await useDashboardLayout.getState().load(true);
     await useDashboardLayout.getState().setVisibility('summary', false);

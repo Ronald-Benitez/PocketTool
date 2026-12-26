@@ -291,9 +291,19 @@
           "evidence": "design/boardlab/pages/main/12b-inicio-editar.board.json",
           "resolution": "Implementado en DashboardEditor + QuickActionsFab y verificado abriendo la hoja desde el FAB de Inicio.",
           "fixedAt": "2026-12-24"
+        },
+        {
+          "id": "12b-main-quick-action",
+          "type": "NEW",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Selector Boton principal de captura (Formulario base o Captura rapida) al inicio de Acciones rapidas.",
+          "evidence": "src/components/dashboard/DashboardEditor.tsx + mainQuickAction en src/dashboard/layout.ts",
+          "resolution": "Implementado en SelectField mainQuickAction; el FAB principal abre AddItem o QuickCaptureSheet y la otra opcion queda en el menu expandible.",
+          "fixedAt": "2026-12-25"
         }
       ],
-      "notes": "Fase 38: fila Captura rápida en Acciones rápidas implementada (paridad light 9.36% con el switch apagado)."
+      "notes": "Fase 38: fila Captura rápida en Acciones rápidas implementada (paridad light 9.36% con el switch apagado). Botón principal de Inicio configurable entre Formulario base y Captura rápida."
     },
     "12c-grupo": {
       "title": "12c · Grupo",
@@ -2957,9 +2967,19 @@
           "summary": "Revision de copy/fechas del lote 6.",
           "resolution": "Tarjeta privacy separada de rem.card, how/android reubicados; audit 0.",
           "fixedAt": "2026-12-14"
+        },
+        {
+          "id": "27g-summary-quick-add",
+          "type": "NEW",
+          "severity": "P2",
+          "status": "fixed",
+          "summary": "Selector Accion del boton Nuevo en Widget de resumen (Formulario base o Captura rapida).",
+          "evidence": "app/(settings)/widgets.tsx + widgetsSummaryQuickAdd en src/widgets/settings.ts",
+          "resolution": "Implementado; cambia links.newRecord del snapshot entre /quick-record y /quick-record?capture=1 sin cambios en Kotlin.",
+          "fixedAt": "2026-12-25"
         }
       ],
-      "notes": "Tarjeta privacy separada de rem.card, how/android reubicados; audit 0."
+      "notes": "Tarjeta privacy separada de rem.card, how/android reubicados; audit 0. Acción Nuevo del widget Resumen configurable entre Formulario base y Captura rápida."
     },
     "27h-widget-recordatorios": {
       "title": "27h · Widget · Recordatorios",

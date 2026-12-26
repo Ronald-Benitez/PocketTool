@@ -19,6 +19,7 @@ import { loadWidgetSnapshot } from '@/src/widgets/snapshotStore';
 import type {
   ShoppingWidgetFilter,
   WidgetSummaryMetric,
+  WidgetSummaryQuickAdd,
   WidgetTextScale,
 } from '@/src/widgets/types';
 
@@ -29,12 +30,14 @@ const WidgetsSettingsScreen = () => {
     hideAmounts,
     primaryMetric,
     secondaryMetric,
+    summaryQuickAdd,
     shoppingFilter,
     textScale,
     load,
     setHideAmounts,
     setPrimaryMetric,
     setSecondaryMetric,
+    setSummaryQuickAdd,
     setShoppingFilter,
     setTextScale,
   } = useWidgetSettings();
@@ -73,6 +76,13 @@ const WidgetsSettingsScreen = () => {
       void setter(value).then(() => refreshWidgets());
     },
     [setPrimaryMetric, setSecondaryMetric]
+  );
+
+  const updateSummaryQuickAdd = useCallback(
+    (value: WidgetSummaryQuickAdd) => {
+      void setSummaryQuickAdd(value).then(() => refreshWidgets());
+    },
+    [setSummaryQuickAdd]
   );
 
   const updateShoppingFilter = useCallback(
@@ -170,6 +180,22 @@ const WidgetsSettingsScreen = () => {
               value={secondaryMetric}
               options={metricOptions}
               onChange={(value) => updateMetric('secondary', value)}
+            />
+            <SelectField
+              label={t('widgets.summaryQuickAdd')}
+              hint={t('widgets.summaryQuickAddHint')}
+              value={summaryQuickAdd}
+              options={[
+                {
+                  value: 'form',
+                  label: t('widgets.summaryQuickAddForm'),
+                },
+                {
+                  value: 'capture',
+                  label: t('widgets.summaryQuickAddCapture'),
+                },
+              ]}
+              onChange={updateSummaryQuickAdd}
             />
           </Stack>
         </Surface>

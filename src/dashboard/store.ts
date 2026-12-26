@@ -6,12 +6,14 @@ import {
   moveDashboardBlock,
   normalizeDashboardLayout,
   setDashboardBlockVisibility,
+  setDashboardMainQuickAction,
   setDashboardQuickActions,
 } from './layout';
 import type {
   DashboardActionId,
   DashboardBlockId,
   DashboardLayout,
+  DashboardMainQuickAction,
 } from './types';
 
 export const DASHBOARD_STORAGE_KEY = 'dashboardLayout';
@@ -23,6 +25,7 @@ type DashboardLayoutState = DashboardLayout & {
   moveBlock: (from: number, to: number) => Promise<void>;
   setVisibility: (id: DashboardBlockId, visible: boolean) => Promise<void>;
   setQuickActions: (actions: DashboardActionId[]) => Promise<void>;
+  setMainQuickAction: (value: DashboardMainQuickAction) => Promise<void>;
   reset: () => Promise<void>;
 };
 
@@ -30,6 +33,7 @@ const snapshot = (state: DashboardLayoutState): DashboardLayout => ({
   version: state.version,
   blocks: state.blocks,
   quickActions: state.quickActions,
+  mainQuickAction: state.mainQuickAction,
 });
 
 let initializing: Promise<void> | null = null;
@@ -92,6 +96,13 @@ export const useDashboardLayout = create<DashboardLayoutState>((set, get) => {
     setQuickActions: async (actions) => {
       const current = snapshot(get());
       const next = setDashboardQuickActions(current, actions);
+      if (next === current) return;
+      await commit(next);
+    },
+
+    setMainQuickAction: async (value) => {
+      const current = snapshot(get());
+      const next = setDashboardMainQuickAction(current, value);
       if (next === current) return;
       await commit(next);
     },

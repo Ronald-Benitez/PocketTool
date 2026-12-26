@@ -5,7 +5,7 @@
   "page": "main",
   "size": {
     "w": 411,
-    "h": 1054
+    "h": 1122
   },
   "root": {
     "id": "root",
@@ -14,7 +14,7 @@
     "x": 0,
     "y": 0,
     "w": 411,
-    "h": 1054,
+    "h": 1122,
     "style": {
       "fill": "c-ffffff"
     },
@@ -302,7 +302,7 @@
         "id": "n21",
         "name": "privacy.card",
         "x": 16,
-        "y": 608,
+        "y": 676,
         "w": 379,
         "h": 84,
         "type": "frame",
@@ -349,7 +349,7 @@
         "id": "n26",
         "name": "how.card",
         "x": 16,
-        "y": 704,
+        "y": 772,
         "w": 379,
         "h": 158,
         "type": "frame",
@@ -441,7 +441,7 @@
         "id": "n32",
         "name": "android.card",
         "x": 16,
-        "y": 874,
+        "y": 942,
         "w": 379,
         "h": 64,
         "type": "frame",
@@ -501,7 +501,7 @@
         "name": "help",
         "type": "icon",
         "x": 16,
-        "y": 996,
+        "y": 1064,
         "w": 18,
         "h": 18,
         "style": {
@@ -512,7 +512,7 @@
         "id": "n37",
         "name": "help.label",
         "x": 42,
-        "y": 996,
+        "y": 1064,
         "w": 300,
         "h": 18,
         "type": "text",
@@ -528,7 +528,7 @@
         "name": "chevron_right",
         "type": "icon",
         "x": 374,
-        "y": 996,
+        "y": 1064,
         "w": 18,
         "h": 18,
         "style": {
@@ -541,7 +541,7 @@
         "x": 16,
         "y": 270,
         "w": 379,
-        "h": 230,
+        "h": 298,
         "type": "frame",
         "style": {
           "fill": "c-ffffff",
@@ -711,6 +711,48 @@
               "font": "f-roboto-10-400",
               "align": "left"
             }
+          },
+          {
+            "id": "quickadd.div",
+            "name": "summaryQuickAdd.divider",
+            "x": 16,
+            "y": 216,
+            "w": 347,
+            "h": 1,
+            "type": "rect",
+            "style": {
+              "fill": "c-e5e7eb"
+            }
+          },
+          {
+            "id": "quickadd.label",
+            "name": "summaryQuickAdd.label",
+            "x": 16,
+            "y": 226,
+            "w": 240,
+            "h": 16,
+            "type": "text",
+            "text": "Acción del botón Nuevo",
+            "style": {
+              "color": "c-1f2933",
+              "font": "f-roboto-10-600",
+              "align": "left"
+            }
+          },
+          {
+            "id": "quickadd.value",
+            "name": "summaryQuickAdd.value",
+            "x": 16,
+            "y": 246,
+            "w": 300,
+            "h": 16,
+            "type": "text",
+            "text": "Formulario base",
+            "style": {
+              "color": "c-45adbf",
+              "font": "f-roboto-10-400",
+              "align": "left"
+            }
           }
         ]
       },
@@ -718,7 +760,7 @@
         "id": "n51",
         "name": "rem.card",
         "x": 16,
-        "y": 500,
+        "y": 568,
         "w": 379,
         "h": 96,
         "type": "frame",

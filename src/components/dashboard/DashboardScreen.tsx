@@ -89,11 +89,13 @@ export const DashboardScreen = () => {
   const enabled = useFeatures((state) => state.enabled);
   const layout = useDashboardLayout();
   const quickActions = layout.quickActions;
+  const mainQuickAction = layout.mainQuickAction;
   const loadLayout = layout.load;
   const resetLayout = layout.reset;
   const moveBlock = layout.moveBlock;
   const setVisibility = layout.setVisibility;
   const setQuickActions = layout.setQuickActions;
+  const setMainQuickAction = layout.setMainQuickAction;
   const { openBlock } = useDashboardNavigation();
   const [refreshKey, setRefreshKey] = useState(0);
   const [editing, setEditing] = useState(false);
@@ -179,6 +181,10 @@ export const DashboardScreen = () => {
     void persist(setQuickActions(actions));
   };
 
+  const handleMainQuickAction = (value: 'record' | 'capture') => {
+    void persist(setMainQuickAction(value));
+  };
+
   const performReset = async () => {
     setResetting(true);
     try {
@@ -254,10 +260,12 @@ export const DashboardScreen = () => {
               <DashboardEditor
                 blocks={layout.blocks}
                 quickActions={quickActions}
+                mainQuickAction={mainQuickAction}
                 enabled={enabled}
                 onMove={handleMove}
                 onToggleVisibility={handleVisibility}
                 onQuickActions={handleQuickActions}
+                onMainQuickAction={handleMainQuickAction}
                 onOpenSettings={() => router.push('/(settings)' as never)}
               />
             ) : visibleBlocks.length === 0 ? (
@@ -324,6 +332,7 @@ export const DashboardScreen = () => {
       {group && !editing ? (
         <QuickActionsFab
           actions={quickActions}
+          mainAction={mainQuickAction}
           onRefresh={refresh}
           bottomOffset={insets.bottom + spacing.xl}
         />

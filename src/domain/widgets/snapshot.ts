@@ -81,7 +81,10 @@ export const buildWidgetSnapshot = (
     links: {
       home: WIDGET_LINKS.home,
       summary: WIDGET_LINKS.summary,
-      newRecord: WIDGET_LINKS.newRecord,
+      newRecord:
+        input.summaryQuickAdd === 'capture'
+          ? WIDGET_LINKS.newRecordCapture
+          : WIDGET_LINKS.newRecord,
       settings: WIDGET_LINKS.settings,
       refresh: WIDGET_LINKS.refresh,
     },

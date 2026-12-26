@@ -275,7 +275,7 @@ export const whatsNewEn = {
     },
     quickRecordCapture: {
       title: 'Quick capture',
-      body: 'Create a record by typing or dictating a short phrase like “20 super visa” or “parking”: it detects the payment type from your payment method and suggests your usual amount and payment method from past records. Review or edit the chips before saving.',
+      body: 'Type or dictate phrases like “20 super visa” or “parking”: it picks the payment type and suggests usual amount and payment method from past records. You can set it as Home’s main capture button (Customize) or the Summary widget’s New action (Settings → Widgets).',
     },
     widgetScaling: {
       title: 'Widgets that fit',
@@ -567,7 +567,7 @@ export const whatsNewEs = {
     },
     quickRecordCapture: {
       title: 'Captura rápida',
-      body: 'Crea un registro escribiendo o dictando una frase como «20 super visa» o «parking»: elige el tipo según tu método de pago y sugiere tu monto y método habituales según tus registros anteriores. Revisa o corrige los chips antes de guardar.',
+      body: 'Escribe o dicta frases como «20 super visa» o «parking»: elige el tipo según tu método y sugiere monto y método habituales. Puedes ponerla como botón principal de Inicio (Personalizar) o en la acción Nuevo del widget Resumen (Ajustes → Widgets).',
     },
     widgetScaling: {
       title: 'Widgets que se adaptan',

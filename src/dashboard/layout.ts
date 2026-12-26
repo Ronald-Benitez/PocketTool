@@ -13,10 +13,17 @@ import {
   type DashboardBlockId,
   type DashboardBlockState,
   type DashboardLayout,
+  type DashboardMainQuickAction,
 } from './types';
 import type { FeatureId } from '@/src/features';
 
 export const MAX_QUICK_ACTIONS = 4;
+
+export const DEFAULT_MAIN_QUICK_ACTION: DashboardMainQuickAction = 'record';
+
+export const normalizeMainQuickAction = (
+  value: unknown
+): DashboardMainQuickAction => (value === 'capture' ? 'capture' : 'record');
 
 export const createDefaultDashboardLayout = (): DashboardLayout => ({
   version: DASHBOARD_LAYOUT_VERSION,
@@ -25,6 +32,7 @@ export const createDefaultDashboardLayout = (): DashboardLayout => ({
     visible: DASHBOARD_BLOCKS[id].defaultVisible,
   })),
   quickActions: [...DEFAULT_DASHBOARD_QUICK_ACTIONS],
+  mainQuickAction: DEFAULT_MAIN_QUICK_ACTION,
 });
 
 /**
@@ -61,7 +69,11 @@ export const normalizeDashboardLayout = (value: unknown): DashboardLayout => {
   const defaults = createDefaultDashboardLayout();
   if (!value || typeof value !== 'object') return defaults;
 
-  const source = value as { blocks?: unknown; quickActions?: unknown };
+  const source = value as {
+    blocks?: unknown;
+    quickActions?: unknown;
+    mainQuickAction?: unknown;
+  };
   const blocks: DashboardBlockState[] = [];
   const seen = new Set<DashboardBlockId>();
 
@@ -91,6 +103,7 @@ export const normalizeDashboardLayout = (value: unknown): DashboardLayout => {
     version: DASHBOARD_LAYOUT_VERSION,
     blocks,
     quickActions: normalizeDashboardQuickActions(source.quickActions),
+    mainQuickAction: normalizeMainQuickAction(source.mainQuickAction),
   };
 };
 
@@ -137,6 +150,15 @@ export const setDashboardQuickActions = (
     return layout;
   }
   return { ...layout, quickActions };
+};
+
+export const setDashboardMainQuickAction = (
+  layout: DashboardLayout,
+  mainQuickAction: DashboardMainQuickAction
+): DashboardLayout => {
+  const normalized = normalizeMainQuickAction(mainQuickAction);
+  if (layout.mainQuickAction === normalized) return layout;
+  return { ...layout, mainQuickAction: normalized };
 };
 
 export const resetDashboardLayout = (): DashboardLayout =>
